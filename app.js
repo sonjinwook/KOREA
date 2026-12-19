@@ -1,4 +1,4 @@
-/* ICN Landing — Korea Airport Guide · app
+/* K-Trip Guide (K트립 가이드) · app
    Static site, no dependencies. Reads window.KAG (data.js).
    Language / airport / terminal / category are session-local (sessionStorage).
    Checklist ticks are saved per item in localStorage (one key per step). */
@@ -20,7 +20,7 @@
     transit: 'checklist.icn.transit'
   };
   var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub' };
-  var JUMP_IDS = ['sec-videos', 'sec-checklist', 'sec-maps', 'sec-seoul', 'sec-hubs', 'sec-transit', 'sec-essentials'];
+  var JUMP_IDS = ['sec-videos', 'sec-checklist', 'sec-maps', 'sec-seoul', 'sec-hubs', 'sec-subway', 'sec-transit', 'sec-essentials'];
   var VLANG_CODES = D.videos.nations.map(function (n) { return n.code; });
   var HUB_ORDER = D.hubs.order;
   /* which scenes of the 5-min checklist video cover each checklist step (scene index → start time) */
@@ -199,8 +199,12 @@
     var tx = c(), lm = langMeta();
     document.documentElement.lang = lm.htmlLang;
     document.title = tx.meta.title;
+    var bn = document.getElementById('brandName');
+    if (bn) bn.textContent = tx.brandName || 'K-Trip Guide';
     var sub = document.getElementById('brandSub');
     if (sub) sub.textContent = tx.brandSub;
+    var brand = document.querySelector && document.querySelector('.brand');
+    if (brand && brand.setAttribute) brand.setAttribute('aria-label', (tx.brandName || 'K-Trip Guide') + ' — ' + tx.brandSub);
     var nav = document.getElementById('langs');
     nav.setAttribute('aria-label', tx.langAria);
     nav.innerHTML = D.langs.map(function (l) {
@@ -222,9 +226,10 @@
 
   function renderHubNav() {
     var tx = c().hubs;
-    return '<nav class="hubnav" aria-label="' + esc(tx.tabLabel) + '">' +
-      '<span class="hubnav-lbl">' + esc(tx.tabLabel) + '</span>' +
-      '<div class="chips" role="group" aria-label="' + esc(tx.tabLabel) + '">' + HUB_ORDER.map(function (id) {
+    var lbl = tx.navLabel || tx.tabLabel;
+    return '<nav class="hubnav" aria-label="' + esc(lbl) + '">' +
+      '<span class="hubnav-lbl">' + esc(lbl) + '</span>' +
+      '<div class="chips" role="group" aria-label="' + esc(lbl) + '">' + HUB_ORDER.map(function (id) {
         var on = state.airport === 'icn' && state.hub === id;
         return '<button type="button" class="chip" data-hub="' + esc(id) + '" aria-pressed="' + on + '">' +
           esc(tx.items[id].name) + '</button>';
@@ -400,16 +405,45 @@
       chips + body + next + '</section>';
   }
 
-  /* ---------- Seoul districts (hubs) ---------- */
+  /* ---------- Seoul districts & attractions (hubs) ---------- */
+  function hubLink(kind, q) {
+    if (kind === 'maps') return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+    if (kind === 'youtube') return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+    return 'https://www.instagram.com/explore/tags/' + encodeURIComponent(q) + '/';
+  }
+  function hubExplore(id) {
+    var ex = (D.hubs.explore && D.hubs.explore[id]) || null;
+    if (!ex) return '';
+    var tx = c().hubs.explore;
+    if (!tx) return '';
+    var rows = [
+      ['maps', ex.maps, tx.maps],
+      ['youtube', ex.youtube, tx.youtube],
+      ['instagram', ex.tag, tx.instagram]
+    ].filter(function (r) { return !!r[1]; });
+    if (!rows.length) return '';
+    return '<div class="hub-explore"><div class="hub-explore-t">' + esc(tx.title) + '</div><div class="hub-explore-links">' +
+      rows.map(function (r) {
+        return '<a class="hub-link" href="' + esc(hubLink(r[0], r[1])) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(r[2]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+      }).join('') + '</div></div>';
+  }
+
   function renderHubs() {
     var tx = c().hubs;
     var hid = tx.items[state.hub] ? state.hub : HUB_ORDER[0];
     var hub = tx.items[hid];
-    var chips = '<div class="chips hub-chips" role="group" aria-label="' + esc(tx.tabLabel) + '">' +
-      HUB_ORDER.map(function (id) {
-        return '<button type="button" class="chip" data-hub="' + esc(id) + '" aria-pressed="' + (id === hid) + '">' +
-          esc(tx.items[id].name) + '</button>';
-      }).join('') + '</div>';
+    var groups = (D.hubs.groups && D.hubs.groups.length) ? D.hubs.groups : [{ key: '', ids: HUB_ORDER }];
+    var chips = groups.map(function (g) {
+      var gl = (tx.groupLabels && tx.groupLabels[g.key]) || tx.tabLabel;
+      return '<div class="hub-group">' +
+        '<span class="hub-group-lbl">' + esc(gl) + '</span>' +
+        '<div class="chips hub-chips" role="group" aria-label="' + esc(gl) + '">' +
+        g.ids.map(function (id) {
+          return '<button type="button" class="chip" data-hub="' + esc(id) + '" aria-pressed="' + (id === hid) + '">' +
+            esc(tx.items[id].name) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
     var routes = (hub.routes || []).map(function (r) {
       return '<article class="hroute">' +
         '<div class="hroute-head"><span class="hroute-mode">' + esc(r.label) + '</span>' +
@@ -430,8 +464,120 @@
         '<p class="hub-lead">' + esc(hub.lead) + '</p>' +
         (hub.notice ? '<div class="banner hub-notice" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(hub.notice) + '</span></div>' : '') +
         '<div class="hroutes">' + routes + '</div>' + pending +
+        hubExplore(hid) +
       '</article>' +
       '<p class="route-note">' + esc(tx.sourceNote) + '</p>' +
+      '</section>';
+  }
+
+  /* ---------- Seoul subway transfer diagram ---------- */
+  var SUBW = { w: 420, padTop: 12, rowH: 108, x0: 84, x1: 396, lineOff: 48 };
+  function subName(k) { var tx = c().subway; return (tx.stations && tx.stations[k]) || k; }
+  function estW(t, size) {
+    var w = 0;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charCodeAt(i);
+      if (ch === 32) w += size * 0.3;
+      else if (ch >= 0x1100 && (ch <= 0x11ff || (ch >= 0x2e80 && ch <= 0x9fff) || (ch >= 0xac00 && ch <= 0xd7af) || (ch >= 0xf900 && ch <= 0xfaff) || (ch >= 0xff00 && ch <= 0xffef))) w += size;
+      else w += size * 0.56;
+    }
+    return w;
+  }
+  function clampTextX(x, text, size) {
+    var hw = estW(text, size) / 2;
+    var min = 6 + hw, max = SUBW.w - 6 - hw;
+    if (min > max) return SUBW.w / 2;
+    return Math.max(min, Math.min(max, x));
+  }
+  function badgeText(k) { var tx = c().subway; return (tx.badges && tx.badges[k]) || k; }
+  function badgeW(t) {
+    var w = 0;
+    for (var i = 0; i < t.length; i++) w += t.charCodeAt(i) > 0x2e80 ? 9.2 : 6.1;
+    return Math.max(15, w + 8);
+  }
+  function badgeRow(keys, cx, cy) {
+    var S = D.subway;
+    var items = keys.map(function (k) {
+      var t = badgeText(k);
+      return { k: k, t: t, w: badgeW(t) };
+    });
+    var total = items.reduce(function (a, b) { return a + b.w; }, 0) + 4 * Math.max(0, items.length - 1);
+    var x = cx - total / 2;
+    if (x < 6) x = 6;
+    if (x + total > SUBW.w - 6) x = SUBW.w - 6 - total;
+    var out = [];
+    items.forEach(function (it) {
+      var fill = (S.badgeColors && S.badgeColors[it.k]) || '#44536B';
+      var light = (S.lightBadges || []).indexOf(it.k) >= 0;
+      out.push('<g class="sub-badge">' +
+        '<rect x="' + r1(x) + '" y="' + r1(cy - 5) + '" width="' + r1(it.w) + '" height="10" rx="5" fill="' + fill + '"/>' +
+        '<text x="' + r1(x + it.w / 2) + '" y="' + r1(cy + 3.2) + '" text-anchor="middle" class="sub-bt' + (light ? ' dark' : '') + '">' + esc(it.t) + '</text></g>');
+      x += it.w + 4;
+    });
+    return out.join('');
+  }
+  function subwaySVG(zoom) {
+    var S = D.subway, tx = c().subway;
+    var rows = S.lines;
+    var h = SUBW.padTop + rows.length * SUBW.rowH + 10;
+    var out = [];
+    out.push('<svg class="sub-svg' + (zoom ? ' zoom' : '') + '" viewBox="0 0 ' + SUBW.w + ' ' + h + '" role="img" aria-label="' + esc(tx.aria) + '">');
+    rows.forEach(function (line, ri) {
+      var rowTop = SUBW.padTop + ri * SUBW.rowH;
+      var ly = rowTop + SUBW.lineOff;
+      var n = line.stations.length;
+      var xs = line.stations.map(function (st, j) {
+        return n === 1 ? (SUBW.x0 + SUBW.x1) / 2 : SUBW.x0 + (SUBW.x1 - SUBW.x0) * (j / (n - 1));
+      });
+      out.push('<rect class="sub-band" x="4" y="' + r1(rowTop + 2) + '" width="' + (SUBW.w - 8) + '" height="' + (SUBW.rowH - 6) + '" rx="14"/>');
+      var isArex = line.badge === 'AREX';
+      out.push('<g class="sub-line-badge"><title>' + esc((tx.lineNames && tx.lineNames[line.id]) || line.badge) + '</title>');
+      if (isArex) {
+        out.push('<rect x="10" y="' + r1(ly - 12) + '" width="58" height="24" rx="8" fill="' + line.color + '"/>' +
+          '<text x="39" y="' + r1(ly + 3.6) + '" text-anchor="middle" class="sub-lb arex">AREX</text>');
+      } else {
+        var darkNum = line.id === '9';
+        out.push('<circle cx="26" cy="' + r1(ly) + '" r="12.5" fill="' + line.color + '"/>' +
+          '<text x="26" y="' + r1(ly + 4.6) + '" text-anchor="middle" class="sub-lb' + (darkNum ? ' dark' : '') + '">' + esc(line.badge) + '</text>');
+      }
+      out.push('</g>');
+      out.push('<line x1="' + r1(xs[0]) + '" y1="' + r1(ly) + '" x2="' + r1(xs[n - 1]) + '" y2="' + r1(ly) + '" stroke="' + line.color + '" stroke-width="7" stroke-linecap="round"/>');
+      line.stations.forEach(function (st, j) {
+        var x = xs[j], up = j % 2 === 0;
+        var name = subName(st.s);
+        var hint = st.hint ? ((tx.hints && tx.hints[st.hint]) || '') : '';
+        var nx = clampTextX(x, name, 11.5);
+        var hx = hint ? clampTextX(x, hint, 8.6) : x;
+        out.push('<circle class="sub-dot" cx="' + r1(x) + '" cy="' + r1(ly) + '" r="' + (st.x ? 6 : 5) + '" stroke="' + line.color + '"/>');
+        if (up) {
+          out.push('<text x="' + r1(nx) + '" y="' + r1(ly - 34) + '" text-anchor="middle" class="sub-name">' + esc(name) + '</text>');
+          if (hint) out.push('<text x="' + r1(hx) + '" y="' + r1(ly - 23) + '" text-anchor="middle" class="sub-hint">' + esc(hint) + '</text>');
+          if (st.x) out.push(badgeRow(st.x, x, ly - 12));
+        } else {
+          out.push('<text x="' + r1(nx) + '" y="' + r1(ly + 22) + '" text-anchor="middle" class="sub-name">' + esc(name) + '</text>');
+          if (hint) out.push('<text x="' + r1(hx) + '" y="' + r1(ly + 33) + '" text-anchor="middle" class="sub-hint">' + esc(hint) + '</text>');
+          if (st.x) out.push(badgeRow(st.x, x, ly + 43));
+        }
+      });
+    });
+    out.push('</svg>');
+    return out.join('');
+  }
+
+  function renderSubway() {
+    var tx = c().subway;
+    var links = (tx.links || []).map(function (l) {
+      return '<a class="sub-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) +
+        '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+    }).join('');
+    return '<section class="sec" id="sec-subway">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<div class="card sub-card">' +
+        '<div class="sub-top"><span class="sub-note">' + esc(tx.note) + '</span>' +
+        '<button type="button" class="btn key sub-zoom-btn" data-act="subway-zoom">' + esc(tx.zoom) + '</button></div>' +
+        '<div class="sub-stage">' + subwaySVG(false) + '</div>' +
+      '</div>' +
+      '<div class="card sub-official"><h3>' + esc(tx.officialTitle) + '</h3><div class="sub-links">' + links + '</div></div>' +
       '</section>';
   }
 
@@ -592,7 +738,7 @@
   }
 
   function renderIcn() {
-    return renderHero() + renderJump() + renderVideos() + renderChecklist() + renderMapSection() + renderSeoul() + renderHubs() + renderTransit() + renderEssentials();
+    return renderHero() + renderJump() + renderVideos() + renderChecklist() + renderMapSection() + renderSeoul() + renderHubs() + renderSubway() + renderTransit() + renderEssentials();
   }
 
   function renderOther(key) {
@@ -631,7 +777,7 @@
 
   function renderFooter() {
     var tx = c().footer;
-    return '<div class="foot-brand">' + esc('ICN Landing — ' + c().brandSub) + '</div>' +
+    return '<div class="foot-brand">' + esc((c().brandName || 'K-Trip Guide') + ' — ' + c().brandSub) + '</div>' +
       '<p class="foot-verified">' + esc(tx.verified) + '</p>' +
       '<details class="foot-src"><summary>' + esc(tx.sourcesTitle) + '</summary><ul>' +
       D.sources.map(function (s) {
@@ -754,6 +900,14 @@
     openModal('<div class="modal-head"><h3>' + esc(title) + '</h3>' +
       '<button type="button" class="btn ghost" data-act="modal-close">' + esc(c().map.close) + '</button></div>' +
       '<img class="modal-img" src="' + esc(src) + '" alt="' + esc(title) + '">');
+  }
+  function openSubwayModal() {
+    var tx = c().subway;
+    openModal('<div class="modal-head"><h3>' + esc(tx.title) + '</h3>' +
+      '<button type="button" class="btn ghost" data-act="modal-close">' + esc(tx.close) + '</button></div>' +
+      '<div class="sub-zoom">' + subwaySVG(true) + '</div>');
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) panel.classList.add('panel-wide');
   }
   function openCtaModal(i) {
     var tx = c().cards;
@@ -895,6 +1049,7 @@
     }
     if (d.card) { openCardModal(d.card, d.cardTitle || ''); return; }
     if (d.cta !== undefined) { openCtaModal(parseInt(d.cta, 10)); return; }
+    if (d.act === 'subway-zoom') { openSubwayModal(); return; }
     if (d.act === 'reset') { resetChk(); return; }
     if (d.act === 'unselect') { state.sel = null; render(); return; }
     if (d.act === 'modal-close') { closeModal(); return; }
