@@ -528,7 +528,8 @@ window.KAG = {
             "t2": [
               "Near Exit 4 — KT (24h) · LG U+ (24h)",
               "Near Exit 7 — SKT (24h) · LG U+ (06:00–22:00)"
-            ]
+            ],
+            "aff": "esim"
           },
           {
             "id": "tmoney",
@@ -574,7 +575,8 @@ window.KAG = {
               "Airport buses — B1 bus terminal, bays 6–44 · ticket counter 04:00–24:00, 24h kiosks"
             ]
           }
-        ]
+        ],
+        "affLabel": "See Korea eSIM on Klook"
       },
       "map": {
         "title": "Terminal maps",
@@ -1161,41 +1163,38 @@ window.KAG = {
       "cards": {
         "title": "Travel essentials",
         "sub": "The few things worth booking before you land.",
-        "badge": "Partner link · coming soon",
+        "badge": "Klook affiliate links",
         "items": [
           {
             "tag": "eSIM",
             "title": "Korea eSIM — online the moment you land",
             "text": "Install it before you fly and switch it on when the wheels touch down. No queue at the carrier booth.",
             "cta": "See eSIM plans",
-            "service": "Korea eSIM plans"
+            "key": "esim"
           },
           {
             "tag": "AREX",
             "title": "AREX Express ticket — Seoul Station in 43 min",
             "text": "Reserved seat, no stops. It needs its own ticket (T-money doesn’t work). Book ahead for the early morning trains.",
             "cta": "Book Express ticket",
-            "service": "AREX Express tickets"
+            "key": "arex"
           },
           {
-            "tag": "Limousine",
-            "title": "Airport limousine — a stop near your hotel",
-            "text": "Route 6015 Myeongdong, 6703 Gangnam · COEX, 6200 Jamsil and more. Check which bay your route uses — T1 1F, T2 B1.",
-            "cta": "See limousine routes",
-            "service": "airport limousine tickets"
+            "tag": "Theme park",
+            "title": "Lotte World Adventure tickets — Jamsil indoor park",
+            "text": "1-Day and After4 passes on Klook. Underground walkway straight from Jamsil Station Exit 4 (Lines 2 & 8).",
+            "cta": "See Lotte World tickets",
+            "key": "lotteworld"
           },
           {
-            "tag": "Pickup",
-            "title": "Private pickup — a driver waiting at arrivals",
-            "text": "For late-night arrivals or a lot of luggage. Meet in the 1F arrivals hall.",
-            "cta": "Compare pickups",
-            "service": "private airport pickups"
+            "tag": "Observatory",
+            "title": "Lotte World Tower Seoul Sky — floors 117–123",
+            "text": "360° views of Seoul from 555 m. Entrance at Lotte World Mall B1, Jamsil Station Exits 1–2.",
+            "cta": "See Seoul Sky tickets",
+            "key": "seoulsky"
           }
         ],
-        "disclosure": "When partner links go live we may earn a commission, at no extra cost to you. It never changes what we recommend.",
-        "modalTitle": "Partner link not connected yet",
-        "modalText": "This is a preview build. Once the site goes live, this button will open our booking partner’s page for “{service}” — an affiliate link.",
-        "modalClose": "Got it"
+        "disclosure": "This page contains affiliate links. If you book through them, we may earn a small commission at no extra cost to you."
       },
       "gmp": {
         "kicker": "Gimpo International Airport · GMP",
@@ -1360,7 +1359,7 @@ window.KAG = {
       "footer": {
         "verified": "Verified against official airport, AREX & Seoul Metro pages — December 2026. Hours, fares and stops can change; check the signs on the day.",
         "sourcesTitle": "Official sources",
-        "disclosure": "When partner links go live we may earn a commission, at no extra cost to you. It never changes what we recommend.",
+        "disclosure": "This page contains affiliate links. If you book through them, we may earn a small commission at no extra cost to you.",
         "preview": "Preview build · Dec 2026 · K-Trip Guide"
       },
       "videos": {
@@ -1802,6 +1801,12 @@ window.KAG = {
           "maps": "Visitor photos & reviews (Google Maps)",
           "youtube": "On-site videos (YouTube)",
           "instagram": "Live visitor photos (Instagram)"
+        },
+        "aff": {
+          "seoulsky": "See Seoul Sky tickets",
+          "lotteworld": "See Lotte World tickets",
+          "seoul": "Book AREX Express",
+          "note": "Klook affiliate link — we may earn a small commission at no extra cost to you."
         }
       },
       "subway": {
@@ -1873,8 +1878,17 @@ window.KAG = {
         }
       },
       "brandName": "K-Trip Guide",
-      "view": { "label": "Screen", "auto": "Auto", "mobile": "📱 Mobile", "pc": "💻 PC", "aria": "Screen mode" },
-      "cta": { "primary": "▶ Watch the guide", "secondary": "🚇 Subway map" },
+      "view": {
+        "label": "Screen",
+        "auto": "Auto",
+        "mobile": "📱 Mobile",
+        "pc": "💻 PC",
+        "aria": "Screen mode"
+      },
+      "cta": {
+        "primary": "▶ Watch the guide",
+        "secondary": "🚇 Subway map"
+      },
       "share": {
         "button": "Share",
         "title": "Share K-Trip Guide",
@@ -1988,7 +2002,8 @@ window.KAG = {
             "t2": [
               "4番出口付近 — KT（24時間）· LG U+（24時間）",
               "7番出口付近 — SKT（24時間）· LG U+（06:00〜22:00）"
-            ]
+            ],
+            "aff": "esim"
           },
           {
             "id": "tmoney",
@@ -2034,7 +2049,8 @@ window.KAG = {
               "空港バス — 地下1階 バスターミナル 6〜44番のりば · 有人窓口 04:00〜24:00、24時間券売機は地下1階"
             ]
           }
-        ]
+        ],
+        "affLabel": "Klook で韓国 eSIM を見る"
       },
       "map": {
         "title": "ターミナルマップ",
@@ -2621,41 +2637,38 @@ window.KAG = {
       "cards": {
         "title": "旅の準備（お役立ち）",
         "sub": "着く前に予約しておくと便利なもの。",
-        "badge": "提携リンク · 準備中",
+        "badge": "Klook 提携リンク",
         "items": [
           {
             "tag": "eSIM",
             "title": "韓国 eSIM — 着陸した瞬間にオンライン",
             "text": "出国前にインストールして、着陸したらオンにするだけ。通信キャリアのブースに並ばずに済みます。",
             "cta": "eSIM プランを見る",
-            "service": "韓国 eSIM プラン"
+            "key": "esim"
           },
           {
             "tag": "AREX",
             "title": "AREX 直通列車チケット — ソウル駅まで43分",
             "text": "指定席・無停車。専用切符が必要です（T-money 不可）。早朝の列車は事前予約がおすすめ。",
             "cta": "直通列車を予約",
-            "service": "AREX 直通列車チケット"
+            "key": "arex"
           },
           {
-            "tag": "リムジン",
-            "title": "空港リムジン — ホテル近くの停留所へ",
-            "text": "6015 明洞、6703 江南・COEX、6200 蚕室など。乗り場は T1 は1階、T2 は地下1階 — 路線ののりばを確認。",
-            "cta": "リムジン路線を見る",
-            "service": "空港リムジンチケット"
+            "tag": "テーマパーク",
+            "title": "ロッテワールド アドベンチャー入場券 — 蚕室の屋内テーマパーク",
+            "text": "1デーパス・After4 総合利用券を Klook で事前に。2・8号線 蚕室駅4番出口の地下通路から直結。",
+            "cta": "ロッテワールド入場券を見る",
+            "key": "lotteworld"
           },
           {
-            "tag": "送迎",
-            "title": "プライベート送迎 — 到着ロビーでドライバーがお出迎え",
-            "text": "深夜便や荷物が多いときに。1階到着ロビーで合流。",
-            "cta": "送迎サービスを比較",
-            "service": "プライベート送迎"
+            "tag": "展望台",
+            "title": "ロッテワールドタワー ソウルスカイ展望台 — 117〜123階",
+            "text": "高さ555mのロッテワールドタワーからソウルを360度一望。蚕室駅1・2番出口、ロッテワールドモール地下1階が入口。",
+            "cta": "ソウルスカイ入場券を見る",
+            "key": "seoulsky"
           }
         ],
-        "disclosure": "提携リンクが公開されると、予約時に当サイトが手数料を受け取る場合があります（お客様の追加負担はありません）。おすすめの内容は変わりません。",
-        "modalTitle": "提携リンクはまだ接続されていません",
-        "modalText": "これはプレビュー版です。公開後、このボタンは「{service}」の予約パートナーのページ（アフィリエイトリンク）を開きます。",
-        "modalClose": "わかりました"
+        "disclosure": "このページには提携リンクが含まれています。リンクから予約すると、お客様の追加負担なしに当サイトが所定の手数料を受け取る場合があります。"
       },
       "gmp": {
         "kicker": "金浦国際空港 · GMP",
@@ -2820,7 +2833,7 @@ window.KAG = {
       "footer": {
         "verified": "空港・AREX・ソウル交通公社の公式ページで確認（2026年12月）。営業時間・運賃・乗り場は変わる場合があります。当日は現地の表示をご確認ください。",
         "sourcesTitle": "公式ソース",
-        "disclosure": "提携リンクが公開されると、予約時に当サイトが手数料を受け取る場合があります（お客様の追加負担はありません）。おすすめの内容は変わりません。",
+        "disclosure": "このページには提携リンクが含まれています。リンクから予約すると、お客様の追加負担なしに当サイトが所定の手数料を受け取る場合があります。",
         "preview": "プレビュー版 · 2026年12月 · Kトリップガイド (K-Trip Guide)"
       },
       "videos": {
@@ -3262,6 +3275,12 @@ window.KAG = {
           "maps": "訪問者の写真・レビュー（Google Maps）",
           "youtube": "現地動画（YouTube）",
           "instagram": "リアルタイムの写真（Instagram）"
+        },
+        "aff": {
+          "seoulsky": "ソウルスカイ入場券を見る",
+          "lotteworld": "ロッテワールド入場券を見る",
+          "seoul": "AREX 直通列車を予約",
+          "note": "Klook 提携リンク — お客様の追加負担なしに当サイトが手数料を受け取る場合があります。"
         }
       },
       "subway": {
@@ -3333,8 +3352,17 @@ window.KAG = {
         }
       },
       "brandName": "Kトリップガイド",
-      "view": { "label": "表示", "auto": "自動", "mobile": "📱 モバイル", "pc": "💻 PC", "aria": "表示モード" },
-      "cta": { "primary": "▶ ガイドを見る", "secondary": "🚇 地下鉄路線図" },
+      "view": {
+        "label": "表示",
+        "auto": "自動",
+        "mobile": "📱 モバイル",
+        "pc": "💻 PC",
+        "aria": "表示モード"
+      },
+      "cta": {
+        "primary": "▶ ガイドを見る",
+        "secondary": "🚇 地下鉄路線図"
+      },
       "share": {
         "button": "シェア",
         "title": "Kトリップガイドをシェア",
@@ -3448,7 +3476,8 @@ window.KAG = {
             "t2": [
               "4号出口附近 — KT（24 小时）· LG U+（24 小时）",
               "7号出口附近 — SKT（24 小时）· LG U+（06:00–22:00）"
-            ]
+            ],
+            "aff": "esim"
           },
           {
             "id": "tmoney",
@@ -3494,7 +3523,8 @@ window.KAG = {
               "机场巴士 — 地下1层巴士客运站 6–44 号站台 · 售票柜台 04:00–24:00，地下1层有 24 小时售票机"
             ]
           }
-        ]
+        ],
+        "affLabel": "在 Klook 查看韩国 eSIM"
       },
       "map": {
         "title": "航站楼地图",
@@ -4081,41 +4111,38 @@ window.KAG = {
       "cards": {
         "title": "旅行实用推荐",
         "sub": "落地前值得先订好的几样东西。",
-        "badge": "合作链接 · 即将上线",
+        "badge": "Klook 合作链接",
         "items": [
           {
             "tag": "eSIM",
             "title": "韩国 eSIM — 落地那一刻就上线",
             "text": "出发前安装，落地后打开即可。不用在运营商柜台排队。",
             "cta": "查看 eSIM 套餐",
-            "service": "韩国 eSIM 套餐"
+            "key": "esim"
           },
           {
             "tag": "AREX",
             "title": "AREX 直通车票 — 43 分钟到首尔站",
             "text": "指定座位，直达不停。需要单独购票（不能用 T-money）。早班车建议提前订。",
             "cta": "预订直通车票",
-            "service": "AREX 直通车票"
+            "key": "arex"
           },
           {
-            "tag": "机场大巴",
-            "title": "机场大巴 — 在酒店附近下车",
-            "text": "6015 明洞、6703 江南 · COEX、6200 蚕室等。确认线路站台 — T1 在1层，T2 在地下1层。",
-            "cta": "查看大巴线路",
-            "service": "机场大巴车票"
+            "tag": "主题乐园",
+            "title": "乐天世界探险乐园门票 — 蚕室室内主题乐园",
+            "text": "在 Klook 预订一日通票·After4 综合票。2·8号线蚕室站4号出口地下通道直达。",
+            "cta": "查看乐天世界门票",
+            "key": "lotteworld"
           },
           {
-            "tag": "接送",
-            "title": "私人接送 — 司机在到达大厅等你",
-            "text": "深夜到达或行李多时最省心。1层到达大厅会合。",
-            "cta": "比较接送服务",
-            "service": "私人机场接送"
+            "tag": "观景台",
+            "title": "乐天世界塔 Seoul Sky 观景台 — 117~123层",
+            "text": "在555米的乐天世界塔360度俯瞰首尔。蚕室站1·2号出口，乐天世界购物中心地下1层入口。",
+            "cta": "查看 Seoul Sky 门票",
+            "key": "seoulsky"
           }
         ],
-        "disclosure": "合作链接上线后，您通过链接预订我们可能会获得佣金，不会增加您的费用，也不影响我们的推荐。",
-        "modalTitle": "合作链接尚未接入",
-        "modalText": "这是预览版。网站正式上线后，这个按钮会打开「{service}」的预订合作方页面——属于推广链接。",
-        "modalClose": "知道了"
+        "disclosure": "本页面包含合作链接。通过链接预订时，我们可能会在不增加您任何费用的情况下收取少量佣金。"
       },
       "gmp": {
         "kicker": "金浦国际机场 · GMP",
@@ -4280,7 +4307,7 @@ window.KAG = {
       "footer": {
         "verified": "已对照机场、AREX 与首尔交通公社官方页面核对（2026 年 12 月）。运营时间、票价和站台可能变动——当天请以现场指示为准。",
         "sourcesTitle": "官方来源",
-        "disclosure": "合作链接上线后，您通过链接预订我们可能会获得佣金，不会增加您的费用，也不影响我们的推荐。",
+        "disclosure": "本页面包含合作链接。通过链接预订时，我们可能会在不增加您任何费用的情况下收取少量佣金。",
         "preview": "预览版 · 2026年12月 · K-Trip 韩国旅行指南 (K-Trip Guide)"
       },
       "videos": {
@@ -4722,6 +4749,12 @@ window.KAG = {
           "maps": "游客照片与评价（Google Maps）",
           "youtube": "现场视频（YouTube）",
           "instagram": "实时评价照片（Instagram）"
+        },
+        "aff": {
+          "seoulsky": "查看 Seoul Sky 门票",
+          "lotteworld": "查看乐天世界门票",
+          "seoul": "预订 AREX 直通车票",
+          "note": "Klook 合作链接 — 我们可能会在没有额外费用的情况下获得少量佣金。"
         }
       },
       "subway": {
@@ -4793,8 +4826,17 @@ window.KAG = {
         }
       },
       "brandName": "K-Trip 韩国旅行指南",
-      "view": { "label": "显示", "auto": "自动", "mobile": "📱 手机版", "pc": "💻 电脑版", "aria": "显示模式" },
-      "cta": { "primary": "▶ 观看指南", "secondary": "🚇 地铁线路图" },
+      "view": {
+        "label": "显示",
+        "auto": "自动",
+        "mobile": "📱 手机版",
+        "pc": "💻 电脑版",
+        "aria": "显示模式"
+      },
+      "cta": {
+        "primary": "▶ 观看指南",
+        "secondary": "🚇 地铁线路图"
+      },
       "share": {
         "button": "分享",
         "title": "分享 K-Trip 韩国旅行指南",
@@ -4908,7 +4950,8 @@ window.KAG = {
             "t2": [
               "4번 출입구 부근 — KT(24시간) · LG U+(24시간)",
               "7번 출입구 부근 — SKT(24시간) · LG U+(06:00~22:00)"
-            ]
+            ],
+            "aff": "esim"
           },
           {
             "id": "tmoney",
@@ -4954,7 +4997,8 @@ window.KAG = {
               "공항버스 — 지하1층 버스터미널 6~44번 홈 · 유인 매표소 04:00~24:00, 24시간 무인발권기는 지하1층"
             ]
           }
-        ]
+        ],
+        "affLabel": "클룩에서 eSIM 미리 보기"
       },
       "map": {
         "title": "터미널 지도",
@@ -5541,41 +5585,38 @@ window.KAG = {
       "cards": {
         "title": "여행 준비물",
         "sub": "내리기 전에 미리 예약해 두면 좋은 것들.",
-        "badge": "제휴 링크 · 준비 중",
+        "badge": "클룩 제휴 링크",
         "items": [
           {
             "tag": "eSIM",
             "title": "한국 eSIM — 내리는 순간 바로 연결",
             "text": "출국 전에 설치하고 비행기에서 내리면 켜기만 하면 됩니다. 통신사 부스 줄을 설 필요 없어요.",
             "cta": "eSIM 요금 보기",
-            "service": "한국 eSIM 요금제"
+            "key": "esim"
           },
           {
             "tag": "AREX",
             "title": "AREX 직통열차 티켓 — 서울역까지 43분",
             "text": "지정좌석, 무정차. 별도 승차권이 필요합니다(티머니 불가). 이른 아침 열차는 미리 예약하세요.",
             "cta": "직통열차 예약",
-            "service": "AREX 직통열차 티켓"
+            "key": "arex"
           },
           {
-            "tag": "리무진",
-            "title": "공항 리무진 — 호텔 근처 정류장까지",
-            "text": "6015 명동, 6703 강남·코엑스, 6200 잠실 등. 노선별 승차장을 확인하세요 — T1은 1층, T2는 지하1층.",
-            "cta": "리무진 노선 보기",
-            "service": "공항 리무진 티켓"
+            "tag": "롯데월드",
+            "title": "롯데월드 어드벤처 입장권 — 잠실 실내 테마파크",
+            "text": "종일권·After4 종합이용권을 클룩에서 미리. 2·8호선 잠실역 4번 출구 지하 통로로 바로 연결됩니다.",
+            "cta": "롯데월드 입장권 보기",
+            "key": "lotteworld"
           },
           {
-            "tag": "픽업",
-            "title": "프라이빗 픽업 — 도착장에서 기사님이 대기",
-            "text": "심야 도착이나 짐이 많을 때. 1층 입국장에서 만납니다.",
-            "cta": "픽업 서비스 비교",
-            "service": "프라이빗 공항 픽업"
+            "tag": "서울스카이",
+            "title": "롯데타워 서울스카이 전망대 — 117~123층",
+            "text": "555m 롯데월드타워에서 서울을 360도로 내려다봅니다. 잠실역 1·2번 출구, 롯데월드몰 지하 1층 입장.",
+            "cta": "서울스카이 입장권 보기",
+            "key": "seoulsky"
           }
         ],
-        "disclosure": "제휴 링크가 공개되면 예약 시 수수료를 받을 수 있으며, 추가 비용은 없습니다. 추천 내용은 달라지지 않습니다.",
-        "modalTitle": "제휴 링크가 아직 연결되지 않았습니다",
-        "modalText": "지금은 시안(미리보기)입니다. 사이트가 공개되면 이 버튼은 ‘{service}’ 예약 제휴 페이지로 연결됩니다 — 제휴(어필리에이트) 링크입니다.",
-        "modalClose": "확인"
+        "disclosure": "이 페이지에는 제휴 링크가 포함되어 있으며, 링크를 통해 예약하시면 추가 비용 없이 소정의 수수료를 받을 수 있습니다."
       },
       "gmp": {
         "kicker": "김포국제공항 · GMP",
@@ -5740,7 +5781,7 @@ window.KAG = {
       "footer": {
         "verified": "공항·AREX·서울교통공사 공식 페이지 대조 (2026년 12월). 운영시간·요금·승차장은 바뀔 수 있으니 당일 현장 표지판을 확인하세요.",
         "sourcesTitle": "공식 출처",
-        "disclosure": "제휴 링크가 공개되면 예약 시 수수료를 받을 수 있으며, 추가 비용은 없습니다. 추천 내용은 달라지지 않습니다.",
+        "disclosure": "이 페이지에는 제휴 링크가 포함되어 있으며, 링크를 통해 예약하시면 추가 비용 없이 소정의 수수료를 받을 수 있습니다.",
         "preview": "시안(미리보기) · 2026년 12월 · K트립 가이드 — K-Trip Guide"
       },
       "videos": {
@@ -6182,6 +6223,12 @@ window.KAG = {
           "maps": "방문자 사진·리뷰 (Google Maps)",
           "youtube": "현장 영상 (YouTube)",
           "instagram": "실시간 후기 사진 (Instagram)"
+        },
+        "aff": {
+          "seoulsky": "서울스카이 입장권 보기",
+          "lotteworld": "롯데월드 입장권 보기",
+          "seoul": "AREX 직통열차 예약",
+          "note": "클룩 제휴 링크 — 예약 시 추가 비용 없이 소정의 수수료를 받을 수 있습니다."
         }
       },
       "subway": {
@@ -6253,8 +6300,17 @@ window.KAG = {
         }
       },
       "brandName": "K트립 가이드",
-      "view": { "label": "화면", "auto": "자동", "mobile": "📱 모바일", "pc": "💻 PC", "aria": "화면 모드" },
-      "cta": { "primary": "▶ 가이드 보기", "secondary": "🚇 지하철 노선도" },
+      "view": {
+        "label": "화면",
+        "auto": "자동",
+        "mobile": "📱 모바일",
+        "pc": "💻 PC",
+        "aria": "화면 모드"
+      },
+      "cta": {
+        "primary": "▶ 가이드 보기",
+        "secondary": "🚇 지하철 노선도"
+      },
       "share": {
         "button": "공유",
         "title": "K트립 가이드 공유",
@@ -6762,5 +6818,31 @@ window.KAG = {
       "9",
       "suin"
     ]
+  },
+  "affiliate": {
+    "esim": {
+      "ko": "https://affiliate.klook.com/redirect?aid=149129&aff_adid=1685026&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F104972-xplori-4g-5g-esim-korea%2F",
+      "en": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129",
+      "ja": "https://www.klook.com/ja/activity/104972/?aid=149129",
+      "zh": "https://www.klook.com/zh-CN/activity/104972/?aid=149129"
+    },
+    "arex": {
+      "ko": "https://affiliate.klook.com/redirect?aid=149129&aff_adid=1685025&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon%2F",
+      "en": "https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
+      "ja": "https://www.klook.com/ja/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
+      "zh": "https://www.klook.com/zh-CN/activity/1163/?aid=149129"
+    },
+    "lotteworld": {
+      "ko": "https://affiliate.klook.com/redirect?aid=149129&aff_adid=1685033&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F45338-lotte-world-ticket-seoul%2F",
+      "en": "https://www.klook.com/en-US/activity/251-lotte-world-seoul/?aid=149129",
+      "ja": "https://www.klook.com/ja/activity/251-lotte-world-seoul/?aid=149129",
+      "zh": "https://www.klook.com/zh-CN/activity/251-lotte-world-seoul/?aid=149129"
+    },
+    "seoulsky": {
+      "ko": "https://affiliate.klook.com/redirect?aid=149129&aff_adid=1685034&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F17678-lotte-world-sky-admission%2F",
+      "en": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129",
+      "ja": "https://www.klook.com/ja/activity/17678-lotte-world-sky-admission/?aid=149129",
+      "zh": "https://www.klook.com/zh-CN/activity/17678-lotte-world-sky-admission/?aid=149129"
+    }
   }
 };
