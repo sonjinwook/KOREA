@@ -93,6 +93,11 @@
   };
 
   function c() { return D.copy[state.lang]; }
+  function affUrl(key) {
+    var a = (D.affiliate && D.affiliate[key]) || null;
+    if (!a) return '#';
+    return a[state.lang] || a.ko || a.en || '#';
+  }
   function langMeta() {
     for (var i = 0; i < D.langs.length; i++) if (D.langs[i].code === state.lang) return D.langs[i];
     return D.langs[0];
@@ -474,6 +479,17 @@
       }).join('') + '</div></div>';
   }
 
+  var HUB_AFF_KEY = { seoul: 'arex' };
+  function hubAffiliate(id) {
+    var key = HUB_AFF_KEY[id] || id;
+    if (!D.affiliate || !D.affiliate[key]) return '';
+    var tx = c().hubs.aff;
+    if (!tx || !tx[id]) return '';
+    return '<div class="hub-aff">' +
+      '<a class="btn key" href="' + esc(affUrl(key)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(tx[id]) + '</a>' +
+      '<span class="hub-aff-note">' + esc(tx.note) + '</span></div>';
+  }
+
   function renderHubs() {
     var tx = c().hubs;
     var hid = tx.items[state.hub] ? state.hub : HUB_ORDER[0];
@@ -509,6 +525,7 @@
         '<p class="hub-lead">' + esc(hub.lead) + '</p>' +
         (hub.notice ? '<div class="banner hub-notice" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(hub.notice) + '</span></div>' : '') +
         '<div class="hroutes">' + routes + '</div>' + pending +
+        hubAffiliate(hid) +
         hubExplore(hid) +
       '</article>' +
       '<p class="route-note">' + esc(tx.sourceNote) + '</p>' +
@@ -640,6 +657,7 @@
         '<ul class="chk-list">' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
         (it.tip ? '<p class="chk-tip"><b>' + esc(tx.tipLabel) + '</b> ' + esc(it.tip) + '</p>' : '') +
         (it.warn ? '<p class="chk-warn"><b>' + esc(tx.warnLabel) + '</b> ' + esc(it.warn) + '</p>' : '') +
+        (it.aff ? '<div class="chk-aff"><a class="hub-link" href="' + esc(affUrl(it.aff)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(tx.affLabel) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a></div>' : '') +
         '</div>';
     }).join('');
     return '<section class="sec" id="sec-checklist">' +
@@ -743,6 +761,7 @@
       '<div class="quick"><h3>' + esc(tx.quickTitle) + '</h3><ul>' + tx.quick.map(function (q) {
         return '<li>' + esc(q) + '</li>';
       }).join('') + '</ul></div>' +
+      hubAffiliate('seoul') +
       '<h3 class="routes-title">' + esc(tx.routesTitle) + '</h3>' +
       '<div class="routes">' + tx.routes.map(function (r) {
         return '<article class="route">' +
@@ -777,12 +796,12 @@
     var tx = c().cards;
     return '<section class="sec" id="sec-essentials">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
-      '<div class="ess-grid">' + tx.items.map(function (it, i) {
+      '<div class="ess-grid">' + tx.items.map(function (it) {
         return '<article class="ess">' +
           '<div class="ess-top"><span class="ess-tag">' + esc(it.tag) + '</span>' +
           '<span class="ess-badge">' + esc(tx.badge) + '</span></div>' +
           '<h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
-          '<button type="button" class="btn key" data-cta="' + i + '">' + esc(it.cta) + '</button></article>';
+          '<a class="btn key" href="' + esc(affUrl(it.key)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(it.cta) + '</a></article>';
       }).join('') + '</div>' +
       '<p class="fine">' + esc(tx.disclosure) + '</p>' +
       '</section>';
@@ -1042,15 +1061,6 @@
     var panel = modal.querySelector('.modal-panel');
     if (panel) panel.classList.add('panel-wide');
   }
-  function openCtaModal(i) {
-    var tx = c().cards;
-    var it = tx.items[i];
-    if (!it) return;
-    openModal('<h3 class="m-title">' + esc(tx.modalTitle) + '</h3>' +
-      '<p>' + esc(fmt(tx.modalText, { service: it.service })) + '</p>' +
-      '<button type="button" class="btn key" data-act="modal-close">' + esc(tx.modalClose) + '</button>');
-  }
-
   /* ---------- events ---------- */
   function seekVideo(t, step) {
     var a = document.getElementById('kagAudio');
@@ -1188,7 +1198,6 @@
       return;
     }
     if (d.card) { openCardModal(d.card, d.cardTitle || ''); return; }
-    if (d.cta !== undefined) { openCtaModal(parseInt(d.cta, 10)); return; }
     if (d.act === 'subway-zoom') { openSubwayModal(); return; }
     if (d.act === 'share-qr') { openShareModal(); return; }
     if (d.act === 'share-copy') { copyLink(); return; }
