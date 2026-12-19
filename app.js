@@ -19,7 +19,12 @@
     luggage: 'checklist.icn.luggage',
     transit: 'checklist.icn.transit'
   };
-  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub' };
+  var VIEWS = ['auto', 'mobile', 'pc'];
+  var PC_MIN = 960;      /* auto mode: viewports at least this wide get the PC layout */
+  var PC_CANVAS = 1040;  /* forced PC mode on a narrow screen is fitted to this canvas width */
+  var SITE_URL = 'https://sonjinwook.github.io/KOREA/';
+  var QR_SRC = 'assets/ktrip-qr.svg';
+  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', view: 'kag.view' };
   var JUMP_IDS = ['sec-videos', 'sec-checklist', 'sec-maps', 'sec-seoul', 'sec-hubs', 'sec-subway', 'sec-transit', 'sec-essentials'];
   var VLANG_CODES = D.videos.nations.map(function (n) { return n.code; });
   var HUB_ORDER = D.hubs.order;
@@ -83,6 +88,7 @@
     vplaying: false,
     skipCapture: false,
     hub: safeSession(SESSION.hub, HUB_ORDER) || HUB_ORDER[0],
+    view: safeSession(SESSION.view, VIEWS) || 'auto',
     sel: null
   };
 
@@ -100,6 +106,29 @@
     return String(tpl).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
   }
   function r1(n) { return Math.round(n * 10) / 10; }
+
+  /* ---------- screen mode: 자동 / 📱 모바일 / 💻 PC ---------- */
+  function layoutFor(view) {
+    if (view === 'mobile') return 'mobile';
+    if (view === 'pc') return 'pc';
+    var w = window.innerWidth || document.documentElement.clientWidth || 1024;
+    return w >= PC_MIN ? 'pc' : 'mobile';
+  }
+  function applyView() {
+    var root = document.documentElement;
+    var layout = layoutFor(state.view);
+    root.setAttribute('data-mode', state.view);
+    root.setAttribute('data-layout', layout);
+    /* On a narrow screen, 💻 PC shows the whole desktop canvas scaled down to fit */
+    var w = window.innerWidth || document.documentElement.clientWidth || 0;
+    if (layout === 'pc' && w > 0 && w < PC_CANVAS) {
+      root.style.setProperty('--fit-zoom', String(Math.round((w / PC_CANVAS) * 10000) / 10000));
+      root.setAttribute('data-fit', '1');
+    } else {
+      root.style.removeProperty('--fit-zoom');
+      root.removeAttribute('data-fit');
+    }
+  }
 
   /* ---------- checklist storage (one localStorage key per item) ---------- */
   function isDone(id) {
@@ -211,6 +240,18 @@
       return '<button type="button" data-lang="' + l.code + '" lang="' + l.htmlLang + '" aria-pressed="' +
         (l.code === state.lang) + '">' + esc(l.label) + '</button>';
     }).join('');
+    var vb = document.getElementById('viewbar');
+    if (vb) {
+      var vw = tx.view || {}, sh = tx.share || {};
+      vb.setAttribute('role', 'group');
+      vb.setAttribute('aria-label', vw.aria || 'Screen mode');
+      vb.innerHTML = '<span class="viewbar-lbl">' + esc(vw.label || '') + '</span>' +
+        '<div class="viewseg" role="group" aria-label="' + esc(vw.aria || 'Screen mode') + '">' +
+        [['auto', vw.auto || 'Auto'], ['mobile', vw.mobile || 'Mobile'], ['pc', vw.pc || 'PC']].map(function (o) {
+          return '<button type="button" data-view="' + o[0] + '" aria-pressed="' + (state.view === o[0]) + '">' + esc(o[1]) + '</button>';
+        }).join('') + '</div>' +
+        '<button type="button" class="viewbar-share" data-act="share-qr">🔗 ' + esc(sh.button || 'Share') + '</button>';
+    }
   }
 
   function renderTabs() {
@@ -252,6 +293,10 @@
         '<p class="hero-kicker">' + esc(h.kicker) + '</p>' +
         '<h1><span>' + esc(h.h1a) + '</span><span class="h1b">' + esc(h.h1b) + '</span></h1>' +
         '<p class="hero-lead">' + esc(h.lead) + '</p>' +
+        '<div class="hero-cta">' +
+          '<button type="button" class="btn hero-btn primary" data-scroll="sec-videos">' + esc(c().cta.primary) + '</button>' +
+          '<button type="button" class="btn hero-btn ghost2" data-scroll="sec-subway">' + esc(c().cta.secondary) + '</button>' +
+        '</div>' +
         '<div class="hero-stats">' + h.stats.map(function (s) {
           return '<div class="stat"><div class="stat-big">' + esc(s.big) + '</div><div class="stat-lbl">' + esc(s.label) + '</div></div>';
         }).join('') + '</div>' +
@@ -377,8 +422,8 @@
     var vlangAttr = ' lang="' + esc(htmlLangOf(vlang)) + '"';
     if (video && state.vid === video.id) {
       body = '<div class="card vcard"' + vlangAttr + '>' + videoCard(video, vtx, ui, true) +
-        renderPlayer(video, vlang) +
-        renderVideoSteps(vlang, video) + '</div>';
+        '<div class="vlayout">' + renderPlayer(video, vlang) +
+        '<div class="vguide">' + renderVideoSteps(vlang, video) + '</div></div></div>';
     } else if (video) {
       body = '<div class="card vcard"' + vlangAttr + '>' + videoCard(video, vtx, ui, false) +
         '<p class="vlocked">' + esc(ui.guideLocked) + '</p></div>';
@@ -654,11 +699,17 @@
       termSeg() +
       '<div class="card map-card">' +
         '<div class="chips" role="group" aria-label="' + esc(tx.title) + '">' + chips + '</div>' +
-        '<div class="map-stage">' + mapSVG(term, false) + '</div>' +
-        '<p class="map-strip">' + esc(tx.floorStrip[term]) + '</p>' +
-        selHtml +
-        '<h3 class="list-title">' + esc(tx.listTitle) + '</h3>' +
-        '<ul class="places">' + rows + '</ul>' +
+        '<div class="map-layout">' +
+          '<div class="map-pane">' +
+            '<div class="map-stage">' + mapSVG(term, false) + '</div>' +
+            '<p class="map-strip">' + esc(tx.floorStrip[term]) + '</p>' +
+            selHtml +
+          '</div>' +
+          '<div class="place-pane">' +
+            '<h3 class="list-title">' + esc(tx.listTitle) + '</h3>' +
+            '<ul class="places">' + rows + '</ul>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
       '<div class="card map-cards">' +
         '<h3>' + esc(tx.cardTitle) + '</h3>' +
@@ -776,9 +827,14 @@
   }
 
   function renderFooter() {
-    var tx = c().footer;
+    var tx = c().footer, sh = c().share || {};
     return '<div class="foot-brand">' + esc((c().brandName || 'K-Trip Guide') + ' — ' + c().brandSub) + '</div>' +
       '<p class="foot-verified">' + esc(tx.verified) + '</p>' +
+      '<div class="share-row">' +
+        '<button type="button" class="btn share-btn key" data-act="share-copy">' + esc(sh.copy || 'Copy link') + '</button>' +
+        '<button type="button" class="btn share-btn ghost" data-act="share-native">' + esc(sh.native || 'Share') + '</button>' +
+        '<button type="button" class="btn share-btn ghost" data-act="share-qr">' + esc(sh.qr || 'QR code') + '</button>' +
+      '</div>' +
       '<details class="foot-src"><summary>' + esc(tx.sourcesTitle) + '</summary><ul>' +
       D.sources.map(function (s) {
         return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a></li>';
@@ -900,6 +956,83 @@
     openModal('<div class="modal-head"><h3>' + esc(title) + '</h3>' +
       '<button type="button" class="btn ghost" data-act="modal-close">' + esc(c().map.close) + '</button></div>' +
       '<img class="modal-img" src="' + esc(src) + '" alt="' + esc(title) + '">');
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) panel.classList.add('panel-card');
+  }
+
+  /* ---------- share: copy link / native share / local QR ---------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+  function selectShareUrl() {
+    var el = document.getElementById('shareUrl');
+    if (el && window.getSelection && document.createRange) {
+      try {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      } catch (e) { /* ignore */ }
+    }
+  }
+  function legacyCopy() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = SITE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, SITE_URL.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyLink(silent) {
+    var sh = c().share || {};
+    if (legacyCopy()) {
+      if (!silent) showToast(sh.copied || 'Link copied');
+      return;
+    }
+    /* copy blocked on this screen: show the link as selectable text so it can be long-pressed */
+    if (modal.hidden) openShareModal();
+    selectShareUrl();
+    showToast(sh.copyFail || 'Copy the link');
+  }
+  function shareNative() {
+    var sh = c().share || {};
+    if (navigator.share) {
+      try {
+        navigator.share({ title: c().meta.title, text: sh.text || '', url: SITE_URL }).catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+          copyLink();
+        });
+      } catch (e) { copyLink(); }
+    } else {
+      copyLink(true);
+      showToast(sh.nativeUnavailable || sh.copied || 'Link copied');
+    }
+  }
+  function openShareModal() {
+    var sh = c().share || {};
+    openModal('<div class="modal-head"><h3>' + esc(sh.title || 'Share') + '</h3>' +
+      '<button type="button" class="btn ghost" data-act="modal-close">' + esc(sh.close || 'Close') + '</button></div>' +
+      '<div class="share-modal">' +
+        '<div class="qr-frame"><img class="qr-img" id="shareQr" src="' + QR_SRC + '" alt="' + esc((sh.qrTitle || 'QR code') + ' — ' + SITE_URL) + '"></div>' +
+        '<p class="qr-note">' + esc(sh.qrNote || '') + '</p>' +
+        '<div class="share-url"><span class="share-url-lbl">' + esc(sh.urlLabel || 'Link') + '</span>' +
+        '<span class="share-url-val" id="shareUrl">' + esc(SITE_URL) + '</span></div>' +
+        '<div class="share-modal-btns">' +
+          '<button type="button" class="btn key" data-act="share-copy">' + esc(sh.copy || 'Copy link') + '</button>' +
+          '<button type="button" class="btn ghost" data-act="share-native">' + esc(sh.native || 'Share') + '</button>' +
+        '</div>' +
+      '</div>');
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) panel.classList.add('panel-share');
   }
   function openSubwayModal() {
     var tx = c().subway;
@@ -955,12 +1088,19 @@
     }
   }
 
-  var CLICK_SEL = '[data-lang],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub]';
+  var CLICK_SEL = '[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub]';
 
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest(CLICK_SEL) : null;
     if (!el) return;
     var d = el.dataset || {};
+    if (d.view) {
+      if (VIEWS.indexOf(d.view) >= 0 && d.view !== state.view) {
+        state.view = d.view; ssSet(SESSION.view, d.view);
+        applyView(); renderHeader();
+      }
+      return;
+    }
     if (d.lang) {
       if (d.lang !== state.lang) {
         state.lang = d.lang; ssSet(SESSION.lang, d.lang);
@@ -1050,6 +1190,9 @@
     if (d.card) { openCardModal(d.card, d.cardTitle || ''); return; }
     if (d.cta !== undefined) { openCtaModal(parseInt(d.cta, 10)); return; }
     if (d.act === 'subway-zoom') { openSubwayModal(); return; }
+    if (d.act === 'share-qr') { openShareModal(); return; }
+    if (d.act === 'share-copy') { copyLink(); return; }
+    if (d.act === 'share-native') { shareNative(); return; }
     if (d.act === 'reset') { resetChk(); return; }
     if (d.act === 'unselect') { state.sel = null; render(); return; }
     if (d.act === 'modal-close') { closeModal(); return; }
@@ -1072,5 +1215,8 @@
     }
   });
 
+  applyView();
+  window.addEventListener('resize', function () { applyView(); });
+  window.addEventListener('orientationchange', function () { setTimeout(applyView, 50); });
   render();
 })();
