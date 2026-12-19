@@ -19,8 +19,18 @@
     luggage: 'checklist.icn.luggage',
     transit: 'checklist.icn.transit'
   };
-  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat' };
-  var JUMP_IDS = ['sec-checklist', 'sec-maps', 'sec-seoul', 'sec-transit', 'sec-essentials'];
+  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub' };
+  var JUMP_IDS = ['sec-videos', 'sec-checklist', 'sec-maps', 'sec-seoul', 'sec-hubs', 'sec-transit', 'sec-essentials'];
+  var VLANG_CODES = D.videos.nations.map(function (n) { return n.code; });
+  var HUB_ORDER = D.hubs.order;
+  /* which scenes of the 5-min checklist video cover each checklist step (scene index → start time) */
+  var STEP_SCENES = {
+    exchange: [{ i: 2, l: 'T1' }, { i: 5, l: 'T2' }],
+    sim: [{ i: 3, l: 'T1' }, { i: 5, l: 'T2' }],
+    tmoney: [{ i: 7, l: '' }],
+    luggage: [{ i: 3, l: 'T1' }, { i: 6, l: 'T2' }],
+    transit: [{ i: 8, l: '' }]
+  };
   var CHECK_SM = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ---------- state ---------- */
@@ -44,11 +54,35 @@
     return 'en';
   }
 
+  function firstVideo(lang) {
+    for (var i = 0; i < D.videos.items.length; i++) if (D.videos.items[i].lang === lang) return D.videos.items[i];
+    return null;
+  }
+  function defaultVlang(lang) {
+    return firstVideo(lang) ? lang : (D.videos.items[0] ? D.videos.items[0].lang : 'en');
+  }
+  function nationOf(code) {
+    for (var i = 0; i < D.videos.nations.length; i++) if (D.videos.nations[i].code === code) return D.videos.nations[i];
+    return D.videos.nations[0];
+  }
+  function htmlLangOf(code) {
+    for (var i = 0; i < D.langs.length; i++) if (D.langs[i].code === code) return D.langs[i].htmlLang;
+    return code;
+  }
+
+  var initVlang = safeSession(SESSION.vlang, VLANG_CODES) || defaultVlang(detectLang());
   var state = {
     lang: detectLang(),
     airport: safeSession(SESSION.airport, AIRPORTS) || 'icn',
     terminal: safeSession(SESSION.terminal, TERMS) || 't1',
     cat: safeSession(SESSION.cat, CATS) || 'all',
+    vlang: initVlang,
+    vid: (firstVideo(initVlang) || {}).id || null,
+    vstep: null,
+    vt: 0,
+    vplaying: false,
+    skipCapture: false,
+    hub: safeSession(SESSION.hub, HUB_ORDER) || HUB_ORDER[0],
     sel: null
   };
 
@@ -186,6 +220,17 @@
     }).join('') + '</nav>';
   }
 
+  function renderHubNav() {
+    var tx = c().hubs;
+    return '<nav class="hubnav" aria-label="' + esc(tx.tabLabel) + '">' +
+      '<span class="hubnav-lbl">' + esc(tx.tabLabel) + '</span>' +
+      '<div class="chips" role="group" aria-label="' + esc(tx.tabLabel) + '">' + HUB_ORDER.map(function (id) {
+        var on = state.airport === 'icn' && state.hub === id;
+        return '<button type="button" class="chip" data-hub="' + esc(id) + '" aria-pressed="' + on + '">' +
+          esc(tx.items[id].name) + '</button>';
+      }).join('') + '</div></nav>';
+  }
+
   function termSeg() {
     var tx = c().chk;
     return '<div class="term-seg" role="group" aria-label="' + esc(tx.terminal) + '">' +
@@ -217,6 +262,177 @@
     return '<nav class="jump" aria-label="' + esc(j.aria) + '">' + j.items.map(function (label, i) {
       return '<button type="button" class="jump-item" data-scroll="' + JUMP_IDS[i] + '">' + esc(label) + '</button>';
     }).join('') + '</nav>';
+  }
+
+  /* ---------- nationality videos + section guide ---------- */
+  function mmss(sec) {
+    var s = Math.max(0, Math.round(sec));
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  function seeksFor(video, stepId) {
+    var defs = STEP_SCENES[stepId] || [], out = [];
+    defs.forEach(function (d) {
+      if (video.starts && video.starts[d.i] != null) out.push({ t: video.starts[d.i], l: d.l });
+    });
+    return out;
+  }
+
+  function renderVideoSteps(lang, video) {
+    var ck = D.copy[lang].chk;
+    var ui = c().videos;
+    var out = '<h3 class="vsteps-title">' + esc(ui.stepsTitle) + '</h3>' +
+      '<p class="vsteps-sub">' + esc(ui.stepsSub) + '</p><ol class="vsteps">';
+    ck.items.forEach(function (it, idx) {
+      var seeks = video ? seeksFor(video, it.id) : [];
+      var on = state.vstep === it.id;
+      out += '<li class="vstep' + (on ? ' on' : '') + '" data-vstep="' + esc(it.id) + '"' +
+        (on ? ' aria-current="true"' : '') + '>' +
+        '<div class="vstep-head"><span class="vstep-no">' + esc(it.no || (idx + 1)) + '</span>' +
+        '<h4 class="vstep-t">' + esc(it.title) + '</h4>' +
+        (on ? '<span class="vstep-now">' + esc(ui.nowPlaying) + '</span>' : '') + '</div>';
+      if (seeks.length) {
+        out += '<div class="vseeks">' + seeks.map(function (s) {
+          var tm = mmss(s.t);
+          return '<button type="button" class="vseek" data-seek="' + s.t + '" data-step="' + esc(it.id) + '" aria-label="' +
+            esc(fmt(ui.seekAria, { t: tm }) + (s.l ? ' · ' + s.l : '')) + '">' +
+            '<span class="vseek-ico" aria-hidden="true">▶</span>' +
+            (s.l ? '<span class="vseek-l">' + esc(s.l) + '</span>' : '') +
+            '<span class="vseek-t">' + tm + '</span></button>';
+        }).join('') + '</div>';
+      }
+      out += '<p class="vstep-lead">' + esc(it.lead) + '</p>' +
+        '<div class="vterm t1"><span class="vterm-b">' + esc(ck.t1) + '</span><ul>' +
+        (it.t1 || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="vterm t2"><span class="vterm-b">' + esc(ck.t2) + '</span><ul>' +
+        (it.t2 || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>' +
+        (it.tip ? '<p class="chk-tip"><b>' + esc(ck.tipLabel) + '</b> ' + esc(it.tip) + '</p>' : '') +
+        (it.warn ? '<p class="chk-warn"><b>' + esc(ck.warnLabel) + '</b> ' + esc(it.warn) + '</p>' : '') +
+        '</li>';
+    });
+    return out + '</ol>';
+  }
+
+  function videoCard(video, vtx, ui, selected) {
+    return '<button type="button" class="vpick" data-video="' + esc(video.id) + '" aria-pressed="' + selected + '">' +
+      '<img class="vthumb" src="' + esc(video.cover) + '" alt="" loading="lazy">' +
+      '<span class="vtxt"><span class="vtitle">' + esc(vtx.videoTitle) + '</span>' +
+      '<span class="vmeta">' + esc(vtx.videoMeta) + ' · ' + esc(video.duration) + '</span>' +
+      '<span class="vstate">' + esc(selected ? ui.selectedTag : ui.pickHint) + '</span></span>' +
+      '<span class="vplay" aria-hidden="true">▶</span></button>';
+  }
+
+  function sceneIndexAt(video, t) {
+    var s = video.starts || [], idx = 0;
+    for (var i = 0; i < s.length; i++) if (t >= s[i] - 0.05) idx = i;
+    return idx;
+  }
+
+  /* slide + narration player: the short reel as its 10 slides with the original audio */
+  function renderPlayer(video, vlang) {
+    var ui = c().videos;
+    var vtx = D.copy[vlang].videos;
+    var total = video.total || 1;
+    var t = Math.max(0, Math.min(state.vt || 0, total));
+    var idx = sceneIndexAt(video, t);
+    var n = (video.slides || []).length;
+    var playing = !!state.vplaying;
+    return '<div class="vplayer" id="kagPlayer" data-vid="' + esc(video.id) + '">' +
+      '<div class="vstage">' +
+        '<img id="kagSlide" class="vslide" src="' + esc(video.slides[idx] || video.cover) + '" data-scene="' + idx + '" alt="' +
+          esc(fmt(vtx.sceneOf, { n: idx + 1, total: n })) + '">' +
+        '<span class="vscene" id="kagScene" aria-hidden="true">' + (idx + 1) + ' / ' + n + '</span>' +
+      '</div>' +
+      '<audio id="kagAudio" data-vid="' + esc(video.id) + '" preload="metadata" src="' + esc(video.audio) + '"></audio>' +
+      '<div class="vctrls">' +
+        '<button type="button" class="vctl' + (playing ? ' playing' : '') + '" id="kagPlay" data-act="vplay" aria-label="' +
+          esc(playing ? ui.pauseAria : ui.playAria) + '"><span aria-hidden="true">' + (playing ? '❚❚' : '▶') + '</span></button>' +
+        '<div class="vprog" aria-hidden="true"><i id="kagProg" style="width:' + Math.round((t / total) * 100) + '%"></i></div>' +
+        '<span class="vtime" id="kagTime">' + mmss(t) + ' / ' + mmss(total) + '</span>' +
+      '</div>' +
+      '<p class="vnote">' + esc(ui.playerNote) + '</p>' +
+      '</div>';
+  }
+
+  function renderVideos() {
+    var ui = c().videos;
+    var nat = nationOf(state.vlang);
+    var vlang = D.copy[state.vlang] ? state.vlang : state.lang;
+    var vtx = D.copy[vlang].videos;
+
+    var chips = '<div class="chips vlangs" role="group" aria-label="' + esc(ui.catLabel) + '">' +
+      D.videos.nations.map(function (n) {
+        var on = n.code === state.vlang;
+        return '<button type="button" class="chip vlang" data-vlang="' + n.code + '" aria-pressed="' + on + '" lang="' +
+          (n.code === 'zh' ? 'zh-Hans' : n.code) + '"><span class="vflag" aria-hidden="true">' + n.flag + '</span>' +
+          esc(n.name) + (n.ready ? '' : '<span class="vsoon">' + esc(ui.soonBadge) + '</span>') + '</button>';
+      }).join('') + '</div>';
+
+    var video = nat.ready ? firstVideo(state.vlang) : null;
+    var body;
+    var vlangAttr = ' lang="' + esc(htmlLangOf(vlang)) + '"';
+    if (video && state.vid === video.id) {
+      body = '<div class="card vcard"' + vlangAttr + '>' + videoCard(video, vtx, ui, true) +
+        renderPlayer(video, vlang) +
+        renderVideoSteps(vlang, video) + '</div>';
+    } else if (video) {
+      body = '<div class="card vcard"' + vlangAttr + '>' + videoCard(video, vtx, ui, false) +
+        '<p class="vlocked">' + esc(ui.guideLocked) + '</p></div>';
+    } else if (nat.ready) {
+      body = '<div class="card vcard"' + vlangAttr + '><div class="vsoonpanel" role="note">' +
+        '<h3>' + esc(fmt(ui.inProductionTitle, { name: nat.name })) + '</h3>' +
+        '<p>' + esc(fmt(ui.inProductionBody, { name: nat.name })) + '</p>' +
+        '<div class="vsooncard"><span class="vplay" aria-hidden="true">▶</span><span class="vtxt">' +
+        '<span class="vtitle">' + esc(vtx.videoTitle) + '</span><span class="vmeta">' + esc(vtx.videoMeta) + '</span></span>' +
+        '<span class="vsoon">' + esc(ui.soonBadge) + '</span></div></div>' +
+        renderVideoSteps(vlang, null) + '</div>';
+    } else {
+      body = '<div class="card vcard"><div class="vsoonpanel" role="note">' +
+        '<h3>' + esc(fmt(ui.upcomingTitle, { name: nat.name })) + '</h3>' +
+        '<p>' + esc(fmt(ui.upcomingBody, { name: nat.name })) + '</p>' +
+        '<button type="button" class="btn key" data-vlang="en">' + esc(ui.upcomingCta) + '</button></div></div>';
+    }
+
+    var next = '<div class="vnext card"><h3>' + esc(ui.nextTitle) + '</h3><ul>' +
+      ui.nextList.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+
+    return '<section class="sec" id="sec-videos">' +
+      '<div class="sec-head"><h2>' + esc(ui.title) + '</h2><p>' + esc(ui.sub) + '</p></div>' +
+      chips + body + next + '</section>';
+  }
+
+  /* ---------- Seoul districts (hubs) ---------- */
+  function renderHubs() {
+    var tx = c().hubs;
+    var hid = tx.items[state.hub] ? state.hub : HUB_ORDER[0];
+    var hub = tx.items[hid];
+    var chips = '<div class="chips hub-chips" role="group" aria-label="' + esc(tx.tabLabel) + '">' +
+      HUB_ORDER.map(function (id) {
+        return '<button type="button" class="chip" data-hub="' + esc(id) + '" aria-pressed="' + (id === hid) + '">' +
+          esc(tx.items[id].name) + '</button>';
+      }).join('') + '</div>';
+    var routes = (hub.routes || []).map(function (r) {
+      return '<article class="hroute">' +
+        '<div class="hroute-head"><span class="hroute-mode">' + esc(r.label) + '</span>' +
+        (r.fare ? '<span class="hroute-fare">' + esc(r.fare) + '</span>' : '') + '</div>' +
+        (r.time ? '<div class="hroute-time">' + esc(r.time) + '</div>' : '') +
+        (r.where ? '<div class="hroute-where">' + esc(r.where) + '</div>' : '') +
+        (r.note ? '<p class="hroute-note">' + esc(r.note) + '</p>' : '') + '</article>';
+    }).join('');
+    var pending = (hub.pending && hub.pending.length) ?
+      '<div class="hub-pending"><h4>' + esc(tx.soonTitle) + '</h4><ul>' +
+      hub.pending.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' : '';
+
+    return '<section class="sec" id="sec-hubs">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      chips +
+      '<article class="card hub-card">' +
+        '<div class="hub-head"><h3>' + esc(hub.name) + '</h3><span class="hub-tag">' + esc(hub.tag) + '</span></div>' +
+        '<p class="hub-lead">' + esc(hub.lead) + '</p>' +
+        (hub.notice ? '<div class="banner hub-notice" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(hub.notice) + '</span></div>' : '') +
+        '<div class="hroutes">' + routes + '</div>' + pending +
+      '</article>' +
+      '<p class="route-note">' + esc(tx.sourceNote) + '</p>' +
+      '</section>';
   }
 
   function renderChecklist() {
@@ -376,7 +592,7 @@
   }
 
   function renderIcn() {
-    return renderHero() + renderJump() + renderChecklist() + renderMapSection() + renderSeoul() + renderTransit() + renderEssentials();
+    return renderHero() + renderJump() + renderVideos() + renderChecklist() + renderMapSection() + renderSeoul() + renderHubs() + renderTransit() + renderEssentials();
   }
 
   function renderOther(key) {
@@ -425,11 +641,87 @@
       '<p class="foot-fine">' + esc(tx.preview) + '</p>';
   }
 
+  /* keep the player (time, playing state) alive across a re-render of unrelated sections */
+  function capturePlayer() {
+    var a = document.getElementById('kagAudio');
+    if (!a) return null;
+    return { vid: a.getAttribute('data-vid'), t: a.currentTime || 0, playing: !a.paused && !a.ended };
+  }
+  function setPlayIcon() {
+    var btn = document.getElementById('kagPlay');
+    if (!btn) return;
+    var ui = c().videos;
+    var playing = !!state.vplaying;
+    btn.setAttribute('aria-label', playing ? ui.pauseAria : ui.playAria);
+    btn.innerHTML = '<span aria-hidden="true">' + (playing ? '❚❚' : '▶') + '</span>';
+    btn.classList.toggle('playing', playing);
+  }
+  function updatePlayerUI(t) {
+    var a = document.getElementById('kagAudio');
+    if (!a) return;
+    var vid = a.getAttribute('data-vid'), video = null;
+    for (var i = 0; i < D.videos.items.length; i++) if (D.videos.items[i].id === vid) video = D.videos.items[i];
+    if (!video) return;
+    var total = video.total || 1;
+    var tt = Math.max(0, Math.min(t || 0, total));
+    var idx = sceneIndexAt(video, tt);
+    var img = document.getElementById('kagSlide');
+    if (img && img.getAttribute('data-scene') !== String(idx)) {
+      img.setAttribute('data-scene', String(idx));
+      img.src = video.slides[idx];
+      var vlang = D.copy[state.vlang] ? state.vlang : state.lang;
+      img.alt = fmt(D.copy[vlang].videos.sceneOf, { n: idx + 1, total: (video.slides || []).length });
+      var sc = document.getElementById('kagScene');
+      if (sc) sc.textContent = (idx + 1) + ' / ' + (video.slides || []).length;
+    }
+    var pr = document.getElementById('kagProg');
+    if (pr) pr.style.width = Math.round((tt / total) * 100) + '%';
+    var tm = document.getElementById('kagTime');
+    if (tm) tm.textContent = mmss(tt) + ' / ' + mmss(total);
+  }
+  function bindPlayer() {
+    var a = document.getElementById('kagAudio');
+    if (!a) { state.vplaying = false; state.vt = 0; return; }
+    setPlayIcon();
+    updatePlayerUI(state.vt || 0);
+    var apply = function () {
+      if (a !== document.getElementById('kagAudio')) return;
+      if (state.vt > 0) { try { a.currentTime = state.vt; } catch (e) { /* metadata not ready */ } }
+      updatePlayerUI(a.currentTime || state.vt || 0);
+      if (state.vplaying) {
+        var p = a.play();
+        if (p && p.catch) p.catch(function () { state.vplaying = false; setPlayIcon(); });
+      }
+    };
+    if (a.readyState >= 1) apply(); else a.addEventListener('loadedmetadata', apply, { once: true });
+    a.addEventListener('timeupdate', function () {
+      if (a !== document.getElementById('kagAudio')) return;
+      state.vt = a.currentTime || 0;
+      updatePlayerUI(state.vt);
+    });
+    a.addEventListener('play', function () {
+      if (a !== document.getElementById('kagAudio')) return;
+      state.vplaying = true; setPlayIcon();
+    });
+    a.addEventListener('pause', function () {
+      if (a !== document.getElementById('kagAudio')) return;
+      state.vplaying = false; setPlayIcon();
+    });
+    a.addEventListener('ended', function () {
+      if (a !== document.getElementById('kagAudio')) return;
+      state.vplaying = false; state.vt = 0; setPlayIcon(); updatePlayerUI(0);
+    });
+  }
+
   function renderMain() {
     var app = document.getElementById('app');
-    var html = renderTabs();
+    var keep = state.skipCapture ? null : capturePlayer();
+    state.skipCapture = false;
+    if (keep) { state.vt = keep.t; state.vplaying = keep.playing; }
+    var html = renderTabs() + renderHubNav();
     html += state.airport === 'icn' ? renderIcn() : renderOther(state.airport);
     app.innerHTML = html;
+    bindPlayer();
   }
 
   function render() {
@@ -473,14 +765,105 @@
   }
 
   /* ---------- events ---------- */
-  var CLICK_SEL = '[data-lang],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta]';
+  function seekVideo(t, step) {
+    var a = document.getElementById('kagAudio');
+    if (!a) return;
+    state.vstep = step || null;
+    state.vt = t;
+    state.vplaying = true;
+    var apply = function () { try { a.currentTime = t; } catch (e) { /* ignore */ } };
+    if (a.readyState >= 1) apply(); else a.addEventListener('loadedmetadata', apply, { once: true });
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { state.vplaying = false; setPlayIcon(); });
+    updatePlayerUI(t);
+    setPlayIcon();
+    var steps = document.querySelectorAll('.vstep');
+    for (var i = 0; i < steps.length; i++) {
+      var on = steps[i].getAttribute('data-vstep') === state.vstep;
+      steps[i].classList.toggle('on', on);
+      if (on) steps[i].setAttribute('aria-current', 'true'); else steps[i].removeAttribute('aria-current');
+      var h = steps[i].querySelector('.vstep-now');
+      if (h && h.parentNode) h.parentNode.removeChild(h);
+    }
+    if (state.vstep) {
+      var cur = document.querySelector('.vstep[data-vstep="' + state.vstep + '"] .vstep-head');
+      if (cur) {
+        var s = document.createElement('span');
+        s.className = 'vstep-now';
+        s.textContent = c().videos.nowPlaying;
+        cur.appendChild(s);
+      }
+    }
+    var stage = document.getElementById('kagPlayer');
+    if (stage) {
+      var r = stage.getBoundingClientRect();
+      if (r.bottom < 70 || r.top > (window.innerHeight || 800) - 70) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  var CLICK_SEL = '[data-lang],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub]';
 
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest(CLICK_SEL) : null;
     if (!el) return;
     var d = el.dataset || {};
     if (d.lang) {
-      if (d.lang !== state.lang) { state.lang = d.lang; ssSet(SESSION.lang, d.lang); render(); }
+      if (d.lang !== state.lang) {
+        state.lang = d.lang; ssSet(SESSION.lang, d.lang);
+        if (!safeSession(SESSION.vlang, VLANG_CODES)) {
+          state.vlang = defaultVlang(d.lang);
+          state.vid = (firstVideo(state.vlang) || {}).id || null;
+          state.vstep = null;
+          state.vt = 0; state.vplaying = false; state.skipCapture = true;
+        }
+        render();
+      }
+      return;
+    }
+    if (d.vlang) {
+      if (d.vlang !== state.vlang) {
+        state.vlang = d.vlang; ssSet(SESSION.vlang, d.vlang);
+        state.vid = (firstVideo(d.vlang) || {}).id || null;
+        state.vstep = null;
+        state.vt = 0; state.vplaying = false; state.skipCapture = true;
+        render();
+      }
+      return;
+    }
+    if (d.video) {
+      state.vid = (state.vid === d.video) ? null : d.video;
+      state.vstep = null;
+      state.vt = 0; state.vplaying = false; state.skipCapture = true;
+      render();
+      return;
+    }
+    if (d.seek !== undefined) { seekVideo(parseFloat(d.seek), d.step); return; }
+    if (d.act === 'vplay') {
+      var au = document.getElementById('kagAudio');
+      if (au) {
+        if (au.paused || au.ended) {
+          if (au.ended) { au.currentTime = 0; state.vt = 0; }
+          var pp = au.play();
+          if (pp && pp.catch) pp.catch(function () { state.vplaying = false; setPlayIcon(); });
+        } else {
+          au.pause();
+        }
+      }
+      return;
+    }
+    if (d.hub) {
+      var inside = el.closest && el.closest('#sec-hubs');
+      var changed = (state.hub !== d.hub) || (state.airport !== 'icn');
+      if (state.airport !== 'icn') {
+        state.airport = 'icn'; ssSet(SESSION.airport, 'icn');
+        state.sel = null; state.cat = 'all'; ssSet(SESSION.cat, 'all');
+      }
+      if (state.hub !== d.hub) { state.hub = d.hub; ssSet(SESSION.hub, d.hub); }
+      if (changed) render();
+      if (!inside) {
+        var hs = document.getElementById('sec-hubs');
+        if (hs) hs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       return;
     }
     if (d.airport) {
