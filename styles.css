@@ -377,6 +377,12 @@ html[data-layout="mobile"] .cmp td[data-label=""]::before{display:none}
 .btn.key{background:var(--key); color:var(--on-key)}
 .btn.ghost{background:var(--fill); color:var(--text)}
 .fine{font-size:12px; color:var(--quiet); line-height:1.5; margin-top:10px}
+a.btn{text-decoration:none}
+.hub-aff{margin-top:12px; padding-top:12px; border-top:1px solid var(--fill-2); display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; min-width:0}
+.hub-aff .btn{min-height:44px; padding:0 16px; font-size:13.5px; flex:none}
+.hub-aff-note{font-size:11.5px; color:var(--quiet); line-height:1.4; flex:1 1 180px; min-width:0}
+.chk-aff{margin-top:8px}
+.chk-aff .hub-link{min-height:44px}
 
 /* ---------- other airports ---------- */
 .kv{margin:0}
