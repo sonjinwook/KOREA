@@ -6547,8 +6547,7 @@ window.KAG = {
           {
             "s": "suseo",
             "x": [
-              "suin",
-              "SRT"
+              "suin"
             ],
             "hint": "suseo"
           }
