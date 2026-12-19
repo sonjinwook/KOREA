@@ -1872,7 +1872,24 @@ window.KAG = {
           "9": "Line 9"
         }
       },
-      "brandName": "K-Trip Guide"
+      "brandName": "K-Trip Guide",
+      "view": { "label": "Screen", "auto": "Auto", "mobile": "📱 Mobile", "pc": "💻 PC", "aria": "Screen mode" },
+      "cta": { "primary": "▶ Watch the guide", "secondary": "🚇 Subway map" },
+      "share": {
+        "button": "Share",
+        "title": "Share K-Trip Guide",
+        "urlLabel": "Link",
+        "copy": "🔗 Copy link",
+        "copied": "Link copied!",
+        "copyFail": "Press and hold the link below to copy it",
+        "native": "📤 Share…",
+        "nativeUnavailable": "Link copied — paste it anywhere",
+        "qr": "📱 QR code",
+        "qrTitle": "Scan to open K-Trip Guide",
+        "qrNote": "Point your phone camera at the code.",
+        "close": "Close",
+        "text": "K-Trip Guide — Incheon Airport to Seoul: 5-minute checklist, terminal maps and subway map."
+      }
     },
     "ja": {
       "meta": {
@@ -3315,7 +3332,24 @@ window.KAG = {
           "9": "9号線"
         }
       },
-      "brandName": "Kトリップガイド"
+      "brandName": "Kトリップガイド",
+      "view": { "label": "表示", "auto": "自動", "mobile": "📱 モバイル", "pc": "💻 PC", "aria": "表示モード" },
+      "cta": { "primary": "▶ ガイドを見る", "secondary": "🚇 地下鉄路線図" },
+      "share": {
+        "button": "シェア",
+        "title": "Kトリップガイドをシェア",
+        "urlLabel": "リンク",
+        "copy": "🔗 リンクをコピー",
+        "copied": "リンクをコピーしました",
+        "copyFail": "下のリンクを長押ししてコピーしてください",
+        "native": "📤 シェア…",
+        "nativeUnavailable": "リンクをコピーしました — 貼り付けてシェアしてください",
+        "qr": "📱 QRコード",
+        "qrTitle": "スキャンしてKトリップガイドを開く",
+        "qrNote": "スマホのカメラをコードに向けてください。",
+        "close": "閉じる",
+        "text": "Kトリップガイド — 仁川空港からソウルへ：5分チェックリスト・ターミナルマップ・地下鉄路線図。"
+      }
     },
     "zh": {
       "meta": {
@@ -4758,7 +4792,24 @@ window.KAG = {
           "9": "9号线"
         }
       },
-      "brandName": "K-Trip 韩国旅行指南"
+      "brandName": "K-Trip 韩国旅行指南",
+      "view": { "label": "显示", "auto": "自动", "mobile": "📱 手机版", "pc": "💻 电脑版", "aria": "显示模式" },
+      "cta": { "primary": "▶ 观看指南", "secondary": "🚇 地铁线路图" },
+      "share": {
+        "button": "分享",
+        "title": "分享 K-Trip 韩国旅行指南",
+        "urlLabel": "链接",
+        "copy": "🔗 复制链接",
+        "copied": "已复制链接",
+        "copyFail": "请长按下方链接复制",
+        "native": "📤 分享…",
+        "nativeUnavailable": "已复制链接 — 粘贴到任意位置即可分享",
+        "qr": "📱 二维码",
+        "qrTitle": "扫码打开 K-Trip 韩国旅行指南",
+        "qrNote": "用手机相机对准二维码即可打开。",
+        "close": "关闭",
+        "text": "K-Trip 韩国旅行指南 — 仁川机场到首尔：5分钟清单、航站楼地图、地铁路线图。"
+      }
     },
     "ko": {
       "meta": {
@@ -6201,7 +6252,24 @@ window.KAG = {
           "9": "9호선"
         }
       },
-      "brandName": "K트립 가이드"
+      "brandName": "K트립 가이드",
+      "view": { "label": "화면", "auto": "자동", "mobile": "📱 모바일", "pc": "💻 PC", "aria": "화면 모드" },
+      "cta": { "primary": "▶ 가이드 보기", "secondary": "🚇 지하철 노선도" },
+      "share": {
+        "button": "공유",
+        "title": "K트립 가이드 공유",
+        "urlLabel": "링크",
+        "copy": "🔗 링크 복사",
+        "copied": "링크를 복사했어요",
+        "copyFail": "아래 링크를 길게 눌러 복사해 주세요",
+        "native": "📤 공유하기",
+        "nativeUnavailable": "링크를 복사했어요 — 원하는 곳에 붙여넣으세요",
+        "qr": "📱 QR 코드",
+        "qrTitle": "QR 코드로 K트립 가이드 열기",
+        "qrNote": "휴대폰 카메라를 코드에 비춰 주세요.",
+        "close": "닫기",
+        "text": "K트립 가이드 — 인천공항에서 서울까지: 5분 체크리스트, 터미널 지도, 지하철 노선도."
+      }
     }
   },
   "videos": {
