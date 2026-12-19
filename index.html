@@ -6,6 +6,27 @@
 <meta name="color-scheme" content="light dark">
 <title>K트립 가이드 — K-Trip Guide</title>
 <meta name="description" content="K-Trip Guide (K트립 가이드) — just landed at Incheon Airport? Your first 5 minutes in Terminal 1 and Terminal 2, plus how to get to Seoul districts and attractions: Gyeongbokgung, 63 Building, Seoul Sky, Lotte World, Namsan Tower and Hangang Park.">
+<meta name="theme-color" content="#1F5CFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081120" media="(prefers-color-scheme: dark)">
+<!-- Open Graph / social share preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K-Trip Guide">
+<meta property="og:title" content="K트립 가이드 — K-Trip Guide">
+<meta property="og:description" content="Incheon Airport → Seoul in 5 minutes: arrival checklist for T1 & T2, terminal maps, Seoul districts & attractions and the subway map — in English, 日本語, 中文 and 한국어.">
+<meta property="og:url" content="https://sonjinwook.github.io/KOREA/">
+<meta property="og:image" content="https://sonjinwook.github.io/KOREA/assets/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="K-Trip Guide — Airport · Subway Map · Seoul Spots">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K트립 가이드 — K-Trip Guide">
+<meta name="twitter:description" content="Incheon Airport → Seoul in 5 minutes: arrival checklist for T1 & T2, terminal maps, Seoul districts & attractions and the subway map.">
+<meta name="twitter:image" content="https://sonjinwook.github.io/KOREA/assets/og-card.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F5CFF'/%3E%3Cpath d='M50 14 17 28l13 5 4 12 7-9 9-22z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,6 +46,8 @@
   </div>
 </header>
 
+<div class="viewbar"><div class="viewbar-in" id="viewbar"></div></div>
+
 <main id="top">
   <div class="wrap" id="app"></div>
 </main>
@@ -33,6 +56,7 @@
   <div class="wrap" id="foot"></div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="modal" id="modal" hidden></div>
 
 <script src="data.js"></script>
