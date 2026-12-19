@@ -410,6 +410,100 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .modal-head .btn{width:auto; margin-top:0}
 body.modal-open{overflow:hidden}
 
+/* ---------- nationality videos ---------- */
+.vlangs{flex-wrap:wrap; overflow:visible; padding-bottom:10px}
+.vflag{font-size:15px; line-height:1}
+.vsoon{margin-left:5px; font-size:10.5px; font-weight:700; color:var(--quiet); background:var(--fill-2); border-radius:999px; padding:2px 6px; white-space:nowrap}
+.chip[aria-pressed="true"] .vsoon{background:rgba(255,255,255,.24); color:inherit}
+.vcard{padding:12px}
+.vpick{display:flex; align-items:center; gap:12px; width:100%; min-height:72px; padding:8px; border-radius:16px; background:var(--fill); transition:transform .12s ease-out, box-shadow .15s ease-out}
+.vpick:active{transform:scale(.99)}
+.vpick[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--key)}
+.vthumb{width:56px; height:74px; object-fit:cover; border-radius:10px; flex:none}
+.vtxt{display:flex; flex-direction:column; min-width:0; flex:1; gap:2px}
+.vtitle{font-size:14.5px; font-weight:800; line-height:1.3}
+.vmeta{font-size:12px; color:var(--quiet); line-height:1.35}
+.vstate{font-size:11.5px; font-weight:700; color:var(--key)}
+.vpick[aria-pressed="false"] .vstate{color:var(--quiet)}
+.vplay{flex:none; width:44px; height:44px; border-radius:999px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-size:15px; padding-left:2px}
+.vpick[aria-pressed="false"] .vplay,.vsooncard .vplay{background:var(--fill-2); color:var(--text)}
+.vplayer{margin-top:12px}
+.vstage{position:relative; width:min(100%, 320px); margin:0 auto; border-radius:16px; overflow:hidden; background:#0B1E4A; box-shadow:0 10px 28px rgba(8,17,32,.25); aspect-ratio:4 / 5}
+.vslide{width:100%; height:100%; object-fit:cover; display:block}
+.vscene{position:absolute; right:10px; top:10px; background:rgba(4,12,28,.72); color:#fff; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:13px; font-weight:700; border-radius:999px; padding:3px 9px}
+.vctrls{display:flex; align-items:center; gap:10px; width:min(100%, 320px); margin:10px auto 0}
+.vctl{flex:none; width:48px; height:48px; border-radius:999px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-size:15px; transition:transform .12s ease-out, background .15s ease-out}
+.vctl:active{transform:scale(.95)}
+.vctl.playing{background:var(--t2); color:var(--on-t2)}
+.vprog{flex:1; min-width:40px; height:8px; border-radius:999px; background:var(--fill-2); overflow:hidden}
+.vprog i{display:block; height:100%; background:var(--key); border-radius:999px; transition:width .2s linear}
+.vtime{flex:none; font-size:12.5px; font-weight:700; color:var(--quiet); font-variant-numeric:tabular-nums; white-space:nowrap}
+.vnote{font-size:12px; color:var(--quiet); line-height:1.45; margin:8px auto 0; max-width:340px; text-align:center}
+.vcard[lang="ja"], .vcard[lang="zh-Hans"]{word-break:normal}
+.vlocked{font-size:13px; color:var(--quiet); margin:10px 4px 0; line-height:1.45}
+.vsteps-title{font-size:16.5px; font-weight:800; margin:18px 4px 0}
+.vsteps-sub{font-size:13px; color:var(--quiet); margin:4px 4px 10px; line-height:1.45}
+.vsteps{display:grid; gap:10px; margin:0; padding:0; list-style:none}
+.vstep{background:var(--fill); border-radius:16px; padding:12px; min-width:0; border:2px solid transparent; scroll-margin-top:80px}
+.vstep.on{border-color:var(--key); background:var(--card)}
+.vstep-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.vstep-no{width:26px; height:26px; border-radius:999px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-size:12.5px; font-weight:800; flex:none}
+.vstep-t{font-size:14.5px; font-weight:800; line-height:1.3; flex:1; min-width:0}
+.vstep-now{font-size:11px; font-weight:700; color:var(--key); background:var(--card); border-radius:999px; padding:3px 8px; white-space:nowrap}
+.vstep.on .vstep-now{background:var(--fill)}
+.vseeks{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0 34px}
+.vseek{display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:0 12px; border-radius:999px; background:var(--card); box-shadow:var(--shadow); font-size:12.5px; font-weight:700; color:var(--text); white-space:nowrap; transition:transform .12s ease-out}
+.vseek:active{transform:scale(.95)}
+.vseek-ico{font-size:10px; color:var(--key)}
+.vseek-l{color:var(--quiet); font-weight:700}
+.vstep-lead{font-size:13px; color:var(--quiet); margin:8px 0 0 34px; line-height:1.45}
+.vterm{display:flex; gap:8px; margin:8px 0 0 34px; align-items:flex-start}
+.vterm-b{flex:none; min-width:30px; text-align:center; font-size:11px; font-weight:800; border-radius:8px; padding:3px 6px; background:var(--hall-t1); color:#fff; margin-top:1px}
+.vterm.t2 .vterm-b{background:var(--hall-t2)}
+.vterm ul{display:grid; gap:4px; min-width:0; flex:1}
+.vterm li{position:relative; padding-left:11px; font-size:13px; line-height:1.42}
+.vterm li::before{content:""; position:absolute; left:0; top:.6em; width:4px; height:4px; border-radius:50%; background:var(--faint)}
+.vstep .chk-tip,.vstep .chk-warn{margin:10px 0 0 34px}
+@media (max-width:350px){
+  .vseeks,.vstep-lead,.vterm,.vstep .chk-tip,.vstep .chk-warn{margin-left:0}
+}
+.vsoonpanel h3{font-size:16px; font-weight:800; line-height:1.3}
+.vsoonpanel p{font-size:13.5px; color:var(--quiet); margin-top:6px; line-height:1.5}
+.vsoonpanel .btn{margin-top:12px}
+.vsooncard{display:flex; align-items:center; gap:12px; margin-top:12px; padding:8px; border-radius:16px; background:var(--fill)}
+.vnext{margin-top:10px; padding:14px 16px}
+.vnext h3{font-size:14.5px; font-weight:800}
+.vnext ul{margin-top:6px; display:grid; gap:5px}
+.vnext li{position:relative; padding-left:16px; font-size:13px; line-height:1.45; color:var(--quiet)}
+.vnext li::before{content:""; position:absolute; left:2px; top:.6em; width:5px; height:5px; border-radius:50%; background:var(--faint)}
+
+/* ---------- Seoul districts (hubs) ---------- */
+.hubnav{margin-top:8px}
+.hubnav-lbl{display:block; font-size:11.5px; font-weight:700; color:var(--quiet); letter-spacing:.01em; margin:0 2px 2px}
+.hubnav .chips{flex-wrap:wrap; overflow:visible; padding-top:0; padding-bottom:4px}
+.hub-chips{flex-wrap:wrap; overflow:visible}
+.hubnav .chip{background:var(--card); box-shadow:var(--shadow); font-weight:700}
+.hubnav .chip[aria-pressed="true"]{background:var(--key); color:var(--on-key); box-shadow:none}
+.hub-card{margin-top:4px}
+.hub-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+.hub-head h3{font-size:20px; font-weight:800; letter-spacing:-.01em}
+.hub-tag{font-size:12px; font-weight:700; color:var(--quiet)}
+.hub-lead{font-size:14px; line-height:1.55; margin-top:8px}
+.hub-notice{margin-top:12px; margin-bottom:0; font-size:13px}
+.hroutes{display:grid; gap:8px; margin-top:12px}
+.hroute{background:var(--fill); border-radius:14px; padding:12px; min-width:0}
+.hroute-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+.hroute-mode{font-size:14.5px; font-weight:800; line-height:1.3}
+.hroute-fare{font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:16.5px; font-weight:700; color:var(--key); line-height:1.3; min-width:0}
+.hroute-time{font-size:13px; font-weight:700; margin-top:5px; line-height:1.4}
+.hroute-where{font-size:13px; color:var(--text); margin-top:3px; line-height:1.42}
+.hroute-note{font-size:12.5px; color:var(--quiet); margin-top:5px; line-height:1.45}
+.hub-pending{margin-top:12px; padding:10px 12px; border-radius:14px; background:var(--card); background:color-mix(in srgb, var(--amber) 12%, var(--card))}
+.hub-pending h4{font-size:12.5px; font-weight:800; color:var(--amber); margin:0}
+.hub-pending ul{margin-top:5px; display:grid; gap:4px}
+.hub-pending li{position:relative; padding-left:12px; font-size:12.5px; line-height:1.45}
+.hub-pending li::before{content:""; position:absolute; left:0; top:.62em; width:4px; height:4px; border-radius:50%; background:var(--faint)}
+
 /* ---------- wide ---------- */
 @media (min-width: 760px){
   .wrap{padding:0 24px}
@@ -421,6 +515,9 @@ body.modal-open{overflow:hidden}
   .places{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:20px}
   .ess-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
   .routes{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .hroutes{grid-template-columns:repeat(auto-fit, minmax(280px, 1fr))}
+  .vstage,.vctrls{width:360px}
+  .vnote{max-width:420px}
   .sec{margin-top:42px}
   .sec-head h2{font-size:28px}
   .jump{margin-left:-24px; margin-right:-24px; padding-left:24px; padding-right:24px}
