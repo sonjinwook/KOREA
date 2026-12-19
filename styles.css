@@ -111,8 +111,8 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .brand{display:flex; align-items:center; gap:9px; min-height:44px; min-width:0; text-decoration:none; color:inherit}
 .brand-mark{width:32px; height:32px; border-radius:10px; background:var(--key); color:var(--on-key); display:grid; place-items:center; flex:none}
 .brand-mark svg{width:20px; height:20px; display:block}
-.brand-text{display:flex; flex-direction:column; min-width:0}
-.brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.12; white-space:nowrap}
+.brand-text{display:flex; flex-direction:column; min-width:0; overflow:hidden}
+.brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.12; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
 .brand-sub{font-size:11px; font-weight:500; color:var(--quiet); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:170px}
 .langs{display:flex; margin-left:auto; background:var(--fill); border-radius:999px; padding:3px; gap:2px; flex:none}
 .langs button{
@@ -503,6 +503,40 @@ body.modal-open{overflow:hidden}
 .hub-pending ul{margin-top:5px; display:grid; gap:4px}
 .hub-pending li{position:relative; padding-left:12px; font-size:12.5px; line-height:1.45}
 .hub-pending li::before{content:""; position:absolute; left:0; top:.62em; width:4px; height:4px; border-radius:50%; background:var(--faint)}
+.hub-group{margin-bottom:8px}
+.hub-group-lbl{display:block; font-size:11.5px; font-weight:700; color:var(--quiet); letter-spacing:.01em; margin:0 2px 2px}
+.hub-explore{margin-top:14px; padding-top:12px; border-top:1px solid var(--fill-2); display:flex; flex-direction:column; gap:8px; min-width:0}
+.hub-explore-t{font-size:12.5px; font-weight:800; color:var(--quiet)}
+.hub-explore-links{display:flex; flex-wrap:wrap; gap:6px; min-width:0}
+.hub-link{display:inline-flex; align-items:center; gap:4px; min-height:40px; max-width:100%; padding:6px 12px; border-radius:12px; background:var(--fill); color:var(--text); font-size:12.5px; font-weight:700; line-height:1.25; text-decoration:none; border:1px solid var(--fill-2); overflow-wrap:anywhere}
+.hub-link:active{transform:scale(.97)}
+.hub-link-ar{font-size:11px; color:var(--quiet); flex:none}
+
+/* ---------- Seoul subway transfer diagram ---------- */
+.sub-card{margin-top:4px; min-width:0}
+.sub-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin-bottom:10px}
+.sub-note{flex:1 1 220px; min-width:0; font-size:12.5px; line-height:1.5; color:var(--quiet)}
+.sub-zoom-btn{flex:none; min-height:40px; padding:0 14px; font-size:13px}
+.sub-stage{width:100%; min-width:0}
+.sub-svg{display:block; width:100%; height:auto; font-family:Pretendard, system-ui, sans-serif}
+.sub-svg .sub-band{fill:var(--fill)}
+.sub-svg .sub-dot{fill:var(--card); stroke-width:3}
+.sub-svg text{fill:var(--text)}
+.sub-svg .sub-name{font-size:11.5px; font-weight:800}
+.sub-svg .sub-hint{font-size:8.6px; font-weight:600; fill:var(--quiet)}
+.sub-svg .sub-lb{fill:#fff; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:14px; font-weight:800}
+.sub-svg .sub-lb.arex{font-size:11px; letter-spacing:.02em}
+.sub-svg .sub-lb.dark{fill:#1A1305}
+.sub-svg .sub-bt{fill:#fff; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:7.4px; font-weight:800}
+.sub-svg .sub-bt.dark{fill:#1A1305}
+.sub-official{margin-top:10px}
+.sub-official h3{font-size:14px; font-weight:800}
+.sub-links{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; min-width:0}
+.sub-link{display:inline-flex; align-items:center; gap:4px; min-height:40px; max-width:100%; padding:6px 12px; border-radius:12px; background:var(--fill); color:var(--text); font-size:12.5px; font-weight:700; line-height:1.25; text-decoration:none; border:1px solid var(--fill-2); overflow-wrap:anywhere}
+.sub-link:active{transform:scale(.97)}
+.modal-panel.panel-wide{width:min(940px, 100%)}
+.sub-zoom{overflow:auto; -webkit-overflow-scrolling:touch; border-radius:14px}
+.sub-zoom .sub-svg{min-width:720px}
 
 /* ---------- wide ---------- */
 @media (min-width: 760px){
@@ -531,7 +565,7 @@ body.modal-open{overflow:hidden}
   .head-in{padding:8px 10px; gap:6px}
   .brand-sub{display:none}
   .brand-mark{width:30px; height:30px}
-  .brand-name{font-size:15px}
+  .brand-name{font-size:13.5px}
   .langs button{padding:0 6px; font-size:11.5px}
   .stat-big{font-size:17px}
 }
