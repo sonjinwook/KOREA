@@ -24,10 +24,11 @@
   var PC_CANVAS = 1040;  /* forced PC mode on a narrow screen is fitted to this canvas width */
   var SITE_URL = 'https://sonjinwook.github.io/KOREA/';
   var QR_SRC = 'assets/ktrip-qr.svg';
-  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', view: 'kag.view' };
+  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', view: 'kag.view', spot: 'kag.spot' };
   var JUMP_IDS = ['sec-videos', 'sec-checklist', 'sec-maps', 'sec-seoul', 'sec-hubs', 'sec-subway', 'sec-transit', 'sec-essentials'];
   var VLANG_CODES = D.videos.nations.map(function (n) { return n.code; });
   var HUB_ORDER = D.hubs.order;
+  var JEJU_ORDER = (D.jeju && D.jeju.order) || [];
   /* which scenes of the 5-min checklist video cover each checklist step (scene index → start time) */
   var STEP_SCENES = {
     exchange: [{ i: 2, l: 'T1' }, { i: 5, l: 'T2' }],
@@ -88,6 +89,7 @@
     vplaying: false,
     skipCapture: false,
     hub: safeSession(SESSION.hub, HUB_ORDER) || HUB_ORDER[0],
+    spot: safeSession(SESSION.spot, JEJU_ORDER) || JEJU_ORDER[0],
     view: safeSession(SESSION.view, VIEWS) || 'auto',
     sel: null
   };
@@ -259,15 +261,26 @@
     }
   }
 
+  function tabBtn(code, tx) {
+    var t = tx.tabs[code], on = state.airport === code;
+    return '<button type="button" class="tab" data-airport="' + code + '" aria-pressed="' + on +
+      '" aria-label="' + esc(code.toUpperCase() + ' — ' + t.full) + '">' +
+      '<span class="tab-code">' + code.toUpperCase() + '</span>' +
+      '<span class="tab-city">' + esc(t.city) + '</span></button>';
+  }
+
   function renderTabs() {
-    var tx = c();
-    return '<nav class="tabs" aria-label="' + esc(tx.airportLabel) + '">' + AIRPORTS.map(function (code) {
-      var t = tx.tabs[code], on = state.airport === code;
-      return '<button type="button" class="tab" data-airport="' + code + '" aria-pressed="' + on +
-        '" aria-label="' + esc(code.toUpperCase() + ' — ' + t.full) + '">' +
-        '<span class="tab-code">' + code.toUpperCase() + '</span>' +
-        '<span class="tab-city">' + esc(t.city) + '</span></button>';
-    }).join('') + '</nav>';
+    var tx = c(), grp = tx.tabGroups || { seoul: '', jeju: '' };
+    return '<nav class="tabs" aria-label="' + esc(tx.airportLabel) + '">' +
+      '<div class="tab-group">' +
+        (grp.seoul ? '<span class="tab-group-lbl">' + esc(grp.seoul) + '</span>' : '') +
+        '<div class="tab-row two">' + tabBtn('icn', tx) + tabBtn('gmp', tx) + '</div>' +
+      '</div>' +
+      '<div class="tab-group jeju">' +
+        (grp.jeju ? '<span class="tab-group-lbl">' + esc(grp.jeju) + '</span>' : '') +
+        '<div class="tab-row one">' + tabBtn('cju', tx) + '</div>' +
+      '</div>' +
+      '</nav>';
   }
 
   function renderHubNav() {
@@ -288,6 +301,22 @@
       '<button type="button" data-terminal="t1" aria-pressed="' + (state.terminal === 't1') + '">T1 · ' + esc(tx.t1) + '</button>' +
       '<button type="button" data-terminal="t2" aria-pressed="' + (state.terminal === 't2') + '">T2 · ' + esc(tx.t2) + '</button>' +
       '</div>';
+  }
+
+  /* ---------- photo galleries (local files under assets/photos) ---------- */
+  function photoGallery(photos, captions, cls) {
+    if (!photos || !photos.length) return '';
+    return '<div class="photo-gallery ' + (cls || '') + '">' + photos.map(function (p, i) {
+      var cap = (captions && captions[i]) || '';
+      return '<figure class="photo"><img src="' + esc(p.src) + '" alt="' + esc(cap) + '" loading="lazy" decoding="async">' +
+        (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>';
+    }).join('') + '</div>';
+  }
+  function renderAirportPhotos(code) {
+    var ph = D.airportPhotos && D.airportPhotos[code];
+    if (!ph || !ph.length) return '';
+    var caps = c().airportPhotoCaptions && c().airportPhotoCaptions[code];
+    return '<div class="airport-photos">' + photoGallery(ph, caps, 'two-up') + '</div>';
   }
 
   /* ---------- Incheon sections ---------- */
@@ -522,6 +551,7 @@
       chips +
       '<article class="card hub-card">' +
         '<div class="hub-head"><h3>' + esc(hub.name) + '</h3><span class="hub-tag">' + esc(hub.tag) + '</span></div>' +
+        photoGallery(D.hubs.photos && D.hubs.photos[hid], tx.photoCaptions && tx.photoCaptions[hid], 'two-up hub-gallery') +
         '<p class="hub-lead">' + esc(hub.lead) + '</p>' +
         (hub.notice ? '<div class="banner hub-notice" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(hub.notice) + '</span></div>' : '') +
         '<div class="hroutes">' + routes + '</div>' + pending +
@@ -808,7 +838,7 @@
   }
 
   function renderIcn() {
-    return renderHero() + renderJump() + renderVideos() + renderChecklist() + renderMapSection() + renderSeoul() + renderHubs() + renderSubway() + renderTransit() + renderEssentials();
+    return renderHero() + renderAirportPhotos('icn') + renderJump() + renderVideos() + renderChecklist() + renderMapSection() + renderSeoul() + renderHubs() + renderSubway() + renderTransit() + renderEssentials();
   }
 
   function renderOther(key) {
@@ -820,6 +850,7 @@
         '<p class="hero-lead">' + esc(tx.lead) + '</p>' +
         '<p class="soon-pill">' + esc(tx.soon) + '</p>' +
       '</div></section>';
+    out += renderAirportPhotos(key);
     if (key === 'gmp') {
       out += tx.sections.map(function (s) {
         return '<section class="sec"><div class="sec-head"><h2>' + esc(s.title) + '</h2></div>' +
@@ -845,6 +876,162 @@
     return out;
   }
 
+  /* ---------- Jeju guide (CJU) — separate from the Seoul guide ---------- */
+  function jejuArt() {
+    return '<svg class="jeju-svg" viewBox="0 0 360 200" aria-hidden="true" focusable="false">' +
+      '<circle cx="284" cy="50" r="24" fill="#FFD98A" opacity=".92"/>' +
+      '<path d="M-4 190 Q60 130 112 150 Q146 96 184 118 Q222 58 266 118 Q318 100 364 162 L364 204 L-4 204 Z" fill="#0A7C86" opacity=".55"/>' +
+      '<path d="M108 184 Q158 106 196 138 Q242 86 316 184 Z" fill="#073B63" opacity=".62"/>' +
+      '<path d="M150 152 Q196 120 240 152" fill="none" stroke="#BFEAF2" stroke-width="4" stroke-linecap="round" opacity=".6"/>' +
+      '<path d="M-4 186 Q80 168 170 184 T364 180" fill="none" stroke="#A9DCEB" stroke-width="3" opacity=".75"/>' +
+      '<path d="M-4 198 Q90 182 180 196 T364 192" fill="none" stroke="#A9DCEB" stroke-width="2.5" opacity=".5"/>' +
+      '<circle cx="72" cy="132" r="4" fill="#FFE2A3"/><circle cx="300" cy="142" r="4" fill="#FFE2A3"/>' +
+      '</svg>';
+  }
+
+  function jejuExploreSpot(id) {
+    var ex = (D.jeju && D.jeju.explore && D.jeju.explore[id]) || null;
+    var tx = c().jeju.spots.explore;
+    if (!ex || !tx) return '';
+    var rows = [['maps', ex.maps, tx.maps], ['youtube', ex.youtube, tx.youtube], ['instagram', ex.tag, tx.instagram]].filter(function (r) { return !!r[1]; });
+    if (!rows.length) return '';
+    return '<div class="hub-explore"><div class="hub-explore-t">' + esc(tx.title) + '</div><div class="hub-explore-links">' +
+      rows.map(function (r) {
+        return '<a class="hub-link" href="' + esc(hubLink(r[0], r[1])) + '" target="_blank" rel="noopener noreferrer">' + esc(r[2]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+      }).join('') + '</div></div>';
+  }
+
+  function renderJejuHero() {
+    var tx = c().jeju, h = tx.hero;
+    return '<section class="hero jeju-hero">' +
+      '<div class="hero-text">' +
+        '<p class="hero-kicker">' + esc(h.kicker) + '</p>' +
+        '<h1><span>' + esc(h.h1a) + '</span><span class="h1b">' + esc(h.h1b) + '</span></h1>' +
+        '<p class="hero-lead">' + esc(h.lead) + '</p>' +
+        '<div class="hero-cta">' +
+          '<button type="button" class="btn hero-btn primary" data-scroll="sec-jeju-spots">' + esc(tx.jump.items[0]) + '</button>' +
+          '<button type="button" class="btn hero-btn ghost2" data-scroll="sec-jeju-transport">' + esc(tx.jump.items[1]) + '</button>' +
+        '</div>' +
+        '<div class="hero-stats">' + h.stats.map(function (s) {
+          return '<div class="stat"><div class="stat-big">' + esc(s.big) + '</div><div class="stat-lbl">' + esc(s.label) + '</div></div>';
+        }).join('') + '</div>' +
+        '<p class="hero-verified">' + CHECK_SM + '<span>' + esc(h.verified) + '</span></p>' +
+      '</div>' +
+      '<div class="hero-map jeju-art" aria-hidden="true">' + jejuArt() + '</div>' +
+      '</section>';
+  }
+
+  function renderJejuJump() {
+    var j = c().jeju.jump;
+    var ids = ['sec-jeju-spots', 'sec-jeju-transport', 'sec-jeju-course', 'sec-jeju-extras'];
+    return '<nav class="jump" aria-label="' + esc(j.aria) + '">' + j.items.map(function (label, i) {
+      return '<button type="button" class="jump-item" data-scroll="' + ids[i] + '">' + esc(label) + '</button>';
+    }).join('') + '</nav>';
+  }
+
+  function renderJejuSpots() {
+    var tx = c().jeju.spots;
+    var ids = JEJU_ORDER;
+    var sel = tx.items[state.spot] ? state.spot : ids[0];
+    var item = tx.items[sel];
+    var picker = '<div class="jspots" role="group" aria-label="' + esc(tx.navLabel) + '">' + ids.map(function (id) {
+      var it = tx.items[id], on = id === sel;
+      return '<button type="button" class="jspot-btn" data-spot="' + esc(id) + '" aria-pressed="' + on + '">' +
+        '<span class="jspot-area">' + esc(it.area) + '</span>' +
+        '<span class="jspot-name">' + esc(it.name) + '</span>' +
+        '<span class="jspot-line">' + esc(it.line) + '</span></button>';
+    }).join('') + '</div>';
+    var routes = (item.routes || []).map(function (r) {
+      return '<article class="hroute">' +
+        '<div class="hroute-head"><span class="hroute-mode">' + esc(r.label) + '</span>' +
+        (r.fare ? '<span class="hroute-fare">' + esc(r.fare) + '</span>' : '') + '</div>' +
+        (r.time ? '<div class="hroute-time">' + esc(r.time) + '</div>' : '') +
+        (r.where ? '<div class="hroute-where">' + esc(r.where) + '</div>' : '') +
+        (r.note ? '<p class="hroute-note">' + esc(r.note) + '</p>' : '') + '</article>';
+    }).join('');
+    return '<section class="sec" id="sec-jeju-spots">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      picker +
+      '<article class="card hub-card jspot-card" id="jspotDetail">' +
+        '<div class="hub-head"><h3>' + esc(item.name) + '</h3><span class="hub-tag">' + esc(item.tag) + '</span></div>' +
+        '<p class="jspot-area-line">' + esc(item.area) + '</p>' +
+        photoGallery(D.jeju.photos && D.jeju.photos[sel], item.photos, 'two-up spot-gallery') +
+        '<p class="hub-lead">' + esc(item.lead) + '</p>' +
+        (item.notice ? '<div class="banner hub-notice" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(item.notice) + '</span></div>' : '') +
+        '<div class="hroutes">' + routes + '</div>' +
+        jejuExploreSpot(sel) +
+      '</article>' +
+      '<p class="route-note">' + esc(tx.sourceNote) + '</p>' +
+      '</section>';
+  }
+
+  function renderJejuTransport() {
+    var tx = c().jeju.transport;
+    var gateWord = (c().cju && c().cju.gateWord) || 'GATE';
+    var gates = tx.gates.map(function (g) {
+      return '<article class="card gate"><div class="gate-no"><span class="gate-word">' + esc(gateWord) + '</span>' + esc(g.gate) + '</div>' +
+        '<div class="gate-body"><h3>' + esc(g.title) + '</h3><ul>' + g.rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div></article>';
+    }).join('');
+    var areas = tx.areas.map(function (a) {
+      return '<article class="jarea">' +
+        '<div class="jarea-head"><h4>' + esc(a.dest) + '</h4><span class="jarea-fare">' + esc(a.fare) + '</span></div>' +
+        '<div class="jarea-mode">' + esc(a.mode) + '</div>' +
+        '<div class="jarea-time">' + esc(a.time) + '</div>' +
+        '<div class="jarea-where">' + esc(a.where) + '</div></article>';
+    }).join('');
+    var notes = tx.notes.map(function (n) {
+      return '<article class="card jnote"><h4>' + esc(n.title) + '</h4><ul>' + n.rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></article>';
+    }).join('');
+    return '<section class="sec" id="sec-jeju-transport">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<h3 class="jsub">' + esc(tx.gatesTitle) + '</h3><p class="jsub-p">' + esc(tx.gatesSub) + '</p>' +
+      '<div class="gates">' + gates + '</div>' +
+      '<h3 class="jsub">' + esc(tx.areasTitle) + '</h3><p class="jsub-p">' + esc(tx.areasSub) + '</p>' +
+      '<div class="card jareas">' + areas + '</div>' +
+      '<h3 class="jsub">' + esc(tx.notesTitle) + '</h3>' +
+      '<div class="jnotes">' + notes + '</div>' +
+      '<p class="route-note">' + esc(tx.sourceNote) + '</p>' +
+      '</section>';
+  }
+
+  function renderJejuCourses() {
+    var tx = c().jeju.courses;
+    return '<section class="sec" id="sec-jeju-course">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<div class="jcourses">' + tx.items.map(function (it) {
+        return '<article class="card jcourse"><h3>' + esc(it.title) + '</h3>' +
+          '<div class="jcourse-meta">' + esc(it.meta) + '</div>' +
+          '<p class="jcourse-body">' + esc(it.body) + '</p>' +
+          '<p class="jcourse-tip">' + esc(it.tip) + '</p></article>';
+      }).join('') + '</div></section>';
+  }
+
+  function renderJejuExtras() {
+    var tx = c().jeju.essentials;
+    return '<section class="sec" id="sec-jeju-extras">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<div class="ess-grid"><article class="ess">' +
+        '<div class="ess-top"><span class="ess-tag">' + esc(tx.tag) + '</span><span class="ess-badge">' + esc(tx.badge) + '</span></div>' +
+        '<h3>' + esc(tx.itemTitle) + '</h3><p>' + esc(tx.itemText) + '</p>' +
+        '<a class="btn key" href="' + esc(affUrl('esim')) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(tx.cta) + '</a></article></div>' +
+      '<p class="fine">' + esc(tx.disclosure) + '</p></section>';
+  }
+
+  function renderJeju() {
+    return renderJejuHero() + renderAirportPhotos('cju') + renderJejuJump() + renderJejuSpots() + renderJejuTransport() + renderJejuCourses() + renderJejuExtras();
+  }
+
+  function renderPhotoCredits() {
+    var pc = D.photoCredits || [];
+    if (!pc.length) return '';
+    var tx = c().photoCredits || {};
+    return '<details class="foot-src foot-credits"><summary>' + esc(tx.title || 'Photo credits') + '</summary>' +
+      '<p class="credit-note">' + esc(tx.note || '') + '</p><ul>' + pc.map(function (p) {
+        var label = p.slot + ' — ' + p.author + ' · ' + p.license;
+        return '<li>' + (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>' : esc(label)) + '</li>';
+      }).join('') + '</ul></details>';
+  }
+
   function renderFooter() {
     var tx = c().footer, sh = c().share || {};
     return '<div class="foot-brand">' + esc((c().brandName || 'K-Trip Guide') + ' — ' + c().brandSub) + '</div>' +
@@ -858,6 +1045,7 @@
       D.sources.map(function (s) {
         return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a></li>';
       }).join('') + '</ul></details>' +
+      renderPhotoCredits() +
       '<p class="foot-fine">' + esc(tx.disclosure) + '</p>' +
       '<p class="foot-fine">' + esc(tx.preview) + '</p>';
   }
@@ -939,8 +1127,9 @@
     var keep = state.skipCapture ? null : capturePlayer();
     state.skipCapture = false;
     if (keep) { state.vt = keep.t; state.vplaying = keep.playing; }
-    var html = renderTabs() + renderHubNav();
-    html += state.airport === 'icn' ? renderIcn() : renderOther(state.airport);
+    var html = renderTabs();
+    if (state.airport !== 'cju') html += renderHubNav();
+    html += state.airport === 'icn' ? renderIcn() : (state.airport === 'gmp' ? renderOther('gmp') : renderJeju());
     app.innerHTML = html;
     bindPlayer();
   }
@@ -1098,7 +1287,7 @@
     }
   }
 
-  var CLICK_SEL = '[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub]';
+  var CLICK_SEL = '[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot]';
 
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest(CLICK_SEL) : null;
@@ -1155,6 +1344,19 @@
       }
       return;
     }
+    if (d.spot) {
+      if (state.spot !== d.spot) {
+        state.spot = d.spot; ssSet(SESSION.spot, d.spot);
+        render();
+        var det = document.getElementById('jspotDetail');
+        if (det) {
+          var r = det.getBoundingClientRect();
+          var vh = window.innerHeight || 800;
+          if (r.top > vh - 120 || r.top < 60) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      return;
+    }
     if (d.hub) {
       var inside = el.closest && el.closest('#sec-hubs');
       var changed = (state.hub !== d.hub) || (state.airport !== 'icn');
@@ -1174,6 +1376,7 @@
       if (d.airport !== state.airport) {
         state.airport = d.airport; ssSet(SESSION.airport, d.airport);
         state.sel = null; state.cat = 'all'; ssSet(SESSION.cat, 'all');
+        if (state.airport === 'cju' && !(c().jeju.spots.items[state.spot])) state.spot = JEJU_ORDER[0];
         render();
         window.scrollTo(0, 0);
       }
