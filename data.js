@@ -428,6 +428,38 @@ window.KAG = {
     {
       "name": "Seoul Metro — metropolitan subway maps in 4 languages (data.go.kr)",
       "url": "https://www.data.go.kr/data/15120713/fileData.do"
+    },
+    {
+      "name": "Jeju Bus Information System (bus.jeju.go.kr)",
+      "url": "https://bus.jeju.go.kr/"
+    },
+    {
+      "name": "Hallasan National Park — Trail reservation (visithalla.jeju.go.kr)",
+      "url": "https://visithalla.jeju.go.kr/main/main.do"
+    },
+    {
+      "name": "Udo Marine Provincial Park — Ferry timetable (jeju.go.kr)",
+      "url": "https://www.jeju.go.kr/dorip/udo.htm"
+    },
+    {
+      "name": "Visit Jeju — Seongsan Ilchulbong",
+      "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349"
+    },
+    {
+      "name": "Visit Jeju — Udo",
+      "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500477"
+    },
+    {
+      "name": "Visit Jeju — Saryeoni Forest Path",
+      "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500281"
+    },
+    {
+      "name": "Visit Jeju — Dongmun Market",
+      "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500745"
+    },
+    {
+      "name": "Seogwipo E-Ticket — Cheonjiyeon Falls",
+      "url": "https://eticket.seogwipo.go.kr/contents?bmcode=cheonjiyeon"
     }
   ],
   "copy": {
@@ -1807,6 +1839,52 @@ window.KAG = {
           "lotteworld": "See Lotte World tickets",
           "seoul": "Book AREX Express",
           "note": "Klook affiliate link — we may earn a small commission at no extra cost to you."
+        },
+        "photoCaptions": {
+          "myeongdong": [
+            "Myeongdong shopping street",
+            "Myeongdong night market food stalls"
+          ],
+          "itaewon": [
+            "Itaewon street and shops",
+            "Itaewon-ro street scene"
+          ],
+          "jongno": [
+            "Bukchon Hanok Village alley",
+            "Ikseon-dong hanok alley"
+          ],
+          "seoul": [
+            "Seoul Station square",
+            "AREX airport railway office at Seoul Station"
+          ],
+          "suseo": [
+            "Suseo SRT station entrance",
+            "SRT train at Suseo"
+          ],
+          "gyeongbokgung": [
+            "Geunjeongjeon Hall, Gyeongbokgung",
+            "Royal Guard changing ceremony at Gyeongbokgung"
+          ],
+          "b63": [
+            "63 Building",
+            "63 Building at night from Hangang Park"
+          ],
+          "seoulsky": [
+            "Lotte World Tower",
+            "Seokchon Lake seen from Seoul Sky"
+          ],
+          "lotteworld": [
+            "Lotte World Adventure indoor",
+            "Magic Island castle and Seokchon Lake"
+          ],
+          "namsan": [
+            "N Seoul Tower at sunset",
+            "Namsan Cable Car"
+          ],
+          "hangang": [
+            "Yeouido Hangang Park and 63 Building",
+            "Banpo Bridge Moonlight Rainbow Fountain"
+          ]
         }
       },
       "subway": {
@@ -1903,6 +1981,476 @@ window.KAG = {
         "qrNote": "Point your phone camera at the code.",
         "close": "Close",
         "text": "K-Trip Guide — Incheon Airport to Seoul: 5-minute checklist, terminal maps and subway map."
+      },
+      "tabGroups": {
+        "seoul": "Seoul & Capital Area",
+        "jeju": "Jeju"
+      },
+      "jeju": {
+        "hero": {
+          "kicker": "Jeju International Airport · CJU",
+          "h1a": "Jeju is not a stopover.",
+          "h1b": "It's a trip of its own.",
+          "lead": "Seongsan and Udo to the east, Hallasan in the centre, Jungmun and Seogwipo to the south, Aewol and Hyeopjae to the west. Eight places worth a day, with 2026 hours, fees and the exact bus or ferry from Jeju Airport.",
+          "stats": [
+            {
+              "big": "₩1,150",
+              "label": "City bus fare with a T-money card — cash is not accepted"
+            },
+            {
+              "big": "101 · 111 · 181",
+              "label": "Express buses from the airport to Jeju's four corners"
+            },
+            {
+              "big": "₩11,000",
+              "label": "Udo ferry round trip (adult, park fee included)"
+            }
+          ],
+          "verified": "Checked against official Jeju sources · December 2026"
+        },
+        "jump": {
+          "aria": "Jeju guide shortcuts",
+          "items": [
+            "Places to go",
+            "Airport transport",
+            "Day courses",
+            "Essentials"
+          ]
+        },
+        "spots": {
+          "title": "Places to visit in Jeju",
+          "sub": "Eight places to build a day around — 2026 opening hours, fees and how to reach each from Jeju Airport. Tap a place for the details.",
+          "navLabel": "Choose a Jeju place",
+          "explore": {
+            "title": "Photos & videos from the spot",
+            "maps": "Visitor photos & reviews (Google Maps)",
+            "youtube": "On-site videos (YouTube)",
+            "instagram": "Latest tagged photos (Instagram)"
+          },
+          "sourceNote": "Hours, fees and ferry times are from Visit Jeju, Jeju Special Self-Governing Province, Hallasan National Park, Seogwipo E-Ticket, Jeju Bus Information System and Korea Airports Corporation (checked December 2026). Weather closures and timetable changes are possible — check on the day.",
+          "items": {
+            "seongsan": {
+              "name": "Seongsan Ilchulbong",
+              "area": "East · Seongsan, Seogwipo",
+              "line": "UNESCO World Natural Heritage · sunrise peak",
+              "tag": "Winter 06:00–18:00 · adult ₩5,000 · closed first Monday",
+              "lead": "A huge volcanic tuff cone rising straight out of the sea. About 30–40 minutes up by stairway, with Udo island across the water.",
+              "notice": "November–February 06:00–18:00, last tickets 17:00. Closed the first Monday of every month (next day if it's a holiday). Adult ₩5,000 · youth & child ₩2,500, free parking. No outside food.",
+              "routes": [
+                {
+                  "label": "Airport express 111",
+                  "time": "Airport 07:20–21:30 · every 35–70 min · about 75–85 min to the entrance",
+                  "fare": "T-money ₩2,000–3,000 (by distance)",
+                  "where": "Airport Gate 1, stop ① (Pyoseon · Seongsan · Namwon) → Seongsan Ilchulbong Entrance",
+                  "note": "About 10 min on foot from the stop to the ticket office. Bus 101 (Iljudong-ro) also serves Seongsan."
+                },
+                {
+                  "label": "Rental car · taxi",
+                  "time": "About 70 min by car from the airport",
+                  "fare": "Rental drivers need an International Driving Permit (IDP)",
+                  "where": "Rental car shuttle at Gates 3 and 5",
+                  "note": "Free parking. For sunrise, arrive an hour before."
+                }
+              ],
+              "photos": [
+                "Seongsan Ilchulbong from the air",
+                "Hydrangeas in front of Seongsan Ilchulbong"
+              ]
+            },
+            "udo": {
+              "name": "Udo Island",
+              "area": "East · Udo-myeon, Jeju City",
+              "line": "10–15 min by ferry from Seongsan Port",
+              "tag": "Adult round trip ₩11,000 · last ferry back 17:00 (Nov–Feb) · rental car limit",
+              "lead": "A 10–15 minute ferry ride from Seongsan Port to an island shaped like a lying cow. Udo-bong lookout, Geommeolle Beach, Sanho Beach and peanut ice cream are the classic loop.",
+              "notice": "From Seongsan Port 08:00–17:00 every 30 min; from Udo 07:30–17:00 (Nov–Feb). Adult round trip ₩11,000 (includes ₩1,000 provincial park fee). Outside rental cars are restricted on Udo from Aug 2026 to Jul 2029 (exception for staying overnight on Udo, etc.).",
+              "routes": [
+                {
+                  "label": "Airport express 111 → Seongsan Port",
+                  "time": "Airport 07:20–21:30 · about 85–90 min",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Airport Gate 1, stop ① → Seongsan Port (Seongsan Harbor)",
+                  "note": "About 5 min on foot to the ferry terminal. Same direction as Seongsan Ilchulbong, so pair the two."
+                },
+                {
+                  "label": "Udo ferry",
+                  "time": "Seongsan 08:00–17:00 · every 30 min · 10–15 min crossing",
+                  "fare": "Adult round trip ₩11,000 (₩6,000 in + ₩5,000 out)",
+                  "where": "Seongsanpo Port Passenger Terminal (112-7 Seongsan-deungyong-ro, Seongsan-eup)",
+                  "note": "Photo ID such as your passport and a boarding form are required. Ferries stop in strong wind or fog — call Seongsan waiting room (064-782-5671) on the day."
+                },
+                {
+                  "label": "Getting around Udo",
+                  "time": "Electric cart · bike rental or walking (about 17 km around)",
+                  "fare": "Local rates",
+                  "where": "Cheonjin Port · Haumokdong Port",
+                  "note": "Outside rental cars are not allowed here except for overnight stays etc. Village buses 921 and 922 also run."
+                }
+              ],
+              "photos": [
+                "Udo Island coast",
+                "Udo beach and lighthouse cliff"
+              ]
+            },
+            "hallasan": {
+              "name": "Hallasan",
+              "area": "Centre · Hallasan National Park",
+              "line": "1,950 m · Yeongsil & Eorimok need no reservation",
+              "tag": "Free admission · Baengnokdam needs a reservation · winter gate closes 11:30–12:00",
+              "lead": "The Yeongsil and Eorimok trails reach Witseoreum (1,700 m) without a reservation. The summit crater, Baengnokdam (Seongpanak · Gwaneumsa), requires a hiking reservation.",
+              "notice": "Winter (Oct–Mar): entry from 05:00, Eorimok/Yeongsil entrance closes 12:00, Seongpanak/Gwaneumsa 11:30. Summit reservations open at 09:00 on the first working day of each month for the next month (max 4 people per booking, once a week). QR code and photo ID checked on the day.",
+              "routes": [
+                {
+                  "label": "Airport express 181 → Seongpanak",
+                  "time": "Airport 06:05–22:30 · about 50–60 min",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Airport Gate 1, stop ② (5·16-ro · Iljudong-ro) → Seongpanak",
+                  "note": "Get off right at the Seongpanak trailhead. Route 181 is a loop via Jungmun and Seogwipo back to the airport."
+                },
+                {
+                  "label": "Jeju Bus Terminal 240 → Eorimok · Yeongsil",
+                  "time": "About 35 min to Eorimok · 50 min to Yeongsil from the terminal",
+                  "fare": "T-money ₩1,150",
+                  "where": "Jeju Bus Terminal (about 15–20 min from the airport by 315 · 332 etc.)",
+                  "note": "About 10 min on foot from Eorimok entrance to the trail; about 40 min from the Yeongsil ticket office."
+                },
+                {
+                  "label": "Visitor info",
+                  "time": "Winter entry from 05:00 · Eorimok/Yeongsil closes 12:00 / Seongpanak/Gwaneumsa 11:30",
+                  "fare": "Free (no national park entrance fee)",
+                  "where": "Seongpanak · Gwaneumsa · Eorimok · Yeongsil trails",
+                  "note": "Book at visithalla.jeju.go.kr. Trails may close in bad weather. Start down from Witseoreum by 15:00 and from the summit by 13:30."
+                }
+              ],
+              "photos": [
+                "Baengnokdam crater in snow",
+                "Yeongsil Trail and Hallasan"
+              ]
+            },
+            "saryeoni": {
+              "name": "Saryeoni Forest Path",
+              "area": "Mid-mountain · Jocheon-eup, Jeju City",
+              "line": "Hallasan Dulle-gil · 10 km forest trail",
+              "tag": "09:00–17:00 · free · open year-round",
+              "lead": "The best-known stretch of the Hallasan Dulle-gil: a 10 km cedar forest path. The Red Oreum entrance side is flatter and easier for a walk.",
+              "notice": "09:00–17:00 (leave by 17:00), free admission and parking. The Bijarim-ro entrance has no car park — use the Red Oreum entrance lot on Namjo-ro. No outside food (water is fine). Sections may close in rain or heavy snow.",
+              "routes": [
+                {
+                  "label": "Airport express 101 · 111 · 112 · 132",
+                  "time": "About 25–35 min",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Airport Gate 1, stop ① (111·112·132) or ② (101) → Gyorae junction · Red Oreum entrance",
+                  "note": "The Saryeoni Forest Path stop on Namjo-ro is close to the entrance."
+                },
+                {
+                  "label": "Rental car · taxi",
+                  "time": "About 30–40 min from the airport",
+                  "fare": "Rental drivers need an International Driving Permit (IDP)",
+                  "where": "Rental car shuttle at Gates 3 and 5",
+                  "note": "Use the free Red Oreum entrance car park on Namjo-ro. Allow about 2–2.5 hours round trip."
+                }
+              ],
+              "photos": [
+                "Saryeoni Forest Path",
+                "Saryeoni Forest Path trail"
+              ]
+            },
+            "hyeopjae": {
+              "name": "Hyeopjae & Aewol Beaches",
+              "area": "West · Hallim-eup · Aewol-eup, Jeju City",
+              "line": "White sand facing Biyangdo and a coastal drive",
+              "tag": "Beach open all day · free · Hallim Park tickets 09:00–16:30 (Nov–Jan)",
+              "lead": "Shallow emerald water with Biyangdo island offshore. Pair it with Hallim Park (Hyeopjae and Ssangyong caves) and the Aewol Handam coastal walk.",
+              "notice": "Hyeopjae Beach is open all day and free; lifeguard season is June–September. Hallim Park sells tickets 09:00–16:30 in Nov–Jan: adult ₩15,000 · teen ₩10,000 · child ₩9,000. Hyeopjae public parking is free in December.",
+              "routes": [
+                {
+                  "label": "Airport express 102",
+                  "time": "Aewol about 32–37 min · Hyeopjae about 50–60 min",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Airport Gate 4, stop ④ (Daejeong · Hwasun · Iljuseo-ro) → Aewol or Hallim transfer stop",
+                  "note": "Get off at Aewol for the coastal road and Handam walk, at Hallim for Hyeopjae Beach and Hallim Park."
+                },
+                {
+                  "label": "Rental car · taxi",
+                  "time": "About 50 min from the airport to Hyeopjae",
+                  "fare": "Rental drivers need an International Driving Permit (IDP)",
+                  "where": "Rental car shuttle at Gates 3 and 5",
+                  "note": "Drive the Aewol–Hyeopjae coastal road. December sunsets are early — go in the early afternoon."
+                }
+              ],
+              "photos": [
+                "Hyeopjae Beach from the air",
+                "Gwakji Beach in Aewol"
+              ]
+            },
+            "jungmun": {
+              "name": "Jungmun Jusangjeolli Cliff · Cheonjiyeon Falls",
+              "area": "South · Jungmun & Seogwipo city",
+              "line": "Hexagonal basalt cliffs and a waterfall open till 22:00",
+              "tag": "Cliff 09:00–17:50 · Cheonjiyeon 09:00–22:00 · ₩2,000 each (adult)",
+              "lead": "Two South Jeju essentials: the hexagonal basalt columns at Jungmun, formed where lava met the sea, and Cheonjiyeon Falls in central Seogwipo, open late into the evening.",
+              "notice": "Jusangjeolli 09:00–17:50 (tickets until 17:30) · Cheonjiyeon 09:00–22:00 (last entry 21:20). Adult ₩2,000, youth & child ₩1,000 each. Jusangjeolli parking ₩2,000.",
+              "routes": [
+                {
+                  "label": "Airport limousine 600 · 601",
+                  "time": "Jungmun about 50–70 min · Seogwipo KAL Hotel about 100–110 min",
+                  "fare": "Jungmun ₩4,500 · Seogwipo ₩5,500 (by distance)",
+                  "where": "Airport Gate 5 limousine stop",
+                  "note": "601 ends at the Jungmun Convention Center; 600 continues to Seogwipo KAL Hotel. Jusangjeolli is about 15 min on foot from the Convention Center stop."
+                },
+                {
+                  "label": "Airport express 181 · 182",
+                  "time": "Jungmun about 50–60 min · Seogwipo about 65–75 min",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Gate 1 stop ② (181) or Gate 4 stop ⑤ (182)",
+                  "note": "Get off at Jungmun transfer stop or Seogwipo Bus Terminal and continue by city bus."
+                }
+              ],
+              "photos": [
+                "Daepo Jusangjeolli Cliff",
+                "Cheonjiyeon Falls at night"
+              ]
+            },
+            "dongmun": {
+              "name": "Dongmun Market · Night Market",
+              "area": "Jeju City centre · 20 Gwandeok-ro 14-gil",
+              "line": "The old town's main market and evening food alley",
+              "tag": "Market 07:00–21:00 · night market 18:00–24:00 (Nov–Apr) · free",
+              "lead": "Jeju City's classic market for tangerines, dried fish and gifts, with the night market by Gate 8 and the food alley between Gates 8 and 10.",
+              "notice": "Market roughly 07:00–21:00 (each shop differs), open every day including holidays. Night market 18:00–24:00 in Nov–Apr (19:00– in May–Oct); stalls may close early when sold out. Public parking free for the first 30 min.",
+              "routes": [
+                {
+                  "label": "Airport city bus 315 · 332",
+                  "time": "About 15–20 min (about 10 stops)",
+                  "fare": "T-money ₩1,150",
+                  "where": "Airport Gate 2 stop ③ or Gate 5 stop ⑥ → Jungang-ro (Dongmun Market)",
+                  "note": "Check the bus is heading into the city centre. A taxi from the airport takes about 10–15 min."
+                },
+                {
+                  "label": "Airport taxi",
+                  "time": "About 10–15 min",
+                  "fare": "Metered fare",
+                  "where": "Airport Gate 3 → cross the crosswalk to the taxi stand",
+                  "note": "After the night market, check the last bus from Dongmun Rotary."
+                }
+              ],
+              "photos": [
+                "Dongmun Market entrance",
+                "Dongmun Market food alley"
+              ]
+            },
+            "seopjikoji": {
+              "name": "Seopjikoji · Gwangchigi Beach",
+              "area": "East · Seongsan-eup, Seogwipo",
+              "line": "Coastal walk facing Seongsan Ilchulbong",
+              "tag": "Free · open all day · year-round",
+              "lead": "A coastal walk with Seongsan Ilchulbong right in front of you, plus Gwangchigi Beach. Easy to combine with Seongsan and Udo.",
+              "notice": "Both Seopjikoji and Gwangchigi Beach are free and open all day. Check parking fees and any access restrictions on site. Winter wind is strong — bring a windproof layer.",
+              "routes": [
+                {
+                  "label": "Airport express 111",
+                  "time": "About 75–85 min",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Airport Gate 1 stop ① → Seongsan Ilchulbong Entrance · Goseong-ri",
+                  "note": "From the stop, walk or take a short taxi/bus ride to Seopjikoji and Gwangchigi Beach."
+                },
+                {
+                  "label": "Visitor info",
+                  "time": "Open all day · year-round",
+                  "fare": "Free",
+                  "where": "Goseong-ri, Seongsan-eup, Seogwipo",
+                  "note": "A sunrise and sunset spot, close to the Seongsan Ilchulbong ticket office."
+                }
+              ],
+              "photos": [
+                "Seopjikoji coast",
+                "Gwangchigi Beach and Seongsan Ilchulbong"
+              ]
+            }
+          }
+        },
+        "transport": {
+          "title": "From Jeju Airport to every corner of the island",
+          "sub": "Which gate, which bus, which fare — one page for getting out of the airport and across Jeju without a car (or with a rental).",
+          "gatesTitle": "Airport 1F bus stops by gate",
+          "gatesSub": "Pick the stop before you walk out: express buses leave from Gates 1 and 4, limousines from Gate 5.",
+          "gates": [
+            {
+              "gate": "1",
+              "title": "Express buses · city buses (old town)",
+              "rows": [
+                "① Express (Pyoseon · Seongsan · Namwon): 111 · 112 · 121 · 122 · 131 · 132",
+                "② Express (5·16-ro · Iljudong-ro): 101 · 181",
+                "City buses (old Jeju town): 90 · 100 · 500 series",
+                "Express adult T-money ₩2,000–3,000 · city bus ₩1,150"
+              ]
+            },
+            {
+              "gate": "2",
+              "title": "City & night buses · city buses (new town)",
+              "rows": [
+                "③ City/night (Yongdam · City Hall): 315 · 325 · 331 · 343 · 365 etc., night 3003 · 3004",
+                "City buses (new Jeju town): 200 · 36 · 37 series",
+                "For Dongmun Market and City Hall, try 315 · 332"
+              ]
+            },
+            {
+              "gate": "3",
+              "title": "Taxi · rental car shuttle",
+              "rows": [
+                "Cross the crosswalk outside the gate to the taxi stand",
+                "Rental car shuttle: Gate 3 or 5 → crosswalk → follow the 'Rental Car House' sign → find your company's bay"
+              ]
+            },
+            {
+              "gate": "4",
+              "title": "Express buses (Daejeong · Hwasun · Pyeonghwa-ro)",
+              "rows": [
+                "④ Express (Daejeong · Hwasun · Iljuseo-ro): 102 · 151 · 152",
+                "⑤ Express (Pyeonghwa-ro): 182 · 800 · 800-1 — 800 series for Seogwipo Terminal and the Innovation City"
+              ]
+            },
+            {
+              "gate": "5",
+              "title": "Limousine 600 · 601 · city/night buses",
+              "rows": [
+                "10 m to the right outside the gate → limousine stop",
+                "600 → Jungmun → Seogwipo KAL Hotel (06:30–22:20, ₩1,300–5,500)",
+                "601 → Jungmun Convention Center (06:00–21:02, ₩1,300–4,500)",
+                "⑥ City/night (Nohyeong · Yeondong): 315 · 325 · 453 · 454 etc., night 3001"
+              ]
+            }
+          ],
+          "areasTitle": "Pick your direction",
+          "areasSub": "Times and fares are adult T-money or published rates; late-night and holiday schedules can differ.",
+          "areas": [
+            {
+              "dest": "Seongsan · Udo",
+              "mode": "Gate 1 ① Express 111 · 112",
+              "time": "About 80–90 min",
+              "fare": "₩2,000–3,000",
+              "where": "Get off at Seongsan Ilchulbong Entrance or Seongsan Port → ferry to Udo"
+            },
+            {
+              "dest": "Jungmun · Seogwipo",
+              "mode": "Gate 5 limousine 600 · 601 / express 181 · 182 · 800",
+              "time": "Jungmun 50–70 min · Seogwipo 65–110 min",
+              "fare": "Limousine ₩4,500–5,500 · express ₩2,000–3,000",
+              "where": "Jusangjeolli Cliff · Cheonjiyeon Falls · Jungmun hotels · Seogwipo"
+            },
+            {
+              "dest": "Hallasan · Saryeoni",
+              "mode": "① 111·112·132 → Gyorae / ② 181 → Seongpanak / terminal 240 → Eorimok·Yeongsil",
+              "time": "Gyorae 25–35 min · Seongpanak 50–60 min",
+              "fare": "Express ₩2,000–3,000 · 240 ₩1,150",
+              "where": "Saryeoni Forest Path · Seongpanak · Eorimok · Yeongsil"
+            },
+            {
+              "dest": "Aewol · Hyeopjae",
+              "mode": "Gate 4 ④ Express 102",
+              "time": "Aewol 32–37 min · Hyeopjae 50–60 min",
+              "fare": "₩2,000–3,000",
+              "where": "Aewol transfer stop · Hallim transfer stop"
+            },
+            {
+              "dest": "Jeju City · Dongmun Market",
+              "mode": "Gate 2 ③ / Gate 5 ⑥ city bus 315 · 332 etc.",
+              "time": "About 15–20 min",
+              "fare": "T-money ₩1,150",
+              "where": "Jungang-ro (Dongmun Market) · Dongmun Rotary"
+            }
+          ],
+          "notesTitle": "Transport rules to know",
+          "notes": [
+            {
+              "title": "Transit cards · fares · transfers",
+              "rows": [
+                "Since 1 October 2024 Jeju route buses take no cash. Use a nationwide T-money or Cashbee prepaid card (a Seoul T-money card works here) or a Korean credit/debit card with post-paid transit.",
+                "City, village and tourist-loop buses: adult ₩1,150 with a card. Express: ₩2,000 for the first 20 km, up to ₩3,000 beyond 40 km — tap off to settle the distance fare.",
+                "Tap off, then transfer within 40 minutes for up to 2 free/discounted transfers. The same route number (either direction) is not a transfer.",
+                "No card? Scan the QR inside the bus to pay with Alipay or WeChat Pay. Foreign contactless Visa cards work on some city buses, but not every bus has the reader — keep T-money as backup.",
+                "The Seoul-only Climate Card (Gihudonghaeng) does not work in Jeju."
+              ]
+            },
+            {
+              "title": "Rental cars · International Driving Permit (IDP)",
+              "rows": [
+                "Foreign drivers need their home licence + International Driving Permit (IDP) + passport. Only an IDP issued by an authorised body under the 1949 Geneva or 1968 Vienna Convention (or a country with mutual recognition) is accepted, and it is valid for one year from entry.",
+                "Lookalike documents marked 'INTERNATIONAL DRIVING LICENSE' or translations are not accepted and can count as driving without a licence.",
+                "Companies may require age 21+ (some 26+), a licence held for 1+ year, a reachable phone number and full insurance — check before booking.",
+                "Outside rental cars are restricted on Udo from Aug 2026 to Jul 2029 (exception for staying overnight on Udo, etc.)."
+              ]
+            },
+            {
+              "title": "Night buses · taxis · luggage",
+              "rows": [
+                "Night buses 3001 · 3003 · 3004 stop at Gates 2 and 5 (3003 weekdays only).",
+                "Taxi stand: across the crosswalk from Gate 3. Rental car shuttles: Gates 3 and 5.",
+                "Luggage storage: International 1F 06:00–22:00 · International 3F 06:00–21:20 (airport facilities info). The operator's notice differs — confirm on site.",
+                "Udo ferries require photo ID (passport) and a boarding form, and stop in strong wind or fog."
+              ]
+            }
+          ],
+          "sourceNote": "Sources: Jeju International Airport (airport.co.kr), Jeju Bus Information System (bus.jeju.go.kr), Korea Airports Corporation bus data, Jeju Udo Marine Provincial Park notice (checked Dec 2026). First/last buses and fares can change — check real-time info before riding."
+        },
+        "courses": {
+          "title": "Jeju day-course ideas",
+          "sub": "Four loops from the airport, each doable in a day by bus or with a rental car.",
+          "items": [
+            {
+              "title": "East — Seongsan Ilchulbong & Udo",
+              "meta": "1 day · about 80 min from the airport",
+              "body": "Jeju Airport → express 111 → Seongsan Ilchulbong → Seongsan Port → Udo → Dongmun Market",
+              "tip": "Route 111's first bus is 07:20, so start early. Udo's last ferry is 17:00 in Nov–Feb."
+            },
+            {
+              "title": "South — Jungmun & Seogwipo",
+              "meta": "1 day · 50–70 min from the airport",
+              "body": "Jeju Airport → limousine 600 · 601 → Jungmun Jusangjeolli Cliff → Cheonjiyeon Falls → Seogwipo",
+              "tip": "Cheonjiyeon Falls is open until 22:00 — good for an evening stop."
+            },
+            {
+              "title": "West — Aewol & Hyeopjae",
+              "meta": "1 day · 30–60 min from the airport",
+              "body": "Jeju Airport → express 102 → Aewol Handam coastal walk → Hyeopjae Beach → Hallim Park",
+              "tip": "Hallim Park's ticket window closes at 16:30 from Nov to Jan."
+            },
+            {
+              "title": "Mid-mountain — Hallasan & Saryeoni Forest Path",
+              "meta": "1 day · winter entry closes 11:30–12:00",
+              "body": "Jeju Airport → 181 → Seongpanak (or terminal 240 to Eorimok/Yeongsil) → Saryeoni Forest Path → Dongmun Market",
+              "tip": "Baengnokdam needs a reservation; Yeongsil and Eorimok don't. Leave early."
+            }
+          ]
+        },
+        "essentials": {
+          "title": "Essentials",
+          "sub": "A Korea-wide eSIM works across Jeju too.",
+          "badge": "Klook partner link",
+          "tag": "Korea-wide",
+          "itemTitle": "Korea eSIM · instant QR activation",
+          "itemText": "A 4G/5G eSIM that activates by QR as soon as you land. It works all over Jeju and is a handy backup for the bus QR payment before you get a T-money card.",
+          "cta": "See Korea eSIM",
+          "disclosure": "Klook partner link — booking costs you nothing extra and we may earn a small commission."
+        }
+      },
+      "airportPhotoCaptions": {
+        "icn": [
+          "Incheon Airport T1 departure hall",
+          "Incheon Airport T2 check-in"
+        ],
+        "gmp": [
+          "Gimpo Airport from the air",
+          "Gimpo Airport international concourse"
+        ],
+        "cju": [
+          "Jeju Airport passenger terminal",
+          "Jeju Airport departure hall"
+        ]
+      },
+      "photoCredits": {
+        "title": "Photo credits",
+        "note": "Airport and attraction photos come from Wikimedia Commons under free licences (CC, public domain, KOGL), plus one AI-generated image. Each entry links to the original file page and its licence."
       }
     },
     "ja": {
@@ -3281,6 +3829,52 @@ window.KAG = {
           "lotteworld": "ロッテワールド入場券を見る",
           "seoul": "AREX 直通列車を予約",
           "note": "Klook 提携リンク — お客様の追加負担なしに当サイトが手数料を受け取る場合があります。"
+        },
+        "photoCaptions": {
+          "myeongdong": [
+            "明洞のショッピング通り",
+            "明洞夜市の屋台"
+          ],
+          "itaewon": [
+            "梨泰院の街とお店",
+            "梨泰院路の街並み"
+          ],
+          "jongno": [
+            "北村韓屋村の路地",
+            "益善洞の韓屋路地"
+          ],
+          "seoul": [
+            "ソウル駅前広場",
+            "ソウル駅AREX乗車券売り場"
+          ],
+          "suseo": [
+            "水西駅SRT駅舎",
+            "水西駅のSRT列車"
+          ],
+          "gyeongbokgung": [
+            "景福宮 勤政殿の正面",
+            "景福宮 守門将交代式"
+          ],
+          "b63": [
+            "63ビル",
+            "漢江公園から見た63ビルの夜景"
+          ],
+          "seoulsky": [
+            "ロッテワールドタワー",
+            "ソウルスカイから見下ろす石村湖"
+          ],
+          "lotteworld": [
+            "ロッテワールドアドベンチャー館内",
+            "マジックアイランドの城と石村湖"
+          ],
+          "namsan": [
+            "夕焼けのNソウルタワー",
+            "南山ケーブルカー（ゴンドラ）"
+          ],
+          "hangang": [
+            "汝矣島漢江公園と63ビル",
+            "盤浦大橋 月光虹噴水"
+          ]
         }
       },
       "subway": {
@@ -3377,6 +3971,476 @@ window.KAG = {
         "qrNote": "スマホのカメラをコードに向けてください。",
         "close": "閉じる",
         "text": "Kトリップガイド — 仁川空港からソウルへ：5分チェックリスト・ターミナルマップ・地下鉄路線図。"
+      },
+      "tabGroups": {
+        "seoul": "ソウル・首都圏",
+        "jeju": "済州"
+      },
+      "jeju": {
+        "hero": {
+          "kicker": "済州国際空港 · CJU",
+          "h1a": "済州は、通過点じゃない。",
+          "h1b": "済州だけの旅へ。",
+          "lead": "東の城山と牛島、中央の漢拏山、南の中門と西帰浦、西の涯月と挟才。済州空港からそのまま行ける8か所を、2026年の営業時間・料金・バスとフェリーの乗り方つきでまとめました。",
+          "stats": [
+            {
+              "big": "₩1,150",
+              "label": "T-moneyカードでの市内バス運賃（現金不可）"
+            },
+            {
+              "big": "101 · 111 · 181",
+              "label": "空港から済州の四方面へ出る急行バス"
+            },
+            {
+              "big": "₩11,000",
+              "label": "牛島フェリー往復（大人・公園入場料込み）"
+            }
+          ],
+          "verified": "済州公式情報で確認 · 2026年12月"
+        },
+        "jump": {
+          "aria": "済州ガイドへのショートカット",
+          "items": [
+            "見どころ",
+            "空港交通",
+            "1日コース",
+            "準備物"
+          ]
+        },
+        "spots": {
+          "title": "済州の見どころ",
+          "sub": "1日かけてまわりたい8か所。2026年の営業時間・料金と済州空港からの行き方をまとめています。場所を押すと詳細が見られます。",
+          "navLabel": "済州の見どころを選ぶ",
+          "explore": {
+            "title": "現地の写真・動画を見る",
+            "maps": "訪問者の写真・レビュー (Google Maps)",
+            "youtube": "現地の動画 (YouTube)",
+            "instagram": "最新のタグ付き写真 (Instagram)"
+          },
+          "sourceNote": "営業時間・料金・フェリー時刻はビジット済州、済州特別自治道、漢拏山国立公園、西帰浦Eチケット、済州バス情報システム、韓国空港公社の案内（2026年12月確認）によるものです。天候による運休や時刻変更があるため、当日に現地で確認してください。",
+          "items": {
+            "seongsan": {
+              "name": "城山日出峰",
+              "area": "東部 · 西帰浦市城山邑",
+              "line": "ユネスコ世界自然遺産 · 日の出の名所",
+              "tag": "冬季 06:00~18:00 · 大人 ₩5,000 · 第1月曜休み",
+              "lead": "海からそびえる巨大な火山噴火口。階段で山頂まで約30~40分、向かいの海には牛島が見えます。",
+              "notice": "11~2月は06:00~18:00、券売は17:00まで。毎月第1月曜休み（祝日の場合は翌日）。入場料は大人₩5,000・青少年・子ども₩2,500、駐車場無料。食べ物の持ち込み不可。",
+              "routes": [
+                {
+                  "label": "空港急行111",
+                  "time": "空港07:20~21:30 · 35~70分間隔 · 城山日出峰入口まで約75~85分",
+                  "fare": "T-money ₩2,000~3,000（距離制）",
+                  "where": "空港1番ゲート前 ①急行（表善・城山・南元）乗り場 → 城山日出峰入口で下車",
+                  "note": "下車後、券売所まで徒歩約10分。101番（一周東路）も城山方面を通ります。"
+                },
+                {
+                  "label": "レンタカー · タクシー",
+                  "time": "空港から車で約70分",
+                  "fare": "国際運転免許証（IDP）必須",
+                  "where": "空港3・5番ゲート前のレンタカー送迎バス",
+                  "note": "駐車場無料。日の出を見るなら1時間前到着を。"
+                }
+              ],
+              "photos": [
+                "城山日出峰の航空写真",
+                "紫陽花と城山日出峰"
+              ]
+            },
+            "udo": {
+              "name": "牛島",
+              "area": "東部 · 済州市牛島面",
+              "line": "城山浦港からフェリーで10~15分",
+              "tag": "大人往復 ₩11,000 · 11~2月の最終便17:00 · 外部レンタカー乗り入れ制限",
+              "lead": "城山浦港からフェリーで10~15分、牛が横たわる形の島。牛島峰展望台・コメルレ海岸・サンホ海岸とピーナッツアイスが定番です。",
+              "notice": "城山港発08:00~17:00（30分間隔）、牛島発07:30~17:00（11~2月）。大人往復₩11,000（道立公園入場料₩1,000込み）。2026年8月~2029年7月、外部レンタカーの島内乗り入れ制限（牛島で1泊以上など例外あり）。",
+              "routes": [
+                {
+                  "label": "空港急行111 → 城山浦港",
+                  "time": "空港07:20~21:30 · 約85~90分",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "空港1番ゲート前 ①急行乗り場 → 城山港（城山浦港）下車",
+                  "note": "ターミナルまで徒歩約5分。城山日出峰と同じ方面なのでセットで回れます。"
+                },
+                {
+                  "label": "牛島渡船",
+                  "time": "城山港08:00~17:00 · 30分間隔 · 約10~15分",
+                  "fare": "大人往復₩11,000（入島₩6,000＋出島₩5,000）",
+                  "where": "城山浦港総合旅客ターミナル（西帰浦市城山邑城山登用路112-7）",
+                  "note": "パスポートなど顔写真付き身分証と乗船申告書が必要。強風・霧で欠航することがあるため当日は城山待合室（064-782-5671）へ。"
+                },
+                {
+                  "label": "牛島内の移動",
+                  "time": "電動カート・自転車レンタルまたは徒歩（一周約17km）",
+                  "fare": "現地料金",
+                  "where": "チョンジン港 · ハウムクドン港",
+                  "note": "外部レンタカーは宿泊などの例外以外乗り入れ不可。村バス921・922番も運行。"
+                }
+              ],
+              "photos": [
+                "牛島の海岸",
+                "牛島のビーチと灯台の崖"
+              ]
+            },
+            "hallasan": {
+              "name": "漢拏山",
+              "area": "中央 · 漢拏山国立公園",
+              "line": "標高1,950m · 霊室・御里牧は予約不要",
+              "tag": "入場無料 · 白鹿潭は予約制 · 冬季入山締切11:30~12:00",
+              "lead": "霊室・御里牧コースは予約なしで標高1,700mのウィッセオルムまで登れます。白鹿潭頂上（城板岳・観音寺）は探訪予約が必須です。",
+              "notice": "冬季（10~3月）は05:00から入山可。御里牧・霊室入口は12:00、城板岳・観音寺は11:30締切。城板岳・観音寺頂上区間の予約は毎月最初の平日09:00に翌月分が開放（1人最大4名・週1回）。当日はQRコードと身分証を確認。",
+              "routes": [
+                {
+                  "label": "空港急行181 → 城板岳",
+                  "time": "空港06:05~22:30 · 約50~60分",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "空港1番ゲート前 ②急行（5・16路・一周東路）乗り場 → 城板岳下車",
+                  "note": "城板岳入口すぐ。181番は中文・西帰浦を回って空港へ戻る循環路線です。"
+                },
+                {
+                  "label": "済州バスターミナル240 → 御里牧・霊室",
+                  "time": "ターミナルから御里牧約35分 · 霊室約50分",
+                  "fare": "T-money ₩1,150",
+                  "where": "済州バスターミナル（空港から315・332番などで約15~20分）",
+                  "note": "御里牧入口から登山口まで徒歩約10分、霊室は券売所から約40分。"
+                },
+                {
+                  "label": "利用案内",
+                  "time": "冬季入山05:00~ · 御里牧・霊室12:00 / 城板岳・観音寺11:30締切",
+                  "fare": "無料（国立公園入場料なし）",
+                  "where": "城板岳・観音寺・御里牧・霊室コース",
+                  "note": "予約はvisithalla.jeju.go.kr。気象特報時は一部・全面閉鎖。ウィッセオルム15:00、東稜頂上13:30までに下山。"
+                }
+              ],
+              "photos": [
+                "雪の白鹿潭",
+                "霊室コースと漢拏山"
+              ]
+            },
+            "saryeoni": {
+              "name": "サリョニ森の道",
+              "area": "中山間 · 済州市朝天邑",
+              "line": "漢拏山周回路 · 10kmの森の道",
+              "tag": "09:00~17:00 · 無料 · 年中無休",
+              "lead": "漢拏山周回路で最も有名な10kmの森の道。杉林と赤岳入口側のゆるやかなコースが散策にいいです。",
+              "notice": "09:00~17:00（17:00までに退出）、入場料・駐車料無料。ピジャリム路入口は専用駐車場がないため南祖路沿い赤岳入口の駐車場を利用。食べ物の持ち込み不可（水は可）。雨・大雪で閉鎖される場合があります。",
+              "routes": [
+                {
+                  "label": "空港急行101・111・112・132",
+                  "time": "約25~35分",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "空港1番ゲート前 ①（111・112・132）または②（101）急行乗り場 → 橋来三叉路・赤岳入口",
+                  "note": "南祖路沿いのサリョニ森の道バス停で下車すると入口が近いです。"
+                },
+                {
+                  "label": "レンタカー · タクシー",
+                  "time": "空港から約30~40分",
+                  "fare": "国際運転免許証（IDP）必須",
+                  "where": "空港3・5番ゲート前のレンタカー送迎バス",
+                  "note": "南祖路沿い赤岳入口駐車場（無料）がおすすめ。往復約2~2時間30分。"
+                }
+              ],
+              "photos": [
+                "サリョニ森の道",
+                "サリョニ森の道の遊歩道"
+              ]
+            },
+            "hyeopjae": {
+              "name": "挟才・涯月の海",
+              "area": "西部 · 済州市翰林邑・涯月邑",
+              "line": "飛揚島を望む白砂浜と海岸道路",
+              "tag": "海岸は終日開放 · 無料 · 翰林公園は11~1月券売09:00~16:30",
+              "lead": "エメラルド色の浅い海と沖の飛揚島。すぐ隣の翰林公園（挟才窟・双龍窟）と涯月ハンダム海岸遊歩道をあわせて回れます。",
+              "notice": "挟才海水浴場は終日開放・無料、遊泳安全期間は6~9月。翰林公園は11~1月の券売09:00~16:30、大人₩15,000・青少年₩10,000・子ども₩9,000。12月の挟才公営駐車場は無料。",
+              "routes": [
+                {
+                  "label": "空港急行102",
+                  "time": "涯月約32~37分 · 挟才約50~60分",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "空港4番ゲート前 ④急行（大静・和順・一周西路）乗り場 → 涯月・翰林乗換停留所",
+                  "note": "涯月海岸道路・ハンダム遊歩道は涯月で、挟才海岸・翰林公園は翰林で下車。"
+                },
+                {
+                  "label": "レンタカー · タクシー",
+                  "time": "空港から挟才まで約50分",
+                  "fare": "国際運転免許証（IDP）必須",
+                  "where": "空港3・5番ゲート前のレンタカー送迎バス",
+                  "note": "涯月~挟才の海岸道路ドライブ。12月は日没が早いので午後早めに。"
+                }
+              ],
+              "photos": [
+                "挟才海水浴場の航空写真",
+                "涯月・郭支海水浴場"
+              ]
+            },
+            "jungmun": {
+              "name": "中文柱状節理帯 · 天地淵瀑布",
+              "area": "南部 · 西帰浦市中文・西帰浦市内",
+              "line": "六角形の岩柱の海岸崖と22時まで開く滝",
+              "tag": "柱状節理帯09:00~17:50 · 天地淵09:00~22:00 · 大人各₩2,000",
+              "lead": "南済州の代表2か所。中文海岸の柱状節理帯は溶岩が海水に触れてできた六角柱が屏風のように並び、西帰浦市内の天地淵瀑布は夜遅くまで開いています。",
+              "notice": "柱状節理帯09:00~17:50（券売17:30まで） · 天地淵09:00~22:00（入場締切21:20）。大人各₩2,000、青少年・子ども₩1,000。柱状節理帯の駐車場₩2,000。",
+              "routes": [
+                {
+                  "label": "空港リムジン600・601",
+                  "time": "中文約50~70分 · 西帰浦カルホテル約100~110分",
+                  "fare": "中文₩4,500 · 西帰浦₩5,500（距離制）",
+                  "where": "空港5番ゲート前リムジン乗り場",
+                  "note": "601は中文コンベンションセンター終点、600は西帰浦カルホテルまで。柱状節理帯はコンベンションセンター下車後徒歩約15分。"
+                },
+                {
+                  "label": "空港急行181・182",
+                  "time": "中文約50~60分 · 西帰浦約65~75分",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "1番ゲート②（181）または4番ゲート⑤（182）急行乗り場",
+                  "note": "中文乗換停留所・西帰浦バスターミナル下車後、市内バスで移動。"
+                }
+              ],
+              "photos": [
+                "大浦柱状節理帯",
+                "夜の天地淵瀑布"
+              ]
+            },
+            "dongmun": {
+              "name": "東門市場 · 夜市",
+              "area": "済州市中心 · 済州市観徳路14ギル20",
+              "line": "済州旧市街の代表市場と夜の食べ歩き通り",
+              "tag": "市場07:00~21:00 · 夜市11~4月18:00~24:00 · 無料",
+              "lead": "済州市旧市街の代表市場。みかん・干物・お土産と8番ゲート周辺の夜市、8~10番ゲートの間の食べ歩き通りが中心です。",
+              "notice": "市場は平均07:00~21:00（店舗により異なる）、年中無休。夜市は11~4月18:00~24:00（5~10月19:00~）、売り切れ次第早めに終了。公営駐車場は最初の30分無料。",
+              "routes": [
+                {
+                  "label": "空港市内バス315・332",
+                  "time": "約15~20分（約10停留所）",
+                  "fare": "T-money ₩1,150",
+                  "where": "空港2番ゲート前 ③または5番ゲート前 ⑥乗り場 → 中央路（東門市場）下車",
+                  "note": "市内方面か行き先を確認。空港からタクシーで約10~15分。"
+                },
+                {
+                  "label": "空港タクシー",
+                  "time": "約10~15分",
+                  "fare": "メーター料金",
+                  "where": "空港3番ゲート → 横断歩道を渡ってタクシー乗り場",
+                  "note": "夜市の後の帰りは東門ロータリー停留所の最終バスを確認。"
+                }
+              ],
+              "photos": [
+                "東門市場の入口",
+                "東門市場の食べ歩き通り"
+              ]
+            },
+            "seopjikoji": {
+              "name": "ソプチコジ · 広峙海岸",
+              "area": "東部 · 西帰浦市城山邑",
+              "line": "城山日出峰を正面に望む海岸遊歩道",
+              "tag": "無料 · 終日開放 · 年中無休",
+              "lead": "城山日出峰を正面に見る海岸遊歩道と広峙海岸。城山日出峰・牛島の日程とあわせやすいです。",
+              "notice": "ソプチコジ・広峙海岸とも無料・終日開放。駐車料金や立入規制は現地案内を確認。冬は風が強いので防風の上着を。",
+              "routes": [
+                {
+                  "label": "空港急行111",
+                  "time": "約75~85分",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "空港1番ゲート前 ①急行乗り場 → 城山日出峰入口・古城里下車",
+                  "note": "下車後、ソプチコジ・広峙海岸まで徒歩または短いタクシー・バス移動。"
+                },
+                {
+                  "label": "利用案内",
+                  "time": "終日開放 · 年中無休",
+                  "fare": "無料",
+                  "where": "西帰浦市城山邑古城里一帯",
+                  "note": "日の出・夕日の名所。城山日出峰の券売所から近く、セットで回れます。"
+                }
+              ],
+              "photos": [
+                "ソプチコジの海岸",
+                "広峙海岸と城山日出峰"
+              ]
+            }
+          }
+        },
+        "transport": {
+          "title": "済州空港から各方面へ",
+          "sub": "何番ゲート、何番バス、いくらか。車なしでもレンタカーでも済州を回れるようにまとめました。",
+          "gatesTitle": "空港1階のゲート別乗り場",
+          "gatesSub": "外に出る前に乗り場を確認。急行は1・4番ゲート、リムジンは5番ゲートです。",
+          "gates": [
+            {
+              "gate": "1",
+              "title": "急行バス · 市内バス（旧市街）",
+              "rows": [
+                "①急行（表善・城山・南元）：111・112・121・122・131・132",
+                "②急行（5・16路・一周東路）：101・181",
+                "市内バス（旧済州市方面）：90・100・500番台など",
+                "急行大人 T-money ₩2,000~3,000 · 一般 ₩1,150"
+              ]
+            },
+            {
+              "gate": "2",
+              "title": "一般・深夜バス · 市内バス（新市街）",
+              "rows": [
+                "③一般・深夜（龍潭・済州市庁方面）：315・325・331・343・365など、深夜3003・3004",
+                "市内バス（新済州市方面）：200・36・37番台など",
+                "東門市場・済州市庁方面は315・332など"
+              ]
+            },
+            {
+              "gate": "3",
+              "title": "タクシー · レンタカー送迎",
+              "rows": [
+                "ゲート外の横断歩道を渡るとタクシー乗り場",
+                "レンタカー送迎：3番または5番ゲート → 横断歩道 →「レンタカーハウスへ行く道」看板 → 予約会社の乗り場確認"
+              ]
+            },
+            {
+              "gate": "4",
+              "title": "急行バス（大静・和順 · 平和路）",
+              "rows": [
+                "④急行（大静・和順・一周西路）：102・151・152",
+                "⑤急行（平和路）：182・800・800-1 — 800番台は西帰浦ターミナル・革新都市方面"
+              ]
+            },
+            {
+              "gate": "5",
+              "title": "リムジン600・601 · 一般・深夜",
+              "rows": [
+                "ゲートから右へ10m → リムジン乗り場",
+                "600 → 中文経由 西帰浦カルホテル（06:30~22:20、₩1,300~5,500）",
+                "601 → 中文 済州国際コンベンションセンター（06:00~21:02、₩1,300~4,500）",
+                "⑥一般・深夜（老衡・連洞）：315・325・453・454など、深夜3001"
+              ]
+            }
+          ],
+          "areasTitle": "行き先から選ぶ",
+          "areasSub": "時間・料金は大人のT-moneyまたは公示運賃。深夜・休日のダイヤは異なる場合があります。",
+          "areas": [
+            {
+              "dest": "城山・牛島",
+              "mode": "1番ゲート ①急行111・112",
+              "time": "約80~90分",
+              "fare": "₩2,000~3,000",
+              "where": "城山日出峰入口・城山港下車 → 牛島は城山浦港から渡船"
+            },
+            {
+              "dest": "中文・西帰浦",
+              "mode": "5番ゲート リムジン600・601 / 急行181・182・800",
+              "time": "中文50~70分 · 西帰浦65~110分",
+              "fare": "リムジン₩4,500~5,500 · 急行₩2,000~3,000",
+              "where": "柱状節理帯・天地淵瀑布・中文ホテル・西帰浦市内"
+            },
+            {
+              "dest": "漢拏山・サリョニ",
+              "mode": "①111・112・132 → 橋来 / ②181 → 城板岳 / ターミナル240 → 御里牧・霊室",
+              "time": "橋来25~35分 · 城板岳50~60分",
+              "fare": "急行₩2,000~3,000 · 240番₩1,150",
+              "where": "サリョニ森の道・城板岳・御里牧・霊室"
+            },
+            {
+              "dest": "涯月・挟才",
+              "mode": "4番ゲート ④急行102",
+              "time": "涯月32~37分 · 挟才50~60分",
+              "fare": "₩2,000~3,000",
+              "where": "涯月乗換停留所・翰林乗換停留所"
+            },
+            {
+              "dest": "済州市内・東門市場",
+              "mode": "2番ゲート ③ / 5番ゲート ⑥ 市内バス315・332など",
+              "time": "約15~20分",
+              "fare": "T-money ₩1,150",
+              "where": "中央路（東門市場）・東門ロータリー下車"
+            }
+          ],
+          "notesTitle": "覚えておきたい交通ルール",
+          "notes": [
+            {
+              "title": "交通カード · 運賃 · 乗換",
+              "rows": [
+                "2024年10月1日から済州の路線バスは現金不可。ソウルで使った全国互換のT-money・Cashbeeプリペイドカードや後払い交通機能付きの韓国製カードをそのまま使えます。",
+                "幹線・支線・村・観光地循環は大人₩1,150。急行は20kmまで₩2,000、40km超で最大₩3,000。降りるときに必ず下車タッチをして距離運賃を精算します。",
+                "下車タッチから40分以内に別路線へ乗り換えると最大2回まで乗換割引。同じ路線番号（往復含む）は乗換と認められません。",
+                "カードがない場合は車内のQRでAlipay・WeChat Pay払いが可能。海外発行のVisaコンタクトレスは一部の市内バスで使えますが、端末のない車両もあるのでT-moneyを予備に。",
+                "ソウル専用の気候同行カード（Gihudonghaeng）は済州では使えません。"
+              ]
+            },
+            {
+              "title": "レンタカー · 国際運転免許証（IDP）",
+              "rows": [
+                "外国人ドライバーは自国の運転免許証原本＋国際運転免許証（IDP, International Driving Permit）原本＋パスポートが必要。1949年ジュネーブ条約・1968年ウィーン条約または相互認定国の正規発行機関が発行したIDPのみ有効で、入国日から1年間使えます。",
+                "表紙に「INTERNATIONAL DRIVING LICENSE」と書かれた類似書類や翻訳文は認められず、無免許運転になるおそれがあります。",
+                "会社により21歳以上・免許取得1年以上、連絡可能な電話番号、完全免責加入を求める場合があります。予約前に確認を。",
+                "牛島は2026年8月~2029年7月、外部レンタカーの乗り入れ制限（牛島で1泊以上など例外あり）。"
+              ]
+            },
+            {
+              "title": "深夜バス · タクシー · 荷物預かり",
+              "rows": [
+                "深夜バス3001・3003・3004は2番・5番ゲート前に停車（3003は平日のみ）。",
+                "タクシー乗り場は3番ゲート外の横断歩道の向かい、レンタカー送迎は3番・5番ゲート前。",
+                "荷物預かり：国際線1階06:00~22:00 · 国際線3階06:00~21:20（空港施設案内基準）。運営会社の案内と異なるため現地確認が必要です。",
+                "牛島渡船はパスポートなど顔写真付き身分証と乗船申告書が必要で、強風・霧で欠航します。"
+              ]
+            }
+          ],
+          "sourceNote": "出典：済州国際空港（airport.co.kr）、済州バス情報システム（bus.jeju.go.kr）、韓国空港公社バスデータ、済州特別自治道牛島海洋道立公園案内（2026年12月確認）。始発・終発・運賃は当日変更されることがあるため、乗車前にリアルタイム案内を確認してください。"
+        },
+        "courses": {
+          "title": "済州1日コース案",
+          "sub": "空港発の4コース。バスでもレンタカーでも1日で回れます。",
+          "items": [
+            {
+              "title": "東部コース — 城山日出峰・牛島",
+              "meta": "1日 · 空港から約80分",
+              "body": "済州空港 → 急行111 → 城山日出峰 → 城山浦港 → 牛島 → 東門市場",
+              "tip": "111番の始発は07:20なので早めの出発を。牛島の最終便は11~2月17:00。"
+            },
+            {
+              "title": "南部コース — 中文・西帰浦",
+              "meta": "1日 · 空港から50~70分",
+              "body": "済州空港 → リムジン600・601 → 中文柱状節理帯 → 天地淵瀑布 → 西帰浦市内",
+              "tip": "天地淵瀑布は22:00まで開いているので夜の予定にも。"
+            },
+            {
+              "title": "西部コース — 涯月・挟才",
+              "meta": "1日 · 空港から30~60分",
+              "body": "済州空港 → 急行102 → 涯月ハンダム遊歩道 → 挟才海岸 → 翰林公園",
+              "tip": "翰林公園は11~1月の券売が16:30で早めに終わります。"
+            },
+            {
+              "title": "中山間コース — 漢拏山・サリョニ森の道",
+              "meta": "1日 · 冬季入山締切11:30~12:00",
+              "body": "済州空港 → 181 → 城板岳（またはターミナル240で御里牧・霊室）→ サリョニ森の道 → 東門市場",
+              "tip": "白鹿潭は予約必須、霊室・御里牧は予約不要。午前早めに出発を。"
+            }
+          ]
+        },
+        "essentials": {
+          "title": "旅の準備物",
+          "sub": "済州でも全国共通の韓国eSIMが使えます。",
+          "badge": "Klook提携リンク",
+          "tag": "全国利用可",
+          "itemTitle": "韓国eSIM · QRですぐ開通",
+          "itemText": "空港到着後、QRで開通する4G/5G eSIM。済州全域で使え、T-moneyを買う前のバスQR決済の予備にも便利です。",
+          "cta": "韓国eSIMを見る",
+          "disclosure": "Klook提携リンク — 予約時の追加料金はなく、少額の手数料を受け取ることがあります。"
+        }
+      },
+      "airportPhotoCaptions": {
+        "icn": [
+          "仁川空港T1出発ロビー",
+          "仁川空港T2チェックイン"
+        ],
+        "gmp": [
+          "金浦空港の航空写真",
+          "金浦空港国際線コンコース"
+        ],
+        "cju": [
+          "済州空港旅客ターミナル",
+          "済州空港出発ロビー"
+        ]
+      },
+      "photoCredits": {
+        "title": "写真クレジット",
+        "note": "空港・観光地の写真はWikimedia Commonsの自由利用ライセンス（CC・パブリックドメイン・KOGL）の写真と、1枚のAI生成画像を使用しています。各写真の元ファイルとライセンスはリンク先で確認できます。"
       }
     },
     "zh": {
@@ -4755,6 +5819,52 @@ window.KAG = {
           "lotteworld": "查看乐天世界门票",
           "seoul": "预订 AREX 直通车票",
           "note": "Klook 合作链接 — 我们可能会在没有额外费用的情况下获得少量佣金。"
+        },
+        "photoCaptions": {
+          "myeongdong": [
+            "明洞购物街",
+            "明洞夜市小吃摊"
+          ],
+          "itaewon": [
+            "梨泰院街景与店铺",
+            "梨泰院路街景"
+          ],
+          "jongno": [
+            "北村韩屋村小巷",
+            "益善洞韩屋小巷"
+          ],
+          "seoul": [
+            "首尔站广场",
+            "首尔站AREX机场铁路售票处"
+          ],
+          "suseo": [
+            "水西站SRT站房",
+            "水西站SRT列车"
+          ],
+          "gyeongbokgung": [
+            "景福宫勤政殿正面",
+            "景福宫守门将换岗仪式"
+          ],
+          "b63": [
+            "63大厦",
+            "汉江公园看63大厦夜景"
+          ],
+          "seoulsky": [
+            "乐天世界塔",
+            "从首尔天空俯瞰石村湖"
+          ],
+          "lotteworld": [
+            "乐天世界冒险世界室内",
+            "魔幻岛城堡与石村湖"
+          ],
+          "namsan": [
+            "夕阳下的N首尔塔",
+            "南山缆车（吊厢）"
+          ],
+          "hangang": [
+            "汝矣岛汉江公园与63大厦",
+            "盘浦大桥月光彩虹喷泉"
+          ]
         }
       },
       "subway": {
@@ -4851,6 +5961,476 @@ window.KAG = {
         "qrNote": "用手机相机对准二维码即可打开。",
         "close": "关闭",
         "text": "K-Trip 韩国旅行指南 — 仁川机场到首尔：5分钟清单、航站楼地图、地铁路线图。"
+      },
+      "tabGroups": {
+        "seoul": "首尔·首都圈",
+        "jeju": "济州"
+      },
+      "jeju": {
+        "hero": {
+          "kicker": "济州国际机场 · CJU",
+          "h1a": "济州不是中转站。",
+          "h1b": "它本身就是一趟旅行。",
+          "lead": "东边的城山和牛岛、中央的汉拿山、南边的中文与西归浦、西边的涯月和挟才。这份济州指南整理了8个值得一去的地方，附2026年开放时间、门票以及从济州机场出发的公交和渡轮方式。",
+          "stats": [
+            {
+              "big": "₩1,150",
+              "label": "使用T-money卡的市内公交票价（不收现金）"
+            },
+            {
+              "big": "101 · 111 · 181",
+              "label": "从机场开往济州四面八方的急行巴士"
+            },
+            {
+              "big": "₩11,000",
+              "label": "牛岛渡轮往返（成人，含公园门票）"
+            }
+          ],
+          "verified": "已核对济州官方信息 · 2026年12月"
+        },
+        "jump": {
+          "aria": "济州指南快捷入口",
+          "items": [
+            "必去景点",
+            "机场交通",
+            "一日路线",
+            "行前准备"
+          ]
+        },
+        "spots": {
+          "title": "济州必去景点",
+          "sub": "8个适合安排一整天的地方——2026年开放时间、门票和济州机场出发的到达方式。点一下地点查看详情。",
+          "navLabel": "选择济州景点",
+          "explore": {
+            "title": "查看现场照片·视频",
+            "maps": "游客照片与评价 (Google Maps)",
+            "youtube": "现场视频 (YouTube)",
+            "instagram": "最新打卡照片 (Instagram)"
+          },
+          "sourceNote": "开放时间、门票和渡轮时刻来自 Visit Jeju、济州特别自治道、汉拿山国立公园、西归浦电子票、济州公交信息系统和韩国机场公社的说明（2026年12月确认）。天气可能导致停运或时刻变更，请当天再确认。",
+          "items": {
+            "seongsan": {
+              "name": "城山日出峰",
+              "area": "东部 · 西归浦市城山邑",
+              "line": "联合国教科文组织世界自然遗产 · 日出胜地",
+              "tag": "冬季 06:00~18:00 · 成人 ₩5,000 · 每月第一个周一休",
+              "lead": "从海面升起的巨大火山口。沿台阶到山顶约30~40分钟，对面海上是牛岛。",
+              "notice": "11~2月 06:00~18:00，售票截止17:00。每月第一个周一休（遇公休日顺延一天）。门票成人₩5,000·青少年及儿童₩2,500，停车免费。禁止携带食物。",
+              "routes": [
+                {
+                  "label": "机场急行111",
+                  "time": "机场07:20~21:30 · 35~70分钟一班 · 到城山日出峰入口约75~85分钟",
+                  "fare": "T-money ₩2,000~3,000（按里程）",
+                  "where": "机场1号门 ①急行（表善·城山·南元）站台 → 城山日出峰入口下车",
+                  "note": "下车后到售票处步行约10分钟。101路（一周东路）也经过城山方向。"
+                },
+                {
+                  "label": "租车 · 出租车",
+                  "time": "从机场驾车约70分钟",
+                  "fare": "租车必须持国际驾照（IDP）",
+                  "where": "机场3号、5号门前租车接驳车",
+                  "note": "停车免费。看日出请提前1小时到。"
+                }
+              ],
+              "photos": [
+                "城山日出峰航拍",
+                "绣球花与城山日出峰"
+              ]
+            },
+            "udo": {
+              "name": "牛岛",
+              "area": "东部 · 济州市牛岛面",
+              "line": "从城山浦港乘船10~15分钟",
+              "tag": "成人往返 ₩11,000 · 11~2月末班17:00 · 外部租车限制入岛",
+              "lead": "从城山浦港坐船10~15分钟，一座形似卧牛的岛。牛岛峰观景台、黑沙海滩、珊瑚海滩和花生冰淇淋是经典路线。",
+              "notice": "城山港出发08:00~17:00（每30分钟），牛岛出发07:30~17:00（11~2月）。成人往返₩11,000（含道立公园门票₩1,000）。2026年8月~2029年7月限制外部租车入岛（在牛岛住一晚以上等例外）。",
+              "routes": [
+                {
+                  "label": "机场急行111 → 城山浦港",
+                  "time": "机场07:20~21:30 · 约85~90分钟",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "机场1号门 ①急行站台 → 城山港（城山浦港）下车",
+                  "note": "到客运站步行约5分钟。与城山日出峰同一方向，适合放在一起。"
+                },
+                {
+                  "label": "牛岛渡轮",
+                  "time": "城山港08:00~17:00 · 每30分钟 · 约10~15分钟",
+                  "fare": "成人往返₩11,000（入岛₩6,000＋出岛₩5,000）",
+                  "where": "城山浦港综合客运站（西归浦市城山邑城山登用路112-7）",
+                  "note": "需要护照等带照片的身份证件并填写乘船申报单。风大或起雾可能停航，当天可致电城山候船室（064-782-5671）。"
+                },
+                {
+                  "label": "牛岛内交通",
+                  "time": "租电动车·自行车或步行（环岛约17km）",
+                  "fare": "现场价格",
+                  "where": "Cheonjin港 · Haumokdong港",
+                  "note": "外部租车除住宿等例外不得入岛。村巴921、922路运行。"
+                }
+              ],
+              "photos": [
+                "牛岛海岸",
+                "牛岛海滩与灯塔悬崖"
+              ]
+            },
+            "hallasan": {
+              "name": "汉拿山",
+              "area": "中央 · 汉拿山国立公园",
+              "line": "海拔1,950m · 灵室·御里牧无需预约",
+              "tag": "免费 · 白鹿潭需预约 · 冬季入山截止11:30~12:00",
+              "lead": "灵室、御里牧路线无需预约即可到达海拔1,700m的威势岳。登顶白鹿潭（城板岳·观音寺）必须提前预约。",
+              "notice": "冬季（10~3月）05:00开始入山。御里牧·灵室入口12:00截止，城板岳·观音寺11:30截止。城板岳·观音寺登顶段每月第一个工作日09:00开放下月预约（每人最多4人·每周1次）。当天核对二维码和身份证件。",
+              "routes": [
+                {
+                  "label": "机场急行181 → 城板岳",
+                  "time": "机场06:05~22:30 · 约50~60分钟",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "机场1号门 ②急行（5·16路·一周东路）站台 → 城板岳下车",
+                  "note": "在城板岳入口下车。181路经中文、西归浦回到机场的环线。"
+                },
+                {
+                  "label": "济州客运站240 → 御里牧·灵室",
+                  "time": "客运站到御里牧约35分钟 · 灵室约50分钟",
+                  "fare": "T-money ₩1,150",
+                  "where": "济州客运站（从机场乘315·332路约15~20分钟）",
+                  "note": "御里牧入口到登山口步行约10分钟，灵室从售票处约40分钟。"
+                },
+                {
+                  "label": "参观信息",
+                  "time": "冬季入山05:00~ · 御里牧·灵室12:00 / 城板岳·观音寺11:30截止",
+                  "fare": "免费（国立公园不收门票）",
+                  "where": "城板岳·观音寺·御里牧·灵室路线",
+                  "note": "预约网址 visithalla.jeju.go.kr。气象特报时部分或全面封闭。威势岳15:00、东棱顶13:30前须下山。"
+                }
+              ],
+              "photos": [
+                "白雪覆盖的白鹿潭",
+                "灵室路线与汉拿山"
+              ]
+            },
+            "saryeoni": {
+              "name": "思连伊林道",
+              "area": "中山间 · 济州市朝天邑",
+              "line": "汉拿山环林道 · 10km林间小路",
+              "tag": "09:00~17:00 · 免费 · 全年无休",
+              "lead": "汉拿山环林道中最有名的10km林间小路。杉树林和赤岳入口一侧坡度平缓，适合散步。",
+              "notice": "09:00~17:00（17:00前离场），门票和停车免费。榧子林路入口没有专用停车场，请用南朝路赤岳入口停车场。禁止携带食物（水可以）。下雨或大雪可能封闭。",
+              "routes": [
+                {
+                  "label": "机场急行101·111·112·132",
+                  "time": "约25~35分钟",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "机场1号门 ①（111·112·132）或②（101）急行站台 → 桥来三叉路口·赤岳入口",
+                  "note": "在南朝路思连伊林道站下车离入口较近。"
+                },
+                {
+                  "label": "租车 · 出租车",
+                  "time": "从机场约30~40分钟",
+                  "fare": "租车必须持国际驾照（IDP）",
+                  "where": "机场3号、5号门前租车接驳车",
+                  "note": "推荐南朝路赤岳入口停车场（免费）。往返约2~2.5小时。"
+                }
+              ],
+              "photos": [
+                "思连伊林道",
+                "思连伊林道步道"
+              ]
+            },
+            "hyeopjae": {
+              "name": "挟才·涯月海滩",
+              "area": "西部 · 济州市翰林邑·涯月邑",
+              "line": "可望见飞扬岛的白沙滩与海岸公路",
+              "tag": "海滩全天开放 · 免费 · 翰林公园11~1月售票09:00~16:30",
+              "lead": "碧绿浅海与海上的飞扬岛。可顺路游览紧邻的翰林公园（挟才窟·双龙窟）和涯月汉潭海岸步道。",
+              "notice": "挟才海水浴场全天开放、免费，安全管理期为6~9月。翰林公园11~1月售票09:00~16:30，成人₩15,000·青少年₩10,000·儿童₩9,000。12月挟才公营停车场免费。",
+              "routes": [
+                {
+                  "label": "机场急行102",
+                  "time": "涯月约32~37分钟 · 挟才约50~60分钟",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "机场4号门 ④急行（大静·和顺·一周西路）站台 → 涯月换乘站·翰林换乘站",
+                  "note": "涯月海岸公路、汉潭步道在涯月下车；挟才海滩、翰林公园在翰林下车。"
+                },
+                {
+                  "label": "租车 · 出租车",
+                  "time": "机场到挟才约50分钟",
+                  "fare": "租车必须持国际驾照（IDP）",
+                  "where": "机场3号、5号门前租车接驳车",
+                  "note": "沿涯月~挟才海岸公路自驾。12月日落早，建议下午早点去。"
+                }
+              ],
+              "photos": [
+                "挟才海水浴场航拍",
+                "涯月郭支海滩"
+              ]
+            },
+            "jungmun": {
+              "name": "中文柱状节理带 · 天地渊瀑布",
+              "area": "南部 · 西归浦市中文·西归浦市区",
+              "line": "六角石柱海岸峭壁与开到晚上10点的瀑布",
+              "tag": "柱状节理带09:00~17:50 · 天地渊09:00~22:00 · 成人各₩2,000",
+              "lead": "南济州两大代表：中文海岸的柱状节理带由熔岩遇海水形成的六角石柱像屏风一样展开；西归浦市区的天地渊瀑布开放到很晚。",
+              "notice": "柱状节理带09:00~17:50（售票至17:30） · 天地渊09:00~22:00（入场截止21:20）。成人各₩2,000，青少年·儿童₩1,000。柱状节理带停车₩2,000。",
+              "routes": [
+                {
+                  "label": "机场豪华巴士600·601",
+                  "time": "中文约50~70分钟 · 西归浦KAL酒店约100~110分钟",
+                  "fare": "中文₩4,500 · 西归浦₩5,500（按里程）",
+                  "where": "机场5号门前豪华巴士站台",
+                  "note": "601终点为中文国际会议中心，600到西归浦KAL酒店。柱状节理带从会议中心站步行约15分钟。"
+                },
+                {
+                  "label": "机场急行181·182",
+                  "time": "中文约50~60分钟 · 西归浦约65~75分钟",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "1号门②（181）或4号门⑤（182）急行站台",
+                  "note": "在中文换乘站或西归浦客运站下车后换乘市内公交。"
+                }
+              ],
+              "photos": [
+                "大浦柱状节理带",
+                "夜晚的天地渊瀑布"
+              ]
+            },
+            "dongmun": {
+              "name": "东门市场 · 夜市",
+              "area": "济州市区 · 济州市观德路14街20",
+              "line": "济州老城代表市场与夜晚美食街",
+              "tag": "市场07:00~21:00 · 夜市11~4月18:00~24:00 · 免费",
+              "lead": "济州市老城的代表市场。柑橘、干货、纪念品，8号门附近的夜市和8~10号门之间的美食街是重点。",
+              "notice": "市场平均07:00~21:00（各店不同），全年无休。夜市11~4月18:00~24:00（5~10月19:00起），售完会提前收摊。公营停车场前30分钟免费。",
+              "routes": [
+                {
+                  "label": "机场市内公交315·332",
+                  "time": "约15~20分钟（约10站）",
+                  "fare": "T-money ₩1,150",
+                  "where": "机场2号门 ③或5号门 ⑥站台 → 中央路（东门市场）下车",
+                  "note": "确认是往市区方向。从机场乘出租车约10~15分钟。"
+                },
+                {
+                  "label": "机场出租车",
+                  "time": "约10~15分钟",
+                  "fare": "打表计费",
+                  "where": "机场3号门 → 过人行横道到出租车乘车点",
+                  "note": "逛完夜市后回程请确认东门转盘站的末班车。"
+                }
+              ],
+              "photos": [
+                "东门市场入口",
+                "东门市场美食街"
+              ]
+            },
+            "seopjikoji": {
+              "name": "涉地可支 · 广峙其海滩",
+              "area": "东部 · 西归浦市城山邑",
+              "line": "面朝城山日出峰的海岸步道",
+              "tag": "免费 · 全天开放 · 全年无休",
+              "lead": "正面眺望城山日出峰的海岸步道和广峙其海滩。很适合与城山日出峰、牛岛安排在一起。",
+              "notice": "涉地可支和广峙其海滩都免费、全天开放。停车费和入场管制以现场为准。冬季风大，请准备防风外套。",
+              "routes": [
+                {
+                  "label": "机场急行111",
+                  "time": "约75~85分钟",
+                  "fare": "T-money ₩2,000~3,000",
+                  "where": "机场1号门 ①急行站台 → 城山日出峰入口·古城里下车",
+                  "note": "下车后步行或乘短途出租车/公交前往涉地可支和广峙其海滩。"
+                },
+                {
+                  "label": "参观信息",
+                  "time": "全天开放 · 全年无休",
+                  "fare": "免费",
+                  "where": "西归浦市城山邑古城里一带",
+                  "note": "日出、日落胜地，离城山日出峰售票处近，适合一起游览。"
+                }
+              ],
+              "photos": [
+                "涉地可支海岸",
+                "广峙其海滩与城山日出峰"
+              ]
+            }
+          }
+        },
+        "transport": {
+          "title": "从济州机场前往各区域",
+          "sub": "哪个门、哪路车、多少钱——没有车或租车都能看懂这一页。",
+          "gatesTitle": "机场1层按门分布的乘车点",
+          "gatesSub": "出门前先看站台：急行巴士在1、4号门，豪华巴士在5号门。",
+          "gates": [
+            {
+              "gate": "1",
+              "title": "急行巴士 · 市内公交（旧济州）",
+              "rows": [
+                "①急行（表善·城山·南元）：111·112·121·122·131·132",
+                "②急行（5·16路·一周东路）：101·181",
+                "市内公交（旧济州市方向）：90·100·500路等",
+                "急行成人 T-money ₩2,000~3,000 · 一般 ₩1,150"
+              ]
+            },
+            {
+              "gate": "2",
+              "title": "一般·深夜巴士 · 市内公交（新济州）",
+              "rows": [
+                "③一般·深夜（龙潭·市厅方向）：315·325·331·343·365等，深夜3003·3004",
+                "市内公交（新济州市方向）：200·36·37路等",
+                "去东门市场、济州市厅可乘315·332等"
+              ]
+            },
+            {
+              "gate": "3",
+              "title": "出租车 · 租车接驳",
+              "rows": [
+                "出闸口过人行横道就是出租车乘车点",
+                "租车接驳：3号或5号门 → 人行横道 → 按“去租车之家”指示牌 → 找预订公司的站台"
+              ]
+            },
+            {
+              "gate": "4",
+              "title": "急行巴士（大静·和顺 · 和平路）",
+              "rows": [
+                "④急行（大静·和顺·一周西路）：102·151·152",
+                "⑤急行（和平路）：182·800·800-1 — 800系列往西归浦客运站·革新城市"
+              ]
+            },
+            {
+              "gate": "5",
+              "title": "豪华巴士600·601 · 一般·深夜",
+              "rows": [
+                "出门向右10m → 豪华巴士站台",
+                "600 → 经中文到西归浦KAL酒店（06:30~22:20，₩1,300~5,500）",
+                "601 → 中文 济州国际会议中心（06:00~21:02，₩1,300~4,500）",
+                "⑥一般·深夜（老衡·莲洞）：315·325·453·454等，深夜3001"
+              ]
+            }
+          ],
+          "areasTitle": "按目的地选择",
+          "areasSub": "时间和票价为成人T-money价或公示价，深夜和节假日时刻可能不同。",
+          "areas": [
+            {
+              "dest": "城山·牛岛",
+              "mode": "1号门 ①急行111·112",
+              "time": "约80~90分钟",
+              "fare": "₩2,000~3,000",
+              "where": "城山日出峰入口·城山港下车 → 牛岛在城山浦港乘渡轮"
+            },
+            {
+              "dest": "中文·西归浦",
+              "mode": "5号门 豪华巴士600·601 / 急行181·182·800",
+              "time": "中文50~70分钟 · 西归浦65~110分钟",
+              "fare": "豪华巴士₩4,500~5,500 · 急行₩2,000~3,000",
+              "where": "柱状节理带·天地渊瀑布·中文酒店·西归浦市区"
+            },
+            {
+              "dest": "汉拿山·思连伊",
+              "mode": "①111·112·132 → 桥来 / ②181 → 城板岳 / 客运站240 → 御里牧·灵室",
+              "time": "桥来25~35分钟 · 城板岳50~60分钟",
+              "fare": "急行₩2,000~3,000 · 240路₩1,150",
+              "where": "思连伊林道·城板岳·御里牧·灵室"
+            },
+            {
+              "dest": "涯月·挟才",
+              "mode": "4号门 ④急行102",
+              "time": "涯月32~37分钟 · 挟才50~60分钟",
+              "fare": "₩2,000~3,000",
+              "where": "涯月换乘站·翰林换乘站"
+            },
+            {
+              "dest": "济州市区·东门市场",
+              "mode": "2号门 ③ / 5号门 ⑥ 市内公交315·332等",
+              "time": "约15~20分钟",
+              "fare": "T-money ₩1,150",
+              "where": "中央路（东门市场）·东门转盘下车"
+            }
+          ],
+          "notesTitle": "一定要知道的交通规则",
+          "notes": [
+            {
+              "title": "交通卡 · 票价 · 换乘",
+              "rows": [
+                "2024年10月1日起济州路线巴士不收现金。在首尔用过的全国通用T-money·Cashbee预付卡或韩国后付费交通银行卡都可以直接用。",
+                "干线·支线·村巴·景区循环成人₩1,150。急行20km以内₩2,000，超过40km最高₩3,000——下车时一定要刷卡结算里程费用。",
+                "下车刷卡后40分钟内换乘其他路线最多可优惠2次。相同路线编号（包括往返）不算换乘。",
+                "没有交通卡可用车内二维码通过支付宝、微信支付。海外Visa非接触卡部分市内公交可用，但有车辆没装终端，建议备好T-money。",
+                "首尔专用气候同行卡（Gihudonghaeng）在济州不能使用。"
+              ]
+            },
+            {
+              "title": "租车 · 国际驾照（IDP）",
+              "rows": [
+                "外国驾驶人需携带本国驾照原件＋国际驾照（IDP, International Driving Permit）原件＋护照。只认可1949年日内瓦公约、1968年维也纳公约或互相承认国家的正规机构签发的IDP，自入境日起1年内有效。",
+                "封面写着“INTERNATIONAL DRIVING LICENSE”的仿制证件或翻译件不被认可，可能构成无证驾驶。",
+                "各家租车公司可能要求满21岁（部分26岁）、持照满1年、可联系手机号和购买全险，预订前请确认。",
+                "牛岛在2026年8月~2029年7月限制外部租车入岛（在牛岛住一晚以上等例外）。"
+              ]
+            },
+            {
+              "title": "深夜巴士 · 出租车 · 行李寄存",
+              "rows": [
+                "深夜巴士3001·3003·3004在2号、5号门前停靠（3003仅工作日）。",
+                "出租车乘车站位于3号门外人行横道对面，租车接驳在3号、5号门前。",
+                "行李寄存：国际线1层06:00~22:00 · 国际线3层06:00~21:20（机场设施指南）。运营公司说明不同，需现场确认。",
+                "牛岛渡轮需护照等带照片的身份证件和乘船申报单，强风或起雾会停航。"
+              ]
+            }
+          ],
+          "sourceNote": "来源：济州国际机场（airport.co.kr）、济州公交信息系统（bus.jeju.go.kr）、韩国机场公社公交数据、济州特别自治道牛岛海洋道立公园公告（2026年12月确认）。首末班和票价可能当天变更，乘车前请查实时信息。"
+        },
+        "courses": {
+          "title": "济州一日路线推荐",
+          "sub": "从机场出发4条路线，坐公交或租车一天都能走完。",
+          "items": [
+            {
+              "title": "东部路线 — 城山日出峰·牛岛",
+              "meta": "1天 · 从机场约80分钟",
+              "body": "济州机场 → 急行111 → 城山日出峰 → 城山浦港 → 牛岛 → 东门市场",
+              "tip": "111路首班07:20，要早点出发。牛岛末班11~2月17:00。"
+            },
+            {
+              "title": "南部路线 — 中文·西归浦",
+              "meta": "1天 · 从机场50~70分钟",
+              "body": "济州机场 → 豪华巴士600·601 → 中文柱状节理带 → 天地渊瀑布 → 西归浦市区",
+              "tip": "天地渊瀑布开到22:00，适合安排傍晚。"
+            },
+            {
+              "title": "西部路线 — 涯月·挟才",
+              "meta": "1天 · 从机场30~60分钟",
+              "body": "济州机场 → 急行102 → 涯月汉潭步道 → 挟才海滩 → 翰林公园",
+              "tip": "翰林公园11~1月售票16:30结束，比较早。"
+            },
+            {
+              "title": "中山间路线 — 汉拿山·思连伊林道",
+              "meta": "1天 · 冬季入山截止11:30~12:00",
+              "body": "济州机场 → 181 → 城板岳（或客运站240到御里牧·灵室）→ 思连伊林道 → 东门市场",
+              "tip": "白鹿潭必须预约，灵室·御里牧无需预约。早点出发。"
+            }
+          ]
+        },
+        "essentials": {
+          "title": "行前准备",
+          "sub": "在济州也能用全国通用的韩国eSIM。",
+          "badge": "Klook合作链接",
+          "tag": "全国可用",
+          "itemTitle": "韩国eSIM · 扫码即用",
+          "itemText": "落地后扫二维码即可开通的4G/5G eSIM，济州全境可用，也是买T-money之前用公交二维码支付的备用方式。",
+          "cta": "查看韩国eSIM",
+          "disclosure": "Klook合作链接——预订不会增加费用，我们可能获得少量佣金。"
+        }
+      },
+      "airportPhotoCaptions": {
+        "icn": [
+          "仁川机场T1出发大厅",
+          "仁川机场T2值机区"
+        ],
+        "gmp": [
+          "金浦机场航拍",
+          "金浦机场国际线候机厅"
+        ],
+        "cju": [
+          "济州机场客运大楼",
+          "济州机场出发大厅"
+        ]
+      },
+      "photoCredits": {
+        "title": "图片出处",
+        "note": "机场和景点照片使用Wikimedia Commons的自由许可图片（CC、公有领域、KOGL）及1张AI生成图片，点击可查看原文件与许可信息。"
       }
     },
     "ko": {
@@ -6229,6 +7809,52 @@ window.KAG = {
           "lotteworld": "롯데월드 입장권 보기",
           "seoul": "AREX 직통열차 예약",
           "note": "클룩 제휴 링크 — 예약 시 추가 비용 없이 소정의 수수료를 받을 수 있습니다."
+        },
+        "photoCaptions": {
+          "myeongdong": [
+            "명동 쇼핑 거리",
+            "명동 야시장 길거리 음식"
+          ],
+          "itaewon": [
+            "이태원 거리와 상점",
+            "이태원로 거리 풍경"
+          ],
+          "jongno": [
+            "북촌 한옥마을 골목",
+            "익선동 한옥 골목"
+          ],
+          "seoul": [
+            "서울역 광장",
+            "서울역 AREX 공항철도 매표소"
+          ],
+          "suseo": [
+            "수서역 SRT 승강장 외관",
+            "수서역 SRT 열차"
+          ],
+          "gyeongbokgung": [
+            "경복궁 근정전 정면",
+            "경복궁 수문장 교대의식"
+          ],
+          "b63": [
+            "63빌딩 전경",
+            "한강공원에서 본 63빌딩 야경"
+          ],
+          "seoulsky": [
+            "롯데월드타워 전경",
+            "서울스카이에서 내려다본 석촌호수"
+          ],
+          "lotteworld": [
+            "롯데월드 어드벤처 실내",
+            "매직아일랜드 성과 석촌호수"
+          ],
+          "namsan": [
+            "남산 N서울타워 노을",
+            "남산 케이블카(곤돌라)"
+          ],
+          "hangang": [
+            "여의도 한강공원과 63빌딩",
+            "반포대교 달빛무지개분수"
+          ]
         }
       },
       "subway": {
@@ -6325,6 +7951,476 @@ window.KAG = {
         "qrNote": "휴대폰 카메라를 코드에 비춰 주세요.",
         "close": "닫기",
         "text": "K트립 가이드 — 인천공항에서 서울까지: 5분 체크리스트, 터미널 지도, 지하철 노선도."
+      },
+      "tabGroups": {
+        "seoul": "서울·수도권",
+        "jeju": "제주"
+      },
+      "jeju": {
+        "hero": {
+          "kicker": "제주국제공항 · CJU",
+          "h1a": "제주는 환승지가 아니라",
+          "h1b": "여행의 목적지.",
+          "lead": "동쪽의 성산과 우도, 중앙의 한라산, 남쪽의 중문과 서귀포, 서쪽의 애월과 협재. 제주공항에서 바로 갈 수 있는 가볼 만한 곳 8곳을 2026년 운영시간·입장료·버스와 배편까지 한 번에 정리했어요.",
+          "stats": [
+            {
+              "big": "₩1,150",
+              "label": "T-money 카드 기준 시내버스 성인 요금 (현금 승차 불가)"
+            },
+            {
+              "big": "101 · 111 · 181",
+              "label": "공항에서 제주 네 방향으로 나가는 급행버스"
+            },
+            {
+              "big": "₩11,000",
+              "label": "우도 도항선 성인 왕복 (도립공원 입장료 포함)"
+            }
+          ],
+          "verified": "제주 공식 안내로 확인 · 2026년 12월"
+        },
+        "jump": {
+          "aria": "제주 가이드 바로가기",
+          "items": [
+            "가볼 만한 곳",
+            "공항 교통",
+            "1일 코스",
+            "준비물"
+          ]
+        },
+        "spots": {
+          "title": "제주 가볼 만한 곳",
+          "sub": "하루를 통째로 쓸 만한 8곳. 2026년 운영시간·입장료와 제주공항에서 가는 방법을 담았어요. 곳을 누르면 자세히 보여요.",
+          "navLabel": "제주 명소 선택",
+          "explore": {
+            "title": "현장 사진·영상 보기",
+            "maps": "방문자 사진·리뷰 (Google Maps)",
+            "youtube": "현장 영상 (YouTube)",
+            "instagram": "실시간 후기 사진 (Instagram)"
+          },
+          "sourceNote": "운영시간·입장료·배편은 비짓제주, 제주특별자치도, 한라산국립공원, 서귀포 E-Ticket, 제주버스정보시스템, 한국공항공사 안내(2026년 12월 확인) 기준입니다. 날씨에 따라 통제되거나 시간표가 바뀔 수 있으니 방문 당일 다시 확인하세요.",
+          "items": {
+            "seongsan": {
+              "name": "성산일출봉",
+              "area": "동쪽 · 서귀포시 성산읍",
+              "line": "유네스코 세계자연유산 · 일출 명소",
+              "tag": "동절기 06:00~18:00 · 성인 ₩5,000 · 첫째 월요일 휴무",
+              "lead": "바다 위로 솟은 거대한 화산 분화구. 정상까지 계단으로 약 30~40분, 맞은편 바다에는 우도가 한눈에 들어옵니다.",
+              "notice": "동절기(11~2월) 06:00~18:00, 매표 마감 17:00. 매월 첫째 월요일 휴무(공휴일이면 다음 날). 입장료 성인 ₩5,000 · 청소년·어린이 ₩2,500, 주차 무료. 음식물 반입 금지.",
+              "routes": [
+                {
+                  "label": "공항 급행 111",
+                  "time": "공항 07:20~21:30 · 35~70분 간격 · 성산일출봉입구까지 약 75~85분",
+                  "fare": "교통카드 ₩2,000~3,000 (거리비례)",
+                  "where": "공항 1번 게이트 앞 ① 급행(표선·성산·남원) 승강장 → 성산일출봉입구 하차",
+                  "note": "하차 후 매표소까지 도보 약 10분. 101번(일주동로)도 성산 방면을 지납니다."
+                },
+                {
+                  "label": "렌터카 · 택시",
+                  "time": "공항에서 차로 약 70분",
+                  "fare": "렌터카는 국제운전면허증(IDP) 필수",
+                  "where": "공항 3·5번 게이트 앞 렌터카 셔틀",
+                  "note": "주차장 무료. 일출을 보려면 일출 1시간 전에 도착하세요."
+                }
+              ],
+              "photos": [
+                "성산일출봉 항공 전경",
+                "수국과 성산일출봉"
+              ]
+            },
+            "udo": {
+              "name": "우도",
+              "area": "동쪽 · 제주시 우도면",
+              "line": "성산포항에서 배로 10~15분",
+              "tag": "성인 왕복 ₩11,000 · 11~2월 막배 17:00 · 외부 렌터카 반입 제한",
+              "lead": "성산포항에서 배로 10~15분, 소가 누운 모양의 섬. 우도봉 전망대·검멀레해변·산호해변과 땅콩 아이스크림이 대표 코스입니다.",
+              "notice": "성산항 출발 08:00~17:00(30분 간격), 우도 출발 07:30~17:00 (11~2월). 성인 왕복 ₩11,000(도립공원 입장료 ₩1,000 포함). 2026년 8월~2029년 7월 외부 렌터카 반입 제한(우도 1박 이상 숙박 등 예외).",
+              "routes": [
+                {
+                  "label": "공항 급행 111 → 성산포항",
+                  "time": "공항 07:20~21:30 · 약 85~90분",
+                  "fare": "교통카드 ₩2,000~3,000",
+                  "where": "공항 1번 게이트 앞 ① 급행 승강장 → 성산항(성산포항) 하차",
+                  "note": "터미널까지 도보 약 5분. 성산일출봉과 같은 방향이라 함께 묶기 좋습니다."
+                },
+                {
+                  "label": "우도 도항선",
+                  "time": "성산항 08:00~17:00 · 30분 간격 · 약 10~15분",
+                  "fare": "성인 왕복 ₩11,000 (입도 ₩6,000 + 출도 ₩5,000)",
+                  "where": "성산포항종합여객터미널 (서귀포시 성산읍 성산등용로 112-7)",
+                  "note": "여권 등 사진이 붙은 신분증과 승선신고서 필요. 풍랑·안개 시 결항하니 당일 성산대합실(064-782-5671) 확인."
+                },
+                {
+                  "label": "우도 안 이동",
+                  "time": "전기차·자전거 대여 또는 도보(섬 둘레 약 17km)",
+                  "fare": "현장 요금",
+                  "where": "천진항 · 하우목동항",
+                  "note": "외부 렌터카는 숙박 등 예외 아니면 반입 불가. 마을버스 921·922번도 운행."
+                }
+              ],
+              "photos": [
+                "우도 해안 전경",
+                "우도 해변과 등대 절벽"
+              ]
+            },
+            "hallasan": {
+              "name": "한라산",
+              "area": "중앙 · 한라산국립공원",
+              "line": "해발 1,950m · 영실·어리목은 예약 없이",
+              "tag": "입장료 무료 · 백록담은 예약제 · 동절기 입산 마감 11:30~12:00",
+              "lead": "영실·어리목 탐방로는 예약 없이 해발 1,700m 윗세오름까지 오를 수 있습니다. 백록담 정상(성판악·관음사)은 탐방예약이 필수입니다.",
+              "notice": "동절기(10~3월) 입산 05:00 시작. 어리목·영실 입구 12:00, 성판악·관음사 11:30 마감. 성판악·관음사 정상 구간 예약은 매월 첫 업무일 09:00 다음 달분 오픈(1인 최대 4명·주 1회). 당일 QR코드와 신분증 확인.",
+              "routes": [
+                {
+                  "label": "공항 급행 181 → 성판악",
+                  "time": "공항 06:05~22:30 · 약 50~60분",
+                  "fare": "교통카드 ₩2,000~3,000",
+                  "where": "공항 1번 게이트 앞 ② 급행(5·16로·일주동로) 승강장 → 성판악 하차",
+                  "note": "성판악 입구 바로 하차. 181은 서귀포·중문을 돌아 공항으로 돌아오는 순환 노선입니다."
+                },
+                {
+                  "label": "제주버스터미널 240 → 어리목·영실",
+                  "time": "터미널에서 어리목 약 35분 · 영실 약 50분",
+                  "fare": "교통카드 ₩1,150",
+                  "where": "제주버스터미널 (공항에서 315·332 등으로 약 15~20분)",
+                  "note": "어리목 입구에서 탐방로까지 도보 약 10분, 영실은 매표소에서 약 40분."
+                },
+                {
+                  "label": "관람 정보",
+                  "time": "동절기 입산 05:00~ · 어리목·영실 12:00 / 성판악·관음사 11:30 마감",
+                  "fare": "무료 (국립공원 입장료 없음)",
+                  "where": "성판악·관음사·어리목·영실 탐방로 (제주시·서귀포시)",
+                  "note": "예약: visithalla.jeju.go.kr. 기상특보 시 부분·전면 통제. 윗세오름 15:00, 동능정상 13:30까지 하산."
+                }
+              ],
+              "photos": [
+                "백록담 설경",
+                "영실탐방로와 한라산"
+              ]
+            },
+            "saryeoni": {
+              "name": "사려니숲길",
+              "area": "중산간 · 제주시 조천읍",
+              "line": "한라산 둘레길 · 10km 숲길",
+              "tag": "09:00~17:00 · 무료 · 연중무휴",
+              "lead": "한라산 둘레길 가운데 가장 유명한 10km 숲길. 삼나무 숲과 붉은오름 입구 쪽 완만한 코스가 산책하기 좋습니다.",
+              "notice": "09:00~17:00(17:00까지 퇴장), 입장료·주차료 무료. 비자림로 입구는 별도 주차장이 없어 남조로변 붉은오름 입구 주차장 이용. 음식물 반입 금지(물은 가능). 우천·폭설 시 통제될 수 있습니다.",
+              "routes": [
+                {
+                  "label": "공항 급행 101·111·112·132",
+                  "time": "약 25~35분",
+                  "fare": "교통카드 ₩2,000~3,000",
+                  "where": "공항 1번 게이트 앞 ①(111·112·132) 또는 ②(101) 급행 승강장 → 교래사거리·붉은오름 입구",
+                  "note": "남조로변 사려니숲길 정류장에서 하차하면 입구가 가깝습니다."
+                },
+                {
+                  "label": "렌터카 · 택시",
+                  "time": "공항에서 약 30~40분",
+                  "fare": "렌터카는 국제운전면허증(IDP) 필수",
+                  "where": "공항 3·5번 게이트 앞 렌터카 셔틀",
+                  "note": "남조로변 붉은오름 입구 주차장(무료) 권장. 왕복 약 2~2시간 30분."
+                }
+              ],
+              "photos": [
+                "사려니숲길 전경",
+                "사려니숲길 산책로"
+              ]
+            },
+            "hyeopjae": {
+              "name": "협재 · 애월 해변",
+              "area": "서쪽 · 제주시 한림읍·애월읍",
+              "line": "비양도가 보이는 백사장과 해안도로",
+              "tag": "해변 상시 개방 · 무료 · 한림공원 11~1월 매표 09:00~16:30",
+              "lead": "에메랄드빛 얕은 바다와 앞바다 비양도. 바로 옆 한림공원(협재굴·쌍용굴)과 애월 한담해안산책로를 함께 묶기 좋습니다.",
+              "notice": "협재해수욕장은 상시 개방·무료, 물놀이 안전관리 기간은 6~9월. 한림공원은 11~1월 매표 09:00~16:30, 성인 ₩15,000·청소년 ₩10,000·어린이 ₩9,000. 12월 협재 공영주차장 무료.",
+              "routes": [
+                {
+                  "label": "공항 급행 102",
+                  "time": "애월 약 32~37분 · 협재 약 50~60분",
+                  "fare": "교통카드 ₩2,000~3,000",
+                  "where": "공항 4번 게이트 앞 ④ 급행(대정·화순·일주서로) 승강장 → 애월환승정류장·한림환승정류장",
+                  "note": "애월해안도로·한담산책로는 애월에서, 협재해변·한림공원은 한림에서 하차."
+                },
+                {
+                  "label": "렌터카 · 택시",
+                  "time": "공항에서 협재 약 50분",
+                  "fare": "렌터카는 국제운전면허증(IDP) 필수",
+                  "where": "공항 3·5번 게이트 앞 렌터카 셔틀",
+                  "note": "애월~협재 해안도로 드라이브. 12월은 일몰이 빨라 오후 일찍 방문하세요."
+                }
+              ],
+              "photos": [
+                "협재해수욕장 항공 전경",
+                "애월 곽지해변"
+              ]
+            },
+            "jungmun": {
+              "name": "중문 주상절리대 · 천지연폭포",
+              "area": "남쪽 · 서귀포시 중문·서귀포시내",
+              "line": "육각 돌기둥 해안 절벽과 밤 10시까지 여는 폭포",
+              "tag": "주상절리대 09:00~17:50 · 천지연폭포 09:00~22:00 · 성인 각 ₩2,000",
+              "lead": "남쪽 핵심 2곳. 중문 해안의 주상절리대는 용암이 바닷물과 만나 만든 육각 돌기둥이 병풍처럼 펼쳐지고, 서귀포 시내 천지연폭포는 늦은 밤까지 열려 있습니다.",
+              "notice": "주상절리대 09:00~17:50(매표 마감 17:30) · 천지연폭포 09:00~22:00(입장 마감 21:20). 성인 각 ₩2,000, 청소년·어린이 ₩1,000. 주상절리대 주차 ₩2,000.",
+              "routes": [
+                {
+                  "label": "공항 리무진 600 · 601",
+                  "time": "중문 약 50~70분 · 서귀포칼호텔 약 100~110분",
+                  "fare": "중문 ₩4,500 · 서귀포 ₩5,500 (거리비례)",
+                  "where": "공항 5번 게이트 앞 리무진 승강장",
+                  "note": "601은 중문 컨벤션센터 종점, 600은 서귀포칼호텔까지. 주상절리대는 컨벤션센터 하차 후 도보 약 15분."
+                },
+                {
+                  "label": "공항 급행 181 · 182",
+                  "time": "중문 약 50~60분 · 서귀포 약 65~75분",
+                  "fare": "교통카드 ₩2,000~3,000",
+                  "where": "1번 게이트 ②(181) 또는 4번 게이트 ⑤(182) 급행 승강장",
+                  "note": "중문환승정류장·서귀포버스터미널 하차 후 시내버스로 이동."
+                }
+              ],
+              "photos": [
+                "대포 주상절리대",
+                "야간의 천지연폭포"
+              ]
+            },
+            "dongmun": {
+              "name": "동문시장 · 야시장",
+              "area": "제주시내 · 제주시 관덕로14길 20",
+              "line": "제주 원도심 대표 시장과 저녁 먹자골목",
+              "tag": "시장 07:00~21:00 · 야시장 11~4월 18:00~24:00 · 무료",
+              "lead": "제주시 원도심의 대표 시장. 감귤·건어물·기념품과 8번 게이트 주변 야시장, 8~10번 게이트 사이 먹자골목이 핵심입니다.",
+              "notice": "시장 평균 07:00~21:00(점포별 상이), 연중무휴. 야시장은 11~4월 18:00~24:00(5~10월 19:00~), 재료 소진 시 조기 마감. 공영주차장 최초 30분 무료.",
+              "routes": [
+                {
+                  "label": "공항 시내버스 315 · 332",
+                  "time": "약 15~20분 (약 10개 정류장)",
+                  "fare": "교통카드 ₩1,150",
+                  "where": "공항 2번 게이트 앞 ③ 또는 5번 게이트 앞 ⑥ 일반 승강장 → 중앙로(동문시장) 하차",
+                  "note": "시내 방면인지 행선지 확인. 공항에서 택시로 약 10~15분."
+                },
+                {
+                  "label": "공항 택시",
+                  "time": "약 10~15분",
+                  "fare": "미터기 요금",
+                  "where": "공항 3번 게이트 → 횡단보도 건너 택시 승강장",
+                  "note": "야시장 후 귀가는 동문로터리 정류장 막차 시간 확인."
+                }
+              ],
+              "photos": [
+                "동문시장 입구",
+                "동문시장 먹자골목"
+              ]
+            },
+            "seopjikoji": {
+              "name": "섭지코지 · 광치기해변",
+              "area": "동쪽 · 서귀포시 성산읍",
+              "line": "성산일출봉을 마주 보는 해안 산책로",
+              "tag": "무료 · 상시 개방 · 연중무휴",
+              "lead": "성산일출봉을 정면으로 바라보는 해안 산책로와 광치기해변. 성산일출봉·우도 일정과 함께 묶기 좋습니다.",
+              "notice": "섭지코지·광치기해변 모두 무료·상시 개방. 주차 요금과 입장 통제는 현장 안내 확인. 겨울 바람이 강해 방풍옷을 준비하세요.",
+              "routes": [
+                {
+                  "label": "공항 급행 111",
+                  "time": "약 75~85분",
+                  "fare": "교통카드 ₩2,000~3,000",
+                  "where": "공항 1번 게이트 앞 ① 급행 승강장 → 성산일출봉입구·고성리 하차",
+                  "note": "하차 후 섭지코지·광치기해변까지 도보 또는 짧은 택시·버스 이동."
+                },
+                {
+                  "label": "관람 정보",
+                  "time": "상시 개방 · 연중무휴",
+                  "fare": "무료",
+                  "where": "서귀포시 성산읍 고성리 일대",
+                  "note": "일출·일몰 명소. 성산일출봉 매표소와 가까워 함께 도는 코스로 좋습니다."
+                }
+              ],
+              "photos": [
+                "섭지코지 해안",
+                "광치기해변과 성산일출봉"
+              ]
+            }
+          }
+        },
+        "transport": {
+          "title": "제주공항에서 주요 권역 가는 법",
+          "sub": "몇 번 게이트에서 어떤 버스를 타고 얼마인지 — 차 없이도, 렌터카가 있어도 한눈에 볼 수 있게 정리했어요.",
+          "gatesTitle": "공항 1층 게이트별 승강장",
+          "gatesSub": "나가기 전에 승강장부터 확인하세요. 급행은 1·4번 게이트, 리무진은 5번 게이트입니다.",
+          "gates": [
+            {
+              "gate": "1",
+              "title": "급행버스 · 시내버스(구제주)",
+              "rows": [
+                "① 급행(표선·성산·남원): 111·112·121·122·131·132",
+                "② 급행(5·16로·일주동로): 101·181",
+                "시내버스(구제주 방면): 90·100·500번대 등",
+                "급행 성인 교통카드 ₩2,000~3,000 · 일반 ₩1,150"
+              ]
+            },
+            {
+              "gate": "2",
+              "title": "일반·심야버스 · 시내버스(신제주)",
+              "rows": [
+                "③ 일반·심야(용담·시청 방면): 315·325·331·343·365 등, 심야 3003·3004",
+                "시내버스(신제주 방면): 200·36·37번대 등",
+                "동문시장·제주시청 방면은 315·332 등"
+              ]
+            },
+            {
+              "gate": "3",
+              "title": "택시 · 렌터카 셔틀",
+              "rows": [
+                "게이트 밖 횡단보도를 건너면 택시 승강장",
+                "렌터카 셔틀: 3번 또는 5번 게이트 → 횡단보도 → '렌터카하우스 가는 길' 표지 → 예약 업체 승강장 확인"
+              ]
+            },
+            {
+              "gate": "4",
+              "title": "급행버스(대정·화순 · 평화로)",
+              "rows": [
+                "④ 급행(대정·화순·일주서로): 102·151·152",
+                "⑤ 급행(평화로): 182·800·800-1 · 800번대는 서귀포터미널·혁신도시 방면"
+              ]
+            },
+            {
+              "gate": "5",
+              "title": "리무진 600·601 · 일반·심야",
+              "rows": [
+                "게이트에서 오른쪽 10m → 리무진 승강장",
+                "600 → 중문 경유 서귀포칼호텔 (06:30~22:20, ₩1,300~5,500)",
+                "601 → 중문 제주국제컨벤션센터 (06:00~21:02, ₩1,300~4,500)",
+                "⑥ 일반·심야(노형·연동): 315·325·453·454 등, 심야 3001"
+              ]
+            }
+          ],
+          "areasTitle": "행선지로 빠르게 고르기",
+          "areasSub": "시간·요금은 성인 교통카드 또는 공시 운임 기준. 심야·휴일 시간표는 달라질 수 있습니다.",
+          "areas": [
+            {
+              "dest": "성산·우도",
+              "mode": "1번 게이트 ① 급행 111·112",
+              "time": "약 80~90분",
+              "fare": "₩2,000~3,000",
+              "where": "성산일출봉입구·성산항 하차 → 우도는 성산포항 도항선"
+            },
+            {
+              "dest": "중문·서귀포",
+              "mode": "5번 게이트 리무진 600·601 / 급행 181·182·800",
+              "time": "중문 50~70분 · 서귀포 65~110분",
+              "fare": "리무진 ₩4,500~5,500 · 급행 ₩2,000~3,000",
+              "where": "주상절리대·천지연폭포·중문 호텔·서귀포시내"
+            },
+            {
+              "dest": "한라산·사려니",
+              "mode": "① 111·112·132 → 교래 / ② 181 → 성판악 / 터미널 240 → 어리목·영실",
+              "time": "교래 25~35분 · 성판악 50~60분",
+              "fare": "급행 ₩2,000~3,000 · 240번 ₩1,150",
+              "where": "사려니숲길·성판악·어리목·영실"
+            },
+            {
+              "dest": "애월·협재",
+              "mode": "4번 게이트 ④ 급행 102",
+              "time": "애월 32~37분 · 협재 50~60분",
+              "fare": "₩2,000~3,000",
+              "where": "애월환승정류장·한림환승정류장"
+            },
+            {
+              "dest": "제주시내·동문시장",
+              "mode": "2번 게이트 ③ / 5번 게이트 ⑥ 시내버스 315·332 등",
+              "time": "약 15~20분",
+              "fare": "교통카드 ₩1,150",
+              "where": "중앙로(동문시장)·동문로터리 하차"
+            }
+          ],
+          "notesTitle": "꼭 알아둘 교통 규칙",
+          "notes": [
+            {
+              "title": "교통카드 · 요금 · 환승",
+              "rows": [
+                "2024년 10월 1일부터 제주 노선버스는 현금 승차가 안 됩니다. 서울에서 쓰던 전국호환 티머니·캐시비 선불카드나 후불교통 신용·체크카드를 그대로 쓰세요.",
+                "간선·지선·마을·관광지순환 성인 교통카드 ₩1,150. 급행은 20km까지 ₩2,000, 40km 초과 최대 ₩3,000이며 내릴 때 반드시 하차 태그를 해야 거리 요금이 정산됩니다.",
+                "하차 태그 후 40분 안에 다른 노선으로 갈아타면 최대 2회까지 환승 할인. 같은 노선 번호(왕복 포함)는 환승 인정되지 않습니다.",
+                "교통카드가 없으면 버스 안 QR로 알리페이·위챗페이 결제 가능. 해외 Visa 컨택리스 카드는 일부 시내버스에서 되지만 단말기가 없는 차량도 있어 티머니를 예비로 준비하세요.",
+                "서울 전용 기후동행카드는 제주에서 쓸 수 없습니다."
+              ]
+            },
+            {
+              "title": "렌터카 · 국제운전면허증(IDP)",
+              "rows": [
+                "외국인 운전자는 자국 운전면허증 원본 + 국제운전면허증(IDP, International Driving Permit) 원본 + 여권이 필요합니다. 제네바(1949)·비엔나(1968) 협약 또는 상호인정 국가의 정식 발급기관이 발급한 IDP만 인정되며, 입국일부터 1년 동안 유효합니다.",
+                "표지에 'INTERNATIONAL DRIVING LICENSE'라고 적힌 유사 문서나 번역본은 인정되지 않습니다. 무면허 운전에 해당할 수 있습니다.",
+                "업체별로 만 21세 이상 · 면허 취득 1년 이상, 상시 연락 가능한 전화번호, 완전면책 가입을 요구할 수 있어 예약 전 확인이 필요합니다.",
+                "우도에는 2026년 8월~2029년 7월 외부 렌터카 반입 제한(우도 1박 이상 숙박 등 예외)."
+              ]
+            },
+            {
+              "title": "심야버스 · 택시 · 짐 보관",
+              "rows": [
+                "심야버스 3001·3003·3004는 2번·5번 게이트 앞 정차(3003은 평일만).",
+                "택시 승강장은 3번 게이트 밖 횡단보도 건너편, 렌터카 셔틀은 3번·5번 게이트 앞.",
+                "짐 보관: 국제선 1층 06:00~22:00 · 국제선 3층 06:00~21:20(공항 시설 안내 기준). 운영사 안내는 달라 현장 확인이 필요합니다.",
+                "우도 도항선은 여권 등 사진이 붙은 신분증과 승선신고서가 필요하고, 풍랑·안개 시 결항합니다."
+              ]
+            }
+          ],
+          "sourceNote": "출처: 제주국제공항(airport.co.kr), 제주버스정보시스템(bus.jeju.go.kr), 한국공항공사 공항버스 데이터, 제주특별자치도 우도해양도립공원 안내 (2026년 12월 확인). 첫차·막차·요금은 당일 변경될 수 있어 탑승 전 실시간 안내를 확인하세요."
+        },
+        "courses": {
+          "title": "제주 1일 코스 제안",
+          "sub": "공항에서 출발하는 네 갈래 코스. 버스로도 렌터카로도 하루에 돌 수 있어요.",
+          "items": [
+            {
+              "title": "동쪽 코스 — 성산일출봉 · 우도",
+              "meta": "1일 · 공항에서 약 80분",
+              "body": "제주공항 → 111번 급행 → 성산일출봉 → 성산포항 → 우도 → 동문시장",
+              "tip": "111번 첫차가 07:20이라 이른 일정이 필요해요. 우도 막배는 11~2월 17:00."
+            },
+            {
+              "title": "남쪽 코스 — 중문 · 서귀포",
+              "meta": "1일 · 공항에서 50~70분",
+              "body": "제주공항 → 600·601 리무진 → 중문 주상절리대 → 천지연폭포 → 서귀포시내",
+              "tip": "천지연폭포는 22:00까지 열려 저녁 일정에 좋아요."
+            },
+            {
+              "title": "서쪽 코스 — 애월 · 협재",
+              "meta": "1일 · 공항에서 30~60분",
+              "body": "제주공항 → 102번 급행 → 애월 한담산책로 → 협재해변 → 한림공원",
+              "tip": "한림공원은 11~1월 매표 마감이 16:30으로 빨라요."
+            },
+            {
+              "title": "중산간 코스 — 한라산 · 사려니숲길",
+              "meta": "1일 · 동절기 입산 마감 11:30~12:00",
+              "body": "제주공항 → 181번 → 성판악(또는 터미널 240번 어리목·영실) → 사려니숲길 → 동문시장",
+              "tip": "백록담은 예약 필수, 영실·어리목은 예약 없이. 오전 일찍 출발하세요."
+            }
+          ]
+        },
+        "essentials": {
+          "title": "여행 준비물",
+          "sub": "제주에서도 전국에서 쓰는 한국 eSIM을 그대로 쓸 수 있어요.",
+          "badge": "클룩 제휴 링크",
+          "tag": "전국 사용",
+          "itemTitle": "한국 eSIM · QR 즉시 사용",
+          "itemText": "공항 도착 후 QR로 바로 개통하는 4G/5G eSIM. 제주 전역에서 사용할 수 있고, 티머니를 준비하기 전 버스 QR 결제의 예비 수단으로도 좋아요.",
+          "cta": "한국 eSIM 보기",
+          "disclosure": "클룩 제휴 링크 — 예약 시 추가 비용 없이 소정의 수수료를 받을 수 있습니다."
+        }
+      },
+      "airportPhotoCaptions": {
+        "icn": [
+          "인천공항 T1 출국장",
+          "인천공항 T2 체크인 구역"
+        ],
+        "gmp": [
+          "김포공항 항공 전경",
+          "김포공항 국제선 대합실"
+        ],
+        "cju": [
+          "제주공항 여객터미널",
+          "제주공항 출국 대합실"
+        ]
+      },
+      "photoCredits": {
+        "title": "사진 출처 · Photo credits",
+        "note": "명소·공항 사진은 Wikimedia Commons의 자유 이용 허가(CC·퍼블릭 도메인·KOGL) 사진과 AI 생성 이미지를 사용했습니다. 각 사진의 원문과 라이선스는 파일 페이지에서 확인할 수 있습니다."
       }
     }
   },
@@ -6541,6 +8637,250 @@ window.KAG = {
         "youtube": "Hangang Park Seoul picnic ramen chicken Banpo rainbow fountain",
         "tag": "hangangpark"
       }
+    },
+    "photos": {
+      "myeongdong": [
+        {
+          "src": "assets/photos/myeongdong-1.jpg",
+          "credit": {
+            "slot": "myeongdong-1",
+            "author": "lumoplank",
+            "license": "CC0",
+            "url": "https://commons.wikimedia.org/wiki/File:Myeongdong,_Seoul_-_Myeongdong3165.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/myeongdong-2.jpg",
+          "credit": {
+            "slot": "myeongdong-2",
+            "author": "Sgroey",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Myeongdong_night_market_seoul_4.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "itaewon": [
+        {
+          "src": "assets/photos/itaewon-1.jpg",
+          "credit": {
+            "slot": "itaewon-1",
+            "author": "Aatu Dorochenko",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Itaewon_summer.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/itaewon-2.jpg",
+          "credit": {
+            "slot": "itaewon-2",
+            "author": "서울연구원",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Itaewon-ro_in_2019.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "jongno": [
+        {
+          "src": "assets/photos/jongno-1.jpg",
+          "credit": {
+            "slot": "jongno-1",
+            "author": "Basile Morin",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/jongno-2.jpg",
+          "credit": {
+            "slot": "jongno-2",
+            "author": "S h y numis",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Ikseon-dong_%EC%9D%B5%EC%84%A0%EB%8F%99_October_1_2020_3.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "seoul": [
+        {
+          "src": "assets/photos/seoul-1.jpg",
+          "credit": {
+            "slot": "seoul-1",
+            "author": "Sean Young (@assanges)",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Seoul_Station_Square_20240219_02.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/seoul-2.jpg",
+          "credit": {
+            "slot": "seoul-2",
+            "author": "​ 阿貴",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:AREX_Seoul_Station_Terminal.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "suseo": [
+        {
+          "src": "assets/photos/suseo-1.jpg",
+          "credit": {
+            "slot": "suseo-1",
+            "author": "Minseong Kim",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Suseo_SRT_station.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/suseo-2.jpg",
+          "credit": {
+            "slot": "suseo-2",
+            "author": "jmk2765",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:SRT_train_130000_Series.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "gyeongbokgung": [
+        {
+          "src": "assets/photos/gyeongbokgung-1.jpg",
+          "credit": {
+            "slot": "gyeongbokgung-1",
+            "author": "Basile Morin",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/gyeongbokgung-2.jpg",
+          "credit": {
+            "slot": "gyeongbokgung-2",
+            "author": "Ethan Doyle White",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Palace_Changing_of_the_Guard_Ceremony_2019_(4).jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "b63": [
+        {
+          "src": "assets/photos/b63-1.jpg",
+          "credit": {
+            "slot": "b63-1",
+            "author": "Sebastian Hoering",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:63_Building.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/b63-2.jpg",
+          "credit": {
+            "slot": "b63-2",
+            "author": "Patrick Park",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:63_Building_and_Yeouido_Han_River_Park_at_Night.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "seoulsky": [
+        {
+          "src": "assets/photos/seoulsky-1.jpg",
+          "credit": {
+            "slot": "seoulsky-1",
+            "author": "dlducks123",
+            "license": "CC0",
+            "url": "https://commons.wikimedia.org/wiki/File:Purple_sky_of_Seoul_and_Lotte_World_Tower.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/seoulsky-2.jpg",
+          "credit": {
+            "slot": "seoulsky-2",
+            "author": "Tristan Surtel",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Southward_view_from_Lotte_World_Tower.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "lotteworld": [
+        {
+          "src": "assets/photos/lotteworld-1.jpg",
+          "credit": {
+            "slot": "lotteworld-1",
+            "author": "InSapphoWeTrust from Los Angeles, California, USA",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lotte_World_Adventure_(5587583207).jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/lotteworld-2.jpg",
+          "credit": {
+            "slot": "lotteworld-2",
+            "author": "한기애",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lotte_World_Scenery.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "namsan": [
+        {
+          "src": "assets/photos/namsan-1.jpg",
+          "credit": {
+            "slot": "namsan-1",
+            "author": "Rtflakfizer",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Namsan_Tower_sunset,_Seoul.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/namsan-2.jpg",
+          "credit": {
+            "slot": "namsan-2",
+            "author": "Jean &amp; Nathalie",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Seoul_-_Namsan_Cable_Car.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "hangang": [
+        {
+          "src": "assets/photos/hangang-1.jpg",
+          "credit": {
+            "slot": "hangang-1",
+            "author": "kallerna",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Yeouido_Hangang_Park_from_Mapo_Bridge_1.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/hangang-2.jpg",
+          "credit": {
+            "slot": "hangang-2",
+            "author": "Cookinu",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Banpo_Moonlight_Rainbow_Fountain.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ]
     }
   },
   "subway": {
@@ -6844,5 +9184,615 @@ window.KAG = {
       "ja": "https://www.klook.com/ja/activity/17678-lotte-world-sky-admission/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/17678-lotte-world-sky-admission/?aid=149129"
     }
-  }
+  },
+  "jeju": {
+    "order": [
+      "seongsan",
+      "udo",
+      "hallasan",
+      "saryeoni",
+      "hyeopjae",
+      "jungmun",
+      "dongmun",
+      "seopjikoji"
+    ],
+    "explore": {
+      "seongsan": {
+        "maps": "Seongsan Ilchulbong, Jeju, Korea",
+        "youtube": "Seongsan Ilchulbong Jeju",
+        "tag": "seongsanilchulbong"
+      },
+      "udo": {
+        "maps": "Udo Island, Jeju, Korea",
+        "youtube": "Udo Island Jeju",
+        "tag": "우도여행"
+      },
+      "hallasan": {
+        "maps": "Hallasan National Park, Jeju",
+        "youtube": "Hallasan Yeongsil Trail Jeju",
+        "tag": "한라산"
+      },
+      "saryeoni": {
+        "maps": "Saryeoni Forest Path, Jeju",
+        "youtube": "Saryeoni Forest Trail Jeju",
+        "tag": "사려니숲길"
+      },
+      "hyeopjae": {
+        "maps": "Hyeopjae Beach, Jeju",
+        "youtube": "Hyeopjae Beach Jeju",
+        "tag": "협재해수욕장"
+      },
+      "jungmun": {
+        "maps": "Jusangjeolli Cliff, Jeju",
+        "youtube": "Jusangjeolli Cliff Jeju",
+        "tag": "주상절리대"
+      },
+      "dongmun": {
+        "maps": "Dongmun Market, Jeju",
+        "youtube": "Dongmun Night Market Jeju",
+        "tag": "동문시장"
+      },
+      "seopjikoji": {
+        "maps": "Seopjikoji, Jeju",
+        "youtube": "Seopjikoji Gwangchigi Beach",
+        "tag": "섭지코지"
+      }
+    },
+    "photos": {
+      "seongsan": [
+        {
+          "src": "assets/photos/seongsan-1.jpg",
+          "credit": {
+            "slot": "seongsan-1",
+            "author": "Korea.net / Korean Culture and Information Service",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/seongsan-2.jpg",
+          "credit": {
+            "slot": "seongsan-2",
+            "author": "Basile Morin",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "udo": [
+        {
+          "src": "assets/photos/udo-1.jpg",
+          "credit": {
+            "slot": "udo-1",
+            "author": "제주영상문화산업진흥원-공공누리 제1유형",
+            "license": "KOGL Type 1",
+            "url": "https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_02.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/udo-2.jpg",
+          "credit": {
+            "slot": "udo-2",
+            "author": "Morales9199",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Udo_Beach_and_Lighthouse.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "hallasan": [
+        {
+          "src": "assets/photos/hallasan-1.jpg",
+          "credit": {
+            "slot": "hallasan-1",
+            "author": "Sadopaul",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Baengnokdam_(2025-01)_3.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/hallasan-2.jpg",
+          "credit": {
+            "slot": "hallasan-2",
+            "author": "Basile Morin",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Wooden_staircase_along_Yeongsil_Trail_with_the_mountains_of_Hallasan_Park_Jeju_Island_South_Korea.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "saryeoni": [
+        {
+          "src": "assets/photos/saryeoni-1.jpg",
+          "credit": {
+            "slot": "saryeoni-1",
+            "author": "기나ㅏㄴ",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:%EC%82%AC%EB%A0%A4%EB%8B%88%EC%88%B2%EA%B8%B8_%EC%99%B8%EB%B6%80_%EB%AA%A8%EC%8A%B5.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/saryeoni-2.jpg",
+          "credit": {
+            "slot": "saryeoni-2",
+            "author": "Pickle (AI-generated)",
+            "license": "Generated image",
+            "url": "",
+            "source": "Generated"
+          }
+        }
+      ],
+      "hyeopjae": [
+        {
+          "src": "assets/photos/hyeopjae-1.jpg",
+          "credit": {
+            "slot": "hyeopjae-1",
+            "author": "Naturehead",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/hyeopjae-2.jpg",
+          "credit": {
+            "slot": "hyeopjae-2",
+            "author": "Jeong seolah",
+            "license": "CC0",
+            "url": "https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "jungmun": [
+        {
+          "src": "assets/photos/jungmun-1.jpg",
+          "credit": {
+            "slot": "jungmun-1",
+            "author": "Bernard Gagnon",
+            "license": "CC0",
+            "url": "https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_01.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/jungmun-2.jpg",
+          "credit": {
+            "slot": "jungmun-2",
+            "author": "Yoo Chung",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Cheonjiyeon_Waterfall_at_night.jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "dongmun": [
+        {
+          "src": "assets/photos/dongmun-1.jpg",
+          "credit": {
+            "slot": "dongmun-1",
+            "author": "thddbwnd",
+            "license": "CC BY 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_1.JPG",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/dongmun-2.jpg",
+          "credit": {
+            "slot": "dongmun-2",
+            "author": "thddbwnd",
+            "license": "CC BY 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_2.JPG",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ],
+      "seopjikoji": [
+        {
+          "src": "assets/photos/seopjikoji-1.jpg",
+          "credit": {
+            "slot": "seopjikoji-1",
+            "author": "song songroov",
+            "license": "CC BY 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Seopjikoji-ro,_Seongsan-eup,_Seogwipo-si,_Jeju-do,_South_Korea_-_panoramio.jpg",
+            "source": "Wikimedia Commons"
+          }
+        },
+        {
+          "src": "assets/photos/seopjikoji-2.jpg",
+          "credit": {
+            "slot": "seopjikoji-2",
+            "author": "Republic of Korea from Seoul, Republic of Korea",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141127_25_(15892738751).jpg",
+            "source": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  },
+  "airportPhotos": {
+    "icn": [
+      {
+        "src": "assets/photos/icn-1.jpg",
+        "credit": {
+          "slot": "icn-1",
+          "author": "Arne Müseler",
+          "license": "CC BY-SA 3.0 de",
+          "url": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg",
+          "source": "Wikimedia Commons"
+        }
+      },
+      {
+        "src": "assets/photos/icn-2.jpg",
+        "credit": {
+          "slot": "icn-2",
+          "author": "Narubaru7",
+          "license": "CC BY 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%ADT2_%EC%B2%B4%ED%81%AC%EC%9D%B8E_2024_01.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "gmp": [
+      {
+        "src": "assets/photos/gmp-1.jpg",
+        "credit": {
+          "slot": "gmp-1",
+          "author": "Brücke-Osteuropa",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Gimpo_International_Airport.jpg",
+          "source": "Wikimedia Commons"
+        }
+      },
+      {
+        "src": "assets/photos/gmp-2.jpg",
+        "credit": {
+          "slot": "gmp-2",
+          "author": "The original uploader was Magicsgram at English Wikipedia .",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Gimpo-International-concourse.JPG",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "cju": [
+      {
+        "src": "assets/photos/cju-1.jpg",
+        "credit": {
+          "slot": "cju-1",
+          "author": "Kimhs5400",
+          "license": "CC BY 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Jejuairport2024.jpg",
+          "source": "Wikimedia Commons"
+        }
+      },
+      {
+        "src": "assets/photos/cju-2.jpg",
+        "credit": {
+          "slot": "cju-2",
+          "author": "Sharon Hahn Darlin",
+          "license": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Jeju_International_Airport_(CJU),_Jeju_Island,_South_Korea_1_December_2021.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ]
+  },
+  "photoCredits": [
+    {
+      "slot": "icn-1",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de",
+      "url": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "icn-2",
+      "author": "Narubaru7",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%ADT2_%EC%B2%B4%ED%81%AC%EC%9D%B8E_2024_01.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "gmp-1",
+      "author": "Brücke-Osteuropa",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Gimpo_International_Airport.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "gmp-2",
+      "author": "The original uploader was Magicsgram at English Wikipedia .",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Gimpo-International-concourse.JPG",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "cju-1",
+      "author": "Kimhs5400",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jejuairport2024.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "cju-2",
+      "author": "Sharon Hahn Darlin",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeju_International_Airport_(CJU),_Jeju_Island,_South_Korea_1_December_2021.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "myeongdong-1",
+      "author": "lumoplank",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Myeongdong,_Seoul_-_Myeongdong3165.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "myeongdong-2",
+      "author": "Sgroey",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Myeongdong_night_market_seoul_4.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "itaewon-1",
+      "author": "Aatu Dorochenko",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Itaewon_summer.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "itaewon-2",
+      "author": "서울연구원",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Itaewon-ro_in_2019.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "jongno-1",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "jongno-2",
+      "author": "S h y numis",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ikseon-dong_%EC%9D%B5%EC%84%A0%EB%8F%99_October_1_2020_3.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "seoul-1",
+      "author": "Sean Young (@assanges)",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul_Station_Square_20240219_02.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "seoul-2",
+      "author": "​ 阿貴",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:AREX_Seoul_Station_Terminal.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "suseo-1",
+      "author": "Minseong Kim",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Suseo_SRT_station.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "suseo-2",
+      "author": "jmk2765",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:SRT_train_130000_Series.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "gyeongbokgung-1",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "gyeongbokgung-2",
+      "author": "Ethan Doyle White",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Palace_Changing_of_the_Guard_Ceremony_2019_(4).jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "b63-1",
+      "author": "Sebastian Hoering",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:63_Building.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "b63-2",
+      "author": "Patrick Park",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:63_Building_and_Yeouido_Han_River_Park_at_Night.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "seoulsky-1",
+      "author": "dlducks123",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Purple_sky_of_Seoul_and_Lotte_World_Tower.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "seoulsky-2",
+      "author": "Tristan Surtel",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Southward_view_from_Lotte_World_Tower.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "lotteworld-1",
+      "author": "InSapphoWeTrust from Los Angeles, California, USA",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotte_World_Adventure_(5587583207).jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "lotteworld-2",
+      "author": "한기애",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotte_World_Scenery.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "namsan-1",
+      "author": "Rtflakfizer",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Namsan_Tower_sunset,_Seoul.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "namsan-2",
+      "author": "Jean &amp; Nathalie",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul_-_Namsan_Cable_Car.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "hangang-1",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yeouido_Hangang_Park_from_Mapo_Bridge_1.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "hangang-2",
+      "author": "Cookinu",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Banpo_Moonlight_Rainbow_Fountain.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "seongsan-1",
+      "author": "Korea.net / Korean Culture and Information Service",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "seongsan-2",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "udo-1",
+      "author": "제주영상문화산업진흥원-공공누리 제1유형",
+      "license": "KOGL Type 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_02.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "udo-2",
+      "author": "Morales9199",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Udo_Beach_and_Lighthouse.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "hallasan-1",
+      "author": "Sadopaul",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Baengnokdam_(2025-01)_3.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "hallasan-2",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Wooden_staircase_along_Yeongsil_Trail_with_the_mountains_of_Hallasan_Park_Jeju_Island_South_Korea.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "saryeoni-1",
+      "author": "기나ㅏㄴ",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%EC%82%AC%EB%A0%A4%EB%8B%88%EC%88%B2%EA%B8%B8_%EC%99%B8%EB%B6%80_%EB%AA%A8%EC%8A%B5.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "saryeoni-2",
+      "author": "Pickle (AI-generated)",
+      "license": "Generated image",
+      "url": "",
+      "source": "Generated"
+    },
+    {
+      "slot": "hyeopjae-1",
+      "author": "Naturehead",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "hyeopjae-2",
+      "author": "Jeong seolah",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "jungmun-1",
+      "author": "Bernard Gagnon",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_01.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "jungmun-2",
+      "author": "Yoo Chung",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cheonjiyeon_Waterfall_at_night.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "dongmun-1",
+      "author": "thddbwnd",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_1.JPG",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "dongmun-2",
+      "author": "thddbwnd",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_2.JPG",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "seopjikoji-1",
+      "author": "song songroov",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Seopjikoji-ro,_Seongsan-eup,_Seogwipo-si,_Jeju-do,_South_Korea_-_panoramio.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "seopjikoji-2",
+      "author": "Republic of Korea from Seoul, Republic of Korea",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141127_25_(15892738751).jpg",
+      "source": "Wikimedia Commons"
+    }
+  ]
 };
