@@ -9161,25 +9161,25 @@ window.KAG = {
   },
   "affiliate": {
     "esim": {
-      "ko": "https://affiliate.klook.com/redirect?aid=149129&aff_adid=1685026&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F104972-xplori-4g-5g-esim-korea%2F",
+      "ko": "https://www.klook.com/ko/activity/104972-xplori-4g-5g-esim-korea/?aid=149129&aff_adid=1685026",
       "en": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/104972/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/104972/?aid=149129"
     },
     "arex": {
-      "ko": "https://affiliate.klook.com/redirect?aid=149129&aff_adid=1685025&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon%2F",
+      "ko": "https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129&aff_adid=1685025",
       "en": "https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/1163/?aid=149129"
     },
     "lotteworld": {
-      "ko": "https://affiliate.klook.com/redirect?aid=149129&aff_adid=1685033&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F45338-lotte-world-ticket-seoul%2F",
+      "ko": "https://www.klook.com/ko/activity/45338-lotte-world-ticket-seoul/?aid=149129&aff_adid=1685033",
       "en": "https://www.klook.com/en-US/activity/251-lotte-world-seoul/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/251-lotte-world-seoul/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/251-lotte-world-seoul/?aid=149129"
     },
     "seoulsky": {
-      "ko": "https://affiliate.klook.com/redirect?aid=149129&aff_adid=1685034&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F17678-lotte-world-sky-admission%2F",
+      "ko": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129&aff_adid=1685034",
       "en": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/17678-lotte-world-sky-admission/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/17678-lotte-world-sky-admission/?aid=149129"
