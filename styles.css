@@ -138,8 +138,14 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .viewbar-share{margin-left:auto; min-height:44px; padding:0 12px; border-radius:999px; background:var(--fill); font-size:12.5px; font-weight:700; color:var(--text); white-space:nowrap; transition:transform .12s ease-out}
 .viewbar-share:active{transform:scale(.95)}
 
-/* ---------- airport tabs ---------- */
-.tabs{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:14px}
+/* ---------- airport tabs (Seoul & Capital Area | Jeju) ---------- */
+.tabs{display:flex; align-items:flex-end; gap:8px; margin-top:14px}
+.tab-group{min-width:0; flex:2 1 0}
+.tab-group.jeju{flex:1 1 0}
+.tab-group-lbl{display:block; font-size:11px; font-weight:700; color:var(--quiet); letter-spacing:.01em; margin:0 2px 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tab-row{display:grid; gap:8px}
+.tab-row.two{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.tab-row.one{grid-template-columns:1fr}
 .tab{
   display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
   min-height:66px; padding:9px 12px 10px; border-radius:16px;
@@ -580,12 +586,65 @@ body.modal-open{overflow:hidden}
 .sub-zoom{overflow:auto; -webkit-overflow-scrolling:touch; border-radius:14px}
 .sub-zoom .sub-svg{min-width:720px}
 
+/* ---------- photos (airport, hub and Jeju spot galleries) ---------- */
+.airport-photos{margin-top:10px}
+.photo-gallery{display:grid; gap:8px; min-width:0}
+.photo-gallery.two-up{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.photo{margin:0; background:var(--card); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); min-width:0}
+.photo img{width:100%; aspect-ratio:4 / 3; object-fit:cover; display:block; background:var(--fill)}
+.photo figcaption{padding:8px 10px 9px; font-size:11.5px; font-weight:600; line-height:1.35; color:var(--quiet)}
+.hub-gallery,.spot-gallery{margin-top:12px}
+.credit-note{font-size:12px; color:var(--quiet); line-height:1.5; margin:6px 0 4px}
+.foot-credits li{font-size:12px; line-height:1.45; padding:3px 0; color:var(--quiet)}
+.foot-credits li a{display:inline; min-height:0; padding:0; font-size:12px; color:var(--quiet)}
+
+/* ---------- Jeju guide (CJU) ---------- */
+.hero.jeju-hero{background:linear-gradient(140deg, #042634 0%, #07566B 55%, #0D8A86 118%)}
+.hero.jeju-hero .hero-kicker{color:#9FE6E0}
+.hero.jeju-hero .hero h1 .h1b{color:#A6F0E6}
+.jeju-art{margin:4px -4px -10px; opacity:.95}
+.jeju-svg{display:block; width:100%; height:auto}
+.jspots{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:10px}
+.jspot-btn{display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:78px; padding:10px 11px; border-radius:14px; background:var(--card); box-shadow:var(--shadow); min-width:0; text-align:left; transition:transform .12s ease-out, background .15s ease-out, color .15s ease-out}
+.jspot-btn:active{transform:scale(.97)}
+.jspot-area{font-size:10.5px; font-weight:700; color:var(--quiet); line-height:1.25; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.jspot-name{font-size:14.5px; font-weight:800; line-height:1.25; letter-spacing:-.01em; overflow-wrap:anywhere}
+.jspot-line{font-size:11px; line-height:1.35; color:var(--quiet); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.jspot-btn[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.jspot-btn[aria-pressed="true"] .jspot-area,.jspot-btn[aria-pressed="true"] .jspot-line{color:var(--on-key); opacity:.82}
+.jspot-card{scroll-margin-top:76px}
+.jspot-area-line{font-size:12px; font-weight:700; color:var(--quiet); margin-top:3px}
+.jsub{font-size:17px; font-weight:800; letter-spacing:-.01em; margin:22px 0 3px}
+#sec-jeju-transport .jsub:first-of-type{margin-top:14px}
+.jsub-p{font-size:13px; color:var(--quiet); margin:0 0 10px; line-height:1.5}
+.jareas{padding:4px 16px}
+.jarea{padding:12px 0; border-top:1px solid var(--fill-2); min-width:0}
+.jarea:first-child{border-top:0}
+.jarea-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px}
+.jarea-head h4{font-size:15px; font-weight:800; margin:0; line-height:1.3}
+.jarea-fare{font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:16.5px; font-weight:700; color:var(--key); line-height:1.3}
+.jarea-mode{font-size:13px; font-weight:700; margin-top:5px; line-height:1.4}
+.jarea-time{font-size:12.5px; margin-top:2px; line-height:1.4}
+.jarea-where{font-size:12.5px; color:var(--quiet); margin-top:2px; line-height:1.45}
+.jnotes{display:grid; gap:10px}
+.jnote h4{font-size:15px; font-weight:800; margin:0 0 6px}
+.jnote ul{display:grid; gap:5px}
+.jnote li{position:relative; padding-left:13px; font-size:13px; line-height:1.5}
+.jnote li::before{content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--faint)}
+.jcourses{display:grid; gap:10px}
+.jcourse h3{font-size:16px; font-weight:800; line-height:1.3}
+.jcourse-meta{font-size:12px; font-weight:700; color:var(--key); margin-top:4px}
+.jcourse-body{font-size:13.5px; line-height:1.5; margin-top:8px}
+.jcourse-tip{font-size:12.5px; color:var(--quiet); line-height:1.45; margin-top:8px; padding:9px 11px; border-radius:12px; background:var(--fill)}
+
 /* ---------- PC layout: auto at ≥960px, or forced 💻 PC mode ---------- */
 html[data-layout="pc"] .wrap{max-width:1180px; padding:0 28px}
 html[data-layout="pc"] .head-in{max-width:1180px; padding:8px 28px}
 html[data-layout="pc"] .viewbar-in{max-width:1180px; padding:8px 28px 0; flex-wrap:nowrap}
 html[data-layout="pc"] .viewbar-lbl{font-size:12.5px}
-html[data-layout="pc"] .tabs{gap:12px; margin-top:18px}
+html[data-layout="pc"] .tabs{gap:14px; margin-top:18px}
+html[data-layout="pc"] .tab-group-lbl{font-size:12px; margin-bottom:5px}
+html[data-layout="pc"] .tab-row{gap:10px}
 html[data-layout="pc"] .tab{flex-direction:row; align-items:baseline; justify-content:flex-start; gap:10px; min-height:74px; padding:14px 20px; border-radius:18px}
 html[data-layout="pc"] .tab-code{font-size:30px}
 html[data-layout="pc"] .tab-city{font-size:15px; margin-top:0}
@@ -652,6 +711,18 @@ html[data-layout="pc"] .kv{display:grid; grid-template-columns:repeat(2, minmax(
 html[data-layout="pc"] .break{padding:16px 20px}
 html[data-layout="pc"] .foot-src ul{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:24px}
 html[data-layout="pc"] .share-row{max-width:560px}
+html[data-layout="pc"] .airport-photos .photo-gallery{max-width:860px}
+html[data-layout="pc"] .photo figcaption{font-size:12.5px; padding:9px 12px 10px}
+html[data-layout="pc"] .jspots{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px}
+html[data-layout="pc"] .jspot-card{padding:20px}
+html[data-layout="pc"] .spot-gallery .photo img,.hub-gallery .photo img{aspect-ratio:16 / 10}
+html[data-layout="pc"] .jnotes{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px}
+html[data-layout="pc"] .jcourses{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px}
+html[data-layout="pc"] .jcourse{padding:18px}
+html[data-layout="pc"] .jareas{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:24px; padding:8px 20px}
+html[data-layout="pc"] .jarea:nth-child(2){border-top:0}
+html[data-layout="pc"] .jsub{font-size:20px; margin-top:28px}
+html[data-layout="pc"] .jsub-p{font-size:14px}
 
 /* 💻 PC mode on a narrow screen: shrink the whole desktop canvas to fit */
 html[data-layout="pc"][data-fit="1"] body{zoom:var(--fit-zoom, .5)}
