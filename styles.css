@@ -727,10 +727,11 @@ html[data-layout="pc"] .jsub-p{font-size:14px}
 /* 💻 PC mode on a narrow screen: shrink the whole desktop canvas to fit */
 html[data-layout="pc"][data-fit="1"] body{zoom:var(--fit-zoom, .5)}
 @media (max-width: 480px){
-  /* five languages (EN · 日本語 · 中文 · 한국어 · Français): brand on its own row, languages in a full-width row below */
+  /* five languages (EN · 日本語 · 中文 · 한국어 · Français): brand on its own row, languages + search in a full-width row below */
   .head-in{flex-wrap:wrap; row-gap:4px; padding-top:6px; padding-bottom:6px; min-height:0}
   .brand{flex:1 1 100%}
-  .langs{flex:1 1 100%; margin-left:0; justify-content:space-between}
+  .head-tools{flex:1 1 100%; margin-left:0; min-width:0}
+  .langs{flex:1 1 auto; margin-left:0; justify-content:space-between; min-width:0}
   .langs button{flex:1 1 auto; padding:0 6px; font-size:12px}
   .brand-name{font-size:16px}
   .brand-sub{max-width:270px}
@@ -760,3 +761,151 @@ html[data-layout="pc"][data-fit="1"] body{zoom:var(--fit-zoom, .5)}
   html[data-layout="pc"][data-fit="1"] .vplayer{position:static}
 }
 html[data-layout="mobile"] .vplayer{position:static}
+
+/* ==========================================================================
+   Rail & Bus, Ferries, whole-site search and PWA header button
+   ========================================================================== */
+.head-tools{display:flex; align-items:center; gap:6px; margin-left:auto; min-width:0}
+.head-tools .langs{margin-left:0}
+.head-search{width:44px; height:44px; min-width:44px; border-radius:999px; background:var(--card); color:var(--text); display:grid; place-items:center; border:1px solid var(--fill-2); box-shadow:var(--shadow); flex:none; transition:transform .12s ease-out}
+.head-search svg{width:21px; height:21px; display:block}
+.head-search:active{transform:scale(.94)}
+
+/* --- rail line tabs + direction toggle --- */
+.rail-tabs{display:flex; gap:6px; margin-bottom:8px}
+.rail-tab{flex:1 1 0; min-height:46px; min-width:0; padding:8px 8px; border-radius:14px; background:var(--fill); color:var(--text); font-size:13px; font-weight:800; line-height:1.25; box-shadow:var(--shadow); transition:transform .12s ease-out}
+.rail-tab[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.rail-tab:active{transform:scale(.97)}
+.dir-seg{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:10px}
+.dir-seg button{min-height:46px; min-width:0; padding:8px 8px; border-radius:14px; background:var(--card); border:1.5px solid var(--fill-2); color:var(--text); font-size:12.5px; font-weight:800; line-height:1.25; transition:transform .12s ease-out}
+.dir-seg button[aria-pressed="true"]{background:var(--t2); color:var(--on-t2); border-color:transparent}
+.dir-seg button:active{transform:scale(.97)}
+.rail-card{padding:16px}
+.rail-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+.rail-head h3{font-size:19px; font-weight:800; letter-spacing:-.01em}
+.rail-tag{font-size:12px; font-weight:700; color:var(--key)}
+.rail-fl{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:10px}
+.fl{background:var(--fill); border-radius:14px; padding:9px 10px; min-width:0; display:flex; flex-direction:column; gap:1px}
+.fl-lbl{font-size:10.5px; font-weight:800; color:var(--quiet); letter-spacing:.02em}
+.fl-val{font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:21px; font-weight:700; line-height:1.12; letter-spacing:-.01em}
+.fl-sub{font-size:11px; color:var(--quiet); line-height:1.3; overflow-wrap:anywhere}
+.rail-extra{font-size:12px; font-weight:700; color:var(--amber); margin-top:6px; line-height:1.4}
+.rail-h{font-size:13.5px; font-weight:800; margin:14px 0 6px; line-height:1.35}
+.rail-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -4px}
+.rail-stops{width:100%; border-collapse:collapse; font-size:13px}
+.rail-stops th, .rail-stops td{padding:7px 8px; border-top:1px solid var(--fill-2); text-align:left; vertical-align:top}
+.rail-stops thead th{font-size:10.5px; color:var(--quiet); font-weight:800; border-top:0; white-space:nowrap}
+.rail-stops tbody th{font-weight:800; white-space:nowrap}
+.rail-stops td:nth-child(3){text-align:right; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-weight:700; font-size:15px; white-space:nowrap}
+.rail-note{font-size:12px; color:var(--quiet); line-height:1.5; margin-top:6px}
+.slot-list{display:grid; gap:0; list-style:none; margin:0; padding:0}
+.slot-row{display:grid; grid-template-columns:94px minmax(0, 1fr); gap:6px; font-size:12.5px; line-height:1.45; padding:6px 0; border-top:1px solid var(--fill-2); min-width:0}
+.slot-row:first-child{border-top:0}
+.slot-name{font-weight:800}
+.slot-val{color:var(--quiet); overflow-wrap:anywhere}
+.rail-srt{margin-top:10px; padding-top:6px; border-top:1px dashed var(--fill-2)}
+.srt-list{display:grid; gap:5px; margin:6px 0 0 16px; font-size:12.5px; line-height:1.5}
+.rail-book{padding:16px}
+.rail-book h3{font-size:16.5px; font-weight:800; line-height:1.3}
+.rail-tips{margin:6px 0 0 18px}
+
+/* --- Seoul / Busan station cards --- */
+.station-card{padding:16px; margin-top:10px; scroll-margin-top:120px}
+.rail-gallery{margin-top:10px}
+.station-card .hub-lead{font-size:13.5px; line-height:1.55; color:var(--quiet); margin-top:10px}
+.st-layout{display:grid; grid-template-columns:minmax(0, 1fr); gap:10px; margin-top:8px}
+.st-diagram{min-width:0}
+.st-svg{width:100%; height:auto; display:block; margin-top:2px}
+.st-bg{fill:var(--fill)}
+.st-spine{stroke:var(--fill-2); stroke-width:4}
+.st-dot{fill:var(--card); stroke:var(--key); stroke-width:3}
+.st-dot.on{fill:var(--key)}
+.st-box{fill:var(--card); stroke:var(--fill-2)}
+.st-txt{font-size:11.5px; font-weight:700; fill:var(--text); font-family:inherit}
+.st-list{margin:0 0 8px 16px; display:grid; gap:5px; font-size:13px; line-height:1.45}
+.st-map{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 12px; border-radius:12px; background:var(--fill); border:1px solid var(--fill-2); color:var(--text); font-size:12.5px; font-weight:700; text-decoration:none; max-width:100%}
+.st-tips{margin-left:0}
+.st-tips ul{margin-left:16px}
+
+/* --- express bus filter --- */
+.bus-filter{padding:16px}
+.bus-search-row{display:flex; align-items:center; gap:6px}
+.bus-input{flex:1 1 auto; min-width:0; min-height:46px; border-radius:14px; border:1.5px solid var(--fill-2); background:var(--card); padding:8px 12px; font-size:14px; color:var(--text)}
+.bus-input:focus{outline:2px solid var(--key); outline-offset:1px}
+.bus-clear{flex:none; padding:0 10px}
+.bus-chips-lbl{font-size:11px; font-weight:800; color:var(--quiet); margin:10px 0 4px; letter-spacing:.02em}
+.bus-chips{flex-wrap:wrap; overflow:visible; padding:0}
+.bus-chips .chip{min-height:40px}
+.bus-count{font-size:12.5px; font-weight:800; color:var(--key); margin:8px 0 6px}
+.bus-card{border-top:1px solid var(--fill-2); padding:12px 0 6px; min-width:0; scroll-margin-top:120px}
+.bus-card:first-child{border-top:0; padding-top:2px}
+.bus-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+.bus-head h4{font-size:17px; font-weight:800; letter-spacing:-.01em}
+.bus-term{font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--fill); color:var(--quiet)}
+.bus-meta{display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; margin-top:6px; line-height:1.45}
+.bus-meta b{color:var(--quiet); font-weight:800; margin-right:2px}
+.bus-meta em{font-style:normal; color:var(--quiet)}
+.bus-fares{display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; margin-top:8px; font-size:12px}
+.bus-fares > b{font-size:11px; color:var(--quiet); font-weight:800}
+.fare-chip{display:inline-flex; gap:4px; align-items:center; padding:3px 8px; border-radius:999px; background:var(--fill); font-weight:700; white-space:nowrap}
+.fare-chip i{font-style:normal; font-weight:700; color:var(--quiet); font-size:11px}
+.bus-slots{margin-top:8px}
+.bus-slots-h{font-size:11px; font-weight:800; color:var(--quiet); margin-bottom:2px}
+.bus-slot{display:grid; grid-template-columns:88px minmax(0, 1fr); gap:6px; font-size:12px; line-height:1.45; padding:5px 0; border-top:1px solid var(--fill-2); min-width:0}
+.bs-name{font-weight:800}
+.bs-val{color:var(--quiet); overflow-wrap:anywhere}
+.bus-empty{font-size:13px; color:var(--quiet); padding:14px 0}
+.bus-book-list{margin:6px 0 0 18px; display:grid; gap:6px; font-size:13px; line-height:1.5}
+
+/* --- ferries --- */
+.ferry-alert{background:color-mix(in srgb, var(--red) 11%, var(--card))}
+.ferry-alert .bmark{background:var(--red)}
+.ferry-grid{display:grid; gap:10px; margin-top:8px}
+.ferry-card{padding:16px; scroll-margin-top:120px}
+.ferry-card h4{font-size:16.5px; font-weight:800; line-height:1.3}
+.ferry-tag{font-size:11.5px; font-weight:700; color:var(--key); line-height:1.35}
+.ferry-lead{font-size:13px; line-height:1.5; margin-top:6px}
+.ferry-row{display:grid; grid-template-columns:58px minmax(0, 1fr); gap:6px; font-size:12.5px; line-height:1.45; margin-top:6px; min-width:0}
+.fr-lbl{font-weight:800; color:var(--quiet); font-size:11.5px}
+.ferry-tip{font-size:12px; color:var(--quiet); line-height:1.45; margin:8px 0; padding:8px 10px; border-radius:12px; background:var(--fill)}
+.ferry-note{font-size:12.5px; color:var(--quiet); line-height:1.5; margin-top:8px}
+.ferry-status{font-weight:800}
+.ferry-status.s-repair, .ferry-status.s-stopped, .ferry-status.s-closed, .ferry-status.s-winter-off{color:var(--red)}
+.ferry-status.s-winter-reverse{color:var(--green)}
+.ferry-cond{margin:6px 0 8px 18px}
+.ferry-card .sub-link{margin-top:10px}
+
+/* --- search highlight when jumping from a search result --- */
+.flash{animation:kagFlash 2.2s ease-out; outline:3px solid var(--key); outline-offset:3px; border-radius:16px}
+@keyframes kagFlash{0%{box-shadow:0 0 0 0 rgba(31,92,255,.55)} 60%{box-shadow:0 0 0 12px rgba(31,92,255,0)} 100%{box-shadow:0 0 0 0 rgba(31,92,255,0)}}
+
+/* --- search modal --- */
+.modal-panel.panel-search{width:min(620px, 100%)}
+.search-box{display:flex; align-items:center; gap:8px; background:var(--fill); border-radius:14px; padding:0 12px; border:1.5px solid var(--fill-2)}
+.search-ico{display:grid; place-items:center; color:var(--quiet); flex:none}
+.search-ico svg{width:20px; height:20px; display:block}
+.search-input{flex:1 1 auto; min-width:0; min-height:46px; border:0; background:transparent; font-size:15px; font-weight:600; color:var(--text); padding:8px 0}
+.search-input:focus{outline:none}
+.search-hint{font-size:12px; font-weight:800; color:var(--key); margin-top:10px}
+.search-subhint{font-size:12px; color:var(--quiet); margin-top:4px; line-height:1.5}
+.search-results{display:grid; gap:6px; margin-top:10px}
+.sres{display:flex; align-items:center; gap:10px; width:100%; text-align:left; min-height:52px; padding:9px 10px; border-radius:14px; background:var(--fill); border:1px solid transparent; min-width:0}
+.sres:hover{border-color:var(--fill-2)}
+.sres:active{transform:scale(.99)}
+.sres-type{flex:none; font-size:10.5px; font-weight:800; color:var(--key); background:var(--card); border-radius:999px; padding:3px 8px; white-space:nowrap; max-width:112px; overflow:hidden; text-overflow:ellipsis}
+.sres-main{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
+.sres-title{font-size:14px; font-weight:800; line-height:1.3; overflow-wrap:anywhere}
+.sres-sub{font-size:11.5px; color:var(--quiet); line-height:1.35; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sres-go{color:var(--quiet); font-size:18px; flex:none}
+.search-empty{font-size:13px; color:var(--quiet); padding:12px 0}
+
+/* --- PC layout additions --- */
+html[data-layout="pc"] .rail-tabs, html[data-layout="pc"] .dir-seg{max-width:620px}
+html[data-layout="pc"] .rail-card, html[data-layout="pc"] .bus-filter, html[data-layout="pc"] .ferry-card, html[data-layout="pc"] .station-card, html[data-layout="pc"] .rail-book{padding:20px}
+html[data-layout="pc"] .st-layout{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:22px}
+html[data-layout="pc"] .rail-gallery .photo img{aspect-ratio:16 / 10}
+html[data-layout="pc"] .ferry-grid{grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:12px}
+html[data-layout="pc"] .slot-row{grid-template-columns:120px minmax(0, 1fr)}
+html[data-layout="pc"] .bus-chips{flex-wrap:wrap}
+html[data-layout="pc"] .bus-card{padding:14px 0 8px}
+html[data-layout="pc"] .station-card{margin-top:12px}
