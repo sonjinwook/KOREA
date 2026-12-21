@@ -57,6 +57,7 @@
     if (nav.indexOf('ko') === 0) return 'ko';
     if (nav.indexOf('ja') === 0) return 'ja';
     if (nav.indexOf('zh') === 0) return 'zh';
+    if (nav.indexOf('fr') === 0) return 'fr';
     return 'en';
   }
 
@@ -65,7 +66,13 @@
     return null;
   }
   function defaultVlang(lang) {
-    return firstVideo(lang) ? lang : (D.videos.items[0] ? D.videos.items[0].lang : 'en');
+    if (firstVideo(lang)) return lang;
+    /* no video yet, but the section guide is already translated for this language */
+    for (var i = 0; i < D.videos.nations.length; i++) {
+      var n = D.videos.nations[i];
+      if (n.code === lang && n.ready && D.copy[lang]) return lang;
+    }
+    return D.videos.items[0] ? D.videos.items[0].lang : 'en';
   }
   function nationOf(code) {
     for (var i = 0; i < D.videos.nations.length; i++) if (D.videos.nations[i].code === code) return D.videos.nations[i];
