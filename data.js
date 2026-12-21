@@ -465,6 +465,38 @@ window.KAG = {
     {
       "name": "Seogwipo E-Ticket — Cheonjiyeon Falls",
       "url": "https://eticket.seogwipo.go.kr/contents?bmcode=cheonjiyeon"
+    },
+    {
+      "name": "Korail — KTX timetable & fare table (korail.com)",
+      "url": "https://www.korail.com/global/eng"
+    },
+    {
+      "name": "Korail — KORAIL PASS for foreign visitors (korail.com)",
+      "url": "https://www.korail.com/global/eng/passengerGuide/ticketTypes/korailpass"
+    },
+    {
+      "name": "KOBUS — Express bus integrated booking (kobus.co.kr)",
+      "url": "https://www.kobus.co.kr/"
+    },
+    {
+      "name": "Busan Port Authority — Coastal ferry sailing info (busanpa.com)",
+      "url": "https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000403002000000"
+    },
+    {
+      "name": "KSA — Ferry booking, formerly 'Gasigo Sip-eun Seom' (island.theksa.co.kr)",
+      "url": "https://island.theksa.co.kr/"
+    },
+    {
+      "name": "KOMSA — Live passenger ferry status (komsa.or.kr)",
+      "url": "https://www.komsa.or.kr/"
+    },
+    {
+      "name": "Ulleung Cruise — Ulleungdo & Dokdo ferries (ulcruise.co.kr)",
+      "url": "https://www.ulcruise.co.kr/"
+    },
+    {
+      "name": "Daejeo Ferry — El Dorado Express (daezer.com)",
+      "url": "https://daezer.com/main/main.html"
     }
   ],
   "copy": {
@@ -498,6 +530,8 @@ window.KAG = {
           "To Seoul",
           "Seoul districts",
           "Subway map",
+          "Rail & Bus",
+          "Ferries",
           "Transit cards",
           "Essentials"
         ]
@@ -2456,6 +2490,455 @@ window.KAG = {
       "photoCredits": {
         "title": "Photo credits",
         "note": "Airport and attraction photos come from Wikimedia Commons under free licences (CC, public domain, KOGL), plus one AI-generated image. Each entry links to the original file page and its licence."
+      },
+      "rail": {
+        "title": "Train Stations · Express Buses (Rail & Bus)",
+        "sub": "KTX Gyeongbu and Honam line timetables and fares in both directions, Seoul Station and Busan Station guides, and express bus search by region and time slot.",
+        "verified": "Checked 21 Dec 2026 · Korail KTX timetable and fare table (in effect 1 Sep 2026) and Ministry of Land, Infrastructure and Transport express bus data. Confirm live times and seats on the booking site.",
+        "lineTabLabel": "Choose line",
+        "lineNames": {
+          "gyeongbu": "Gyeongbu Line (KTX)",
+          "honam": "Honam Line (KTX)"
+        },
+        "lineTags": {
+          "gyeongbu": "Seoul Station ↔ Busan Station",
+          "honam": "Yongsan ↔ Mokpo · GwangjuSongjeong"
+        },
+        "dirLabel": "Direction",
+        "dir": {
+          "gyeongbu": {
+            "down": "Southbound · Seoul → Busan",
+            "up": "Northbound · Busan → Seoul"
+          },
+          "honam": {
+            "down": "Southbound · Yongsan → Mokpo",
+            "up": "Northbound · Mokpo → Yongsan"
+          }
+        },
+        "stopsTitle": "Key stops · Travel time · Fare",
+        "stopsNote": "Travel time is from the departure station of the selected direction to each stop (fastest–typical). Fares are adult standard class, one way (Seoul/Yongsan ↔ station, same in both directions).",
+        "stopCols": {
+          "station": "Station",
+          "time": "From departure station",
+          "fare": "Adult standard, one way"
+        },
+        "originWord": "Departure",
+        "first": "First train",
+        "last": "Last train",
+        "fastest": "Fastest",
+        "nextDay": "+1 day",
+        "dailyCount": "{n} daily · {m} incl. weekday-specific",
+        "firstLastNote": "First and last times are for daily trains. Check the booking screen for your exact date for extra weekend and Monday trains.",
+        "extraLast": "Fri–Sun extra last train {t}",
+        "extraFirst": "Monday extra first train {t}",
+        "honamExtraLast": "Last train to GwangjuSongjeong {t} → {a}",
+        "honamExtraUp": "GwangjuSongjeong 22:25 (KTX to Suseo) → Suseo 00:54",
+        "slotsTitle": "Departures by time slot · Headway (daily trains)",
+        "slotNames": {
+          "dawn": "Dawn 05–08",
+          "morning": "Morning 08–12",
+          "afternoon": "Afternoon 12–17",
+          "evening": "Evening 17–21",
+          "night": "Late 21+"
+        },
+        "slotLine": "{n} trains · {gap} · e.g. {sample}",
+        "gapMin": "about every {n} min",
+        "gapRange": "about every {a}–{b} min",
+        "gapOne": "{n} per day",
+        "srtTitle": "From Suseo Station (former SRT · KTX-Sancheon)",
+        "srtSub": "Since the KTX–SRT merger on 1 Sep 2026, Suseo departures also run as KTX (KTX-Sancheon) and are booked on Korail+ together with all other trains.",
+        "srtLine": "{from} → {to} · {first}–{last} · {n} per day · fastest {fast} · adult standard ₩{fare}",
+        "bookingTitle": "Where to book trains",
+        "bookingLinks": {
+          "korail": "Korail global booking (English)",
+          "pass": "KORAIL PASS reservation",
+          "klook": "KORAIL PASS on Klook (affiliate)",
+          "klookRail": "Klook train times & tickets (affiliate)"
+        },
+        "tipsTitle": "Booking & boarding tips",
+        "tips": [
+          "Buy KTX tickets on the Korail+ app or Korail's English site (korail.com/global/eng) with an email and password (overseas cards accepted), or at station counters and ticket machines. Ticket machines stop selling 10 minutes before departure.",
+          "Seats open at 07:00 one month before departure. Seoul–Busan, Gyeongju and Jeonju trains sell out early on weekends and holidays — book ahead.",
+          "Since 1 Sep 2026 KTX and SRT are one service: trains from Seoul, Yongsan and Suseo are all searched and booked on Korail+. Suseo departures are sometimes a little cheaper than Seoul Station.",
+          "The visitor-only KORAIL PASS (select 2/3/4/5 days within 10 days; adult ₩131,000 / ₩186,000 / ₩234,000 / ₩275,000) gives unlimited rides on KTX, ITX and Mugunghwa trains. Seat reservations are free up to 2 per day; subway and AREX are not included.",
+          "The platform (boarding track) is usually announced 15–20 minutes before departure. Check the station board and app, and be on the platform 10 minutes early.",
+          "Large suitcases fit in the luggage racks at the end of each car or on the overhead racks. KTX First Class costs about 1.4× the standard fare."
+        ],
+        "stationCardsTitle": "Seoul Station & Busan Station at a glance",
+        "stations": {
+          "seoul": {
+            "name": "Seoul Station",
+            "tag": "KTX Gyeongbu Line · AREX airport rail · Lines 1 & 4 · GTX-A",
+            "lead": "Seoul's main gateway. Most KTX Gyeongbu trains start here, and the AREX airport railroad connects directly to Incheon Airport T1 and T2.",
+            "photoCaptions": [
+              "Seoul Station exterior (Seoullo 7017 side)",
+              "Seoul Station ground-floor concourse"
+            ],
+            "diagramTitle": "Seoul Station layout (diagram)",
+            "diagramAria": "Seoul Station layout diagram",
+            "linesTitle": "Key connections",
+            "lines": [
+              "KTX Gyeongbu Line — Busan, Dongdaegu, Daejeon (platforms on B2–B3)",
+              "AREX airport railroad, express & all-stop — Incheon Airport T1/T2 (B2)",
+              "Subway Line 1 & Line 4 · GTX-A — downtown Seoul, Myeongdong, Dongdaemun",
+              "Seoullo 7017 · Lotte Outlets · Seoul Station bus transfer center"
+            ],
+            "tipsTitle": "Transfer, luggage & ticket tips",
+            "tips": [
+              "KTX tickets: Korail+ app, Korail's English site, station counters or ticket machines. Ticket machines close 10 minutes before departure.",
+              "From AREX to KTX, go down from B2 to the B3 platforms. An AREX express ticket is separate from your KTX ticket.",
+              "Luggage: paid lockers on B1–B2 and in the concourse. Put large suitcases on the rack between KTX cars or the overhead rack.",
+              "The boarding track is usually fixed 15–20 minutes before departure and shown on the boards. Arriving 10 minutes early is comfortable.",
+              "The ground-floor concourse has convenience stores, cafés and restaurants; the Seoullo 7017 walkway starts on the 2nd floor.",
+              "Busan, Gyeongju and Jeonju trains sell out on weekends and holidays; seats open at 07:00 one month ahead."
+            ],
+            "maps": "Open Seoul Station in Google Maps",
+            "diagram": [
+              "KTX Gyeongbu (B3)",
+              "AREX airport rail (B2)",
+              "1F concourse · tickets & shops",
+              "Seoullo 7017 · Lines 1 & 4"
+            ]
+          },
+          "busan": {
+            "name": "Busan Station",
+            "tag": "KTX Gyeongbu Line terminus · Subway Line 1 · near Busan Port International Passenger Terminal",
+            "lead": "Where a Busan trip begins. KTX Gyeongbu and Suseo trains arrive here, with Subway Line 1 and the Busan Port International Passenger Terminal close by.",
+            "photoCaptions": [
+              "Busan Station concourse",
+              "KTX arriving at Busan Station platform"
+            ],
+            "diagramTitle": "Busan Station layout (diagram)",
+            "diagramAria": "Busan Station layout diagram",
+            "linesTitle": "Key connections",
+            "lines": [
+              "All KTX trains — Seoul, Daejeon, Dongdaegu, Suseo (track confirmed 15–20 min before arrival)",
+              "Subway Line 1 Busan Station — Nampo, Jagalchi, Seomyeon, Dongnae (underground link)",
+              "Busan Port International Passenger Terminal — about 10–15 min by taxi or bus (international cruises)",
+              "Busan Station bus transfer center — city buses to Haeundae, Gwangalli, Taejongdae"
+            ],
+            "tipsTitle": "Transfer, luggage & ticket tips",
+            "tips": [
+              "Return KTX tickets to Seoul: concourse counter, ticket machines or Korail+ app. Ticket machines close 10 minutes before departure.",
+              "Paid lockers are in the concourse and basement — handy for leaving suitcases on your last day while you look around.",
+              "First KTX to Seoul is 05:09 (extra 04:38 on Mondays), last 22:10. If you arrive late, check last bus and subway times.",
+              "For Haeundae or Gwangalli, take Line 1 to Seomyeon and change to Line 2.",
+              "Line 1 platforms are underground; KTX platforms are above ground. Use the lifts or escalators.",
+              "Buses to the international passenger terminal leave from stops in front of Busan Station; take a taxi on cruise days."
+            ],
+            "maps": "Open Busan Station in Google Maps",
+            "diagram": [
+              "KTX platforms (ground)",
+              "1F concourse · tickets & lockers",
+              "Line 1 Busan Station (B1)",
+              "Busan Port Int'l Terminal"
+            ]
+          }
+        },
+        "bus": {
+          "title": "Express Buses — search by region & time slot",
+          "sub": "Search departures, fares and travel times from Seoul Express Bus Terminal (Gyeongbu·Yeongdong lines) and Central City Terminal (Honam line) to major cities across Korea.",
+          "searchLabel": "Search express bus destinations",
+          "searchPlaceholder": "Search a region or city (e.g. Busan, Gangneung, Jeonju)",
+          "regionLabel": "Region",
+          "regionAll": "All",
+          "slotLabel": "Departure time slot",
+          "slotAll": "All time slots",
+          "resultsCount": "{n} routes",
+          "noResults": "No routes match. Try another region name or reset the filters.",
+          "clear": "Reset filters",
+          "dest": {
+            "busan": "Busan",
+            "daegu": "Daegu (Dongdaegu)",
+            "daejeon": "Daejeon",
+            "gwangju": "Gwangju",
+            "jeonju": "Jeonju",
+            "gangneung": "Gangneung",
+            "sokcho": "Sokcho",
+            "gyeongju": "Gyeongju",
+            "mokpo": "Mokpo"
+          },
+          "terminals": {
+            "gyeongbu": "Seoul Express Bus Terminal (Gyeongbu·Yeongdong)",
+            "central": "Central City Terminal (Honam line)"
+          },
+          "terminalShort": {
+            "gyeongbu": "Gyeongbu·Yeongdong terminal",
+            "central": "Central City (Honam line)"
+          },
+          "grades": {
+            "std": "Standard",
+            "ex": "Excellent",
+            "pr": "Premium",
+            "nightEx": "Night Excellent",
+            "nightPr": "Night Premium"
+          },
+          "fareLabel": "Fares",
+          "firstLastLabel": "First / last",
+          "durLabel": "Journey",
+          "dailyLabel": "{n} per day",
+          "nightExtra": "Night/dawn {t}",
+          "slotHeading": "Departures by time slot",
+          "slotNames": {
+            "dawn": "Dawn 05–08",
+            "morning": "Morning 08–12",
+            "afternoon": "Afternoon 12–17",
+            "evening": "Evening 17–21",
+            "night": "Late 21+"
+          },
+          "slotLine": "{n} buses · {gap} · departs {sample}",
+          "gapMin": "about every {n} min",
+          "gapRange": "about every {a}–{b} min",
+          "gapOne": "{n} per day",
+          "note": "Ministry of Land, Infrastructure and Transport (TAGO) express bus schedule for 21 Dec 2026. First/last are from Seoul; fares are adult one way in won. Buses leaving 22:00–04:00 charge a late-night fare. Times and fares vary on weekends, holidays and with fuel prices.",
+          "bookTitle": "How to book an express bus",
+          "bookRows": [
+            "KOBUS (integrated express bus booking) — at kobus.co.kr, switch the language at top right to English, then pick departure (Seoul Gyeongbu / Seoul Honam etc.), destination and date. Non-member booking and overseas cards work, and a mobile ticket lets you board directly.",
+            "Terminal counter & kiosk — counters and ticket machines have English guidance. Terminal counters accept overseas cards on the day of travel.",
+            "Tap a transit card — if seats are free, tap a T-money or credit card on board as on a city bus (no seat choice; book ahead on weekends and peak seasons).",
+            "Which terminal — Gyeongbu·Yeongdong lines (Busan, Daegu, Daejeon, Gangneung, Sokcho, Gyeongju) leave from Seoul Express Bus Terminal; Honam line (Gwangju, Jeonju, Mokpo) from Central City Terminal. Both are linked to Express Bus Terminal subway station (Lines 3·7·9) through the Goto Mall underground arcade.",
+            "Getting there — take Subway Line 3, 7 or 9 to Express Bus Terminal station, then follow signs to exits 1·8 (Gyeongbu) or Honam (Central City). Both terminals are 5–8 minutes on foot."
+          ]
+        },
+        "durH": "{h} h",
+        "durHM": "{h} h {m} min",
+        "durMin": "{m} min",
+        "stopNames": {
+          "seoul": "Seoul",
+          "cheonan": "Cheonan-Asan",
+          "osong": "Osong",
+          "daejeon": "Daejeon",
+          "gimcheon": "Gimcheon-Gumi",
+          "dongdaegu": "Dongdaegu",
+          "gyeongju": "Gyeongju",
+          "ulsan": "Ulsan",
+          "busan": "Busan",
+          "yongsan": "Yongsan",
+          "gongju": "Gongju",
+          "iksan": "Iksan",
+          "jeongeup": "Jeongeup",
+          "gwangju": "GwangjuSongjeong",
+          "naju": "Naju",
+          "mokpo": "Mokpo",
+          "suseo": "Suseo"
+        },
+        "stationNames": {
+          "seoul": "Seoul",
+          "cheonan": "Cheonan-Asan",
+          "osong": "Osong",
+          "daejeon": "Daejeon",
+          "gimcheon": "Gimcheon-Gumi",
+          "dongdaegu": "Dongdaegu",
+          "gyeongju": "Gyeongju",
+          "ulsan": "Ulsan",
+          "busan": "Busan",
+          "yongsan": "Yongsan",
+          "gongju": "Gongju",
+          "iksan": "Iksan",
+          "jeongeup": "Jeongeup",
+          "gwangju": "GwangjuSongjeong",
+          "naju": "Naju",
+          "mokpo": "Mokpo",
+          "suseo": "Suseo"
+        }
+      },
+      "ferry": {
+        "title": "Ferries — Jeju · Ulleungdo · Dokdo",
+        "sub": "Car ferries to Jeju from Busan, Mokpo, Wando and Yeosu; passenger ships to Ulleungdo from Pohang, Mukho, Gangneung and Hupo; and the Ulleungdo–Dokdo route, with the operating status as of 21 Dec 2026.",
+        "verified": "Operating information as of 21 Dec 2026 (Busan Port Authority, operator notices, KOMSA status data). Winter seas off the east coast cancel sailings often — confirm with the operator before you leave.",
+        "jejuTitle": "Ferries to Jeju",
+        "busanAlertTitle": "Busan ↔ Jeju direct ferry is currently suspended",
+        "busanAlert": "Busan Port Authority notice (Dec 2026): the Busan–Jeju coastal passenger ferry is temporarily suspended for operator reasons and no restart date is set. Do not go to Busan Port based on old Newsstar timetables. Use ferries from Mokpo, Wando, Yeosu, Nokdong, Samcheonpo or Jindo instead.",
+        "altsTitle": "Alternative routes to Jeju (Mokpo · Wando · Yeosu · Nokdong · Samcheonpo · Jindo)",
+        "altLink": "Official booking site",
+        "altCards": {
+          "mokpo": {
+            "name": "Mokpo International Passenger Terminal → Jeju Port",
+            "tag": "Large car ferry · vehicles allowed",
+            "lead": "Seaworld Queen Jenuvia, Queen Jenuvia 2 and Queen Mary, leaving from Mokpo International Passenger Terminal (14 Haean-ro 148beon-gil).",
+            "shipsNote": "Queen Jenuvia 01:00 (Tue–Sat) · Queen Jenuvia 2 08:30 (no sailing 1st·3rd·5th Mon) · Queen Mary 14:00",
+            "backNote": "Jeju → Mokpo 13:40 · 16:45",
+            "fareNote": "Economy adult one way ₩35,400 (Mon–Fri) · ₩38,800 (Sat–Sun), fuel surcharge extra. Vehicle from ₩108,740 (light car).",
+            "tip": "The biggest car ferry among the alternatives — a good choice if you are bringing a car. Take a city bus or taxi from Jeju Port.",
+            "link": "https://www.jejudoferry.co.kr/"
+          },
+          "wando": {
+            "name": "Wando Port → Jeju Port",
+            "tag": "Fast car ferry · about 2 h 40 min",
+            "lead": "Silver Cloud and Hanil Gold Stella — the shortest crossing to Jeju.",
+            "shipsNote": "Wando departures 02:30 · 09:20 · 15:00",
+            "backNote": "Jeju → Wando 08:40 · 16:00 · 19:30",
+            "fareNote": "Check fares and vehicle loading on the operator's booking screen.",
+            "tip": "Wando is about 3 hours by road from Busan; good when you want the shortest time at sea.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "yeosu": {
+            "name": "Yeosu Expo Port → Jeju Port",
+            "tag": "Car ferry · about 5 h 50 min",
+            "lead": "Gold Stella, leaving from Yeosu Expo passenger terminal; no sailing on Sundays.",
+            "shipsNote": "Yeosu departure 01:20",
+            "backNote": "Jeju → Yeosu overnight",
+            "fareNote": "Check fares on the operator's booking screen.",
+            "tip": "Yeosu Expo KTX station is close to the terminal.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "nokdong": {
+            "name": "Nokdong Port (Goheung) → Jeju Port",
+            "tag": "Car ferry · about 3 h 30 min–4 h",
+            "lead": "Arion Jeju, leaving Nokdong Port every morning.",
+            "shipsNote": "Nokdong departure 09:00",
+            "backNote": "Jeju → Nokdong afternoon",
+            "fareNote": "3rd-class shared cabin, adult ₩33,200 (Oct 2026).",
+            "tip": "A useful route when comparing options for bringing a car.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "samcheonpo": {
+            "name": "Samcheonpo Port (Sacheon) → Jeju Port",
+            "tag": "Overnight car ferry · about 6 h 30 min · closest Jeju port to Busan",
+            "lead": "Ocean Vista Jeju leaves Samcheonpo at 23:30 and reaches Jeju at 06:00. Runs Sunday–Friday (no Saturday sailing).",
+            "shipsNote": "Samcheonpo 23:30 → Jeju 06:00",
+            "backNote": "Jeju → Samcheonpo 14:30",
+            "fareNote": "Economy adult ₩48,000 (terminal fee and fuel surcharge extra). Light car from ₩130,000.",
+            "tip": "About 2 hours by road from Busan — the least overall travel if you travel with a car.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "jindo": {
+            "name": "Jindo Port → Jeju Port",
+            "tag": "Fast ferry · about 1 h 30 min–2 h · service ending",
+            "lead": "Santa Monica (Seaworld) — the shortest crossing, but Seaworld has notified that service ends on 31 Dec 2026.",
+            "shipsNote": "Jindo departures 08:00 · 13:30",
+            "backNote": "Jeju → Jindo 15:00",
+            "fareNote": "Check fares on the operator's booking screen.",
+            "tip": "Do not plan a Jindo departure after 31 Dec 2026; check Mokpo or Wando instead.",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "ulleungTitle": "Ulleungdo · Dokdo ferries",
+        "ulleungAlertTitle": "As of 21 Dec 2026 — both large ships from Pohang are out of service",
+        "ulleungAlert": "New Sea Dao Pearl was damaged when it hit the pier at Pohang Yeongilman Port on 14 Dec and is under repair (target restart 31 Dec); El Dorado Express has been in scheduled maintenance since 9 Dec. The substitute Dokdo Dream ran once on 16 Dec, stopped on 17 Dec due to high waves, and is due to resume on 22 Dec (22 Dec is sold out). Mukho, Gangneung and Hupo routes are not running either (see below). Confirm with the operator or KSA ferry booking before travelling.",
+        "portsTitle": "Ulleungdo departure ports (winter)",
+        "portStatus": {
+          "winter-reverse": "Operating (winter timetable)",
+          "repair": "Suspended for ship repair (restart targeted 31 Dec)",
+          "winter-off": "Winter suspension (spring restart expected)",
+          "stopped": "Suspended (no restart date)",
+          "closed": "Service ended (business closed)"
+        },
+        "ports": {
+          "pohang-daejeo": {
+            "name": "Pohang Old Port · Pohang Passenger Terminal → Ulleung Dodong (Sadong on some days)",
+            "tag": "Daejeo Ferry El Dorado Express · fast ferry · no vehicles",
+            "lead": "A 3,158-tonne catamaran (970 passengers), about 2 h 50 min one way. In winter (1 Dec–3 Jan) it runs in reverse: Ulleung 09:00 → Pohang 11:50, Pohang 13:30 → Ulleung 16:20.",
+            "fare": "Economy ₩81,000 (fuel surcharge ₩14,300 extra) · Business ₩121,500 · First ₩171,500. Winter 70% discount for visitors staying at least one night (foreigners included) until 28 Feb 2027 — phone booking 1899-8114.",
+            "phone": "Daejeo Ferry 1899-8114",
+            "link": "https://daezer.com/main/main.html"
+          },
+          "pohang-cruise": {
+            "name": "Pohang Yeongilman Port → Ulleung Sadong Port",
+            "tag": "Ulleung Cruise New Sea Dao Pearl · 19,988-tonne car ferry · vehicles allowed",
+            "lead": "1,170 passengers. Leaves at 23:00 and reaches Sadong Port around 06:00 next morning. Return: Sadong 12:00 → Pohang 18:30. Overnight sailing, so you sleep in a cabin and wake up at Ulleungdo.",
+            "fare": "6-berth cabin (In) ₩81,500 (fuel surcharge ₩14,400 extra) · 6-berth (Sea) ₩87,500 · 4-berth (In) ₩108,500 · 4-berth (Sea) ₩119,500.",
+            "phone": "Ulleung Cruise 1533-3370",
+            "link": "https://www.ulcruise.co.kr/"
+          },
+          "mukho": {
+            "name": "Mukho Port (Donghae) → Ulleung Dodong Port",
+            "tag": "Seaspovill Sea Star 1 · fast ferry · no vehicles",
+            "lead": "442 passengers, about 2 h 40 min one way. Every winter (November to late March) the route rests and restarts in spring; the 2026–27 winter restart date has not been announced.",
+            "fare": "When running: adult one way ₩65,500 (terminal fee included, fuel surcharge extra).",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "gangneung": {
+            "name": "Gangneung Port → Ulleung Jeodong Port",
+            "tag": "Seaspovill Sea Star 5 · fast ferry · suspended",
+            "lead": "About 3 hours one way. Service stopped in November 2025 over the port facility permit; the court ruled on 25 Nov 2026 that Gangneung's order should be cancelled, but no restart date has been given.",
+            "fare": "When restarted: adult standard ₩66,500.",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "hupo": {
+            "name": "Hupo Port (Uljin) → Ulleung Sadong Port",
+            "tag": "H Coastal Ferry Ulleung Sunflower Cruise · service ended",
+            "lead": "Stopped in September 2025; the operator's coastal passenger licence was formally closed in February 2026. No regular ferry runs now.",
+            "fare": "—",
+            "phone": "—",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "portLabels": {
+          "dep": "Departs",
+          "back": "Return",
+          "dur": "Journey",
+          "fare": "Fare",
+          "phone": "Booking",
+          "status": "Current status"
+        },
+        "dokdoTitle": "Ulleungdo ↔ Dokdo passenger ferry",
+        "dokdo": {
+          "name": "Dokdo Cruise (from Sadong Port)",
+          "tag": "Ulleung Cruise Queen Star 2 · about 4 h round trip · 30 min on Dokdo",
+          "lead": "Dokdo can only be reached via Ulleungdo, on a same-day round-trip ship from Sadong, Jeodong or Dodong. Ulleung Cruise's Dokdo Cruise (Queen Star 2, 444 passengers) leaves Sadong at 06:40 (1st) and 14:45 (2nd) — times shift with season and ship scheduling; in December 2026 it runs at 08:00.",
+          "season": "Season: usually around 15 March–15 November (each operator decides). As of December 2026 the Dokdo Cruise from Sadong is running; Sunrise (Jeodong) and Seaspovill (Dodong) sail according to their seasonal schedules.",
+          "fare": "Adult ₩63,500 (terminal fee included, fuel surcharge extra) · Child ₩31,750 · Senior ₩51,100",
+          "conditionsTitle": "Landing rules & notes",
+          "conditions": [
+            "No separate landing permit: buying the ticket lets the operator file the landing report for you. Landing is capped at 470 people at a time.",
+            "Visitors may only walk the Dongdo wharf area (20–30 minutes); Seodo and the lighthouse stairs are off limits.",
+            "In high waves the ship may not dock and the tour turns into a cruise around the island without landing.",
+            "A physical photo ID — your passport for foreign visitors — is required to board. No ID, no boarding. No pets allowed.",
+            "If you get seasick easily, bring medication and pick the morning sailing, when the sea is usually calmer.",
+            "Book the morning trip on your first day at Ulleungdo, so you have another chance if the ship cannot dock.",
+            "Foreign visitors book with the name, date of birth and passport number exactly as in the passport. KSA ferry booking (island.theksa.co.kr) is mainly in Korean — call the operator (1533-3370) or use a KTX-combined booking as well."
+          ],
+          "phone": "Ulleung Cruise 1533-3370",
+          "link": "https://www.ulcruise.co.kr/www/ulleungdo/tourism/dokdo"
+        },
+        "bookTitle": "Ferry booking & notes",
+        "bookLinks": {
+          "ksa": "KSA ferry booking (former 'Gasigo Sip-eun Seom')",
+          "jejudoferry": "Jeju ferries (Mokpo · Jindo)",
+          "seaferry": "Seaworld High-speed Ferry",
+          "ulcruise": "Ulleung Cruise",
+          "daejeo": "Daejeo Ferry",
+          "seaspovill": "Seaspovill",
+          "busanport": "Busan Port Authority sailing info",
+          "komsa": "KOMSA live sailing status"
+        },
+        "bookRows": [
+          "KSA ferry booking — island.theksa.co.kr (formerly 'Gasigo Sip-eun Seom'; the old island.haewoon.co.kr now merges here) or the KSA Passenger Ferry Booking app. It searches and books about 100 island routes. Non-member booking needs phone verification and the English interface may be incomplete, so use the operator's phone line or terminal counter alongside it.",
+          "Jeju (Mokpo·Wando·Jindo) — book with Seaworld High-speed Ferry (seaferry.co.kr; Jeju ferries at jejudoferry.co.kr). Wando·Yeosu·Nokdong·Samcheonpo routes via KSA or the operator.",
+          "Ulleungdo·Dokdo — Daejeo Ferry (daezer.com), Ulleung Cruise (ulcruise.co.kr) and Seaspovill (seaspovill.co.kr) websites, phone or terminal counters. KTX-combined booking is available from Pohang Station.",
+          "Carry your physical photo ID (passport for foreigners) with your ticket. Be at the terminal 30–60 minutes before departure to collect your ticket.",
+          "The east coast (Ulleungdo·Dokdo) has frequent weather cancellations in winter. Check the operator and KOMSA live status (komsa.or.kr) the day before and on the morning of sailing, and leave a spare day after your return date.",
+          "To bring a car to Jeju, book vehicle loading separately from your passenger ticket. Vehicle cut-off times differ by ship — arrive 1–1.5 hours before departure."
+        ]
+      },
+      "search": {
+        "button": "Search",
+        "title": "Search the whole site",
+        "placeholder": "Search airports, sights, stations, buses, ferries (e.g. Hongdae, Busan Station, Gyeongbokgung)",
+        "hint": "Find airports, Seoul districts & sights, subway stations, KTX stations & lines, express buses, ferries and the arrival checklist in one place.",
+        "results": "{n} results",
+        "noResults": "Nothing matches \"{q}\". Try another keyword.",
+        "prompt": "Type a keyword and results appear instantly.",
+        "close": "Close",
+        "openAria": "Open site search",
+        "types": {
+          "airport": "Airport",
+          "section": "Guide",
+          "hub": "Seoul district · sight",
+          "subway": "Subway station",
+          "rail": "Train",
+          "bus": "Express bus",
+          "ferry": "Ferry",
+          "jeju": "Jeju",
+          "checklist": "Checklist",
+          "place": "Terminal map",
+          "transit": "Transit card",
+          "essential": "Essentials",
+          "gmp": "Gimpo Airport"
+        }
       }
     },
     "ja": {
@@ -2488,6 +2971,8 @@ window.KAG = {
           "ソウルへ",
           "ソウル主要エリア",
           "地下鉄路線図",
+          "列車・高速バス",
+          "船便",
           "交通カード",
           "お役立ち"
         ]
@@ -4446,6 +4931,455 @@ window.KAG = {
       "photoCredits": {
         "title": "写真クレジット",
         "note": "空港・観光地の写真はWikimedia Commonsの自由利用ライセンス（CC・パブリックドメイン・KOGL）の写真と、1枚のAI生成画像を使用しています。各写真の元ファイルとライセンスはリンク先で確認できます。"
+      },
+      "rail": {
+        "title": "駅・高速バス（Rail & Bus）",
+        "sub": "KTX京釜線・湖南線の上り・下り時刻表と運賃、ソウル駅・釜山駅の案内、地域・時間帯別の高速バス検索。",
+        "verified": "2026年12月21日確認・コレイルKTX時刻表・運賃表（2026年9月1日施行）と国土交通部の高速バス情報に基づきます。実際の運行・座席は予約画面でご確認ください。",
+        "lineTabLabel": "路線を選ぶ",
+        "lineNames": {
+          "gyeongbu": "京釜線（KTX）",
+          "honam": "湖南線（KTX）"
+        },
+        "lineTags": {
+          "gyeongbu": "ソウル駅 ↔ 釜山駅",
+          "honam": "龍山駅 ↔ 木浦・光州松汀"
+        },
+        "dirLabel": "方向",
+        "dir": {
+          "gyeongbu": {
+            "down": "下り・ソウル → 釜山",
+            "up": "上り・釜山 → ソウル"
+          },
+          "honam": {
+            "down": "下り・龍山 → 木浦",
+            "up": "上り・木浦 → 龍山"
+          }
+        },
+        "stopsTitle": "主な停車駅・所要時間・運賃",
+        "stopsNote": "所要時間は乗車方向の出発駅からその駅までの時間（最短〜標準）です。運賃は大人普通席片道（ソウル駅・龍山駅 ↔ 各駅、双方向同額）です。",
+        "stopCols": {
+          "station": "停車駅",
+          "time": "出発駅から",
+          "fare": "大人普通席片道"
+        },
+        "originWord": "出発",
+        "first": "始発",
+        "last": "終電",
+        "fastest": "最短時間",
+        "nextDay": "+1日",
+        "dailyCount": "毎日{n}本・曜日限定含む計{m}本",
+        "firstLastNote": "始発・終電は毎日運行の列車基準です。曜日限定の増発便と時刻は予約画面でその日の日付を指定して確認してください。",
+        "extraLast": "金・土・日 追加終電 {t}",
+        "extraFirst": "月曜 追加始発 {t}",
+        "honamExtraLast": "光州松汀行き終電 {t} → {a}",
+        "honamExtraUp": "光州松汀 22:25発（水西行きKTX）→ 水西 00:54",
+        "slotsTitle": "時間帯別の出発本数・運転間隔（毎日運行基準）",
+        "slotNames": {
+          "dawn": "早朝 05–08",
+          "morning": "午前 08–12",
+          "afternoon": "午後 12–17",
+          "evening": "夕方 17–21",
+          "night": "夜間 21+"
+        },
+        "slotLine": "{n}本・{gap}・例：{sample}",
+        "gapMin": "約{n}分間隔",
+        "gapRange": "約{a}–{b}分間隔",
+        "gapOne": "1日{n}本",
+        "srtTitle": "水西駅発（旧SRT・KTX-山川）",
+        "srtSub": "2026年9月1日のKTX・SRT統合後、水西発の列車もKTX（KTX-山川）として運行し、コレイル+でまとめて予約できます。",
+        "srtLine": "{from} → {to}・{first}–{last}・1日{n}本・最短{fast}・大人普通席 ₩{fare}",
+        "bookingTitle": "列車の予約先",
+        "bookingLinks": {
+          "korail": "コレイル英語サイト（予約）",
+          "pass": "KORAIL PASS 座席予約",
+          "klook": "Klook KORAIL PASS（提携）",
+          "klookRail": "Klook 列車時刻表・乗車券（提携）"
+        },
+        "tipsTitle": "予約・乗車のヒント",
+        "tips": [
+          "KTX乗車券はコレイル+アプリ、コレイル英語サイト（korail.com/global/eng）でメールアドレスとパスワードだけで予約（海外カード決済可）、または駅窓口・券売機で購入できます。券売機は出発10分前に販売終了。",
+          "座席は出発1か月前の07:00から開放されます。週末・連休のソウル–釜山・慶州・全州は早く売り切れるため、早めの予約を。",
+          "2026年9月1日からKTX・SRTはKTXに統合され、ソウル駅・龍山駅・水西駅発の列車はすべてコレイル+で検索・予約します。水西発がソウル駅より少し安い場合があります。",
+          "外国人専用KORAIL PASS（2・3・4・5日選択型、大人 ₩131,000 / ₩186,000 / ₩234,000 / ₩275,000）はKTX・ITX・ムグンファ号が乗り放題。座席予約は1日2回まで無料で、地下鉄・AREXは対象外です。",
+          "乗り場（ホーム）は通常出発15〜20分前に確定します。駅の電光掲示板とアプリで確認し、10分前までにホームへ。",
+          "大きなスーツケースは各車両の端の荷物棚か座席上の棚に置けます。KTX特別室は普通席運賃の約1.4倍です。"
+        ],
+        "stationCardsTitle": "ソウル駅・釜山駅まとめ",
+        "stations": {
+          "seoul": {
+            "name": "ソウル駅",
+            "tag": "KTX京釜線・空港鉄道AREX・1・4号線・GTX-A",
+            "lead": "ソウルの玄関口。KTX京釜線の多くがここを出発し、空港鉄道（AREX）が仁川空港T1・T2と直結しています。",
+            "photoCaptions": [
+              "ソウル駅の外観（ソウル路7017側）",
+              "ソウル駅1階コンコース"
+            ],
+            "diagramTitle": "ソウル駅構内の動線（図）",
+            "diagramAria": "ソウル駅構内の動線案内図",
+            "linesTitle": "主な接続",
+            "lines": [
+              "KTX京釜線 — 釜山・東大邱・大田方面（地下2〜3階ホーム）",
+              "空港鉄道AREX 直通・一般 — 仁川空港T1・T2（地下2階）",
+              "地下鉄1号線・4号線・GTX-A — ソウル都心・明洞・東大門方面",
+              "ソウル路7017・ロッテアウトレット・ソウル駅バス乗換センター"
+            ],
+            "tipsTitle": "乗換・手荷物・切符のヒント",
+            "tips": [
+              "KTX乗車券はコレイル+アプリ・英語サイト・駅窓口・券売機で。券売機は出発10分前に販売終了。",
+              "空港鉄道からKTXへは地下2階から地下3階ホームへ下ります。AREX直通列車の乗車券は別途必要です。",
+              "手荷物：地下1〜2階とコンコースに有料ロッカー。大きなスーツケースはKTX車両間の荷物棚か座席上の棚へ。",
+              "乗り場は通常出発15〜20分前に確定し電光掲示板に表示。10分前に着いていれば余裕です。",
+              "1階コンコースにコンビニ・カフェ・飲食店があり、2階からソウル路7017の遊歩道に出られます。",
+              "釜山・慶州・全州方面は週末・連休に売り切れやすいので早めに予約。座席は1か月前07:00から。"
+            ],
+            "maps": "Googleマップでソウル駅を開く",
+            "diagram": [
+              "KTX京釜線（地下3階）",
+              "AREX空港鉄道（地下2階）",
+              "1階コンコース・切符・売店",
+              "ソウル路7017・1・4号線"
+            ]
+          },
+          "busan": {
+            "name": "釜山駅",
+            "tag": "KTX京釜線終点・地下鉄1号線・釜山港国際旅客ターミナル至近",
+            "lead": "釜山旅行の出発点。KTX京釜線と水西発の列車が到着し、地下鉄1号線と釜山港国際旅客ターミナルにつながっています。",
+            "photoCaptions": [
+              "釜山駅コンコース",
+              "KTXが入線する釜山駅ホーム"
+            ],
+            "diagramTitle": "釜山駅構内の動線（図）",
+            "diagramAria": "釜山駅構内の動線案内図",
+            "linesTitle": "主な接続",
+            "lines": [
+              "KTX全列車 — ソウル・大田・東大邱・水西方面（到着15〜20分前にホーム確定）",
+              "地下鉄1号線 釜山駅 — 南浦洞・チャガルチ・西面・東莱方面（駅舎地下直結）",
+              "釜山港国際旅客ターミナル — タクシー・バスで約10〜15分（国際クルーズ）",
+              "釜山駅バス乗換センター — 海雲台・広安里・太宗台方面の市内バス"
+            ],
+            "tipsTitle": "乗換・手荷物・切符のヒント",
+            "tips": [
+              "ソウルへ戻るKTX乗車券は釜山駅コンコース窓口・券売機・コレイル+アプリで。券売機は出発10分前終了。",
+              "コンコース・地下に有料ロッカーがあり、最終日にスーツケースを預けて散策するのに便利です。",
+              "ソウル行きKTX始発は05:09（月曜04:38増発）、終電22:10。夜遅く着いたら市内バス・地下鉄の終電を確認しましょう。",
+              "海雲台・広安里へは地下鉄1号線で西面まで行き、2号線に乗り換えると便利です。",
+              "1号線ホームは地下、KTXホームは地上です。エレベーターかエスカレーターで移動してください。",
+              "釜山港国際旅客ターミナル行きのバスは釜山駅前の停留所から。クルーズ運行日はタクシーがおすすめです。"
+            ],
+            "maps": "Googleマップで釜山駅を開く",
+            "diagram": [
+              "KTXホーム（地上）",
+              "1階コンコース・切符・ロッカー",
+              "地下鉄1号線 釜山駅",
+              "釜山港国際旅客ターミナル"
+            ]
+          }
+        },
+        "bus": {
+          "title": "高速バス — 地域・時間帯別検索",
+          "sub": "ソウル高速バスターミナル（京釜・嶺東線）とセントラルシティターミナル（湖南線）から全国主要都市へ向かう高速バスの便・運賃・所要時間を検索できます。",
+          "searchLabel": "高速バスの行き先を検索",
+          "searchPlaceholder": "地域・都市を検索（例：釜山、江陵、全州）",
+          "regionLabel": "地域",
+          "regionAll": "すべて",
+          "slotLabel": "出発時間帯",
+          "slotAll": "すべての時間帯",
+          "resultsCount": "{n}路線",
+          "noResults": "条件に合う路線がありません。別の地域名を入力するか、フィルターをリセットしてください。",
+          "clear": "フィルターをリセット",
+          "dest": {
+            "busan": "釜山",
+            "daegu": "大邱（東大邱）",
+            "daejeon": "大田",
+            "gwangju": "光州",
+            "jeonju": "全州",
+            "gangneung": "江陵",
+            "sokcho": "束草",
+            "gyeongju": "慶州",
+            "mokpo": "木浦"
+          },
+          "terminals": {
+            "gyeongbu": "ソウル高速バスターミナル（京釜・嶺東線）",
+            "central": "セントラルシティターミナル（湖南線）"
+          },
+          "terminalShort": {
+            "gyeongbu": "京釜・嶺東線ターミナル",
+            "central": "セントラルシティ（湖南線）"
+          },
+          "grades": {
+            "std": "一般（高速）",
+            "ex": "優等",
+            "pr": "プレミアム",
+            "nightEx": "深夜優等",
+            "nightPr": "深夜プレミアム"
+          },
+          "fareLabel": "運賃",
+          "firstLastLabel": "始発 / 終発",
+          "durLabel": "所要",
+          "dailyLabel": "1日{n}本",
+          "nightExtra": "深夜・早朝 {t}",
+          "slotHeading": "時間帯別の便",
+          "slotNames": {
+            "dawn": "早朝 05–08",
+            "morning": "午前 08–12",
+            "afternoon": "午後 12–17",
+            "evening": "夕方 17–21",
+            "night": "夜間 21+"
+          },
+          "slotLine": "{n}本・{gap}・出発 {sample}",
+          "gapMin": "約{n}分間隔",
+          "gapRange": "約{a}–{b}分間隔",
+          "gapOne": "1日{n}本",
+          "note": "2026年12月21日 国土交通部（TAGO）高速バス時刻基準。始発・終発はソウル発、運賃は大人片道（ウォン）です。22:00〜04:00発は深夜割増運賃がかかります。便・運賃は週末・祝日・燃料価格により変わることがあります。",
+          "bookTitle": "高速バスの予約方法",
+          "bookRows": [
+            "KOBUS（高速バス統合予約）— kobus.co.krで右上の言語をEnglishに切り替え、出発地（Seoul Gyeongbu / Seoul Honam など）・到着地・日付を選びます。非会員予約と海外カード決済が可能で、モバイルチケットでそのまま乗車できます。",
+            "窓口・券売機 — ターミナル窓口と券売機は英語案内に対応。当日の窓口でも海外カードが使えます。",
+            "交通カード乗車 — 空席があればT-moneyなどの交通カードで乗車時に決済できます（座席指定なし。週末・繁忙期は予約推奨）。",
+            "ターミナルの区別 — 京釜・嶺東線（釜山・大邱・大田・江陵・束草・慶州）はソウル高速バスターミナル、湖南線（光州・全州・木浦）はセントラルシティターミナルです。両建物は地下鉄3・7・9号線高速ターミナル駅と地下街（Goto Mall）でつながっています。",
+            "行き方 — 地下鉄3・7・9号線 高速ターミナル駅下車 → 1・8番出口方面（京釜線）または湖南線（セントラルシティ）の案内表示に従って移動。どちらも徒歩5〜8分です。"
+          ]
+        },
+        "durH": "{h}時間",
+        "durHM": "{h}時間{m}分",
+        "durMin": "{m}分",
+        "stopNames": {
+          "seoul": "ソウル",
+          "cheonan": "天安牙山",
+          "osong": "五松",
+          "daejeon": "大田",
+          "gimcheon": "金泉亀尾",
+          "dongdaegu": "東大邱",
+          "gyeongju": "慶州",
+          "ulsan": "蔚山",
+          "busan": "釜山",
+          "yongsan": "龍山",
+          "gongju": "公州",
+          "iksan": "益山",
+          "jeongeup": "井邑",
+          "gwangju": "光州松汀",
+          "naju": "羅州",
+          "mokpo": "木浦",
+          "suseo": "水西"
+        },
+        "stationNames": {
+          "seoul": "ソウル",
+          "cheonan": "天安牙山",
+          "osong": "五松",
+          "daejeon": "大田",
+          "gimcheon": "金泉亀尾",
+          "dongdaegu": "東大邱",
+          "gyeongju": "慶州",
+          "ulsan": "蔚山",
+          "busan": "釜山",
+          "yongsan": "龍山",
+          "gongju": "公州",
+          "iksan": "益山",
+          "jeongeup": "井邑",
+          "gwangju": "光州松汀",
+          "naju": "羅州",
+          "mokpo": "木浦",
+          "suseo": "水西"
+        }
+      },
+      "ferry": {
+        "title": "船便 — 済州・鬱陵島・独島",
+        "sub": "釜山・木浦・莞島・麗水から済州へ向かうカーフェリー、浦項・墨湖・江陵・厚浦から鬱陵島へ向かう旅客船、鬱陵島→独島航路を2026年12月21日の運航状況とともに案内します。",
+        "verified": "運航情報は2026年12月21日時点（釜山港湾公社・船会社のお知らせ・韓国海洋交通安全公団の運航情報）。冬の東海は悪天候による欠航が多いため、出航前に船会社へ確認してください。",
+        "jejuTitle": "済州行きの船便",
+        "busanAlertTitle": "釜山港 ↔ 済州 直行便は現在運航していません",
+        "busanAlert": "釜山港湾公社のお知らせ（2026年12月）：釜山↔済州の沿岸旅客船は船会社の事情で一時運休中で、再開日は未定です。過去のニュースター号の時刻表を見て釜山港へ行かないでください。代わりに木浦・莞島・麗水・鹿洞・三千浦・珍島発の船便をご利用ください。",
+        "altsTitle": "済州への代替航路（木浦・莞島・麗水・鹿洞・三千浦・珍島）",
+        "altLink": "公式予約サイト",
+        "altCards": {
+          "mokpo": {
+            "name": "木浦港国際旅客ターミナル → 済州港",
+            "tag": "大型カーフェリー・車両積載可",
+            "lead": "シーワールド高速フェリーのクイーンジェヌビア・クイーンジェヌビア2・クイーンメアリー。木浦港国際旅客ターミナル（海安路148番街14）発。",
+            "shipsNote": "クイーンジェヌビア 01:00（火〜土）・クイーンジェヌビア2 08:30（第1・3・5月曜休航）・クイーンメアリー 14:00",
+            "backNote": "済州 → 木浦 13:40・16:45",
+            "fareNote": "エコノミー大人片道 ₩35,400（月〜金）・₩38,800（土日）、燃料サーチャージ別。車両積載は軽自動車 ₩108,740から。",
+            "tip": "釜山からの代替航路で最も大きなカーフェリー。済州港到着後は市内バスかタクシーを利用します。",
+            "link": "https://www.jejudoferry.co.kr/"
+          },
+          "wando": {
+            "name": "莞島港 → 済州港",
+            "tag": "高速カーフェリー・約2時間40分",
+            "lead": "シルバークラウド・ハンイルゴールドステラ。莞島から済州まで最も短い航路です。",
+            "shipsNote": "莞島発 02:30・09:20・15:00",
+            "backNote": "済州 → 莞島 08:40・16:00・19:30",
+            "fareNote": "運賃・車両積載は船会社の予約画面でご確認ください。",
+            "tip": "釜山から莞島まで車で約3時間。海の時間を短くしたいときに。",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "yeosu": {
+            "name": "麗水エキスポ港 → 済州港",
+            "tag": "カーフェリー・約5時間50分",
+            "lead": "ゴールドステラ。麗水エキスポ旅客ターミナル発で、日曜日は運航しません。",
+            "shipsNote": "麗水発 01:20",
+            "backNote": "済州 → 麗水 夜間運航",
+            "fareNote": "運賃は船会社の予約画面でご確認ください。",
+            "tip": "KTX麗水エキスポ駅とターミナルが近いです。",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "nokdong": {
+            "name": "鹿洞港（高興）→ 済州港",
+            "tag": "カーフェリー・約3時間30分〜4時間",
+            "lead": "アリオン済州。高興・鹿洞港から毎朝出航します。",
+            "shipsNote": "鹿洞発 09:00",
+            "backNote": "済州 → 鹿洞 午後出航",
+            "fareNote": "3等客室（多人数室）大人 ₩33,200（2026年10月基準）。",
+            "tip": "車で済州へ行くとき比較したい航路です。",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "samcheonpo": {
+            "name": "三千浦港（泗川）→ 済州港",
+            "tag": "夜間カーフェリー・約6時間30分・釜山から最も近い済州行きの港",
+            "lead": "オーシャンビスタ済州。三千浦を23:30に出航し翌朝06:00に済州へ。日〜金運航（土曜休航）。",
+            "shipsNote": "三千浦発 23:30 → 済州 06:00",
+            "backNote": "済州 → 三千浦 14:30",
+            "fareNote": "エコノミー大人 ₩48,000（ターミナル利用料・燃料サーチャージ別）。軽自動車積載 ₩130,000から。",
+            "tip": "釜山から車で約2時間。車旅行なら全体の移動が最も楽です。",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "jindo": {
+            "name": "珍島港 → 済州港",
+            "tag": "高速船・約1時間30分〜2時間・運航終了予定",
+            "lead": "サンタモニカ（シーワールド）。最短の航路ですが、シーワールドが2026年12月31日での運航終了を通知しました。",
+            "shipsNote": "珍島発 08:00・13:30",
+            "backNote": "済州 → 珍島 15:00",
+            "fareNote": "運賃は船会社の予約画面でご確認ください。",
+            "tip": "2026年12月31日以降の珍島発は計画しないでください。木浦・莞島発を確認しましょう。",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "ulleungTitle": "鬱陵島・独島の船便",
+        "ulleungAlertTitle": "2026年12月21日現在 — 浦項発の大型船2隻がともに運休中",
+        "ulleungAlert": "ニューシーダオパール号は12月14日、浦項迎日湾港に停泊中に岸壁と衝突して船体が損傷し修理中（12月31日再開目標）、エルドラドエクスプレス号は12月9日から定期点検・修理中です。代替投入された独島ドリーム号は12月17日から高波で止まっていましたが、12月22日に運航再開予定（22日分は完売）です。墨湖・江陵・厚浦の航路も下記のとおり運航していません。出航前に船会社またはKSA旅客船予約で必ずご確認ください。",
+        "portsTitle": "鬱陵島行きの出航港（冬）",
+        "portStatus": {
+          "winter-reverse": "運航中（冬季時刻表）",
+          "repair": "船舶修理のため運休（12月31日再開目標）",
+          "winter-off": "冬季運休（春再開予定）",
+          "stopped": "運航停止（再開日未定）",
+          "closed": "運航終了（事業廃業）"
+        },
+        "ports": {
+          "pohang-daejeo": {
+            "name": "浦項旧港・浦項旅客船ターミナル → 鬱陵 道洞港（日により沙洞港）",
+            "tag": "大低フェリー エルドラドエクスプレス号・高速船・車両不可",
+            "lead": "3,158トン級双胴高速船（定員970名）。片道約2時間50分。冬（12月1日〜1月3日）は逆運航で鬱陵09:00 → 浦項11:50、浦項13:30 → 鬱陵16:20の運航です。",
+            "fare": "エコノミー ₩81,000（燃料サーチャージ ₩14,300別）・ビジネス ₩121,500・ファースト ₩171,500。冬季に1泊以上する観光客（外国人含む）は70%割引（2027年2月28日まで、電話予約1899-8114）。",
+            "phone": "大低フェリー 1899-8114",
+            "link": "https://daezer.com/main/main.html"
+          },
+          "pohang-cruise": {
+            "name": "浦項迎日湾港 → 鬱陵 沙洞港",
+            "tag": "鬱陵クルーズ ニューシーダオパール号・19,988トン カーフェリー・車両積載可",
+            "lead": "定員1,170名。23:00出航、翌朝06:00ごろ鬱陵沙洞港着。復路は沙洞12:00 → 浦項18:30。夜行なのでベッド客室で眠って朝に到着します。",
+            "fare": "6人室（In）₩81,500（燃料サーチャージ ₩14,400別）・6人室（Sea）₩87,500・4人室（In）₩108,500・4人室（Sea）₩119,500。",
+            "phone": "鬱陵クルーズ 1533-3370",
+            "link": "https://www.ulcruise.co.kr/"
+          },
+          "mukho": {
+            "name": "墨湖港（東海）→ 鬱陵 道洞港",
+            "tag": "シースポビル シースター1号・高速船・車両不可",
+            "lead": "定員442名。片道約2時間40分。毎年冬（11月〜翌年3月末）運休し春に再開します。2026〜27年冬の再開日はまだ発表されていません。",
+            "fare": "運航時：大人片道 ₩65,500（ターミナル利用料込、燃料サーチャージ別）。",
+            "phone": "シースポビル 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "gangneung": {
+            "name": "江陵港 → 鬱陵 苧洞港",
+            "tag": "シースポビル シースター5号・高速船・運航停止中",
+            "lead": "片道約3時間。2025年11月に漁港施設の使用問題で運航が止まり、2026年11月25日に裁判所が江陵市の処分を取り消す判決を出しましたが、再開日はまだ示されていません。",
+            "fare": "再開時：大人一般席 ₩66,500。",
+            "phone": "シースポビル 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "hupo": {
+            "name": "厚浦港（蔚珍）→ 鬱陵 沙洞港",
+            "tag": "H海運 鬱陵サンフラワークルーズ号・運航終了",
+            "lead": "2025年9月から運航が止まり、2026年2月に海上旅客運送事業の廃業届が受理されました。現在定期旅客船はありません。",
+            "fare": "—",
+            "phone": "—",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "portLabels": {
+          "dep": "出航",
+          "back": "復路出航",
+          "dur": "所要",
+          "fare": "運賃",
+          "phone": "予約",
+          "status": "現在の状況"
+        },
+        "dokdoTitle": "鬱陵島 ↔ 独島 旅客船",
+        "dokdo": {
+          "name": "独島クルーズ（沙洞港発）",
+          "tag": "鬱陵クルーズ クイーンスター2号・往復約4時間・独島滞在30分",
+          "lead": "独島は鬱陵島を経由しなければ行けず、鬱陵島（沙洞港・苧洞港・道洞港）発の日帰り往復船のみ運航します。鬱陵クルーズの独島クルーズ（クイーンスター2号、定員444名）は沙洞港から1便06:40、2便14:45に出航します（季節・運航調整で変更され、2026年12月は08:00出航で運航）。",
+          "season": "運航期間：通常3月15日〜11月15日ごろ（船会社ごとに決定）。2026年12月現在、独島クルーズ（沙洞港）が運航中で、サンライズ号（苧洞）・シースポビル（道洞）は季節日程に従って運航します。",
+          "fare": "大人 ₩63,500（ターミナル利用料込、燃料サーチャージ別）・小人 ₩31,750・敬老 ₩51,100",
+          "conditionsTitle": "入島条件・注意事項",
+          "conditions": [
+            "別途の入島許可は不要で、乗車券を買えば船会社が入島届を代行提出します。1回の入島は470名まで。",
+            "観光客は独島の東島接岸場の区域内のみ見学でき（滞在20〜30分）、西島や灯台の上には上がれません。",
+            "波が高いと接岸できず、島に降りられず周囲を回る周遊観覧に変わる場合があります。",
+            "乗船時に旅券（外国人）など実物の身分証明書が必須です。なければ乗船を断られます。ペットは乗船不可。",
+            "船酔いしやすい方は酔い止めを用意し、海が比較的穏やかな午前便を選びましょう。",
+            "鬱陵島に着いた初日か天気の良い日の午前便を予約しておくと、接岸できなかった場合に再挑戦の余地があります。",
+            "外国人は予約時に旅券のローマ字氏名・生年月日・旅券番号をそのまま記入します。KSA旅客船予約（island.theksa.co.kr）は韓国語中心なので、船会社の電話（1533-3370）やKTX連携予約も併用しましょう。"
+          ],
+          "phone": "鬱陵クルーズ 1533-3370",
+          "link": "https://www.ulcruise.co.kr/www/ulleungdo/tourism/dokdo"
+        },
+        "bookTitle": "船便の予約先・注意事項",
+        "bookLinks": {
+          "ksa": "KSA旅客船予約（旧・行ってみたい島）",
+          "jejudoferry": "済州島の船便（木浦・珍島）",
+          "seaferry": "シーワールド高速フェリー",
+          "ulcruise": "鬱陵クルーズ",
+          "daejeo": "大低フェリー",
+          "seaspovill": "シースポビル",
+          "busanport": "釜山港湾公社 運航情報",
+          "komsa": "海洋交通安全公団 リアルタイム運航状況"
+        },
+        "bookRows": [
+          "KSA旅客船予約 — island.theksa.co.kr（旧・行ってみたい島。旧 island.haewoon.co.kr は統合）またはKSA旅客船予約アプリ。全国100余りの島の航路をまとめて検索・予約できます。非会員予約は携帯電話の本人認証が必要で、英語画面の切替は不完全な場合があるため、船会社の電話やターミナル窓口も併用してください。",
+          "済州（木浦・莞島・珍島）— シーワールド高速フェリー（seaferry.co.kr、済州島の船便 jejudoferry.co.kr）で予約。莞島・麗水・鹿洞・三千浦の航路はKSA旅客船予約または船会社で。",
+          "鬱陵島・独島 — 大低フェリー（daezer.com）、鬱陵クルーズ（ulcruise.co.kr）、シースポビル（seaspovill.co.kr）の公式サイト・電話・ターミナル窓口。KTX連携予約もあり、浦項駅から船まで直接つなげられます。",
+          "乗船券とともに実物の身分証明書（外国人は旅券）を必ず携帯してください。出航30分〜1時間前までにターミナルに着き、発券を済ませます。",
+          "冬の東海（鬱陵島・独島）は高波で欠航が多いです。出航前日と当日朝に船会社・海洋交通安全公団のリアルタイム運航状況（komsa.or.kr）で確認し、帰る日の後ろに予定を詰めないようにしましょう。",
+          "車を積んで済州へ行くには、旅客乗船券とは別に車両積載の予約が必要です。船ごとに受付締切が違うので出航1〜1時間30分前に到着してください。"
+        ]
+      },
+      "search": {
+        "button": "検索",
+        "title": "サイト全体を検索",
+        "placeholder": "空港・名所・駅・バス・船便を検索（例：弘大、釜山駅、景福宮）",
+        "hint": "空港、ソウルの拠点・名所、地下鉄駅、KTX駅・路線、高速バス、船便、入国チェックリストをまとめて検索します。",
+        "results": "{n}件の結果",
+        "noResults": "「{q}」に一致する項目はありません。別のキーワードで検索してください。",
+        "prompt": "キーワードを入力すると結果が表示されます。",
+        "close": "閉じる",
+        "openAria": "サイト検索を開く",
+        "types": {
+          "airport": "空港",
+          "section": "案内",
+          "hub": "ソウル拠点・名所",
+          "subway": "地下鉄駅",
+          "rail": "列車",
+          "bus": "高速バス",
+          "ferry": "船便",
+          "jeju": "済州",
+          "checklist": "チェックリスト",
+          "place": "ターミナル地図",
+          "transit": "交通カード",
+          "essential": "お役立ち",
+          "gmp": "金浦空港"
+        }
       }
     },
     "zh": {
@@ -4478,6 +5412,8 @@ window.KAG = {
           "去首尔",
           "首尔主要地区",
           "地铁线路",
+          "火车·高速巴士",
+          "轮渡",
           "交通卡",
           "实用推荐"
         ]
@@ -6436,6 +7372,455 @@ window.KAG = {
       "photoCredits": {
         "title": "图片出处",
         "note": "机场和景点照片使用Wikimedia Commons的自由许可图片（CC、公有领域、KOGL）及1张AI生成图片，点击可查看原文件与许可信息。"
+      },
+      "rail": {
+        "title": "火车站 · 高速巴士（Rail & Bus）",
+        "sub": "KTX京釜线、湖南线上下行时刻表与票价，首尔站、釜山站指南，以及按地区和时段筛选的高速巴士搜索。",
+        "verified": "2026年12月21日核实 · 依据韩国铁道公社KTX时刻表、票价表（2026年9月1日施行）和国土交通部高速巴士信息。实际运行与余票请以订票页面为准。",
+        "lineTabLabel": "选择线路",
+        "lineNames": {
+          "gyeongbu": "京釜线（KTX）",
+          "honam": "湖南线（KTX）"
+        },
+        "lineTags": {
+          "gyeongbu": "首尔站 ↔ 釜山站",
+          "honam": "龙山站 ↔ 木浦·光州松汀"
+        },
+        "dirLabel": "方向",
+        "dir": {
+          "gyeongbu": {
+            "down": "下行 · 首尔 → 釜山",
+            "up": "上行 · 釜山 → 首尔"
+          },
+          "honam": {
+            "down": "下行 · 龙山 → 木浦",
+            "up": "上行 · 木浦 → 龙山"
+          }
+        },
+        "stopsTitle": "主要停靠站 · 所需时间 · 票价",
+        "stopsNote": "所需时间是从所选方向出发站到该站的时间（最快～一般）。票价为成人普通座单程（首尔站·龙山站 ↔ 该站，双向同价）。",
+        "stopCols": {
+          "station": "停靠站",
+          "time": "从出发站",
+          "fare": "成人普通座单程"
+        },
+        "originWord": "出发",
+        "first": "首班",
+        "last": "末班",
+        "fastest": "最快",
+        "nextDay": "+1天",
+        "dailyCount": "每日{n}班 · 含特定日期共{m}班",
+        "firstLastNote": "首末班以每日运行的列车为准。特定日期增开的班次与时刻请在订票页面选择当日日期确认。",
+        "extraLast": "周五至周日加开末班 {t}",
+        "extraFirst": "周一加开首班 {t}",
+        "honamExtraLast": "光州松汀方向末班 {t} → {a}",
+        "honamExtraUp": "光州松汀 22:25 出发（水西方向KTX）→ 水西 00:54",
+        "slotsTitle": "各时段出发班次 · 发车间隔（每日运行）",
+        "slotNames": {
+          "dawn": "清晨 05–08",
+          "morning": "上午 08–12",
+          "afternoon": "下午 12–17",
+          "evening": "傍晚 17–21",
+          "night": "夜间 21+"
+        },
+        "slotLine": "{n}班 · {gap} · 例如 {sample}",
+        "gapMin": "约每{n}分钟一班",
+        "gapRange": "约每{a}–{b}分钟一班",
+        "gapOne": "每日{n}班",
+        "srtTitle": "水西站出发（原SRT · KTX-山川）",
+        "srtSub": "2026年9月1日KTX与SRT合并后，水西出发的列车也以KTX（KTX-山川）运行，可在Korail+统一查询预订。",
+        "srtLine": "{from} → {to} · {first}–{last} · 每日{n}班 · 最快{fast} · 成人普通座 ₩{fare}",
+        "bookingTitle": "火车订票渠道",
+        "bookingLinks": {
+          "korail": "Korail英文官网订票",
+          "pass": "KORAIL PASS 座位预约",
+          "klook": "Klook KORAIL PASS（合作链接）",
+          "klookRail": "Klook 列车时刻与车票（合作链接）"
+        },
+        "tipsTitle": "订票 · 乘车提示",
+        "tips": [
+          "KTX车票可在Korail+ App、Korail英文官网（korail.com/global/eng）用邮箱和密码预订（支持海外信用卡），也可在车站窗口或自动售票机购买。自动售票机在发车前10分钟停止售票。",
+          "座位在发车前1个月07:00开放。周末、节假日的首尔–釜山、庆州、全州线路容易售罄，请提前预订。",
+          "2026年9月1日起KTX与SRT合并为KTX，首尔站、龙山站、水西站出发的列车都在Korail+查询预订。水西出发有时比首尔站稍便宜。",
+          "外国人专用KORAIL PASS（2/3/4/5日任选，成人 ₩131,000 / ₩186,000 / ₩234,000 / ₩275,000）可无限乘坐KTX、ITX、无穷花号。每日可免费预约座位2次，不含地铁与AREX。",
+          "站台（乘车处）通常在发车前15～20分钟确定，请看站内显示屏和App，提前10分钟到站台。",
+          "大行李箱可放在车厢两端的行李架或座位上方的行李架。KTX特等座票价约为普通座的1.4倍。"
+        ],
+        "stationCardsTitle": "首尔站 · 釜山站一览",
+        "stations": {
+          "seoul": {
+            "name": "首尔站",
+            "tag": "KTX京釜线 · 机场铁路AREX · 1·4号线 · GTX-A",
+            "lead": "首尔的大门。大部分KTX京釜线列车从这里出发，机场铁路（AREX）直通仁川机场T1、T2。",
+            "photoCaptions": [
+              "首尔站外观（首尔路7017方向）",
+              "首尔站一层大厅"
+            ],
+            "diagramTitle": "首尔站站内动线（示意图）",
+            "diagramAria": "首尔站站内动线示意图",
+            "linesTitle": "主要换乘",
+            "lines": [
+              "KTX京釜线 — 釜山、东大邱、大田方向（地下2～3层站台）",
+              "机场铁路AREX 直达·普通 — 仁川机场T1·T2（地下2层）",
+              "地铁1号线·4号线 · GTX-A — 首尔市中心、明洞、东大门方向",
+              "首尔路7017 · 乐天奥特莱斯 · 首尔站公交换乘中心"
+            ],
+            "tipsTitle": "换乘·行李寄存·购票提示",
+            "tips": [
+              "KTX车票：Korail+ App、Korail英文官网、车站窗口或自动售票机。自动售票机在发车前10分钟停止售票。",
+              "从机场铁路换乘KTX时，从地下2层下到地下3层站台。AREX直达列车车票需另行购买。",
+              "行李寄存：地下1～2层和大厅有收费储物柜。大行李箱可放在KTX车厢之间的行李架或座位上方的行李架。",
+              "站台通常在发车前15～20分钟确定并显示在屏幕上，提前10分钟到达比较从容。",
+              "一层大厅有便利店、咖啡厅和餐饮区；二层可直接走到首尔路7017步道。",
+              "釜山、庆州、全州方向在周末和节假日容易售罄，请提前订票；座位在发车前1个月07:00开放。"
+            ],
+            "maps": "在Google地图中打开首尔站",
+            "diagram": [
+              "KTX京釜线（地下3层）",
+              "AREX机场铁路（地下2层）",
+              "一层大厅 · 售票·商店",
+              "首尔路7017 · 1·4号线"
+            ]
+          },
+          "busan": {
+            "name": "釜山站",
+            "tag": "KTX京釜线终点 · 地铁1号线 · 近釜山港国际客运码头",
+            "lead": "釜山之旅的起点。KTX京釜线和来自水西的列车在此到达，连接地铁1号线和釜山港国际客运码头。",
+            "photoCaptions": [
+              "釜山站大厅",
+              "KTX驶入釜山站站台"
+            ],
+            "diagramTitle": "釜山站站内动线（示意图）",
+            "diagramAria": "釜山站站内动线示意图",
+            "linesTitle": "主要换乘",
+            "lines": [
+              "全部KTX列车 — 首尔、大田、东大邱、水西方向（到达前15～20分钟确定站台）",
+              "地铁1号线 釜山站 — 南浦洞、札嘎其、西面、东莱方向（站内地下连接）",
+              "釜山港国际客运码头 — 出租车/公交约10～15分钟（国际邮轮）",
+              "釜山站公交换乘中心 — 海云台、广安里、太宗台方向市内公交"
+            ],
+            "tipsTitle": "换乘·行李寄存·购票提示",
+            "tips": [
+              "回首尔的KTX车票可在釜山站大厅窗口、自动售票机或Korail+ App购买。自动售票机发车前10分钟停止售票。",
+              "大厅和地下有收费储物柜，最后一天寄存行李箱再去周边游玩很方便。",
+              "首尔方向KTX首班05:09（周一加开04:38），末班22:10。深夜到达请确认公交和地铁末班时间。",
+              "去海云台、广安里可乘地铁1号线到西面，再换乘2号线。",
+              "1号线站台在地下，KTX站台在地面，请乘电梯或自动扶梯换乘。",
+              "去釜山港国际客运码头的公交在釜山站前乘车，邮轮日建议乘出租车。"
+            ],
+            "maps": "在Google地图中打开釜山站",
+            "diagram": [
+              "KTX站台（地面）",
+              "一层大厅 · 售票·储物柜",
+              "地铁1号线 釜山站",
+              "釜山港国际客运码头"
+            ]
+          }
+        },
+        "bus": {
+          "title": "高速巴士 — 按地区·时段搜索",
+          "sub": "查询从首尔高速巴士客运站（京釜·岭东线）和Central City客运站（湖南线）前往全国主要城市的高速巴士班次、票价和所需时间。",
+          "searchLabel": "搜索高速巴士目的地",
+          "searchPlaceholder": "搜索地区或城市（例：釜山、江陵、全州）",
+          "regionLabel": "地区",
+          "regionAll": "全部",
+          "slotLabel": "出发时段",
+          "slotAll": "全部时段",
+          "resultsCount": "{n} 条线路",
+          "noResults": "没有符合条件的线路。请输入其他地区名或重置筛选。",
+          "clear": "重置筛选",
+          "dest": {
+            "busan": "釜山",
+            "daegu": "大邱（东大邱）",
+            "daejeon": "大田",
+            "gwangju": "光州",
+            "jeonju": "全州",
+            "gangneung": "江陵",
+            "sokcho": "束草",
+            "gyeongju": "庆州",
+            "mokpo": "木浦"
+          },
+          "terminals": {
+            "gyeongbu": "首尔高速巴士客运站（京釜·岭东线）",
+            "central": "Central City客运站（湖南线）"
+          },
+          "terminalShort": {
+            "gyeongbu": "京釜·岭东线客运站",
+            "central": "Central City（湖南线）"
+          },
+          "grades": {
+            "std": "一般（高速）",
+            "ex": "优等",
+            "pr": "豪华",
+            "nightEx": "深夜优等",
+            "nightPr": "深夜豪华"
+          },
+          "fareLabel": "票价",
+          "firstLastLabel": "首班 / 末班",
+          "durLabel": "车程",
+          "dailyLabel": "每日{n}班",
+          "nightExtra": "深夜·凌晨 {t}",
+          "slotHeading": "各时段班次",
+          "slotNames": {
+            "dawn": "清晨 05–08",
+            "morning": "上午 08–12",
+            "afternoon": "下午 12–17",
+            "evening": "傍晚 17–21",
+            "night": "夜间 21+"
+          },
+          "slotLine": "{n}班 · {gap} · 出发 {sample}",
+          "gapMin": "约每{n}分钟一班",
+          "gapRange": "约每{a}–{b}分钟一班",
+          "gapOne": "每日{n}班",
+          "note": "2026年12月21日国土交通部（TAGO）高速巴士班次。首末班为首尔出发，票价为成人单程（韩元）。22:00～04:00出发加收深夜附加费。班次和票价会因周末、节假日和油价调整。",
+          "bookTitle": "高速巴士订票方法",
+          "bookRows": [
+            "KOBUS（高速巴士统合预订）— 在 kobus.co.kr 右上角把语言切换为 English，选择出发地（Seoul Gyeongbu / Seoul Honam 等）、目的地和日期。支持非会员预订和海外信用卡，可用手机票直接乘车。",
+            "窗口·自助售票机 — 客运站窗口和自助售票机提供英文指引。乘车当日在窗口也可使用海外信用卡。",
+            "刷交通卡 — 有空座时可直接刷 T-money 等交通卡上车付款（不可选座，周末和旺季建议提前订票）。",
+            "区分客运站 — 京釜·岭东线（釜山、大邱、大田、江陵、束草、庆州）在首尔高速巴士客运站；湖南线（光州、全州、木浦）在Central City客运站。两栋楼由地铁3·7·9号线高速巴士客运站和地下商街（Goto Mall）相连。",
+            "怎么走 — 乘地铁3·7·9号线到高速巴士客运站，按 1·8号出口（京釜线）或湖南线（Central City）指示牌步行。两站均步行5～8分钟。"
+          ]
+        },
+        "durH": "{h}小时",
+        "durHM": "{h}小时{m}分",
+        "durMin": "{m}分钟",
+        "stopNames": {
+          "seoul": "首尔",
+          "cheonan": "天安牙山",
+          "osong": "五松",
+          "daejeon": "大田",
+          "gimcheon": "金泉龟尾",
+          "dongdaegu": "东大邱",
+          "gyeongju": "庆州",
+          "ulsan": "蔚山",
+          "busan": "釜山",
+          "yongsan": "龙山",
+          "gongju": "公州",
+          "iksan": "益山",
+          "jeongeup": "井邑",
+          "gwangju": "光州松汀",
+          "naju": "罗州",
+          "mokpo": "木浦",
+          "suseo": "水西"
+        },
+        "stationNames": {
+          "seoul": "首尔",
+          "cheonan": "天安牙山",
+          "osong": "五松",
+          "daejeon": "大田",
+          "gimcheon": "金泉龟尾",
+          "dongdaegu": "东大邱",
+          "gyeongju": "庆州",
+          "ulsan": "蔚山",
+          "busan": "釜山",
+          "yongsan": "龙山",
+          "gongju": "公州",
+          "iksan": "益山",
+          "jeongeup": "井邑",
+          "gwangju": "光州松汀",
+          "naju": "罗州",
+          "mokpo": "木浦",
+          "suseo": "水西"
+        }
+      },
+      "ferry": {
+        "title": "轮渡 — 济州 · 郁陵岛 · 独岛",
+        "sub": "从釜山、木浦、莞岛、丽水前往济州的汽车渡轮，从浦项、墨湖、江陵、厚浦前往郁陵岛的客船，以及郁陵岛→独岛航线，并附2026年12月21日运行状况。",
+        "verified": "运行信息截至2026年12月21日（釜山港湾公社、船公司公告、韩国海洋交通安全公团运行信息）。冬季东海恶劣天气常致停航，出发前请向船公司确认。",
+        "jejuTitle": "前往济州的轮渡",
+        "busanAlertTitle": "釜山港 ↔ 济州直达航线目前停航",
+        "busanAlert": "釜山港湾公社公告（2026年12月）：釜山↔济州沿岸客船因船公司原因临时停运，复航日期未定。请不要按照旧新闻的 Newsstar 号时刻表前往釜山港。请改乘从木浦、莞岛、丽水、鹿洞、三千浦、珍岛出发的轮渡。",
+        "altsTitle": "济州替代航线（木浦 · 莞岛 · 丽水 · 鹿洞 · 三千浦 · 珍岛）",
+        "altLink": "官方订票网站",
+        "altCards": {
+          "mokpo": {
+            "name": "木浦港国际客运码头 → 济州港",
+            "tag": "大型汽车渡轮 · 可载车辆",
+            "lead": "Seaworld高速渡轮 Queen Jenuvia、Queen Jenuvia 2、Queen Mary，从木浦港国际客运码头（해안로148번길 14）出发。",
+            "shipsNote": "Queen Jenuvia 01:00（周二～周六）· Queen Jenuvia 2 08:30（第1·3·5个周一休航）· Queen Mary 14:00",
+            "backNote": "济州 → 木浦 13:40 · 16:45",
+            "fareNote": "经济舱成人单程 ₩35,400（周一～周五）· ₩38,800（周六·周日），燃油附加费另计。车辆载运从轻型车 ₩108,740 起。",
+            "tip": "替代航线中船最大的汽车渡轮。抵达济州港后可乘市内公交或出租车。",
+            "link": "https://www.jejudoferry.co.kr/"
+          },
+          "wando": {
+            "name": "莞岛港 → 济州港",
+            "tag": "高速汽车渡轮 · 约2小时40分",
+            "lead": "Silver Cloud · Hanil Gold Stella，是莞岛到济州最短的航线。",
+            "shipsNote": "莞岛出发 02:30 · 09:20 · 15:00",
+            "backNote": "济州 → 莞岛 08:40 · 16:00 · 19:30",
+            "fareNote": "票价和车辆载运请在船公司订票页面确认。",
+            "tip": "从釜山到莞岛车程约3小时，适合想缩短海上时间的旅客。",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "yeosu": {
+            "name": "丽水EXPO港 → 济州港",
+            "tag": "汽车渡轮 · 约5小时50分",
+            "lead": "Gold Stella，从丽水EXPO客运码头出发，周日停航。",
+            "shipsNote": "丽水出发 01:20",
+            "backNote": "济州 → 丽水 夜间航行",
+            "fareNote": "票价请在船公司订票页面确认。",
+            "tip": "KTX丽水EXPO站离码头很近。",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "nokdong": {
+            "name": "鹿洞港（高兴）→ 济州港",
+            "tag": "汽车渡轮 · 约3小时30分～4小时",
+            "lead": "Arion济州，每天上午从高兴鹿洞港出发。",
+            "shipsNote": "鹿洞出发 09:00",
+            "backNote": "济州 → 鹿洞 下午出发",
+            "fareNote": "三等舱（多人间）成人 ₩33,200（2026年10月）。",
+            "tip": "带车上济州时值得比较的航线。",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "samcheonpo": {
+            "name": "三千浦港（泗川）→ 济州港",
+            "tag": "夜间汽车渡轮 · 约6小时30分 · 距釜山最近的济州航线港口",
+            "lead": "Ocean Vista济州，23:30从三千浦出发，次日06:00抵达济州。周日～周五运行（周六休航）。",
+            "shipsNote": "三千浦 23:30 → 济州 06:00",
+            "backNote": "济州 → 三千浦 14:30",
+            "fareNote": "经济舱成人 ₩48,000（码头使用费和燃油附加费另计）。轻型车载运从 ₩130,000 起。",
+            "tip": "从釜山车程约2小时，带车旅行时整体路程最省力。",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "jindo": {
+            "name": "珍岛港 → 济州港",
+            "tag": "高速船 · 约1小时30分～2小时 · 即将停航",
+            "lead": "Santa Monica（Seaworld）。最短的航线，但Seaworld已通知2026年12月31日结束运营。",
+            "shipsNote": "珍岛出发 08:00 · 13:30",
+            "backNote": "济州 → 珍岛 15:00",
+            "fareNote": "票价请在船公司订票页面确认。",
+            "tip": "2026年12月31日之后不要安排珍岛出发，请改查木浦或莞岛。",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "ulleungTitle": "郁陵岛 · 独岛轮渡",
+        "ulleungAlertTitle": "截至2026年12月21日 — 浦项两艘大型客船全部停航",
+        "ulleungAlert": "New Sea Dao Pearl 号于12月14日在浦项迎日湾港停泊时撞上码头导致船体受损，正在维修（目标12月31日复航）；El Dorado Express 号自12月9日起定期检修。替代投入的 Dokdo Dream 号自12月17日因风浪停航，计划12月22日复航（22日票已售罄）。墨湖、江陵、厚浦航线也按下述停航。出发前请务必向船公司或KSA客船预订确认。",
+        "portsTitle": "郁陵岛出发港口（冬季）",
+        "portStatus": {
+          "winter-reverse": "运行中（冬季时刻表）",
+          "repair": "船舶维修停航（目标12月31日复航）",
+          "winter-off": "冬季休航（春季复航）",
+          "stopped": "停航（复航日期未定）",
+          "closed": "运营结束（事业注销）"
+        },
+        "ports": {
+          "pohang-daejeo": {
+            "name": "浦项旧港 · 浦项客运码头 → 郁陵 道洞港（部分日期沙洞港）",
+            "tag": "Daejeo Ferry El Dorado Express 号 · 高速船 · 不可载车",
+            "lead": "3,158吨双体高速船（定员970人），单程约2小时50分。冬季（12月1日～1月3日）反向运行：郁陵 09:00 → 浦项 11:50，浦项 13:30 → 郁陵 16:20。",
+            "fare": "经济舱 ₩81,000（燃油附加费 ₩14,300 另计）· 商务舱 ₩121,500 · 头等舱 ₩171,500。冬季住宿1晚以上游客（含外国人）可享70%优惠（至2027年2月28日，电话预订 1899-8114）。",
+            "phone": "Daejeo Ferry 1899-8114",
+            "link": "https://daezer.com/main/main.html"
+          },
+          "pohang-cruise": {
+            "name": "浦项迎日湾港 → 郁陵 沙洞港",
+            "tag": "Ulleung Cruise New Sea Dao Pearl 号 · 19,988吨汽车渡轮 · 可载车",
+            "lead": "定员1,170人。23:00出发，次日清晨06:00左右抵达沙洞港。返程沙洞 12:00 → 浦项 18:30。夜航可在卧铺客舱睡到天亮抵达郁陵岛。",
+            "fare": "6人舱（In）₩81,500（燃油附加费 ₩14,400 另计）· 6人舱（Sea）₩87,500 · 4人舱（In）₩108,500 · 4人舱（Sea）₩119,500。",
+            "phone": "Ulleung Cruise 1533-3370",
+            "link": "https://www.ulcruise.co.kr/"
+          },
+          "mukho": {
+            "name": "墨湖港（东海）→ 郁陵 道洞港",
+            "tag": "Seaspovill Sea Star 1号 · 高速船 · 不可载车",
+            "lead": "定员442人，单程约2小时40分。每年冬季（11月～次年3月底）休航，春季复航；2026～27年冬季复航日期尚未公布。",
+            "fare": "运行时成人单程 ₩65,500（含码头使用费，燃油附加费另计）。",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "gangneung": {
+            "name": "江陵港 → 郁陵 苧洞港",
+            "tag": "Seaspovill Sea Star 5号 · 高速船 · 停航中",
+            "lead": "单程约3小时。2025年11月因渔港设施使用问题停航；2026年11月25日法院判决撤销江陵市的处分，但尚未公布复航日期。",
+            "fare": "复航后成人普通座 ₩66,500。",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "hupo": {
+            "name": "厚浦港（蔚珍）→ 郁陵 沙洞港",
+            "tag": "H海运 Ulleung Sunflower Cruise 号 · 运营结束",
+            "lead": "2025年9月停航，2026年2月海上客运事业注销申报获受理。目前没有定期客船。",
+            "fare": "—",
+            "phone": "—",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "portLabels": {
+          "dep": "出发",
+          "back": "返程出发",
+          "dur": "所需",
+          "fare": "票价",
+          "phone": "预订",
+          "status": "当前状态"
+        },
+        "dokdoTitle": "郁陵岛 ↔ 独岛客船",
+        "dokdo": {
+          "name": "独岛邮轮（沙洞港出发）",
+          "tag": "Ulleung Cruise Queen Star 2号 · 往返约4小时 · 独岛停留30分钟",
+          "lead": "独岛必须经由郁陵岛前往，只能乘坐从郁陵岛（沙洞港·苧洞港·道洞港）出发的当天往返船。Ulleung Cruise 独岛邮轮（Queen Star 2号，定员444人）从沙洞港第1班06:40、第2班14:45出发（会随季节和船期调整，2026年12月按08:00出发运行）。",
+          "season": "运行期间：通常约3月15日～11月15日（各船公司决定）。2026年12月独岛邮轮（沙洞港）正在运行；Sunrise号（苧洞）和Seaspovill（道洞）按季节日程运行。",
+          "fare": "成人 ₩63,500（含码头使用费，燃油附加费另计）· 儿童 ₩31,750 · 敬老 ₩51,100",
+          "conditionsTitle": "登岛条件 · 注意事项",
+          "conditions": [
+            "无需另行办理登岛许可，购买船票后船公司会代为申报登岛。每次登岛限470人。",
+            "游客只能在独岛东岛码头区域内参观（停留20～30分钟），不能上西岛或灯塔。",
+            "风浪大时船无法靠岸，改为绕岛游览（不登岛）。",
+            "登船必须携带护照（外国人）等实体身份证件，没有证件将被拒绝登船。不可携带宠物。",
+            "容易晕船的旅客请备好晕船药，并尽量选择海面较平静的上午班次。",
+            "把独岛行安排在到达郁陵岛的第一天或天气好的上午，即使未能靠岸也还有再试的机会。",
+            "外国人预订时按护照上的英文姓名、出生日期和护照号码填写。KSA客船预订（island.theksa.co.kr）以韩语为主，请同时使用船公司电话（1533-3370）或KTX联动预订。"
+          ],
+          "phone": "Ulleung Cruise 1533-3370",
+          "link": "https://www.ulcruise.co.kr/www/ulleungdo/tourism/dokdo"
+        },
+        "bookTitle": "轮渡订票渠道 · 注意事项",
+        "bookLinks": {
+          "ksa": "KSA客船预订（原“想去看看的岛”）",
+          "jejudoferry": "济州岛轮渡（木浦·珍岛）",
+          "seaferry": "Seaworld高速渡轮",
+          "ulcruise": "Ulleung Cruise",
+          "daejeo": "Daejeo Ferry",
+          "seaspovill": "Seaspovill",
+          "busanport": "釜山港湾公社运行信息",
+          "komsa": "海洋交通安全公团实时运行状况"
+        },
+        "bookRows": [
+          "KSA客船预订 — island.theksa.co.kr（原“想去看看的岛”，旧地址 island.haewoon.co.kr 已合并）或 KSA客船预订 App。可一次查询预订全国100多条岛屿航线。非会员预订需要手机本人认证，英文界面可能不完整，请同时使用船公司电话或码头窗口。",
+          "济州（木浦·莞岛·珍岛）— 通过 Seaworld高速渡轮（seaferry.co.kr、济州岛轮渡 jejudoferry.co.kr）预订。莞岛·丽水·鹿洞·三千浦航线通过KSA客船预订或船公司。",
+          "郁陵岛·独岛 — Daejeo Ferry（daezer.com）、Ulleung Cruise（ulcruise.co.kr）、Seaspovill（seaspovill.co.kr）官网、电话或码头窗口。也有KTX联动预订，可从浦项站直接衔接客船。",
+          "请务必随身携带与船票一致的实体身份证件（外国人为护照）。至少在开船前30分钟～1小时到达码头完成取票。",
+          "冬季东海（郁陵岛·独岛）常因风浪停航。出发前一天和当天早上请在船公司和海洋交通安全公团实时运行状况（komsa.or.kr）确认，返程日之后不要紧接行程。",
+          "带车去济州除乘客船票外还需单独预约车辆载运。各船截止时间不同，请提前1～1.5小时到达。"
+        ]
+      },
+      "search": {
+        "button": "搜索",
+        "title": "全站搜索",
+        "placeholder": "搜索机场、景点、车站、巴士、轮渡（例：弘大、釜山站、景福宫）",
+        "hint": "一次找到机场、首尔片区与景点、地铁站、KTX车站与线路、高速巴士、轮渡和入境清单。",
+        "results": "{n} 条结果",
+        "noResults": "没有与“{q}”匹配的内容。请换个关键词试试。",
+        "prompt": "输入关键词后立即显示结果。",
+        "close": "关闭",
+        "openAria": "打开全站搜索",
+        "types": {
+          "airport": "机场",
+          "section": "指南",
+          "hub": "首尔片区·景点",
+          "subway": "地铁站",
+          "rail": "火车",
+          "bus": "高速巴士",
+          "ferry": "轮渡",
+          "jeju": "济州",
+          "checklist": "清单",
+          "place": "航站楼地图",
+          "transit": "交通卡",
+          "essential": "实用推荐",
+          "gmp": "金浦机场"
+        }
       }
     },
     "ko": {
@@ -6468,6 +7853,8 @@ window.KAG = {
           "서울 가는 법",
           "서울 주요 거점",
           "지하철 노선",
+          "기차·고속버스",
+          "배편",
           "교통카드",
           "여행 준비물"
         ]
@@ -8426,6 +9813,455 @@ window.KAG = {
       "photoCredits": {
         "title": "사진 출처 · Photo credits",
         "note": "명소·공항 사진은 Wikimedia Commons의 자유 이용 허가(CC·퍼블릭 도메인·KOGL) 사진과 AI 생성 이미지를 사용했습니다. 각 사진의 원문과 라이선스는 파일 페이지에서 확인할 수 있습니다."
+      },
+      "rail": {
+        "title": "기차역 · 고속버스 (Rail & Bus)",
+        "sub": "KTX 경부선·호남선 상·하행 시간표와 요금, 서울역·부산역 안내, 그리고 지역·시간대별 고속버스 검색.",
+        "verified": "2026년 12월 21일 확인 · 코레일 KTX 시간표·운임표(2026년 9월 1일 시행)와 국토교통부 고속버스 정보 기준. 실제 운행·좌석은 예매 화면에서 확인하세요.",
+        "lineTabLabel": "노선 선택",
+        "lineNames": {
+          "gyeongbu": "경부선 (KTX)",
+          "honam": "호남선 (KTX)"
+        },
+        "lineTags": {
+          "gyeongbu": "서울역 ↔ 부산역",
+          "honam": "용산역 ↔ 목포·광주송정"
+        },
+        "dirLabel": "방향",
+        "dir": {
+          "gyeongbu": {
+            "down": "하행 · 서울 → 부산",
+            "up": "상행 · 부산 → 서울"
+          },
+          "honam": {
+            "down": "하행 · 용산 → 목포",
+            "up": "상행 · 목포 → 용산"
+          }
+        },
+        "stopsTitle": "주요 정차역 · 소요시간 · 요금",
+        "stopsNote": "소요시간은 탑승 방향의 출발역에서 그 역까지 걸리는 시간(최단~보통)입니다. 운임은 성인 일반실 편도(서울역·용산역 ↔ 해당 역, 양방향 동일) 기준.",
+        "stopCols": {
+          "station": "정차역",
+          "time": "출발역에서",
+          "fare": "성인 일반실 편도"
+        },
+        "originWord": "출발",
+        "first": "첫차",
+        "last": "막차",
+        "fastest": "최단 소요",
+        "nextDay": "+1일",
+        "dailyCount": "매일 {n}편 · 요일별 포함 {m}편",
+        "firstLastNote": "첫차·막차는 매일 운행 편 기준입니다. 요일별 추가 편과 시각은 예매 화면에서 그날 날짜로 확인하세요.",
+        "extraLast": "금·토·일 추가 막차 {t}",
+        "extraFirst": "월요일 추가 첫차 {t}",
+        "honamExtraLast": "광주송정행 막차 {t} → {a}",
+        "honamExtraUp": "광주송정 22:25 출발(수서행 KTX) → 수서 00:54",
+        "slotsTitle": "시간대별 출발 편수 · 배차 간격 (매일 운행 기준)",
+        "slotNames": {
+          "dawn": "새벽 05–08",
+          "morning": "오전 08–12",
+          "afternoon": "오후 12–17",
+          "evening": "저녁 17–21",
+          "night": "심야 21+"
+        },
+        "slotLine": "{n}편 · {gap} · 예: {sample}",
+        "gapMin": "약 {n}분 간격",
+        "gapRange": "약 {a}–{b}분 간격",
+        "gapOne": "하루 {n}편",
+        "srtTitle": "수서역 출발 (옛 SRT · KTX-산천)",
+        "srtSub": "2026년 9월 1일 KTX·SRT 통합 이후 수서발 열차도 KTX(KTX-산천)로 운행하며 코레일+에서 함께 예매합니다.",
+        "srtLine": "{from} → {to} · {first}–{last} · 하루 {n}편 · 최단 {fast} · 성인 일반실 ₩{fare}",
+        "bookingTitle": "기차 예매처",
+        "bookingLinks": {
+          "korail": "코레일 글로벌 예매 (English)",
+          "pass": "KORAIL PASS 예약",
+          "klook": "클룩 KORAIL PASS (제휴)",
+          "klookRail": "클룩 기차 시간표·승차권 (제휴)"
+        },
+        "tipsTitle": "예매 · 승차 팁",
+        "tips": [
+          "KTX 승차권은 코레일+ 앱과 코레일 영문 홈페이지(korail.com/global/eng)에서 이메일·비밀번호만으로 예매(해외카드 결제)하거나, 역 창구·자동발매기에서 살 수 있습니다. 자동발매기는 출발 10분 전에 판매가 끝납니다.",
+          "좌석은 출발 1개월 전 07:00부터 열립니다. 주말·연휴의 서울–부산·경주·전주 노선은 일찍 매진되니 미리 예약하세요.",
+          "KTX·SRT는 2026년 9월 1일부터 KTX로 통합돼 서울역·용산역·수서역 출발 열차를 모두 코레일+에서 조회·예매합니다. 수서 출발이 서울역보다 조금 저렴한 경우가 있습니다.",
+          "외국인 전용 KORAIL PASS(2·3·4·5일 선택형, 성인 ₩131,000 / ₩186,000 / ₩234,000 / ₩275,000)는 KTX·ITX·무궁화호를 자유롭게 탈 수 있습니다. 좌석 예약은 하루 2회까지 무료이며, 지하철·AREX는 포함되지 않습니다.",
+          "승강장(타는 곳)은 보통 출발 15~20분 전에 확정됩니다. 역사 전광판과 앱의 승차홈을 확인하고 10분 전까지 승강장에 도착하세요.",
+          "큰 캐리어는 각 차량 끝 수하물 선반이나 좌석 위 선반에 둘 수 있습니다. KTX 특실은 일반실 운임의 약 1.4배입니다."
+        ],
+        "stationCardsTitle": "서울역 · 부산역 한눈에 보기",
+        "stations": {
+          "seoul": {
+            "name": "서울역",
+            "tag": "KTX 경부선 · 공항철도 AREX · 1·4호선 · GTX-A",
+            "lead": "서울의 관문. KTX 경부선 대부분이 여기서 출발하고, 공항철도(AREX)가 인천공항 T1·T2와 직결로 이어집니다.",
+            "photoCaptions": [
+              "서울역 외관 (서울로7017 방면)",
+              "서울역 1층 대합실"
+            ],
+            "diagramTitle": "서울역 구내 동선 (도식)",
+            "diagramAria": "서울역 구내 동선 안내 도식",
+            "linesTitle": "주요 연결",
+            "lines": [
+              "KTX 경부선 — 부산·동대구·대전 방면 (지하 2~3층 승강장)",
+              "공항철도 AREX 직통·일반 — 인천공항 T1·T2 (지하 2층)",
+              "지하철 1호선·4호선 · GTX-A — 서울 도심·명동·동대문 방면",
+              "서울로7017 · 롯데아울렛 · 서울역 버스환승센터"
+            ],
+            "tipsTitle": "환승·짐보관·매표 팁",
+            "tips": [
+              "KTX 승차권은 코레일+ 앱·코레일 영문 홈페이지·역 창구·자동발매기에서. 자동발매기는 출발 10분 전 판매 마감.",
+              "공항철도에서 KTX로 갈 때는 지하 2층에서 지하 3층 승강장으로 내려갑니다. AREX 직통열차 탑승권은 따로 필요합니다.",
+              "짐 보관: 지하 1~2층과 대합실의 유료 짐 보관함(락커). 큰 캐리어는 KTX 차량 사이 수하물 선반 또는 좌석 위 선반에.",
+              "승강장(타는 곳)은 보통 출발 15~20분 전에 확정돼 전광판에 표시됩니다. 10분 전까지 도착해 두면 여유롭습니다.",
+              "1층 대합실에 편의점·카페·식당가가 있고, 2층 서울로7017 산책로로 바로 나갈 수 있습니다.",
+              "부산·경주·전주행은 주말·연휴에 매진되기 쉬워 미리 예약하고, 좌석은 출발 1개월 전 07:00부터 열립니다."
+            ],
+            "maps": "구글 지도에서 서울역 열기",
+            "diagram": [
+              "KTX 경부선 (지하 3층)",
+              "AREX 공항철도 (지하 2층)",
+              "1층 대합실 · 매표·상점",
+              "서울로7017 · 1·4호선"
+            ]
+          },
+          "busan": {
+            "name": "부산역",
+            "tag": "KTX 경부선 종착 · 지하철 1호선 · 부산항 국제여객터미널 인근",
+            "lead": "부산 여행의 출발점. KTX 경부선과 수서발 열차가 도착하며, 지하철 1호선과 부산항 국제여객터미널로 이어집니다.",
+            "photoCaptions": [
+              "부산역 대합실",
+              "KTX가 들어오는 부산역 승강장"
+            ],
+            "diagramTitle": "부산역 구내 동선 (도식)",
+            "diagramAria": "부산역 구내 동선 안내 도식",
+            "linesTitle": "주요 연결",
+            "lines": [
+              "KTX 전 열차 — 서울·대전·동대구·수서 방면 (도착 15~20분 전 승강장 확정)",
+              "지하철 1호선 부산역 — 남포동·자갈치·서면·동래 방면 (역사 지하 연결)",
+              "부산항 국제여객터미널 — 택시·버스로 약 10~15분 (국제 크루즈)",
+              "부산역 버스환승센터 — 해운대·광안리·태종대 방면 시내버스"
+            ],
+            "tipsTitle": "환승·짐보관·매표 팁",
+            "tips": [
+              "서울로 돌아가는 KTX 표는 부산역 대합실 창구·자동발매기·코레일+ 앱에서. 자동발매기는 출발 10분 전 마감.",
+              "대합실·지하에 유료 물품보관함(락커)이 있어 여행 마지막 날 캐리어를 맡기고 주변을 둘러보기 좋습니다.",
+              "서울행 KTX 첫차는 05:09(월요일 04:38 추가), 막차 22:10. 밤늦게 도착하면 시내버스·지하철 막차 시간을 확인하세요.",
+              "해운대·광안리로 갈 때는 지하철 1호선으로 서면까지 간 뒤 2호선으로 갈아타면 편합니다.",
+              "부산역 1호선 승강장은 지하, KTX 승강장은 지상입니다. 엘리베이터나 에스컬레이터로 이동하세요.",
+              "부산항 국제여객터미널로 가는 버스는 부산역 앞 정류소에서 타며, 크루즈 일정이 있는 날에는 택시를 권합니다."
+            ],
+            "maps": "구글 지도에서 부산역 열기",
+            "diagram": [
+              "KTX 승강장 (지상)",
+              "1층 대합실 · 매표·락커",
+              "지하 1호선 부산역",
+              "부산항 국제여객터미널"
+            ]
+          }
+        },
+        "bus": {
+          "title": "고속버스 — 지역 · 시간대별 검색",
+          "sub": "서울고속버스터미널(경부·영동선)과 센트럴시티터미널(호남선)에서 전국 주요 도시로 가는 고속버스 배차·요금·소요시간을 검색하세요.",
+          "searchLabel": "고속버스 도착지 검색",
+          "searchPlaceholder": "지역·도시 검색 (예: 부산, 강릉, 전주)",
+          "regionLabel": "지역",
+          "regionAll": "전체",
+          "slotLabel": "출발 시간대",
+          "slotAll": "전체 시간대",
+          "resultsCount": "{n}개 노선",
+          "noResults": "조건에 맞는 노선이 없습니다. 다른 지역명을 입력하거나 필터를 초기화하세요.",
+          "clear": "필터 초기화",
+          "dest": {
+            "busan": "부산",
+            "daegu": "대구 (동대구)",
+            "daejeon": "대전",
+            "gwangju": "광주",
+            "jeonju": "전주",
+            "gangneung": "강릉",
+            "sokcho": "속초",
+            "gyeongju": "경주",
+            "mokpo": "목포"
+          },
+          "terminals": {
+            "gyeongbu": "서울고속버스터미널 (경부·영동선)",
+            "central": "센트럴시티터미널 (호남선)"
+          },
+          "terminalShort": {
+            "gyeongbu": "경부·영동선 터미널",
+            "central": "센트럴시티 (호남선)"
+          },
+          "grades": {
+            "std": "일반(고속)",
+            "ex": "우등",
+            "pr": "프리미엄",
+            "nightEx": "심야우등",
+            "nightPr": "심야프리미엄"
+          },
+          "fareLabel": "요금",
+          "firstLastLabel": "첫차 / 막차",
+          "durLabel": "소요",
+          "dailyLabel": "하루 {n}편",
+          "nightExtra": "심야·새벽 {t}",
+          "slotHeading": "시간대별 배차",
+          "slotNames": {
+            "dawn": "새벽 05–08",
+            "morning": "오전 08–12",
+            "afternoon": "오후 12–17",
+            "evening": "저녁 17–21",
+            "night": "심야 21+"
+          },
+          "slotLine": "{n}편 · {gap} · 출발 {sample}",
+          "gapMin": "약 {n}분 간격",
+          "gapRange": "약 {a}–{b}분 간격",
+          "gapOne": "하루 {n}편",
+          "note": "2026년 12월 21일 국토교통부(TAGO) 고속버스 배차 기준. 첫차·막차는 서울 출발 기준이며, 요금은 어른 편도(원)입니다. 22:00~04:00 출발 편은 심야 할증 요금이 붙습니다. 배차·요금은 주말·명절·유가에 따라 달라질 수 있습니다.",
+          "bookTitle": "고속버스 예매 방법",
+          "bookRows": [
+            "KOBUS(고속버스통합예매) — kobus.co.kr에서 우측 상단 언어를 English로 바꾸고 출발지(Seoul Gyeongbu·Seoul Honam 등)·도착지·날짜를 고릅니다. 비회원 예매와 해외카드 결제가 가능하며, 모바일 티켓으로 바로 탑승할 수 있습니다.",
+            "현장 매표소 · 키오스크 — 터미널 매표소와 자동발매기에서 영어 안내를 지원합니다. 승차 당일 터미널 창구에서도 해외카드를 받습니다.",
+            "교통카드 탑승 — 빈 좌석이 있으면 T-money 등 교통카드로 버스에 바로 타서 결제할 수 있습니다(좌석 지정 불가, 주말·성수기에는 예매 권장).",
+            "터미널 구분 — 경부·영동선(부산·대구·대전·강릉·속초·경주)은 서울고속버스터미널, 호남선(광주·전주·목포)은 센트럴시티터미널입니다. 두 건물은 지하철 3·7·9호선 고속터미널역과 지하상가(고투몰)로 연결됩니다.",
+            "터미널 가는 법 — 지하철 3·7·9호선 고속터미널역 하차 → 1·8번 출구 방향(경부선) 또는 호남선(센트럴시티) 표지판을 따라 이동. 두 터미널 모두 도보 5~8분 거리입니다."
+          ]
+        },
+        "durH": "{h}시간",
+        "durHM": "{h}시간 {m}분",
+        "durMin": "{m}분",
+        "stopNames": {
+          "seoul": "서울역",
+          "cheonan": "천안아산",
+          "osong": "오송",
+          "daejeon": "대전",
+          "gimcheon": "김천구미",
+          "dongdaegu": "동대구",
+          "gyeongju": "경주",
+          "ulsan": "울산",
+          "busan": "부산역",
+          "yongsan": "용산역",
+          "gongju": "공주",
+          "iksan": "익산",
+          "jeongeup": "정읍",
+          "gwangju": "광주송정",
+          "naju": "나주",
+          "mokpo": "목포역",
+          "suseo": "수서역"
+        },
+        "stationNames": {
+          "seoul": "서울역",
+          "cheonan": "천안아산",
+          "osong": "오송",
+          "daejeon": "대전",
+          "gimcheon": "김천구미",
+          "dongdaegu": "동대구",
+          "gyeongju": "경주",
+          "ulsan": "울산",
+          "busan": "부산역",
+          "yongsan": "용산역",
+          "gongju": "공주",
+          "iksan": "익산",
+          "jeongeup": "정읍",
+          "gwangju": "광주송정",
+          "naju": "나주",
+          "mokpo": "목포역",
+          "suseo": "수서역"
+        }
+      },
+      "ferry": {
+        "title": "배편 — 제주 · 울릉도 · 독도",
+        "sub": "부산·목포·완도·여수에서 제주로 가는 카페리, 포항·묵호·강릉·후포에서 울릉도로 가는 여객선, 울릉도→독도 항로를 2026년 12월 21일 운항 상황과 함께 안내합니다.",
+        "verified": "운항 정보는 2026년 12월 21일 기준(부산항만공사·선사 공지·한국해양교통안전공단 운항정보)입니다. 겨울철 동해는 기상 악화로 결항이 잦으니 출항 전 선사에 확인하세요.",
+        "jejuTitle": "제주 가는 배편",
+        "busanAlertTitle": "부산항 ↔ 제주 직항은 현재 운항하지 않습니다",
+        "busanAlert": "부산항만공사 공식 안내(2026년 12월): 부산↔제주 연안여객선은 선사 사정으로 임시 중단 상태이며 재개일이 정해지지 않았습니다. 과거 뉴스타호 시간표를 보고 부산항으로 가지 마세요. 대신 목포·완도·여수·녹동·삼천포·진도에서 출발하는 배편을 이용하세요.",
+        "altsTitle": "제주 대체 항로 (목포 · 완도 · 여수 · 녹동 · 삼천포 · 진도)",
+        "altLink": "공식 예매 사이트",
+        "altCards": {
+          "mokpo": {
+            "name": "목포항 국제여객터미널 → 제주항",
+            "tag": "대형 카페리 · 차량 선적 가능",
+            "lead": "씨월드고속훼리 퀸제누비아·퀸제누비아2·퀸메리. 목포항 국제여객터미널(해안로148번길 14)에서 출발합니다.",
+            "shipsNote": "퀸제누비아 01:00(화~토) · 퀸제누비아2 08:30(첫째·셋째·다섯째 월요일 휴항) · 퀸메리 14:00",
+            "backNote": "제주 → 목포 13:40 · 16:45",
+            "fareNote": "이코노미 성인 편도 ₩35,400(월~금) · ₩38,800(토·일), 유류할증료 별도. 차량 선적은 경차 ₩108,740부터.",
+            "tip": "부산에서 대체 항로 중 가장 큰 카페리를 타는 코스. 제주항 도착 후 시내버스·택시를 이용하세요.",
+            "link": "https://www.jejudoferry.co.kr/"
+          },
+          "wando": {
+            "name": "완도항 → 제주항",
+            "tag": "쾌속 카페리 · 약 2시간 40분",
+            "lead": "실버클라우드·한일골드스텔라. 완도에서 제주까지 가장 짧게 걸리는 항로입니다.",
+            "shipsNote": "완도 출발 02:30 · 09:20 · 15:00",
+            "backNote": "제주 → 완도 08:40 · 16:00 · 19:30",
+            "fareNote": "요금·차량 선적은 선사 예매 화면에서 확인하세요.",
+            "tip": "부산에서 완도까지는 차로 3시간 안팎. 짧은 뱃길을 원할 때 좋습니다.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "yeosu": {
+            "name": "여수엑스포항 → 제주항",
+            "tag": "카페리 · 약 5시간 50분",
+            "lead": "골드스텔라. 여수엑스포 여객선터미널에서 출발하며 일요일은 운항하지 않습니다.",
+            "shipsNote": "여수 출발 01:20",
+            "backNote": "제주 → 여수 밤 시간대 운항",
+            "fareNote": "요금은 선사 예매 화면에서 확인하세요.",
+            "tip": "KTX 여수엑스포역과 터미널이 가깝습니다.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "nokdong": {
+            "name": "녹동항(고흥) → 제주항",
+            "tag": "카페리 · 약 3시간 30분~4시간",
+            "lead": "아리온제주. 고흥 녹동항에서 매일 오전 출발합니다.",
+            "shipsNote": "녹동 출발 09:00",
+            "backNote": "제주 → 녹동 오후 출항",
+            "fareNote": "3등객실(다인실) 성인 ₩33,200 (2026년 10월 기준).",
+            "tip": "차량을 싣고 제주로 갈 때 비교하기 좋은 항로.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "samcheonpo": {
+            "name": "삼천포항(사천) → 제주항",
+            "tag": "야간 카페리 · 약 6시간 30분 · 부산에서 가장 가까운 제주행 항구",
+            "lead": "오션비스타제주. 삼천포에서 밤 23:30에 출발해 아침 06:00에 제주에 닿습니다. 일요일~금요일 운항(토요일 휴항).",
+            "shipsNote": "삼천포 출발 23:30 → 제주 06:00",
+            "backNote": "제주 → 삼천포 14:30",
+            "fareNote": "이코노미 성인 ₩48,000(터미널 이용료·유류할증료 별도). 경차 선적 ₩130,000부터.",
+            "tip": "부산에서 차로 2시간이면 닿아, 차량 동반 여행이라면 전체 이동 부담이 가장 적습니다.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "jindo": {
+            "name": "진도항 → 제주항",
+            "tag": "쾌속선 · 약 1시간 30분~2시간 · 운항 종료 예정",
+            "lead": "산타모니카(씨월드). 가장 짧은 뱃길이지만 씨월드가 2026년 12월 31일 운항 종료를 통보했습니다.",
+            "shipsNote": "진도 출발 08:00 · 13:30",
+            "backNote": "제주 → 진도 15:00",
+            "fareNote": "요금은 선사 예매 화면에서 확인하세요.",
+            "tip": "2026년 12월 31일 이후 진도 출발 일정은 계획하지 마세요. 대신 목포·완도 출발을 확인하세요.",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "ulleungTitle": "울릉도 · 독도 배편",
+        "ulleungAlertTitle": "2026년 12월 21일 현재 — 포항발 두 대형선 모두 운항 중단",
+        "ulleungAlert": "뉴씨다오펄호는 12월 14일 포항 영일만항 정박 중 부두 충돌로 선체가 손상돼 수리 중(재운항 목표 12월 31일), 엘도라도익스프레스호는 12월 9일부터 정기 점검·수리 중입니다. 대체 투입된 독도드림호는 12월 17일부터 풍랑으로 멈춰 있다가 12월 22일 운항 재개 예정(22일 표는 매진)입니다. 묵호·강릉·후포 노선도 아래와 같이 운항하지 않습니다. 출항 전 반드시 선사·KSA 여객선예매에서 확인하세요.",
+        "portsTitle": "울릉도행 출항 항구 (겨울 기준)",
+        "portStatus": {
+          "winter-reverse": "운항 중 (동절기 시간표)",
+          "repair": "선박 수리로 운항 중단 (12월 31일 재개 목표)",
+          "winter-off": "동절기 휴항 (봄 재개 예정)",
+          "stopped": "운항 중단 (재개 미확정)",
+          "closed": "운항 종료 (사업 폐업)"
+        },
+        "ports": {
+          "pohang-daejeo": {
+            "name": "포항 구항 · 포항여객선터미널 → 울릉 도동항(날에 따라 사동항)",
+            "tag": "대저페리 엘도라도익스프레스호 · 쾌속선 · 차량 불가",
+            "lead": "3,158톤급 쌍동 쾌속선(정원 970명). 편도 약 2시간 50분. 겨울(12월 1일~1월 3일)은 역운항으로 울릉 09:00 → 포항 11:50, 포항 13:30 → 울릉 16:20에 운항합니다.",
+            "fare": "이코노미 ₩81,000(유류할증료 ₩14,300 별도) · 비즈니스 ₩121,500 · 퍼스트 ₩171,500. 동절기 1박 이상 관광객(외국인 포함) 70% 할인(2027년 2월 28일까지, 전화 예약 1899-8114).",
+            "phone": "대저페리 1899-8114",
+            "link": "https://daezer.com/main/main.html"
+          },
+          "pohang-cruise": {
+            "name": "포항 영일만항 → 울릉 사동항",
+            "tag": "울릉크루즈 뉴씨다오펄호 · 1만 9,988톤 카페리 · 차량 선적 가능",
+            "lead": "정원 1,170명. 밤 23:00에 출항해 다음 날 아침 06:00 무렵 울릉 사동항에 도착합니다. 복귀는 사동항 12:00 → 포항 18:30. 야간 운항이라 침대 객실에서 자고 아침에 도착합니다.",
+            "fare": "6인실(In) ₩81,500(유류할증료 ₩14,400 별도) · 6인실(Sea) ₩87,500 · 4인실(In) ₩108,500 · 4인실(Sea) ₩119,500.",
+            "phone": "울릉크루즈 1533-3370",
+            "link": "https://www.ulcruise.co.kr/"
+          },
+          "mukho": {
+            "name": "묵호항(동해) → 울릉 도동항",
+            "tag": "씨스포빌 씨스타1호 · 쾌속선 · 차량 불가",
+            "lead": "정원 442명. 편도 약 2시간 40분. 매년 겨울(11월~다음 해 3월 말) 휴항하고 봄에 재개합니다. 2026~2027년 겨울 재개일은 아직 공지되지 않았습니다.",
+            "fare": "운항 시 성인 편도 ₩65,500(터미널 이용료 포함, 유류할증료 별도).",
+            "phone": "씨스포빌 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "gangneung": {
+            "name": "강릉항 → 울릉 저동항",
+            "tag": "씨스포빌 씨스타5호 · 쾌속선 · 운항 중단",
+            "lead": "편도 약 3시간. 2025년 11월 어항시설 사용 문제로 운항이 멈췄고, 2026년 11월 25일 법원이 강릉시 처분을 취소하라고 판결했지만 재운항 날짜는 아직 나오지 않았습니다.",
+            "fare": "운항 재개 시 성인 일반석 ₩66,500.",
+            "phone": "씨스포빌 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "hupo": {
+            "name": "후포항(울진) → 울릉 사동항",
+            "tag": "에이치해운 울릉썬플라워크루즈호 · 운항 종료",
+            "lead": "2025년 9월부터 운항이 멈췄고 2026년 2월 해상여객운송사업 폐업 신고가 수리됐습니다. 현재 정기 여객선이 없습니다.",
+            "fare": "—",
+            "phone": "—",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "portLabels": {
+          "dep": "출항",
+          "back": "복귀 출항",
+          "dur": "소요",
+          "fare": "요금",
+          "phone": "예약",
+          "status": "현재 상태"
+        },
+        "dokdoTitle": "울릉도 ↔ 독도 여객선",
+        "dokdo": {
+          "name": "독도크루즈 (사동항 출발)",
+          "tag": "울릉크루즈 퀸스타2호 · 왕복 약 4시간 · 독도 체류 30분",
+          "lead": "독도는 울릉도를 거쳐야만 갈 수 있으며, 울릉도(사동항·저동항·도동항)에서 출발하는 당일 왕복 배만 운항합니다. 울릉크루즈 독도크루즈(퀸스타2호, 정원 444명)는 사동항에서 1항차 06:40, 2항차 14:45에 출항합니다(계절·시정 조정에 따라 변경되며, 2026년 12월에는 08:00 출항으로 운영).",
+          "season": "운항 시기: 보통 3월 15일~11월 15일 전후(선사별 결정). 2026년 12월 현재 독도크루즈(사동항)가 운항 중이며, 썬라이즈호(저동)·씨스포빌(도동)은 계절 일정에 따라 운항합니다.",
+          "fare": "성인 ₩63,500(터미널 이용료 포함, 유류할증료 별도) · 소아 ₩31,750 · 경로 ₩51,100",
+          "conditionsTitle": "입도 조건 · 주의사항",
+          "conditions": [
+            "별도 입도 허가 없이 승선권만 사면 선사가 입도 신고를 대신 접수합니다. 1회 입도 인원은 470명으로 제한됩니다.",
+            "관광객은 독도 동도 선착장 안에서만 관람할 수 있으며(체류 20~30분), 서도·등대 위로는 올라갈 수 없습니다.",
+            "파도가 높으면 선착장에 대지 못해 섬에 내리지 못하고 주변을 도는 선회 관람으로 바뀔 수 있습니다.",
+            "승선 시 여권(외국인) 등 실물 신분증이 필수입니다. 신분증이 없으면 승선이 거부됩니다. 반려동물은 탑승할 수 없습니다.",
+            "멀미를 잘하는 분은 멀미약을 준비하고, 바다가 비교적 잔잔한 오전 편을 고르세요.",
+            "울릉도에 도착한 첫날이나 날씨가 좋은 날 오전 편으로 예약해 두면, 접안 실패 시 다시 시도할 여지가 있습니다.",
+            "외국인도 예약 시 여권 영문 이름·생년월일·여권번호를 그대로 적으면 됩니다. KSA 여객선예매(island.theksa.co.kr)는 한국어 위주이므로 선사 전화(1533-3370) 또는 KTX 연계 예매를 함께 이용하세요."
+          ],
+          "phone": "울릉크루즈 1533-3370",
+          "link": "https://www.ulcruise.co.kr/"
+        },
+        "bookTitle": "배편 예매처 · 유의사항",
+        "bookLinks": {
+          "ksa": "KSA 여객선예매 (구 가보고싶은섬)",
+          "jejudoferry": "제주도 배편 (목포·진도)",
+          "seaferry": "씨월드고속훼리",
+          "ulcruise": "울릉크루즈",
+          "daejeo": "대저페리",
+          "seaspovill": "씨스포빌",
+          "busanport": "부산항만공사 운항정보",
+          "komsa": "해양교통안전공단 실시간 운항현황"
+        },
+        "bookRows": [
+          "KSA 여객선예매 — island.theksa.co.kr(구 가보고싶은섬, 옛 island.haewoon.co.kr 주소는 통합됨) 또는 KSA여객선예매 앱. 전국 100여 개 도서 노선을 한 번에 조회·예매합니다. 비회원 예매는 휴대폰 본인인증이 필요하고 영문 화면 전환이 완전하지 않을 수 있으니, 선사 전화나 터미널 매표소를 함께 이용하세요.",
+          "제주(목포·완도·진도) — 씨월드고속훼리(seaferry.co.kr, 제주도 배편 jejudoferry.co.kr)에서 예매. 완도·여수·녹동·삼천포 노선은 KSA 여객선예매 또는 선사에서.",
+          "울릉도·독도 — 대저페리(daezer.com), 울릉크루즈(ulcruise.co.kr), 씨스포빌(seaspovill.co.kr) 공식 홈페이지·전화·터미널 매표소. KTX 연계 예매도 있어 포항역에서 배까지 바로 연결할 수 있습니다.",
+          "승선권과 함께 실물 신분증(외국인은 여권)을 반드시 지참하세요. 출항 30분~1시간 전까지 터미널에 도착해 발권을 마쳐야 합니다.",
+          "겨울철 동해(울릉도·독도)는 풍랑으로 결항이 잦습니다. 출항 전날과 당일 아침에 선사·해양교통안전공단 실시간 운항현황(komsa.or.kr)에서 운항 여부를 확인하고, 돌아오는 날 뒤에 일정을 바로 붙이지 마세요.",
+          "차량을 싣고 제주로 가려면 여객 승선권과 별도로 차량 선적 예약이 필요합니다. 배마다 접수 마감 시각이 다르므로 출항 1~1시간 30분 전에 도착하세요."
+        ]
+      },
+      "search": {
+        "button": "검색",
+        "title": "사이트 전체 검색",
+        "placeholder": "공항·명소·기차역·버스·배편 검색 (예: 홍대, 부산역, 경복궁)",
+        "hint": "공항, 서울 거점·명소, 지하철역, 기차역·노선, 고속버스, 배편, 체크리스트를 한 번에 찾습니다.",
+        "results": "{n}개 결과",
+        "noResults": "\"{q}\"와 일치하는 항목이 없습니다. 다른 키워드로 검색해 보세요.",
+        "prompt": "검색어를 입력하면 결과가 바로 나타납니다.",
+        "close": "닫기",
+        "openAria": "사이트 검색 열기",
+        "types": {
+          "airport": "공항",
+          "section": "안내",
+          "hub": "서울 거점·명소",
+          "subway": "지하철역",
+          "rail": "기차",
+          "bus": "고속버스",
+          "ferry": "배편",
+          "jeju": "제주",
+          "checklist": "체크리스트",
+          "place": "터미널 지도",
+          "transit": "교통카드",
+          "essential": "준비물",
+          "gmp": "김포공항"
+        }
       }
     },
     "fr": {
@@ -8458,6 +10294,8 @@ window.KAG = {
           "Vers Séoul",
           "Quartiers de Séoul",
           "Plan du métro",
+          "Train & bus",
+          "Ferries",
           "Cartes de transport",
           "Essentiels"
         ]
@@ -10416,6 +12254,455 @@ window.KAG = {
       "photoCredits": {
         "title": "Crédits photo",
         "note": "Les photos des aéroports et des sites viennent de Wikimedia Commons sous licences libres (CC, domaine public, KOGL), plus une image générée par IA. Chaque entrée renvoie à la page du fichier d'origine et à sa licence."
+      },
+      "rail": {
+        "title": "Gares · Bus express (Rail & Bus)",
+        "sub": "Horaires et tarifs KTX des lignes Gyeongbu et Honam dans les deux sens, guides des gares de Séoul et de Busan, et recherche de bus express par région et par plage horaire.",
+        "verified": "Vérifié le 21 décembre 2026 · horaires et grille tarifaire KTX de Korail (en vigueur le 1er septembre 2026) et données de bus express du ministère des Transports. Confirmez horaires et places sur le site de réservation.",
+        "lineTabLabel": "Choisir la ligne",
+        "lineNames": {
+          "gyeongbu": "Ligne Gyeongbu (KTX)",
+          "honam": "Ligne Honam (KTX)"
+        },
+        "lineTags": {
+          "gyeongbu": "Gare de Séoul ↔ gare de Busan",
+          "honam": "Yongsan ↔ Mokpo · GwangjuSongjeong"
+        },
+        "dirLabel": "Sens",
+        "dir": {
+          "gyeongbu": {
+            "down": "Aller · Séoul → Busan",
+            "up": "Retour · Busan → Séoul"
+          },
+          "honam": {
+            "down": "Aller · Yongsan → Mokpo",
+            "up": "Retour · Mokpo → Yongsan"
+          }
+        },
+        "stopsTitle": "Principaux arrêts · Durée · Tarif",
+        "stopsNote": "La durée est comptée depuis la gare de départ du sens choisi jusqu'à chaque arrêt (le plus rapide–typique). Tarifs adulte classe standard, aller simple (Séoul/Yongsan ↔ gare, même prix dans les deux sens).",
+        "stopCols": {
+          "station": "Arrêt",
+          "time": "Depuis la gare de départ",
+          "fare": "Adulte standard, aller simple"
+        },
+        "originWord": "Départ",
+        "first": "Premier train",
+        "last": "Dernier train",
+        "fastest": "Le plus rapide",
+        "nextDay": "+1 jour",
+        "dailyCount": "{n} par jour · {m} avec jours spécifiques",
+        "firstLastNote": "Premier et dernier train correspondent aux trains quotidiens. Vérifiez les trains supplémentaires (week-end, lundi) à la date choisie sur l'écran de réservation.",
+        "extraLast": "Vendredi–dimanche dernier train supplémentaire {t}",
+        "extraFirst": "Lundi premier train supplémentaire {t}",
+        "honamExtraLast": "Dernier train pour GwangjuSongjeong {t} → {a}",
+        "honamExtraUp": "GwangjuSongjeong 22:25 (KTX vers Suseo) → Suseo 00:54",
+        "slotsTitle": "Départs par plage horaire · Fréquence (trains quotidiens)",
+        "slotNames": {
+          "dawn": "Aube 05–08",
+          "morning": "Matin 08–12",
+          "afternoon": "Après-midi 12–17",
+          "evening": "Soir 17–21",
+          "night": "Nuit 21+"
+        },
+        "slotLine": "{n} trains · {gap} · ex. {sample}",
+        "gapMin": "environ toutes les {n} min",
+        "gapRange": "environ toutes les {a}–{b} min",
+        "gapOne": "{n} par jour",
+        "srtTitle": "Au départ de Suseo (ex-SRT · KTX-Sancheon)",
+        "srtSub": "Depuis la fusion KTX–SRT du 1er septembre 2026, les trains de Suseo circulent aussi en KTX (KTX-Sancheon) et se réservent sur Korail+ avec tous les autres trains.",
+        "srtLine": "{from} → {to} · {first}–{last} · {n} par jour · plus rapide {fast} · adulte standard ₩{fare}",
+        "bookingTitle": "Où réserver les trains",
+        "bookingLinks": {
+          "korail": "Réservation Korail en anglais",
+          "pass": "Réservation KORAIL PASS",
+          "klook": "KORAIL PASS sur Klook (lien affilié)",
+          "klookRail": "Horaires et billets de train sur Klook (lien affilié)"
+        },
+        "tipsTitle": "Conseils réservation et montée",
+        "tips": [
+          "Achetez vos billets KTX sur l'appli Korail+ ou le site anglais de Korail (korail.com/global/eng) avec un e-mail et un mot de passe (cartes étrangères acceptées), ou au guichet et aux bornes de la gare. Les bornes ferment 10 minutes avant le départ.",
+          "Les places ouvrent à 07:00 un mois avant le départ. Les trains Séoul–Busan, Gyeongju et Jeonju partent vite le week-end et les jours fériés : réservez à l'avance.",
+          "Depuis le 1er septembre 2026, KTX et SRT ne forment plus qu'un service : les trains de Séoul, Yongsan et Suseo se cherchent et se réservent sur Korail+. Le départ de Suseo est parfois un peu moins cher que Séoul.",
+          "Le KORAIL PASS, réservé aux visiteurs étrangers (choix de 2/3/4/5 jours sur 10 ; adulte ₩131,000 / ₩186,000 / ₩234,000 / ₩275,000), permet de voyager librement sur KTX, ITX et Mugunghwa. Réservation de place gratuite jusqu'à 2 par jour ; métro et AREX exclus.",
+          "La voie (quai) est généralement annoncée 15–20 minutes avant le départ. Vérifiez le tableau de la gare et l'appli, et soyez sur le quai 10 minutes avant.",
+          "Les grandes valises vont dans les porte-bagages en bout de voiture ou au-dessus des sièges. La 1re classe KTX coûte environ 1,4 fois le tarif standard."
+        ],
+        "stationCardsTitle": "Gares de Séoul et de Busan en un coup d'œil",
+        "stations": {
+          "seoul": {
+            "name": "Gare de Séoul",
+            "tag": "KTX ligne Gyeongbu · AREX airport rail · lignes 1 et 4 · GTX-A",
+            "lead": "La porte d'entrée de Séoul. La plupart des KTX Gyeongbu partent d'ici, et l'AREX relie directement les terminaux T1 et T2 d'Incheon.",
+            "photoCaptions": [
+              "Façade de la gare de Séoul (côté Seoullo 7017)",
+              "Hall du rez-de-chaussée de la gare de Séoul"
+            ],
+            "diagramTitle": "Circulation dans la gare de Séoul (schéma)",
+            "diagramAria": "Schéma de circulation de la gare de Séoul",
+            "linesTitle": "Correspondances principales",
+            "lines": [
+              "KTX ligne Gyeongbu — Busan, Dongdaegu, Daejeon (quais aux niveaux -2 et -3)",
+              "AREX direct et omnibus — aéroport d'Incheon T1/T2 (niveau -2)",
+              "Métro lignes 1 et 4 · GTX-A — centre de Séoul, Myeongdong, Dongdaemun",
+              "Seoullo 7017 · Lotte Outlets · pôle bus de la gare de Séoul"
+            ],
+            "tipsTitle": "Conseils correspondance, bagages et billets",
+            "tips": [
+              "Billets KTX : appli Korail+, site anglais de Korail, guichets ou bornes. Les bornes s'arrêtent 10 minutes avant le départ.",
+              "De l'AREX vers le KTX, descendez du niveau -2 au quai du niveau -3. Le billet du direct AREX est distinct de celui du KTX.",
+              "Bagages : consignes payantes aux niveaux -1/-2 et dans le hall. Grandes valises sur le porte-bagages entre les voitures ou au-dessus des sièges.",
+              "La voie est généralement fixée 15–20 minutes avant le départ et affichée sur les écrans. Arriver 10 minutes avant suffit.",
+              "Le hall du rez-de-chaussée a supérettes, cafés et restaurants ; la promenade Seoullo 7017 part du 2e étage.",
+              "Busan, Gyeongju et Jeonju sont souvent complets le week-end et les jours fériés ; les places ouvrent à 07:00 un mois avant."
+            ],
+            "maps": "Ouvrir la gare de Séoul dans Google Maps",
+            "diagram": [
+              "KTX Gyeongbu (niv. -3)",
+              "AREX aéroport (niv. -2)",
+              "Hall niveau 0 · billets, boutiques",
+              "Seoullo 7017 · lignes 1 et 4"
+            ]
+          },
+          "busan": {
+            "name": "Gare de Busan",
+            "tag": "Terminus KTX ligne Gyeongbu · métro ligne 1 · près du terminal international de Busan",
+            "lead": "Le point de départ d'un séjour à Busan. Les KTX Gyeongbu et de Suseo arrivent ici, près du métro ligne 1 et du terminal international de passagers de Busan.",
+            "photoCaptions": [
+              "Hall de la gare de Busan",
+              "KTX entrant en gare de Busan"
+            ],
+            "diagramTitle": "Circulation dans la gare de Busan (schéma)",
+            "diagramAria": "Schéma de circulation de la gare de Busan",
+            "linesTitle": "Correspondances principales",
+            "lines": [
+              "Tous les KTX — Séoul, Daejeon, Dongdaegu, Suseo (voie confirmée 15–20 min avant l'arrivée)",
+              "Métro ligne 1 gare de Busan — Nampo, Jagalchi, Seomyeon, Dongnae (lien souterrain)",
+              "Terminal international de Busan — 10–15 min en taxi ou bus (croisières internationales)",
+              "Pôle bus de la gare de Busan — bus urbains vers Haeundae, Gwangalli, Taejongdae"
+            ],
+            "tipsTitle": "Conseils correspondance, bagages et billets",
+            "tips": [
+              "Billets retour vers Séoul : guichet du hall, bornes ou appli Korail+. Les bornes ferment 10 minutes avant le départ.",
+              "Des consignes payantes sont dans le hall et au sous-sol : pratique pour laisser les valises le dernier jour.",
+              "Premier KTX vers Séoul à 05:09 (04:38 en plus le lundi), dernier à 22:10. En arrivant tard, vérifiez les derniers bus et métros.",
+              "Pour Haeundae ou Gwangalli, prenez la ligne 1 jusqu'à Seomyeon puis la ligne 2.",
+              "Les quais de la ligne 1 sont souterrains, ceux du KTX en surface. Utilisez ascenseurs ou escalators.",
+              "Les bus pour le terminal international partent devant la gare ; le taxi est conseillé les jours de croisière."
+            ],
+            "maps": "Ouvrir la gare de Busan dans Google Maps",
+            "diagram": [
+              "Quais KTX (surface)",
+              "Hall · billets & consignes",
+              "Métro ligne 1 Busan (sous-sol)",
+              "Terminal international de Busan"
+            ]
+          }
+        },
+        "bus": {
+          "title": "Bus express — recherche par région et plage horaire",
+          "sub": "Recherchez départs, tarifs et durées depuis le terminal express de Séoul (lignes Gyeongbu·Yeongdong) et Central City (ligne Honam) vers les grandes villes de Corée.",
+          "searchLabel": "Rechercher une destination de bus express",
+          "searchPlaceholder": "Rechercher une région ou une ville (ex. Busan, Gangneung, Jeonju)",
+          "regionLabel": "Région",
+          "regionAll": "Toutes",
+          "slotLabel": "Plage horaire de départ",
+          "slotAll": "Toutes les plages",
+          "resultsCount": "{n} lignes",
+          "noResults": "Aucune ligne ne correspond. Essayez une autre région ou réinitialisez les filtres.",
+          "clear": "Réinitialiser",
+          "dest": {
+            "busan": "Busan",
+            "daegu": "Daegu (Dongdaegu)",
+            "daejeon": "Daejeon",
+            "gwangju": "Gwangju",
+            "jeonju": "Jeonju",
+            "gangneung": "Gangneung",
+            "sokcho": "Sokcho",
+            "gyeongju": "Gyeongju",
+            "mokpo": "Mokpo"
+          },
+          "terminals": {
+            "gyeongbu": "Terminal express de Séoul (Gyeongbu·Yeongdong)",
+            "central": "Terminal Central City (ligne Honam)"
+          },
+          "terminalShort": {
+            "gyeongbu": "Terminal Gyeongbu·Yeongdong",
+            "central": "Central City (Honam)"
+          },
+          "grades": {
+            "std": "Standard",
+            "ex": "Excellent",
+            "pr": "Premium",
+            "nightEx": "Nuit Excellent",
+            "nightPr": "Nuit Premium"
+          },
+          "fareLabel": "Tarifs",
+          "firstLastLabel": "Premier / dernier",
+          "durLabel": "Durée",
+          "dailyLabel": "{n} par jour",
+          "nightExtra": "Nuit/aube {t}",
+          "slotHeading": "Départs par plage horaire",
+          "slotNames": {
+            "dawn": "Aube 05–08",
+            "morning": "Matin 08–12",
+            "afternoon": "Après-midi 12–17",
+            "evening": "Soir 17–21",
+            "night": "Nuit 21+"
+          },
+          "slotLine": "{n} bus · {gap} · départ {sample}",
+          "gapMin": "environ toutes les {n} min",
+          "gapRange": "environ toutes les {a}–{b} min",
+          "gapOne": "{n} par jour",
+          "note": "Horaires des bus express du ministère des Transports (TAGO) au 21 décembre 2026. Premier/dernier au départ de Séoul ; tarifs adulte aller simple en wons. Les départs entre 22:00 et 04:00 appliquent un supplément de nuit. Horaires et tarifs varient le week-end, les jours fériés et selon le carburant.",
+          "bookTitle": "Comment réserver un bus express",
+          "bookRows": [
+            "KOBUS (réservation intégrée) — sur kobus.co.kr, passez la langue en haut à droite sur English, puis choisissez le départ (Seoul Gyeongbu / Seoul Honam, etc.), la destination et la date. Réservation sans compte et cartes étrangères acceptées ; un billet mobile permet de monter directement.",
+            "Guichet et borne — les guichets et bornes des terminaux proposent des indications en anglais. Les guichets acceptent les cartes étrangères le jour du départ.",
+            "Carte de transport — s'il reste des places, passez une carte T-money ou une carte bancaire à la montée, comme dans un bus urbain (sans choix de place ; réservez le week-end et en haute saison).",
+            "Quel terminal — lignes Gyeongbu·Yeongdong (Busan, Daegu, Daejeon, Gangneung, Sokcho, Gyeongju) : terminal express de Séoul ; ligne Honam (Gwangju, Jeonju, Mokpo) : Central City. Les deux bâtiments sont reliés à la station de métro Express Bus Terminal (lignes 3·7·9) par la galerie souterraine Goto Mall.",
+            "Comment y aller — métro lignes 3, 7 ou 9 jusqu'à Express Bus Terminal, puis suivez les panneaux sorties 1·8 (Gyeongbu) ou Honam (Central City). Les deux terminaux sont à 5–8 minutes à pied."
+          ]
+        },
+        "durH": "{h} h",
+        "durHM": "{h} h {m} min",
+        "durMin": "{m} min",
+        "stopNames": {
+          "seoul": "Séoul",
+          "cheonan": "Cheonan-Asan",
+          "osong": "Osong",
+          "daejeon": "Daejeon",
+          "gimcheon": "Gimcheon-Gumi",
+          "dongdaegu": "Dongdaegu",
+          "gyeongju": "Gyeongju",
+          "ulsan": "Ulsan",
+          "busan": "Busan",
+          "yongsan": "Yongsan",
+          "gongju": "Gongju",
+          "iksan": "Iksan",
+          "jeongeup": "Jeongeup",
+          "gwangju": "GwangjuSongjeong",
+          "naju": "Naju",
+          "mokpo": "Mokpo",
+          "suseo": "Suseo"
+        },
+        "stationNames": {
+          "seoul": "Séoul",
+          "cheonan": "Cheonan-Asan",
+          "osong": "Osong",
+          "daejeon": "Daejeon",
+          "gimcheon": "Gimcheon-Gumi",
+          "dongdaegu": "Dongdaegu",
+          "gyeongju": "Gyeongju",
+          "ulsan": "Ulsan",
+          "busan": "Busan",
+          "yongsan": "Yongsan",
+          "gongju": "Gongju",
+          "iksan": "Iksan",
+          "jeongeup": "Jeongeup",
+          "gwangju": "GwangjuSongjeong",
+          "naju": "Naju",
+          "mokpo": "Mokpo",
+          "suseo": "Suseo"
+        }
+      },
+      "ferry": {
+        "title": "Ferries — Jeju · Ulleungdo · Dokdo",
+        "sub": "Ferries pour Jeju depuis Busan, Mokpo, Wando et Yeosu ; navires pour Ulleungdo depuis Pohang, Mukho, Gangneung et Hupo ; et la liaison Ulleungdo–Dokdo, avec la situation au 21 décembre 2026.",
+        "verified": "Informations au 21 décembre 2026 (autorité portuaire de Busan, avis des compagnies, statut KOMSA). En hiver, la mer de l'Est est souvent agitée et annule des traversées — confirmez auprès de la compagnie avant de partir.",
+        "jejuTitle": "Ferries pour Jeju",
+        "busanAlertTitle": "La liaison directe Busan ↔ Jeju est actuellement suspendue",
+        "busanAlert": "Avis de l'autorité portuaire de Busan (déc. 2026) : le ferry côtier Busan–Jeju est suspendu temporairement pour raisons de compagnie, sans date de reprise. Ne vous rendez pas au port de Busan avec les anciens horaires du Newsstar. Utilisez plutôt les ferries de Mokpo, Wando, Yeosu, Nokdong, Samcheonpo ou Jindo.",
+        "altsTitle": "Itinéraires alternatifs vers Jeju (Mokpo · Wando · Yeosu · Nokdong · Samcheonpo · Jindo)",
+        "altLink": "Site de réservation officiel",
+        "altCards": {
+          "mokpo": {
+            "name": "Terminal international de Mokpo → port de Jeju",
+            "tag": "Grand ferry à voitures · véhicules acceptés",
+            "lead": "Seaworld Queen Jenuvia, Queen Jenuvia 2 et Queen Mary, au départ du terminal international de Mokpo (14 Haean-ro 148beon-gil).",
+            "shipsNote": "Queen Jenuvia 01:00 (mar–sam) · Queen Jenuvia 2 08:30 (pas de traversée les 1er·3e·5e lundis) · Queen Mary 14:00",
+            "backNote": "Jeju → Mokpo 13:40 · 16:45",
+            "fareNote": "Économie adulte aller simple ₩35,400 (lun–ven) · ₩38,800 (sam–dim), supplément carburant en plus. Voiture dès ₩108,740 (citadine).",
+            "tip": "Le plus grand ferry pour voitures des alternatives — utile en voiture. Depuis le port de Jeju, prenez bus urbain ou taxi.",
+            "link": "https://www.jejudoferry.co.kr/"
+          },
+          "wando": {
+            "name": "Port de Wando → port de Jeju",
+            "tag": "Ferry rapide · environ 2 h 40",
+            "lead": "Silver Cloud et Hanil Gold Stella — la traversée la plus courte vers Jeju.",
+            "shipsNote": "Départs de Wando 02:30 · 09:20 · 15:00",
+            "backNote": "Jeju → Wando 08:40 · 16:00 · 19:30",
+            "fareNote": "Tarifs et embarquement des véhicules : voir l'écran de réservation de la compagnie.",
+            "tip": "Wando est à environ 3 h de route de Busan ; bon choix pour réduire le temps en mer.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "yeosu": {
+            "name": "Port de Yeosu Expo → port de Jeju",
+            "tag": "Ferry à voitures · environ 5 h 50",
+            "lead": "Gold Stella, au départ du terminal de Yeosu Expo ; pas de traversée le dimanche.",
+            "shipsNote": "Départ de Yeosu 01:20",
+            "backNote": "Jeju → Yeosu de nuit",
+            "fareNote": "Tarifs : voir l'écran de réservation de la compagnie.",
+            "tip": "La gare KTX Yeosu Expo est proche du terminal.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "nokdong": {
+            "name": "Port de Nokdong (Goheung) → port de Jeju",
+            "tag": "Ferry à voitures · environ 3 h 30–4 h",
+            "lead": "Arion Jeju, au départ du port de Nokdong chaque matin.",
+            "shipsNote": "Départ de Nokdong 09:00",
+            "backNote": "Jeju → Nokdong l'après-midi",
+            "fareNote": "Cabine 3e classe partagée, adulte ₩33,200 (oct. 2026).",
+            "tip": "Une option intéressante si vous comparez pour venir avec une voiture.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "samcheonpo": {
+            "name": "Port de Samcheonpo (Sacheon) → port de Jeju",
+            "tag": "Ferry de nuit à voitures · environ 6 h 30 · port de Jeju le plus proche de Busan",
+            "lead": "Ocean Vista Jeju quitte Samcheonpo à 23:30 et arrive à Jeju à 06:00. Circule du dimanche au vendredi (pas le samedi).",
+            "shipsNote": "Samcheonpo 23:30 → Jeju 06:00",
+            "backNote": "Jeju → Samcheonpo 14:30",
+            "fareNote": "Économie adulte ₩48,000 (frais de terminal et supplément carburant en plus). Citadine dès ₩130,000.",
+            "tip": "À environ 2 h de route de Busan : le trajet global le plus léger si vous voyagez en voiture.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "jindo": {
+            "name": "Port de Jindo → port de Jeju",
+            "tag": "Navire rapide · environ 1 h 30–2 h · service bientôt terminé",
+            "lead": "Santa Monica (Seaworld) — la traversée la plus courte, mais Seaworld a annoncé la fin du service le 31 décembre 2026.",
+            "shipsNote": "Départs de Jindo 08:00 · 13:30",
+            "backNote": "Jeju → Jindo 15:00",
+            "fareNote": "Tarifs : voir l'écran de réservation de la compagnie.",
+            "tip": "Ne prévoyez pas de départ de Jindo après le 31 décembre 2026 ; vérifiez Mokpo ou Wando.",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "ulleungTitle": "Ferries Ulleungdo · Dokdo",
+        "ulleungAlertTitle": "Au 21 décembre 2026 — les deux grands navires de Pohang sont à l'arrêt",
+        "ulleungAlert": "Le New Sea Dao Pearl s'est endommagé en heurtant le quai de Pohang Yeongilman le 14 décembre et est en réparation (reprise visée le 31 décembre) ; l'El Dorado Express est en maintenance depuis le 9 décembre. Le Dokdo Dream, mis en remplacement, n'a navigué qu'une fois le 16 décembre, s'est arrêté le 17 pour forte mer et doit reprendre le 22 décembre (complet le 22). Les lignes de Mukho, Gangneung et Hupo ne circulent pas non plus (ci-dessous). Confirmez auprès de la compagnie ou de KSA avant de partir.",
+        "portsTitle": "Ports de départ pour Ulleungdo (hiver)",
+        "portStatus": {
+          "winter-reverse": "En service (horaires d'hiver)",
+          "repair": "Suspendu pour réparation (reprise visée le 31 déc.)",
+          "winter-off": "Arrêt hivernal (reprise au printemps)",
+          "stopped": "Suspendu (reprise non fixée)",
+          "closed": "Service terminé (licence fermée)"
+        },
+        "ports": {
+          "pohang-daejeo": {
+            "name": "Vieux port de Pohang · terminal de Pohang → Ulleung Dodong (Sadong selon les jours)",
+            "tag": "Daejeo Ferry El Dorado Express · navire rapide · sans voitures",
+            "lead": "Catamaran de 3 158 t (970 passagers), environ 2 h 50 aller. En hiver (1er déc.–3 janv.) il circule en sens inverse : Ulleung 09:00 → Pohang 11:50, Pohang 13:30 → Ulleung 16:20.",
+            "fare": "Économie ₩81,000 (supplément carburant ₩14,300 en plus) · Business ₩121,500 · First ₩171,500. Réduction hiver de 70 % pour les visiteurs dormant au moins une nuit (étrangers inclus) jusqu'au 28 février 2027 — réservation par téléphone 1899-8114.",
+            "phone": "Daejeo Ferry 1899-8114",
+            "link": "https://daezer.com/main/main.html"
+          },
+          "pohang-cruise": {
+            "name": "Port de Pohang Yeongilman → port d'Ulleung Sadong",
+            "tag": "Ulleung Cruise New Sea Dao Pearl · ferry de 19 988 t · voitures acceptées",
+            "lead": "1 170 passagers. Départ à 23:00, arrivée à Sadong vers 06:00 le lendemain. Retour : Sadong 12:00 → Pohang 18:30. Traversée de nuit : on dort en cabine et on se réveille à Ulleungdo.",
+            "fare": "Cabine 6 places (In) ₩81,500 (supplément carburant ₩14,400 en plus) · 6 places (Sea) ₩87,500 · 4 places (In) ₩108,500 · 4 places (Sea) ₩119,500.",
+            "phone": "Ulleung Cruise 1533-3370",
+            "link": "https://www.ulcruise.co.kr/"
+          },
+          "mukho": {
+            "name": "Port de Mukho (Donghae) → port d'Ulleung Dodong",
+            "tag": "Seaspovill Sea Star 1 · navire rapide · sans voitures",
+            "lead": "442 passagers, environ 2 h 40 aller. La ligne s'arrête chaque hiver (novembre à fin mars) et reprend au printemps ; la date de reprise 2026–27 n'est pas encore annoncée.",
+            "fare": "En service : adulte aller ₩65,500 (frais de terminal inclus, supplément carburant en plus).",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "gangneung": {
+            "name": "Port de Gangneung → port d'Ulleung Jeodong",
+            "tag": "Seaspovill Sea Star 5 · navire rapide · suspendu",
+            "lead": "Environ 3 h aller. Service arrêté en novembre 2025 à cause du permis d'usage du port ; le tribunal a annulé l'arrêté de Gangneung le 25 novembre 2026, mais aucune date de reprise n'est donnée.",
+            "fare": "À la reprise : adulte standard ₩66,500.",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "hupo": {
+            "name": "Port de Hupo (Uljin) → port d'Ulleung Sadong",
+            "tag": "H Coastal Ferry Ulleung Sunflower Cruise · service terminé",
+            "lead": "Arrêté en septembre 2025 ; la licence de transport maritime de passagers a été fermée en février 2026. Aucun ferry régulier ne circule aujourd'hui.",
+            "fare": "—",
+            "phone": "—",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "portLabels": {
+          "dep": "Départ",
+          "back": "Retour",
+          "dur": "Durée",
+          "fare": "Tarif",
+          "phone": "Réservation",
+          "status": "Situation"
+        },
+        "dokdoTitle": "Ferry Ulleungdo ↔ Dokdo",
+        "dokdo": {
+          "name": "Dokdo Cruise (départ de Sadong)",
+          "tag": "Ulleung Cruise Queen Star 2 · aller-retour environ 4 h · 30 min à Dokdo",
+          "lead": "Dokdo n'est accessible que via Ulleungdo, par un navire aller-retour de la journée au départ de Sadong, Jeodong ou Dodong. Le Dokdo Cruise d'Ulleung Cruise (Queen Star 2, 444 passagers) quitte Sadong à 06:40 (1er) et 14:45 (2e) — horaires modifiés selon la saison et la flotte ; en décembre 2026, départ à 08:00.",
+          "season": "Saison : généralement du 15 mars au 15 novembre environ (chaque compagnie décide). En décembre 2026, le Dokdo Cruise de Sadong circule ; Sunrise (Jeodong) et Seaspovill (Dodong) naviguent selon leur calendrier saisonnier.",
+          "fare": "Adulte ₩63,500 (frais de terminal inclus, supplément carburant en plus) · Enfant ₩31,750 · Senior ₩51,100",
+          "conditionsTitle": "Conditions de débarquement et remarques",
+          "conditions": [
+            "Aucun permis spécial : en achetant le billet, la compagnie déclare votre débarquement. 470 personnes maximum à la fois.",
+            "Les visiteurs ne peuvent parcourir que le quai de Dongdo (20–30 minutes) ; Seodo et l'escalier du phare sont interdits.",
+            "Par forte mer, le navire peut ne pas accoster et la sortie devient une croisière autour de l'île, sans débarquement.",
+            "Une pièce d'identité physique — le passeport pour les étrangers — est obligatoire pour monter. Pas de pièce, pas d'embarquement. Animaux interdits.",
+            "Si vous avez le mal de mer, prenez un médicament et choisissez la sortie du matin, quand la mer est plus calme.",
+            "Réservez le matin de votre premier jour à Ulleungdo pour garder une seconde chance si le navire ne peut pas accoster.",
+            "Les étrangers réservent avec le nom en lettres latines, la date de naissance et le numéro de passeport exactement comme sur le passeport. KSA ferry (island.theksa.co.kr) est surtout en coréen — appelez la compagnie (1533-3370) ou utilisez une réservation combinée avec le KTX."
+          ],
+          "phone": "Ulleung Cruise 1533-3370",
+          "link": "https://www.ulcruise.co.kr/www/ulleungdo/tourism/dokdo"
+        },
+        "bookTitle": "Réservation des ferries et remarques",
+        "bookLinks": {
+          "ksa": "KSA ferry (ancien « Gasigo Sip-eun Seom »)",
+          "jejudoferry": "Ferries de Jeju (Mokpo · Jindo)",
+          "seaferry": "Seaworld High-speed Ferry",
+          "ulcruise": "Ulleung Cruise",
+          "daejeo": "Daejeo Ferry",
+          "seaspovill": "Seaspovill",
+          "busanport": "Infos de traversée — autorité portuaire de Busan",
+          "komsa": "Statut des traversées en direct — KOMSA"
+        },
+        "bookRows": [
+          "KSA ferry — island.theksa.co.kr (ancien « Gasigo Sip-eun Seom » ; l'ancienne adresse island.haewoon.co.kr redirige ici) ou l'appli KSA Passenger Ferry Booking. Plus de 100 lignes d'îles s'y cherchent et se réservent. La réservation sans compte demande une vérification par téléphone et la version anglaise peut être incomplète : utilisez aussi le téléphone de la compagnie ou le guichet du terminal.",
+          "Jeju (Mokpo·Wando·Jindo) — réservez auprès de Seaworld High-speed Ferry (seaferry.co.kr ; ferries de Jeju sur jejudoferry.co.kr). Lignes Wando·Yeosu·Nokdong·Samcheonpo : KSA ou la compagnie.",
+          "Ulleungdo·Dokdo — sites, téléphone ou guichets de Daejeo Ferry (daezer.com), Ulleung Cruise (ulcruise.co.kr) et Seaspovill (seaspovill.co.kr). Des réservations combinées avec le KTX existent depuis la gare de Pohang.",
+          "Emportez une pièce d'identité physique (passeport pour les étrangers) avec votre billet. Arrivez au terminal 30 à 60 minutes avant le départ pour retirer le billet.",
+          "La côte est (Ulleungdo·Dokdo) annule souvent pour météo en hiver. Vérifiez la veille et le matin auprès de la compagnie et sur komsa.or.kr, et ne collez pas d'étape juste après votre jour de retour.",
+          "Pour venir en voiture à Jeju, réservez l'embarquement du véhicule séparément du billet passager. Les heures limites varient selon le navire : arrivez 1 à 1 h 30 avant le départ."
+        ]
+      },
+      "search": {
+        "button": "Rechercher",
+        "title": "Rechercher sur tout le site",
+        "placeholder": "Aéroports, sites, gares, bus, ferries (ex. Hongdae, gare de Busan, Gyeongbokgung)",
+        "hint": "Trouvez en un seul endroit les aéroports, les quartiers et sites de Séoul, les stations de métro, les gares et lignes KTX, les bus express, les ferries et la check-list d'arrivée.",
+        "results": "{n} résultats",
+        "noResults": "Aucun résultat pour « {q} ». Essayez un autre mot-clé.",
+        "prompt": "Tapez un mot-clé pour afficher les résultats.",
+        "close": "Fermer",
+        "openAria": "Ouvrir la recherche du site",
+        "types": {
+          "airport": "Aéroport",
+          "section": "Guide",
+          "hub": "Quartier · site de Séoul",
+          "subway": "Station de métro",
+          "rail": "Train",
+          "bus": "Bus express",
+          "ferry": "Ferry",
+          "jeju": "Jeju",
+          "checklist": "Check-list",
+          "place": "Plan du terminal",
+          "transit": "Carte de transport",
+          "essential": "Essentiels",
+          "gmp": "Aéroport de Gimpo"
+        }
       }
     }
   },
@@ -11182,6 +13469,13 @@ window.KAG = {
       "ja": "https://www.klook.com/ja/activity/17678-lotte-world-sky-admission/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/17678-lotte-world-sky-admission/?aid=149129",
       "fr": "https://www.klook.com/fr/activity/17678-lotte-world-sky-admission/?aid=149129"
+    },
+    "korailpass": {
+      "ko": "https://www.klook.com/ko/activity/2847-korea-rail-pass-seoul/?aid=149129",
+      "en": "https://www.klook.com/en-US/activity/2847-korea-rail-pass-seoul/?aid=149129",
+      "ja": "https://www.klook.com/ja/activity/2847-korea-rail-pass-seoul/?aid=149129",
+      "zh": "https://www.klook.com/zh-CN/activity/2847-korea-rail-pass-seoul/?aid=149129",
+      "fr": "https://www.klook.com/fr/activity/2847-korea-rail-pass-seoul/?aid=149129"
     }
   },
   "jeju": {
@@ -11792,6 +14086,1584 @@ window.KAG = {
       "license": "CC BY-SA 2.0",
       "url": "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141127_25_(15892738751).jpg",
       "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "rail-seoul-1",
+      "author": "LERK",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul-station-20181122-072342.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "rail-seoul-2",
+      "author": "Minseong Kim",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul_Station_Concourse.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "rail-busan-1",
+      "author": "bryan...",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Busan_Station_Busan_(31885854218).jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "slot": "rail-busan-2",
+      "author": "Smiley.toerist",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Busan_main_station_trains_01.JPG",
+      "source": "Wikimedia Commons"
     }
-  ]
+  ],
+  "rail": {
+    "stationOrder": [
+      "seoul",
+      "busan"
+    ],
+    "stationMedia": {
+      "seoul": {
+        "photos": [
+          "assets/photos/rail-seoul-1.jpg",
+          "assets/photos/rail-seoul-2.jpg"
+        ],
+        "maps": "https://www.google.com/maps/search/?api=1&query=Seoul+Station+Seoul"
+      },
+      "busan": {
+        "photos": [
+          "assets/photos/rail-busan-1.jpg",
+          "assets/photos/rail-busan-2.jpg"
+        ],
+        "maps": "https://www.google.com/maps/search/?api=1&query=Busan+Station+Busan"
+      }
+    },
+    "lineOrder": [
+      "gyeongbu",
+      "honam"
+    ],
+    "lines": {
+      "gyeongbu": {
+        "color": "#1F5CFF",
+        "stops": [
+          {
+            "key": "seoul",
+            "fare": 0,
+            "down": [
+              0,
+              0
+            ],
+            "up": [
+              146,
+              166
+            ]
+          },
+          {
+            "key": "cheonan",
+            "fare": 12800,
+            "down": [
+              36,
+              40
+            ],
+            "up": [
+              114,
+              126
+            ]
+          },
+          {
+            "key": "osong",
+            "fare": 16900,
+            "down": [
+              46,
+              53
+            ],
+            "up": [
+              100,
+              115
+            ]
+          },
+          {
+            "key": "daejeon",
+            "fare": 21600,
+            "down": [
+              54,
+              65
+            ],
+            "up": [
+              90,
+              102
+            ]
+          },
+          {
+            "key": "gimcheon",
+            "fare": 31900,
+            "down": [
+              82,
+              96
+            ],
+            "up": [
+              55,
+              72
+            ]
+          },
+          {
+            "key": "dongdaegu",
+            "fare": 39000,
+            "down": [
+              98,
+              116
+            ],
+            "up": [
+              48,
+              58
+            ]
+          },
+          {
+            "key": "gyeongju",
+            "fare": 44500,
+            "down": [
+              118,
+              134
+            ],
+            "up": [
+              33,
+              40
+            ]
+          },
+          {
+            "key": "ulsan",
+            "fare": 48400,
+            "down": [
+              129,
+              147
+            ],
+            "up": [
+              21,
+              27
+            ]
+          },
+          {
+            "key": "busan",
+            "fare": 54400,
+            "down": [
+              138,
+              168
+            ],
+            "up": [
+              0,
+              0
+            ]
+          }
+        ],
+        "dir": {
+          "down": {
+            "first": "05:13",
+            "firstArr": "07:50",
+            "last": "22:28",
+            "lastArr": "01:04",
+            "lastExtra": "22:49",
+            "fastest": [
+              138,
+              138
+            ],
+            "daily": 52,
+            "total": 67,
+            "slots": {
+              "dawn": {
+                "n": 9,
+                "gap": [
+                  20,
+                  40
+                ],
+                "sample": [
+                  "05:13",
+                  "05:27",
+                  "05:58"
+                ]
+              },
+              "morning": {
+                "n": 10,
+                "gap": [
+                  25,
+                  40
+                ],
+                "sample": [
+                  "08:12",
+                  "08:35",
+                  "08:58"
+                ]
+              },
+              "afternoon": {
+                "n": 15,
+                "gap": [
+                  20,
+                  40
+                ],
+                "sample": [
+                  "12:16",
+                  "12:58",
+                  "13:18"
+                ]
+              },
+              "evening": {
+                "n": 13,
+                "gap": [
+                  20,
+                  40
+                ],
+                "sample": [
+                  "17:14",
+                  "17:23",
+                  "17:58"
+                ]
+              },
+              "night": {
+                "n": 5,
+                "gap": [
+                  25,
+                  35
+                ],
+                "sample": [
+                  "21:28",
+                  "21:33",
+                  "22:28"
+                ]
+              }
+            }
+          },
+          "up": {
+            "first": "05:09",
+            "firstArr": "07:53",
+            "last": "22:10",
+            "lastArr": "00:42",
+            "firstExtra": "04:38",
+            "fastest": [
+              146,
+              166
+            ],
+            "daily": 52,
+            "total": 68,
+            "slots": {
+              "dawn": {
+                "n": 9,
+                "gap": [
+                  20,
+                  40
+                ],
+                "sample": [
+                  "05:09",
+                  "05:19",
+                  "05:39"
+                ]
+              },
+              "morning": {
+                "n": 10,
+                "gap": [
+                  25,
+                  40
+                ],
+                "sample": [
+                  "08:01",
+                  "08:20",
+                  "08:39"
+                ]
+              },
+              "afternoon": {
+                "n": 15,
+                "gap": [
+                  20,
+                  40
+                ],
+                "sample": [
+                  "12:00",
+                  "12:34",
+                  "13:03"
+                ]
+              },
+              "evening": {
+                "n": 13,
+                "gap": [
+                  20,
+                  40
+                ],
+                "sample": [
+                  "17:00",
+                  "17:20",
+                  "17:50"
+                ]
+              },
+              "night": {
+                "n": 5,
+                "gap": [
+                  25,
+                  35
+                ],
+                "sample": [
+                  "21:00",
+                  "21:28",
+                  "22:10"
+                ]
+              }
+            }
+          }
+        },
+        "srt": {
+          "down": {
+            "from": "suseo",
+            "to": "busan",
+            "first": "05:30",
+            "last": "22:40",
+            "n": 35,
+            "fastest": 131,
+            "fare": 52900
+          },
+          "up": {
+            "from": "busan",
+            "to": "suseo",
+            "first": "05:00",
+            "last": "23:00",
+            "n": 34,
+            "fastest": 137,
+            "fare": 52900
+          }
+        }
+      },
+      "honam": {
+        "color": "#0B7676",
+        "stops": [
+          {
+            "key": "yongsan",
+            "fare": 0,
+            "down": [
+              0,
+              0
+            ],
+            "up": [
+              143,
+              217
+            ]
+          },
+          {
+            "key": "cheonan",
+            "fare": 12500,
+            "down": [
+              35,
+              40
+            ],
+            "up": [
+              108,
+              174
+            ]
+          },
+          {
+            "key": "osong",
+            "fare": 16600,
+            "down": [
+              42,
+              53
+            ],
+            "up": [
+              96,
+              161
+            ]
+          },
+          {
+            "key": "gongju",
+            "fare": 22800,
+            "down": [
+              60,
+              68
+            ],
+            "up": [
+              91,
+              117
+            ]
+          },
+          {
+            "key": "iksan",
+            "fare": 29300,
+            "down": [
+              67,
+              131
+            ],
+            "up": [
+              65,
+              105
+            ]
+          },
+          {
+            "key": "jeongeup",
+            "fare": 35200,
+            "down": [
+              90,
+              148
+            ],
+            "up": [
+              72,
+              115
+            ]
+          },
+          {
+            "key": "gwangju",
+            "fare": 42000,
+            "down": [
+              96,
+              167
+            ],
+            "up": [
+              34,
+              38
+            ]
+          },
+          {
+            "key": "naju",
+            "fare": 43500,
+            "down": [
+              120,
+              140
+            ],
+            "up": [
+              18,
+              25
+            ]
+          },
+          {
+            "key": "mokpo",
+            "fare": 48000,
+            "down": [
+              142,
+              166
+            ],
+            "up": [
+              0,
+              0
+            ]
+          }
+        ],
+        "dir": {
+          "down": {
+            "first": "05:08",
+            "firstArr": "07:41",
+            "last": "21:18",
+            "lastArr": "23:46",
+            "lastExtra": "22:23",
+            "lastExtraArr": "00:21",
+            "fastest": [
+              96,
+              96
+            ],
+            "daily": 27,
+            "total": 27,
+            "slots": {
+              "dawn": {
+                "n": 8,
+                "gap": [
+                  20,
+                  40
+                ],
+                "sample": [
+                  "05:08",
+                  "05:48",
+                  "06:29"
+                ]
+              },
+              "morning": {
+                "n": 4,
+                "gap": [
+                  20,
+                  85
+                ],
+                "sample": [
+                  "07:13",
+                  "07:37",
+                  "08:20"
+                ]
+              },
+              "afternoon": {
+                "n": 7,
+                "gap": [
+                  20,
+                  70
+                ],
+                "sample": [
+                  "12:45",
+                  "12:50",
+                  "14:08"
+                ]
+              },
+              "evening": {
+                "n": 5,
+                "gap": [
+                  25,
+                  60
+                ],
+                "sample": [
+                  "17:44",
+                  "18:31",
+                  "19:42"
+                ]
+              },
+              "night": {
+                "n": 3,
+                "gap": [
+                  20,
+                  70
+                ],
+                "sample": [
+                  "20:09",
+                  "21:18",
+                  "22:23"
+                ]
+              }
+            }
+          },
+          "up": {
+            "first": "05:23",
+            "firstArr": "08:16",
+            "last": "21:46",
+            "lastArr": "00:19",
+            "lastExtra": "22:25",
+            "lastExtraArr": "00:54",
+            "fastest": [
+              143,
+              166
+            ],
+            "daily": 26,
+            "total": 36,
+            "slots": {
+              "dawn": {
+                "n": 6,
+                "gap": [
+                  10,
+                  40
+                ],
+                "sample": [
+                  "05:12",
+                  "05:23",
+                  "05:37"
+                ]
+              },
+              "morning": {
+                "n": 7,
+                "gap": [
+                  15,
+                  60
+                ],
+                "sample": [
+                  "07:03",
+                  "07:56",
+                  "08:10"
+                ]
+              },
+              "afternoon": {
+                "n": 7,
+                "gap": [
+                  15,
+                  90
+                ],
+                "sample": [
+                  "12:12",
+                  "13:02",
+                  "13:31"
+                ]
+              },
+              "evening": {
+                "n": 11,
+                "gap": [
+                  10,
+                  45
+                ],
+                "sample": [
+                  "17:05",
+                  "17:43",
+                  "18:03"
+                ]
+              },
+              "night": {
+                "n": 1,
+                "gap": [
+                  0,
+                  0
+                ],
+                "sample": [
+                  "21:46"
+                ]
+              }
+            }
+          }
+        },
+        "srt": {
+          "down": {
+            "from": "suseo",
+            "to": "gwangju",
+            "first": "05:08",
+            "last": "22:55",
+            "n": 23,
+            "fastest": 96,
+            "fare": 40900
+          },
+          "down2": {
+            "from": "suseo",
+            "to": "mokpo",
+            "first": "05:08",
+            "last": "21:08",
+            "n": 10,
+            "fastest": 140,
+            "fare": 46800
+          },
+          "up": {
+            "from": "gwangju",
+            "to": "suseo",
+            "first": "05:12",
+            "last": "22:20",
+            "n": 20,
+            "fastest": 96,
+            "fare": 40900
+          },
+          "up2": {
+            "from": "mokpo",
+            "to": "suseo",
+            "first": "05:23",
+            "last": "22:25",
+            "n": 8,
+            "fastest": 140,
+            "fare": 46800
+          }
+        }
+      }
+    }
+  },
+  "bus": {
+    "routeOrder": [
+      "busan",
+      "daegu",
+      "daejeon",
+      "gwangju",
+      "jeonju",
+      "gangneung",
+      "sokcho",
+      "gyeongju",
+      "mokpo"
+    ],
+    "routes": {
+      "busan": {
+        "terminal": "gyeongbu",
+        "dur": [
+          240,
+          240
+        ],
+        "first": "06:00",
+        "last": "24:00",
+        "extra": "01:00 · 02:00",
+        "fares": {
+          "std": "29,100",
+          "ex": "43,300",
+          "pr": "45,000",
+          "nightEx": "51,900",
+          "nightPr": "53,900"
+        },
+        "slots": {
+          "dawn": {
+            "n": 3,
+            "gap": [
+              40,
+              40
+            ],
+            "sample": [
+              "06:00",
+              "06:40",
+              "07:20"
+            ]
+          },
+          "morning": {
+            "n": 6,
+            "gap": [
+              40,
+              40
+            ],
+            "sample": [
+              "08:00",
+              "08:40",
+              "09:20"
+            ]
+          },
+          "afternoon": {
+            "n": 10,
+            "gap": [
+              30,
+              40
+            ],
+            "sample": [
+              "12:00",
+              "12:40",
+              "13:20"
+            ]
+          },
+          "evening": {
+            "n": 7,
+            "gap": [
+              30,
+              40
+            ],
+            "sample": [
+              "17:20",
+              "17:50",
+              "18:20"
+            ]
+          },
+          "night": {
+            "n": 6,
+            "gap": [
+              40,
+              60
+            ],
+            "sample": [
+              "21:20",
+              "22:00",
+              "23:00",
+              "24:00"
+            ]
+          }
+        }
+      },
+      "daegu": {
+        "terminal": "gyeongbu",
+        "dur": [
+          210,
+          210
+        ],
+        "first": "06:00",
+        "last": "23:10",
+        "extra": "00:30 · 01:30",
+        "fares": {
+          "std": "22,100",
+          "ex": "32,700",
+          "pr": "34,000",
+          "nightEx": "39,200",
+          "nightPr": "40,800"
+        },
+        "slots": {
+          "dawn": {
+            "n": 3,
+            "gap": [
+              40,
+              40
+            ],
+            "sample": [
+              "06:00",
+              "06:40",
+              "07:20"
+            ]
+          },
+          "morning": {
+            "n": 6,
+            "gap": [
+              40,
+              40
+            ],
+            "sample": [
+              "08:00",
+              "08:40",
+              "09:20"
+            ]
+          },
+          "afternoon": {
+            "n": 10,
+            "gap": [
+              30,
+              30
+            ],
+            "sample": [
+              "12:00",
+              "12:30",
+              "13:00"
+            ]
+          },
+          "evening": {
+            "n": 8,
+            "gap": [
+              30,
+              40
+            ],
+            "sample": [
+              "17:00",
+              "17:30",
+              "18:00"
+            ]
+          },
+          "night": {
+            "n": 5,
+            "gap": [
+              40,
+              80
+            ],
+            "sample": [
+              "21:20",
+              "22:00",
+              "23:10"
+            ]
+          }
+        }
+      },
+      "daejeon": {
+        "terminal": "gyeongbu",
+        "dur": [
+          120,
+          120
+        ],
+        "first": "06:00",
+        "last": "24:00",
+        "extra": "",
+        "fares": {
+          "std": "12,400",
+          "ex": "18,100",
+          "pr": "18,800",
+          "nightEx": "21,700",
+          "nightPr": "22,600"
+        },
+        "slots": {
+          "dawn": {
+            "n": 6,
+            "gap": [
+              20,
+              20
+            ],
+            "sample": [
+              "06:00",
+              "06:20",
+              "06:40"
+            ]
+          },
+          "morning": {
+            "n": 15,
+            "gap": [
+              15,
+              20
+            ],
+            "sample": [
+              "08:00",
+              "08:20",
+              "08:40"
+            ]
+          },
+          "afternoon": {
+            "n": 20,
+            "gap": [
+              15,
+              15
+            ],
+            "sample": [
+              "12:10",
+              "12:25",
+              "12:40"
+            ]
+          },
+          "evening": {
+            "n": 13,
+            "gap": [
+              15,
+              20
+            ],
+            "sample": [
+              "17:10",
+              "17:25",
+              "17:40"
+            ]
+          },
+          "night": {
+            "n": 9,
+            "gap": [
+              20,
+              35
+            ],
+            "sample": [
+              "21:00",
+              "21:20",
+              "22:00"
+            ]
+          }
+        }
+      },
+      "gwangju": {
+        "terminal": "central",
+        "dur": [
+          200,
+          221
+        ],
+        "first": "05:30",
+        "last": "24:00",
+        "extra": "01:00 · 01:30 · 02:00",
+        "fares": {
+          "std": "22,700",
+          "ex": "33,500",
+          "pr": "43,500",
+          "nightEx": "40,200",
+          "nightPr": "52,200"
+        },
+        "slots": {
+          "dawn": {
+            "n": 10,
+            "gap": [
+              5,
+              35
+            ],
+            "sample": [
+              "05:30",
+              "05:35",
+              "06:05"
+            ]
+          },
+          "morning": {
+            "n": 17,
+            "gap": [
+              5,
+              30
+            ],
+            "sample": [
+              "08:35",
+              "08:40",
+              "08:50"
+            ]
+          },
+          "afternoon": {
+            "n": 32,
+            "gap": [
+              5,
+              30
+            ],
+            "sample": [
+              "12:00",
+              "12:10",
+              "12:20"
+            ]
+          },
+          "evening": {
+            "n": 37,
+            "gap": [
+              2,
+              10
+            ],
+            "sample": [
+              "17:00",
+              "17:05",
+              "17:10"
+            ]
+          },
+          "night": {
+            "n": 16,
+            "gap": [
+              10,
+              60
+            ],
+            "sample": [
+              "21:00",
+              "21:10",
+              "22:00"
+            ]
+          }
+        }
+      },
+      "jeonju": {
+        "terminal": "central",
+        "dur": [
+          160,
+          176
+        ],
+        "first": "05:30",
+        "last": "24:00",
+        "extra": "",
+        "fares": {
+          "std": "16,400",
+          "ex": "23,900",
+          "pr": "31,000",
+          "nightEx": "28,600",
+          "nightPr": "37,200"
+        },
+        "slots": {
+          "dawn": {
+            "n": 12,
+            "gap": [
+              10,
+              20
+            ],
+            "sample": [
+              "05:30",
+              "05:50",
+              "06:00"
+            ]
+          },
+          "morning": {
+            "n": 21,
+            "gap": [
+              10,
+              15
+            ],
+            "sample": [
+              "08:05",
+              "08:15",
+              "08:30"
+            ]
+          },
+          "afternoon": {
+            "n": 32,
+            "gap": [
+              5,
+              15
+            ],
+            "sample": [
+              "12:10",
+              "12:20",
+              "12:30"
+            ]
+          },
+          "evening": {
+            "n": 31,
+            "gap": [
+              5,
+              15
+            ],
+            "sample": [
+              "17:00",
+              "17:10",
+              "17:25"
+            ]
+          },
+          "night": {
+            "n": 18,
+            "gap": [
+              2,
+              20
+            ],
+            "sample": [
+              "21:00",
+              "21:10",
+              "22:00"
+            ]
+          }
+        }
+      },
+      "gangneung": {
+        "terminal": "gyeongbu",
+        "dur": [
+          170,
+          170
+        ],
+        "first": "06:00",
+        "last": "23:00",
+        "extra": "",
+        "fares": {
+          "std": "",
+          "ex": "26,800",
+          "pr": "29,600",
+          "nightEx": "",
+          "nightPr": "35,500"
+        },
+        "slots": {
+          "dawn": {
+            "n": 3,
+            "gap": [
+              40,
+              40
+            ],
+            "sample": [
+              "06:00",
+              "06:40",
+              "07:20"
+            ]
+          },
+          "morning": {
+            "n": 7,
+            "gap": [
+              20,
+              60
+            ],
+            "sample": [
+              "08:00",
+              "08:20",
+              "08:40"
+            ]
+          },
+          "afternoon": {
+            "n": 6,
+            "gap": [
+              40,
+              60
+            ],
+            "sample": [
+              "12:00",
+              "13:00",
+              "14:00"
+            ]
+          },
+          "evening": {
+            "n": 5,
+            "gap": [
+              40,
+              40
+            ],
+            "sample": [
+              "17:20",
+              "18:00",
+              "18:40"
+            ]
+          },
+          "night": {
+            "n": 2,
+            "gap": [
+              120,
+              120
+            ],
+            "sample": [
+              "21:00",
+              "23:00"
+            ]
+          }
+        }
+      },
+      "sokcho": {
+        "terminal": "gyeongbu",
+        "dur": [
+          140,
+          140
+        ],
+        "first": "06:00",
+        "last": "23:30",
+        "extra": "",
+        "fares": {
+          "std": "18,700",
+          "ex": "24,300",
+          "pr": "31,500",
+          "nightEx": "29,100",
+          "nightPr": ""
+        },
+        "slots": {
+          "dawn": {
+            "n": 4,
+            "gap": [
+              30,
+              30
+            ],
+            "sample": [
+              "06:00",
+              "06:30",
+              "07:00"
+            ]
+          },
+          "morning": {
+            "n": 12,
+            "gap": [
+              15,
+              30
+            ],
+            "sample": [
+              "08:00",
+              "08:20",
+              "08:40"
+            ]
+          },
+          "afternoon": {
+            "n": 13,
+            "gap": [
+              15,
+              40
+            ],
+            "sample": [
+              "12:00",
+              "12:30",
+              "13:00"
+            ]
+          },
+          "evening": {
+            "n": 10,
+            "gap": [
+              15,
+              50
+            ],
+            "sample": [
+              "17:00",
+              "17:30",
+              "18:20"
+            ]
+          },
+          "night": {
+            "n": 5,
+            "gap": [
+              20,
+              50
+            ],
+            "sample": [
+              "21:00",
+              "21:20",
+              "22:00"
+            ]
+          }
+        }
+      },
+      "gyeongju": {
+        "terminal": "gyeongbu",
+        "dur": [
+          210,
+          210
+        ],
+        "first": "06:50",
+        "last": "22:00",
+        "extra": "",
+        "fares": {
+          "std": "24,700",
+          "ex": "36,700",
+          "pr": "38,200",
+          "nightEx": "",
+          "nightPr": "45,800"
+        },
+        "slots": {
+          "dawn": {
+            "n": 1,
+            "gap": [
+              0,
+              0
+            ],
+            "sample": [
+              "06:50"
+            ]
+          },
+          "morning": {
+            "n": 3,
+            "gap": [
+              50,
+              70
+            ],
+            "sample": [
+              "08:10",
+              "09:00",
+              "10:10"
+            ]
+          },
+          "afternoon": {
+            "n": 4,
+            "gap": [
+              65,
+              75
+            ],
+            "sample": [
+              "12:05",
+              "13:20",
+              "14:30"
+            ]
+          },
+          "evening": {
+            "n": 2,
+            "gap": [
+              175,
+              175
+            ],
+            "sample": [
+              "17:10",
+              "20:05"
+            ]
+          },
+          "night": {
+            "n": 1,
+            "gap": [
+              0,
+              0
+            ],
+            "sample": [
+              "22:00"
+            ]
+          }
+        }
+      },
+      "mokpo": {
+        "terminal": "central",
+        "dur": [
+          235,
+          244
+        ],
+        "first": "06:00",
+        "last": "23:55",
+        "extra": "",
+        "fares": {
+          "std": "",
+          "ex": "36,700",
+          "pr": "47,700",
+          "nightEx": "44,000",
+          "nightPr": "57,200"
+        },
+        "slots": {
+          "dawn": {
+            "n": 2,
+            "gap": [
+              60,
+              60
+            ],
+            "sample": [
+              "06:00",
+              "07:00"
+            ]
+          },
+          "morning": {
+            "n": 3,
+            "gap": [
+              90,
+              90
+            ],
+            "sample": [
+              "08:30",
+              "10:00",
+              "11:30"
+            ]
+          },
+          "afternoon": {
+            "n": 6,
+            "gap": [
+              15,
+              60
+            ],
+            "sample": [
+              "13:00",
+              "14:00",
+              "15:00"
+            ]
+          },
+          "evening": {
+            "n": 5,
+            "gap": [
+              10,
+              90
+            ],
+            "sample": [
+              "17:00",
+              "18:30",
+              "19:30"
+            ]
+          },
+          "night": {
+            "n": 3,
+            "gap": [
+              85,
+              90
+            ],
+            "sample": [
+              "21:00",
+              "22:30",
+              "23:55"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ferry": {
+    "jejuAltOrder": [
+      "mokpo",
+      "wando",
+      "yeosu",
+      "nokdong",
+      "samcheonpo",
+      "jindo"
+    ],
+    "jejuAlt": {
+      "mokpo": {
+        "ships": [
+          {
+            "name": "퀸제누비아",
+            "dep": "01:00",
+            "arr": "05:30",
+            "dur": 270
+          },
+          {
+            "name": "퀸제누비아2",
+            "dep": "08:30",
+            "arr": "12:45",
+            "dur": 270
+          },
+          {
+            "name": "퀸메리",
+            "dep": "14:00",
+            "arr": "18:50",
+            "dur": 290
+          }
+        ],
+        "back": "13:40 / 16:45",
+        "fare": "35,400",
+        "link": "https://www.jejudoferry.co.kr/"
+      },
+      "wando": {
+        "ships": [
+          {
+            "name": "실버클라우드",
+            "dep": "02:30",
+            "arr": "05:10",
+            "dur": 160
+          },
+          {
+            "name": "한일골드스텔라",
+            "dep": "09:20",
+            "arr": "12:00",
+            "dur": 160
+          },
+          {
+            "name": "실버클라우드",
+            "dep": "15:00",
+            "arr": "17:40",
+            "dur": 160
+          }
+        ],
+        "back": "16:00 · 19:30",
+        "fare": "",
+        "link": "https://island.theksa.co.kr/"
+      },
+      "yeosu": {
+        "ships": [
+          {
+            "name": "골드스텔라",
+            "dep": "01:20",
+            "arr": "07:10",
+            "dur": 350
+          }
+        ],
+        "back": "",
+        "fare": "",
+        "link": "https://island.theksa.co.kr/"
+      },
+      "nokdong": {
+        "ships": [
+          {
+            "name": "아리온제주",
+            "dep": "09:00",
+            "arr": "12:40",
+            "dur": 220
+          }
+        ],
+        "back": "",
+        "fare": "33,200",
+        "link": "https://island.theksa.co.kr/"
+      },
+      "samcheonpo": {
+        "ships": [
+          {
+            "name": "오션비스타제주",
+            "dep": "23:30",
+            "arr": "06:00",
+            "dur": 390
+          }
+        ],
+        "back": "14:30",
+        "fare": "48,000",
+        "link": "https://island.theksa.co.kr/"
+      },
+      "jindo": {
+        "ships": [
+          {
+            "name": "산타모니카",
+            "dep": "08:00 · 13:30",
+            "arr": "~09:40 · ~15:10",
+            "dur": 100
+          }
+        ],
+        "back": "",
+        "fare": "",
+        "link": "https://island.theksa.co.kr/"
+      }
+    },
+    "ulleungPortOrder": [
+      "pohang-daejeo",
+      "pohang-cruise",
+      "mukho",
+      "gangneung",
+      "hupo"
+    ],
+    "ulleungPorts": {
+      "pohang-daejeo": {
+        "ship": "엘도라도익스프레스호",
+        "dep": "13:30",
+        "arr": "16:20",
+        "back": "09:00",
+        "backArr": "11:50",
+        "dur": 170,
+        "phone": "1899-8114",
+        "fare": "81,000",
+        "fuel": "14,300",
+        "status": "winter-reverse",
+        "link": "https://daezer.com/main/main.html"
+      },
+      "pohang-cruise": {
+        "ship": "뉴씨다오펄호",
+        "dep": "23:00",
+        "arr": "06:00",
+        "back": "12:00",
+        "backArr": "18:30",
+        "dur": 390,
+        "phone": "1533-3370",
+        "fare": "81,500",
+        "fuel": "14,400",
+        "status": "repair",
+        "link": "https://www.ulcruise.co.kr/"
+      },
+      "mukho": {
+        "ship": "씨스타1호",
+        "dep": "08:20",
+        "arr": "11:00",
+        "back": "",
+        "backArr": "",
+        "dur": 160,
+        "phone": "1577-8665",
+        "fare": "65,500",
+        "fuel": "",
+        "status": "winter-off",
+        "link": "https://seaspovill.co.kr/"
+      },
+      "gangneung": {
+        "ship": "씨스타5호",
+        "dep": "08:00",
+        "arr": "11:00",
+        "back": "",
+        "backArr": "",
+        "dur": 180,
+        "phone": "1577-8665",
+        "fare": "66,500",
+        "fuel": "",
+        "status": "stopped",
+        "link": "https://seaspovill.co.kr/"
+      },
+      "hupo": {
+        "ship": "울릉썬플라워크루즈호",
+        "dep": "",
+        "arr": "",
+        "back": "",
+        "backArr": "",
+        "dur": 180,
+        "phone": "",
+        "fare": "",
+        "fuel": "",
+        "status": "closed",
+        "link": "https://island.theksa.co.kr/"
+      }
+    },
+    "dokdo": {
+      "ship": "퀸스타2호 · 독도크루즈",
+      "dep": "06:40 / 14:45",
+      "dur": 240,
+      "stay": 30,
+      "fare": "63,500",
+      "child": "31,750",
+      "senior": "51,100",
+      "phone": "1533-3370",
+      "link": "https://www.ulcruise.co.kr/www/ulleungdo/tourism/dokdo"
+    }
+  },
+  "links": {
+    "korail": "https://www.korail.com/global/eng",
+    "korailpass": "https://www.korail.com/global/eng/korailpass/reservation",
+    "ktx": "https://www.korail.com/global/eng/ticket/reservation",
+    "klookrail": "https://www.klook.com/korea-rail/?aid=149129",
+    "kobus": "https://www.kobus.co.kr/",
+    "ksa": "https://island.theksa.co.kr/",
+    "jejudoferry": "https://www.jejudoferry.co.kr/",
+    "seaferry": "https://seaferry.co.kr/",
+    "ulcruise": "https://www.ulcruise.co.kr/",
+    "daejeo": "https://daezer.com/main/main.html",
+    "seaspovill": "https://seaspovill.co.kr/",
+    "busanport": "https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000403002000000",
+    "komsa": "https://www.komsa.or.kr/"
+  }
 };
