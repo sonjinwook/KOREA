@@ -12997,16 +12997,6 @@ window.KAG = {
             "url": "https://commons.wikimedia.org/wiki/File:Seoul_Station_Square_20240219_02.jpg",
             "source": "Wikimedia Commons"
           }
-        },
-        {
-          "src": "assets/photos/seoul-2.jpg",
-          "credit": {
-            "slot": "seoul-2",
-            "author": "​ 阿貴",
-            "license": "CC BY-SA 3.0",
-            "url": "https://commons.wikimedia.org/wiki/File:AREX_Seoul_Station_Terminal.jpg",
-            "source": "Wikimedia Commons"
-          }
         }
       ],
       "suseo": [
@@ -13743,16 +13733,6 @@ window.KAG = {
           "url": "https://commons.wikimedia.org/wiki/File:Gimpo_International_Airport.jpg",
           "source": "Wikimedia Commons"
         }
-      },
-      {
-        "src": "assets/photos/gmp-2.jpg",
-        "credit": {
-          "slot": "gmp-2",
-          "author": "The original uploader was Magicsgram at English Wikipedia .",
-          "license": "CC BY-SA 3.0",
-          "url": "https://commons.wikimedia.org/wiki/File:Gimpo-International-concourse.JPG",
-          "source": "Wikimedia Commons"
-        }
       }
     ],
     "cju": [
@@ -13798,13 +13778,6 @@ window.KAG = {
       "author": "Brücke-Osteuropa",
       "license": "CC0",
       "url": "https://commons.wikimedia.org/wiki/File:Gimpo_International_Airport.jpg",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "slot": "gmp-2",
-      "author": "The original uploader was Magicsgram at English Wikipedia .",
-      "license": "CC BY-SA 3.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Gimpo-International-concourse.JPG",
       "source": "Wikimedia Commons"
     },
     {
@@ -13868,13 +13841,6 @@ window.KAG = {
       "author": "Sean Young (@assanges)",
       "license": "CC BY 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Seoul_Station_Square_20240219_02.jpg",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "slot": "seoul-2",
-      "author": "​ 阿貴",
-      "license": "CC BY-SA 3.0",
-      "url": "https://commons.wikimedia.org/wiki/File:AREX_Seoul_Station_Terminal.jpg",
       "source": "Wikimedia Commons"
     },
     {
