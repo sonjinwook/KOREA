@@ -304,33 +304,38 @@
     }
   }
 
-  /* ---------- K-Series sister sites (1: K-POP & K-Drama, 2: Camping · Van life · Fishing) ---------- */
+  /* ---------- K-Trip series guides (K-POP & K-Drama, Camping · Van life · Fishing) ---------- */
   function sisterItems() {
     var tx = c().sisters || {}, items = tx.items || {}, out = [];
     for (var i = 0; i < SISTERS.length; i++) {
       var s = SISTERS[i], it = s && items[s.id];
       if (!s || !it || !s.url) continue;
-      out.push({ id: s.id, url: s.url, no: it.no || '', name: it.name || '', short: it.short || it.name || '', desc: it.desc || '', cta: it.cta || tx.visit || '' });
+      out.push({ id: s.id, url: s.url, emoji: it.emoji || '', no: it.no || '', name: it.name || '', short: it.short || it.name || '', desc: it.desc || '', cta: it.cta || tx.visit || '' });
     }
     return out;
   }
 
-  /* Top shortcut bar — right under the header, above the airport tabs, hero and main tabs */
-  function renderTopSisters() {
-    var tx = c().sisters || {}, list = sisterItems();
+  /* Top series navigation — the first row of the page: this K-Trip guide + the two K-Trip series guides */
+  function renderSeriesNav() {
+    var tx = c().sisters || {}, sx = c().series || {}, home = sx.home || {}, list = sisterItems();
     if (!list.length) return '';
     var nw = tx.newWin || '';
-    return '<nav class="sister-bar top-sisters" id="topSisters" aria-label="' + esc(tx.aria || tx.kicker || 'K-Series') + '">' +
-      '<div class="sister-bar-head"><span class="sister-bar-kicker">' + esc(tx.kicker || '') + '</span>' +
-      '<span class="sister-bar-tip">' + esc(nw) + '</span></div>' +
-      '<div class="sister-bar-links">' + list.map(function (it, i) {
-        return '<a class="sister-pill" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
-          esc(it.no + ' · ' + it.name + ' (' + nw + ')') + '">' +
-          '<span class="sister-no" aria-hidden="true">' + (i + 1) + '</span>' +
-          '<span class="sister-pill-text"><span class="sister-pill-no">' + esc(it.no) + '</span>' +
-          '<span class="sister-pill-name">' + esc(it.short) + '</span></span>' +
-          '<span class="sister-ar" aria-hidden="true">↗</span></a>';
-      }).join('') + '</div></nav>';
+    return '<nav class="series-nav" id="seriesNav" aria-label="' + esc(sx.aria || tx.kicker || 'K-Trip series') + '">' +
+      '<div class="series-head"><span class="series-kicker">' + esc(sx.kicker || tx.kicker || '') + '</span>' +
+      (nw ? '<span class="series-tip">↗ ' + esc(nw) + '</span>' : '') + '</div>' +
+      '<div class="series-cards">' +
+        '<a class="series-card is-current" href="#top" aria-current="page" aria-label="' + esc(home.name || '') + '">' +
+          '<span class="series-emoji" aria-hidden="true">' + esc(home.emoji || '✈️') + '</span>' +
+          '<span class="series-text"><span class="series-name">' + esc(home.name || '') + '</span></span>' +
+        '</a>' +
+        list.map(function (it) {
+          return '<a class="series-card" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+            esc(it.short + ' — ' + nw) + '">' +
+            '<span class="series-emoji" aria-hidden="true">' + esc(it.emoji) + '</span>' +
+            '<span class="series-text"><span class="series-name">' + esc(it.short) + '</span></span>' +
+            '<span class="series-ar" aria-hidden="true">↗</span></a>';
+        }).join('') +
+      '</div></nav>';
   }
 
   function renderSister() {
@@ -340,7 +345,7 @@
       '<div class="sec-head"><h2>' + esc(tx.title || tx.kicker || '') + '</h2><p>' + esc(tx.sub || '') + '</p></div>' +
       '<div class="sister-grid">' + list.map(function (it) {
         return '<a class="sister-card" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span class="sister-tag">' + esc(it.no) + '</span>' +
+          '<span class="sister-tag">' + esc((it.emoji ? it.emoji + ' ' : '') + it.no) + '</span>' +
           '<h3>' + esc(it.name) + '</h3>' +
           '<p>' + esc(it.desc) + '</p>' +
           '<span class="btn key sister-cta">' + esc(it.cta) + ' <span aria-hidden="true">↗</span></span></a>';
@@ -353,7 +358,7 @@
     return '<nav class="foot-sisters" aria-label="' + esc(tx.aria || tx.kicker || 'K-Series') + '">' +
       '<p class="foot-sisters-t">' + esc(tx.kicker || '') + '</p><ul>' + list.map(function (it, i) {
         return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span class="foot-sister-no" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="foot-sister-no" aria-hidden="true">' + esc(it.emoji || (i + 1)) + '</span>' +
           '<span>' + esc(it.no + ' · ' + it.name) + '</span>' +
           '<span class="foot-sister-ar" aria-hidden="true">↗</span></a></li>';
       }).join('') + '</ul></nav>';
@@ -363,22 +368,17 @@
     var t = tx.tabs[code], on = state.airport === code;
     return '<button type="button" class="tab" data-airport="' + code + '" aria-pressed="' + on +
       '" aria-label="' + esc(code.toUpperCase() + ' — ' + t.full) + '">' +
-      '<span class="tab-code">' + code.toUpperCase() + '</span>' +
-      '<span class="tab-city">' + esc(t.city) + '</span></button>';
+      '<span class="tab-city">' + esc(t.chip || t.city) + '</span></button>';
   }
 
+  /* Airport selector — compact secondary chips, moved below the hero (above the 5 main tabs) */
   function renderTabs() {
-    var tx = c(), grp = tx.tabGroups || { seoul: '', jeju: '' };
-    return '<nav class="tabs" aria-label="' + esc(tx.airportLabel) + '">' +
-      '<div class="tab-group">' +
-        (grp.seoul ? '<span class="tab-group-lbl">' + esc(grp.seoul) + '</span>' : '') +
-        '<div class="tab-row two">' + tabBtn('icn', tx) + tabBtn('gmp', tx) + '</div>' +
-      '</div>' +
-      '<div class="tab-group jeju">' +
-        (grp.jeju ? '<span class="tab-group-lbl">' + esc(grp.jeju) + '</span>' : '') +
-        '<div class="tab-row one">' + tabBtn('cju', tx) + '</div>' +
-      '</div>' +
-      '</nav>';
+    var tx = c();
+    return '<nav class="tabs" id="airportTabs" aria-label="' + esc(tx.airportLabel) + '">' +
+      '<span class="tabs-lbl">' + esc(tx.airportLabel) + '</span>' +
+      '<div class="tab-row three" role="group" aria-label="' + esc(tx.airportLabel) + '">' +
+        tabBtn('icn', tx) + tabBtn('gmp', tx) + tabBtn('cju', tx) +
+      '</div></nav>';
   }
 
   function renderHubNav() {
@@ -1767,7 +1767,7 @@
     if (keep) { state.vt = keep.t; state.vplaying = keep.playing; }
     var tab = TABS.indexOf(state.tab) >= 0 ? state.tab : TABS[0];
     var hero = state.airport === 'icn' ? renderHero() : (state.airport === 'gmp' ? renderOtherHero('gmp') : renderJejuHero());
-    var html = renderTopSisters() + renderTabs() + hero + renderMainTabs() + renderPane(tab);
+    var html = renderSeriesNav() + hero + renderTabs() + renderMainTabs() + renderPane(tab);
     app.innerHTML = html;
     bindPlayer();
   }

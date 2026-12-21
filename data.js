@@ -510,15 +510,18 @@ window.KAG = {
       "tabs": {
         "icn": {
           "city": "Incheon",
-          "full": "Incheon International Airport"
+          "full": "Incheon International Airport",
+          "chip": "Incheon"
         },
         "gmp": {
           "city": "Gimpo",
-          "full": "Gimpo International Airport"
+          "full": "Gimpo International Airport",
+          "chip": "Gimpo"
         },
         "cju": {
           "city": "Jeju",
-          "full": "Jeju International Airport"
+          "full": "Jeju International Airport",
+          "chip": "Jeju"
         }
       },
       "jump": {
@@ -534,7 +537,7 @@ window.KAG = {
           "Ferries",
           "Transit cards",
           "Essentials",
-          "Sister sites"
+          "K-Trip series"
         ]
       },
       "verifiedChip": "Verified against official airport & rail pages · Dec 2026",
@@ -2939,22 +2942,24 @@ window.KAG = {
         }
       },
       "sisters": {
-        "kicker": "K-Series Sister Sites",
-        "aria": "K-Series sister sites",
-        "title": "K-Series Sister Sites",
-        "sub": "More guides in the K-Series family — each opens in a new tab.",
+        "kicker": "K-Trip Series",
+        "aria": "K-Trip series guides",
+        "title": "K-Trip Series",
+        "sub": "More guides from the K-Trip family — each opens in a new tab.",
         "newWin": "Opens in a new tab",
         "visit": "Visit",
         "items": {
           "kculture": {
-            "no": "Sister site 1",
+            "emoji": "🎬",
+            "no": "K-Culture",
             "name": "K-POP & K-Drama Spots Guide",
-            "short": "K-POP & K-Drama",
+            "short": "K-POP & Drama",
             "desc": "16 pilgrimage spots for K-POP and K-Drama fans — agency buildings, TV stations and filming sets, with real addresses, nearest stations, opening hours and map directions.",
             "cta": "Open the K-culture guide"
           },
           "camping": {
-            "no": "Sister site 2",
+            "emoji": "🏕️",
+            "no": "Outdoors",
             "name": "Korea Camping · Van Life · Fishing Map",
             "short": "Camping & Fishing",
             "desc": "45 camping, van-life, wild-camping and fishing spots across Korea, mapped by region with real photos — a Korean-language guide for domestic trips.",
@@ -2986,9 +2991,9 @@ window.KAG = {
             "sub": "Map · transit cards · essentials"
           },
           "sister": {
-            "emoji": "🔗",
-            "label": "Sister guides",
-            "sub": "K-Series sites"
+            "emoji": "🌐",
+            "label": "More K-Guides",
+            "sub": "K-Trip series"
           }
         },
         "emptyTitle": "This section isn't ready for Gimpo Airport yet",
@@ -3068,7 +3073,15 @@ window.KAG = {
           "note": "At Busan Station the KTX platforms are on 1F and the main hall is on 2F — the reverse of Seoul Station."
         }
       },
-      "totop": "Back to top"
+      "totop": "Back to top",
+      "series": {
+        "aria": "K-Trip series guides",
+        "kicker": "K-Trip Series",
+        "home": {
+          "emoji": "✈️",
+          "name": "Airport & Transit"
+        }
+      }
     },
     "ja": {
       "meta": {
@@ -3080,15 +3093,18 @@ window.KAG = {
       "tabs": {
         "icn": {
           "city": "仁川",
-          "full": "仁川国際空港"
+          "full": "仁川国際空港",
+          "chip": "仁川空港"
         },
         "gmp": {
           "city": "金浦",
-          "full": "金浦国際空港"
+          "full": "金浦国際空港",
+          "chip": "金浦空港"
         },
         "cju": {
           "city": "済州",
-          "full": "済州国際空港"
+          "full": "済州国際空港",
+          "chip": "済州"
         }
       },
       "jump": {
@@ -3104,7 +3120,7 @@ window.KAG = {
           "船便",
           "交通カード",
           "お役立ち",
-          "姉妹サイト"
+          "Kトリップ シリーズ"
         ]
       },
       "verifiedChip": "空港・鉄道の公式ページで確認 · 2026年12月",
@@ -5509,24 +5525,26 @@ window.KAG = {
         }
       },
       "sisters": {
-        "kicker": "Kシリーズ姉妹サイト",
-        "aria": "Kシリーズ姉妹サイト",
-        "title": "Kシリーズ姉妹サイト",
-        "sub": "Kトリップガイドと一緒に運営しているKシリーズの姉妹サイトです。新しいタブで開きます。",
+        "kicker": "Kトリップ シリーズ",
+        "aria": "Kトリップ シリーズのガイド",
+        "title": "Kトリップ シリーズ",
+        "sub": "Kトリップガイドと一緒に作った他のKガイドです。新しいタブで開きます。",
         "newWin": "新しいタブで開く",
         "visit": "見る",
         "items": {
           "kculture": {
-            "no": "姉妹サイト1号",
+            "emoji": "🎬",
+            "no": "Kカルチャー",
             "name": "K-POP＆Kドラマ 聖地ガイド",
-            "short": "K-POP・Kドラマ 聖地",
+            "short": "K-POP・Kドラマ",
             "desc": "事務所ビル・放送局・ドラマ撮影セット16か所を、実際の住所・最寄り駅・営業時間・地図ルートつきで紹介するK-POP・Kドラマファンの聖地マップ。",
             "cta": "聖地ガイドを見る"
           },
           "camping": {
-            "no": "姉妹サイト2号",
+            "emoji": "🏕️",
+            "no": "アウトドア",
             "name": "韓国キャンプ・車中泊・釣りマップ",
-            "short": "キャンプ・車中泊・釣り",
+            "short": "キャンプ・釣り",
             "desc": "韓国全国45か所のキャンプ場・車中泊・野営・釣り・潮干狩り・日の出スポットを地域地図と現地写真で探せる国内旅行マップ（韓国語）。",
             "cta": "キャンプマップを見る"
           }
@@ -5556,9 +5574,9 @@ window.KAG = {
             "sub": "路線図・交通カード・持ち物"
           },
           "sister": {
-            "emoji": "🔗",
-            "label": "姉妹ガイド",
-            "sub": "Kシリーズのサイト"
+            "emoji": "🌐",
+            "label": "Kシリーズ",
+            "sub": "他のKガイド"
           }
         },
         "emptyTitle": "金浦空港のページにはまだこの項目がありません",
@@ -5638,7 +5656,15 @@ window.KAG = {
           "note": "釜山駅は KTX が 1F、メインホールが 2F です — ソウル駅とは逆の順番なのでご注意ください。"
         }
       },
-      "totop": "ページの先頭へ"
+      "totop": "ページの先頭へ",
+      "series": {
+        "aria": "Kトリップ シリーズのガイド",
+        "kicker": "Kトリップ シリーズ",
+        "home": {
+          "emoji": "✈️",
+          "name": "空港・交通"
+        }
+      }
     },
     "zh": {
       "meta": {
@@ -5650,15 +5676,18 @@ window.KAG = {
       "tabs": {
         "icn": {
           "city": "仁川",
-          "full": "仁川国际机场"
+          "full": "仁川国际机场",
+          "chip": "仁川机场"
         },
         "gmp": {
           "city": "金浦",
-          "full": "金浦国际机场"
+          "full": "金浦国际机场",
+          "chip": "金浦机场"
         },
         "cju": {
           "city": "济州",
-          "full": "济州国际机场"
+          "full": "济州国际机场",
+          "chip": "济州"
         }
       },
       "jump": {
@@ -5674,7 +5703,7 @@ window.KAG = {
           "轮渡",
           "交通卡",
           "实用推荐",
-          "姊妹网站"
+          "K-Trip 系列"
         ]
       },
       "verifiedChip": "已对照航空与铁路官方页面核对 · 2026年12月",
@@ -8079,24 +8108,26 @@ window.KAG = {
         }
       },
       "sisters": {
-        "kicker": "K系列姊妹网站",
-        "aria": "K系列姊妹网站",
-        "title": "K系列姊妹网站",
-        "sub": "与 K-Trip Guide 一同运营的 K 系列姊妹网站，点击后在新窗口打开。",
+        "kicker": "K-Trip 系列",
+        "aria": "K-Trip 系列指南",
+        "title": "K-Trip 系列",
+        "sub": "与 K-Trip 指南一起制作的其他 K 指南，点击后在新窗口打开。",
         "newWin": "在新窗口打开",
         "visit": "前往",
         "items": {
           "kculture": {
-            "no": "姊妹网站1号",
+            "emoji": "🎬",
+            "no": "K文化",
             "name": "K-POP & K-韩剧 圣地指南",
-            "short": "K-POP·韩剧圣地",
+            "short": "K-POP·韩剧",
             "desc": "收录经纪公司大楼、电视台、韩剧拍摄地共16处，附真实地址、最近车站、营业时间与地图导航的 K-POP·韩剧粉丝圣地地图。",
             "cta": "查看圣地指南"
           },
           "camping": {
-            "no": "姊妹网站2号",
+            "emoji": "🏕️",
+            "no": "户外",
             "name": "韩国露营·车宿·钓鱼地图",
-            "short": "露营·车宿·钓鱼",
+            "short": "露营·钓鱼",
             "desc": "用韩国分区地图和实景照片查找全国45处露营、车宿、野营、钓鱼、赶海和日出胜地（韩语国内旅行指南）。",
             "cta": "查看露营地图"
           }
@@ -8126,9 +8157,9 @@ window.KAG = {
             "sub": "线路图·交通卡·必备"
           },
           "sister": {
-            "emoji": "🔗",
-            "label": "姊妹指南",
-            "sub": "K系列网站"
+            "emoji": "🌐",
+            "label": "K系列",
+            "sub": "更多K指南"
           }
         },
         "emptyTitle": "金浦机场页面还没有这一部分",
@@ -8208,7 +8239,15 @@ window.KAG = {
           "note": "釜山站KTX在1楼、大厅在2楼——和首尔站楼层顺序相反，别搞混。"
         }
       },
-      "totop": "回到顶部"
+      "totop": "回到顶部",
+      "series": {
+        "aria": "K-Trip 系列指南",
+        "kicker": "K-Trip 系列",
+        "home": {
+          "emoji": "✈️",
+          "name": "机场·交通"
+        }
+      }
     },
     "ko": {
       "meta": {
@@ -8220,15 +8259,18 @@ window.KAG = {
       "tabs": {
         "icn": {
           "city": "인천",
-          "full": "인천국제공항"
+          "full": "인천국제공항",
+          "chip": "인천공항"
         },
         "gmp": {
           "city": "김포",
-          "full": "김포국제공항"
+          "full": "김포국제공항",
+          "chip": "김포공항"
         },
         "cju": {
           "city": "제주",
-          "full": "제주국제공항"
+          "full": "제주국제공항",
+          "chip": "제주"
         }
       },
       "jump": {
@@ -8244,7 +8286,7 @@ window.KAG = {
           "배편",
           "교통카드",
           "여행 준비물",
-          "자매사이트"
+          "K-트립 시리즈"
         ]
       },
       "verifiedChip": "공항·철도 공식 페이지 대조 · 2026년 12월",
@@ -10649,24 +10691,26 @@ window.KAG = {
         }
       },
       "sisters": {
-        "kicker": "K-시리즈 자매사이트",
-        "aria": "K-시리즈 자매사이트",
-        "title": "K-시리즈 자매사이트",
-        "sub": "K트립 가이드와 함께 운영하는 K-시리즈 자매사이트예요. 누르면 새 창에서 열립니다.",
+        "kicker": "K-트립 시리즈",
+        "aria": "K-트립 시리즈",
+        "title": "K-트립 시리즈",
+        "sub": "K트립 가이드와 함께 만든 다른 K-가이드예요. 누르면 새 창에서 열립니다.",
         "newWin": "새 창에서 열림",
         "visit": "바로가기",
         "items": {
           "kculture": {
-            "no": "자매 1호",
+            "emoji": "🎬",
+            "no": "K-컬처",
             "name": "K-POP & K-드라마 성지 가이드",
-            "short": "K-POP·K-드라마 성지",
+            "short": "K-POP·드라마",
             "desc": "기획사 사옥·방송국·드라마 세트장 16곳을 실제 주소, 가까운 역, 운영시간, 지도 길찾기까지 한 번에 담은 K-POP·K-드라마 성지 지도.",
             "cta": "성지 가이드 보기"
           },
           "camping": {
-            "no": "자매 2호",
+            "emoji": "🏕️",
+            "no": "아웃도어",
             "name": "한국 캠핑·차박·낚시 지도",
-            "short": "캠핑·차박·낚시 지도",
+            "short": "캠핑·낚시",
             "desc": "전국 45곳 캠핑·차박·노지·낚시·해루질·일출 명소를 남한 권역 지도와 실제 사진으로 찾아보는 국내 여행 지도.",
             "cta": "캠핑 지도 보기"
           }
@@ -10696,9 +10740,9 @@ window.KAG = {
             "sub": "노선도·교통카드·준비물"
           },
           "sister": {
-            "emoji": "🔗",
-            "label": "자매 가이드",
-            "sub": "K-시리즈 사이트"
+            "emoji": "🌐",
+            "label": "K-시리즈",
+            "sub": "다른 K-가이드"
           }
         },
         "emptyTitle": "김포공항 안내에는 아직 이 항목이 없어요",
@@ -10778,7 +10822,15 @@ window.KAG = {
           "note": "부산역은 KTX가 1층, 대합실이 2층이에요 — 서울역과 층 순서가 반대라 헷갈리지 마세요."
         }
       },
-      "totop": "맨 위로"
+      "totop": "맨 위로",
+      "series": {
+        "aria": "K-트립 시리즈",
+        "kicker": "K-트립 시리즈",
+        "home": {
+          "emoji": "✈️",
+          "name": "공항·교통"
+        }
+      }
     },
     "fr": {
       "meta": {
@@ -10790,15 +10842,18 @@ window.KAG = {
       "tabs": {
         "icn": {
           "city": "Incheon",
-          "full": "Aéroport international d'Incheon"
+          "full": "Aéroport international d'Incheon",
+          "chip": "Incheon"
         },
         "gmp": {
           "city": "Gimpo",
-          "full": "Aéroport international de Gimpo"
+          "full": "Aéroport international de Gimpo",
+          "chip": "Gimpo"
         },
         "cju": {
           "city": "Jeju",
-          "full": "Aéroport international de Jeju"
+          "full": "Aéroport international de Jeju",
+          "chip": "Jeju"
         }
       },
       "jump": {
@@ -10814,7 +10869,7 @@ window.KAG = {
           "Ferries",
           "Cartes de transport",
           "Essentiels",
-          "Sites sœurs"
+          "Série K-Trip"
         ]
       },
       "verifiedChip": "Vérifié sur les pages officielles des aéroports et du rail · déc. 2026",
@@ -13219,24 +13274,26 @@ window.KAG = {
         }
       },
       "sisters": {
-        "kicker": "Sites sœurs K-Series",
-        "aria": "Sites sœurs K-Series",
-        "title": "Sites sœurs K-Series",
-        "sub": "Les autres guides de la famille K-Series — chacun s'ouvre dans un nouvel onglet.",
+        "kicker": "Série K-Trip",
+        "aria": "Guides de la série K-Trip",
+        "title": "Série K-Trip",
+        "sub": "Les autres guides de la famille K-Trip — chacun s'ouvre dans un nouvel onglet.",
         "newWin": "S'ouvre dans un nouvel onglet",
         "visit": "Ouvrir",
         "items": {
           "kculture": {
-            "no": "Site sœur n°1",
+            "emoji": "🎬",
+            "no": "K-Culture",
             "name": "K-POP & K-Drama : guide des lieux cultes",
             "short": "K-POP & K-Drama",
             "desc": "16 lieux cultes pour les fans de K-POP et de K-drama — agences, chaînes de télévision et décors de tournage, avec adresse réelle, station la plus proche, horaires et itinéraire sur carte.",
             "cta": "Voir le guide K-culture"
           },
           "camping": {
-            "no": "Site sœur n°2",
+            "emoji": "🏕️",
+            "no": "Plein air",
             "name": "Carte camping, van life et pêche en Corée",
-            "short": "Camping & pêche",
+            "short": "Camping & Pêche",
             "desc": "45 spots de camping, de van life, de bivouac, de pêche et de lever de soleil, classés par région avec de vraies photos — guide en coréen pour les voyages en Corée.",
             "cta": "Voir la carte camping"
           }
@@ -13266,9 +13323,9 @@ window.KAG = {
             "sub": "Plan · cartes · essentiels"
           },
           "sister": {
-            "emoji": "🔗",
-            "label": "Sites sœurs",
-            "sub": "Sites K-Series"
+            "emoji": "🌐",
+            "label": "Série K",
+            "sub": "Autres guides K"
           }
         },
         "emptyTitle": "Cette rubrique n'est pas encore disponible pour l'aéroport de Gimpo",
@@ -13348,7 +13405,15 @@ window.KAG = {
           "note": "À Busan, les quais KTX sont au 1F et le hall au 2F — l'inverse de la gare de Séoul."
         }
       },
-      "totop": "Haut de page"
+      "totop": "Haut de page",
+      "series": {
+        "aria": "Guides de la série K-Trip",
+        "kicker": "Série K-Trip",
+        "home": {
+          "emoji": "✈️",
+          "name": "Aéroport & Transport"
+        }
+      }
     }
   },
   "videos": {

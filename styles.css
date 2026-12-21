@@ -139,24 +139,20 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .viewbar-share{margin-left:auto; min-height:44px; padding:0 12px; border-radius:999px; background:var(--fill); font-size:12.5px; font-weight:700; color:var(--text); white-space:nowrap; transition:transform .12s ease-out}
 .viewbar-share:active{transform:scale(.95)}
 
-/* ---------- airport tabs (Seoul & Capital Area | Jeju) ---------- */
-.tabs{display:flex; align-items:flex-end; gap:8px; margin-top:14px}
-.tab-group{min-width:0; flex:2 1 0}
-.tab-group.jeju{flex:1 1 0}
-.tab-group-lbl{display:block; font-size:11px; font-weight:700; color:var(--quiet); letter-spacing:.01em; margin:0 2px 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tab-row{display:grid; gap:8px}
-.tab-row.two{grid-template-columns:repeat(2, minmax(0, 1fr))}
-.tab-row.one{grid-template-columns:1fr}
+/* ---------- airport selector — compact secondary chips (below the hero, above the 5 main tabs) ---------- */
+.tabs{display:flex; align-items:center; gap:8px; margin-top:16px}
+.tabs-lbl{flex:none; font-size:12px; font-weight:800; color:var(--quiet); letter-spacing:.01em; white-space:nowrap}
+.tab-row{display:grid; gap:6px; flex:1 1 auto; min-width:0}
+.tab-row.three{grid-template-columns:repeat(3, minmax(0, 1fr))}
 .tab{
-  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
-  min-height:66px; padding:9px 12px 10px; border-radius:16px;
-  background:var(--card); color:var(--text); box-shadow:var(--shadow);
+  display:flex; align-items:center; justify-content:center; min-width:0;
+  min-height:44px; padding:6px 8px; border-radius:999px;
+  background:var(--fill); color:var(--text);
   transition:transform .12s ease-out, background .15s ease-out, color .15s ease-out;
 }
-.tab:active{transform:scale(.97)}
-.tab-code{font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:23px; font-weight:700; letter-spacing:.02em; line-height:1.02}
-.tab-city{font-size:13.5px; font-weight:700; margin-top:3px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tab[aria-pressed="true"]{background:var(--key); color:var(--on-key); box-shadow:none}
+.tab:active{transform:scale(.96)}
+.tab-city{font-size:13.5px; font-weight:800; letter-spacing:-.01em; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tab[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
 
 /* ---------- hero ---------- */
 .hero{
@@ -645,12 +641,11 @@ html[data-layout="pc"] .wrap{max-width:1180px; padding:0 28px}
 html[data-layout="pc"] .head-in{max-width:1180px; padding:8px 28px}
 html[data-layout="pc"] .viewbar-in{max-width:1180px; padding:8px 28px 0; flex-wrap:nowrap}
 html[data-layout="pc"] .viewbar-lbl{font-size:12.5px}
-html[data-layout="pc"] .tabs{gap:14px; margin-top:18px}
-html[data-layout="pc"] .tab-group-lbl{font-size:12px; margin-bottom:5px}
-html[data-layout="pc"] .tab-row{gap:10px}
-html[data-layout="pc"] .tab{flex-direction:row; align-items:baseline; justify-content:flex-start; gap:10px; min-height:74px; padding:14px 20px; border-radius:18px}
-html[data-layout="pc"] .tab-code{font-size:30px}
-html[data-layout="pc"] .tab-city{font-size:15px; margin-top:0}
+html[data-layout="pc"] .tabs{gap:12px; margin-top:20px}
+html[data-layout="pc"] .tabs-lbl{font-size:13px}
+html[data-layout="pc"] .tab-row{flex:0 1 auto; grid-template-columns:repeat(3, minmax(0, 190px)); gap:8px}
+html[data-layout="pc"] .tab{min-height:44px; padding:6px 14px}
+html[data-layout="pc"] .tab-city{font-size:14px}
 html[data-layout="pc"] .hero{grid-template-columns:1.15fr .85fr; align-items:center; padding:32px 34px 28px; gap:22px; margin-top:18px; border-radius:30px}
 html[data-layout="pc"] .hero.solo{grid-template-columns:1fr}
 html[data-layout="pc"] .hero.solo .hero-lead{max-width:62ch}
@@ -917,21 +912,23 @@ html[data-layout="pc"] .bus-card{padding:14px 0 8px}
 html[data-layout="pc"] .station-card{margin-top:12px}
 
 /* ==========================================================================
-   K-Series sister sites — top bar, section and footer links
+   K-Trip Series — top navigation row (this guide + the two series guides),
+   the series section (#sec-sister) and footer links
    ========================================================================== */
-.sister-bar{margin-top:12px; background:var(--card); border-radius:20px; padding:11px 12px 12px; box-shadow:var(--shadow)}
-.sister-bar-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px}
-.sister-bar-kicker{font-size:12px; font-weight:800; color:var(--key); letter-spacing:.01em}
-.sister-bar-tip{font-size:11px; color:var(--faint); white-space:nowrap}
-.sister-bar-links{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:8px}
-.sister-pill{display:flex; align-items:center; gap:8px; min-height:56px; min-width:0; padding:8px 10px; border-radius:14px; background:var(--fill); color:var(--text); text-decoration:none; transition:transform .12s ease-out, background .15s ease-out}
-.sister-pill:active{transform:scale(.97)}
-.sister-pill:hover{background:var(--fill-2)}
-.sister-no{flex:none; width:26px; height:26px; border-radius:999px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-size:13px; font-weight:800; line-height:1}
-.sister-pill-text{display:flex; flex-direction:column; gap:1px; min-width:0; flex:1 1 auto}
-.sister-pill-no{font-size:10.5px; font-weight:700; color:var(--quiet); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.sister-pill-name{font-size:13px; font-weight:800; line-height:1.25; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word}
-.sister-ar{flex:none; font-size:13px; font-weight:800; color:var(--key); line-height:1}
+.series-nav{margin-top:14px}
+.series-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px}
+.series-kicker{font-size:12px; font-weight:800; color:var(--key); letter-spacing:.01em}
+.series-tip{font-size:11px; color:var(--faint); white-space:nowrap}
+.series-cards{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:8px}
+.series-card{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-height:88px; min-width:0; padding:12px 11px 11px; border-radius:18px; background:var(--card); color:var(--text); box-shadow:var(--shadow); text-decoration:none; transition:transform .12s ease-out, background .15s ease-out}
+.series-card:active{transform:scale(.97)}
+.series-card:hover{background:var(--fill)}
+.series-emoji{font-size:22px; line-height:1}
+.series-text{display:flex; flex-direction:column; gap:2px; min-width:0; width:100%}
+.series-name{font-size:14px; font-weight:800; line-height:1.25; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word}
+.series-ar{position:absolute; top:11px; right:11px; font-size:13px; font-weight:800; color:var(--key); line-height:1}
+.series-card.is-current{background:var(--key); color:var(--on-key); box-shadow:none}
+.series-card.is-current:hover{background:var(--key)}
 
 #sec-sister .sister-grid{display:grid; gap:10px}
 .sister-card{display:flex; flex-direction:column; gap:8px; min-width:0; background:var(--card); border-radius:20px; padding:16px; box-shadow:var(--shadow); color:inherit; text-decoration:none; transition:transform .12s ease-out}
@@ -949,11 +946,15 @@ html[data-layout="pc"] .station-card{margin-top:12px}
 .foot-sister-no{flex:none; width:22px; height:22px; border-radius:999px; background:var(--card); color:var(--key); display:grid; place-items:center; font-size:11.5px; font-weight:800; line-height:1}
 .foot-sister-ar{margin-left:auto; color:var(--quiet); font-weight:800}
 
-html[data-layout="pc"] .sister-bar{display:flex; align-items:center; gap:16px; padding:12px 18px}
-html[data-layout="pc"] .sister-bar-head{flex:none; flex-direction:column; align-items:flex-start; gap:2px}
-html[data-layout="pc"] .sister-bar-links{flex:1 1 auto; margin-top:0; grid-template-columns:repeat(2, minmax(0, 1fr))}
-html[data-layout="pc"] .sister-pill{min-height:52px; padding:8px 14px}
-html[data-layout="pc"] .sister-pill-name{font-size:14px}
+html[data-layout="pc"] .series-nav{margin-top:18px}
+html[data-layout="pc"] .series-kicker{font-size:13px}
+html[data-layout="pc"] .series-tip{font-size:12px}
+html[data-layout="pc"] .series-cards{gap:12px; margin-top:10px}
+html[data-layout="pc"] .series-card{flex-direction:row; align-items:center; gap:14px; min-height:80px; padding:16px 22px; border-radius:20px}
+html[data-layout="pc"] .series-emoji{font-size:28px}
+html[data-layout="pc"] .series-text{width:auto; flex:1 1 auto}
+html[data-layout="pc"] .series-name{font-size:17px}
+html[data-layout="pc"] .series-ar{position:static; margin-left:auto; font-size:16px}
 html[data-layout="pc"] #sec-sister .sister-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px}
 html[data-layout="pc"] .sister-card{padding:20px}
 html[data-layout="pc"] .sister-card h3{font-size:20px}
@@ -970,7 +971,7 @@ html[data-layout="pc"][data-fit="1"] .totop{width:calc(48px / var(--fit-zoom, .5
 html[data-layout="pc"][data-fit="1"] .totop svg{width:calc(22px / var(--fit-zoom, .5)); height:calc(22px / var(--fit-zoom, .5))}
 
 /* ==========================================================================
-   Simple 5-tab layout — ✈️ 공항 도착 / 🏙️ 서울·제주 / 🚄 KTX·버스·배편 / 🚇 지하철·팁 / 🔗 자매 가이드
+   Simple 5-tab layout — ✈️ 공항 도착 / 🏙️ 서울·제주 / 🚄 KTX·버스·배편 / 🚇 지하철·팁 / 🌐 K-시리즈
    ========================================================================== */
 .maintabs{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:16px; scroll-margin-top:134px}
 .maintab{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; min-height:78px; min-width:0; padding:13px 14px; border-radius:18px; background:var(--card); color:var(--text); box-shadow:var(--shadow); text-align:left; transition:transform .12s ease-out, background .15s ease-out}
