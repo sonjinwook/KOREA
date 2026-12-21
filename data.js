@@ -533,7 +533,8 @@ window.KAG = {
           "Rail & Bus",
           "Ferries",
           "Transit cards",
-          "Essentials"
+          "Essentials",
+          "Sister sites"
         ]
       },
       "verifiedChip": "Verified against official airport & rail pages · Dec 2026",
@@ -1897,8 +1898,7 @@ window.KAG = {
             "AREX airport railway office at Seoul Station"
           ],
           "suseo": [
-            "Suseo SRT station entrance",
-            "SRT train at Suseo"
+            "Suseo SRT station entrance"
           ],
           "gyeongbokgung": [
             "Geunjeongjeon Hall, Gyeongbokgung",
@@ -2571,8 +2571,7 @@ window.KAG = {
             "tag": "KTX Gyeongbu Line · AREX airport rail · Lines 1 & 4 · GTX-A",
             "lead": "Seoul's main gateway. Most KTX Gyeongbu trains start here, and the AREX airport railroad connects directly to Incheon Airport T1 and T2.",
             "photoCaptions": [
-              "Seoul Station exterior (Seoullo 7017 side)",
-              "Seoul Station ground-floor concourse"
+              "Seoul Station exterior (Seoullo 7017 side)"
             ],
             "diagramTitle": "Seoul Station layout (diagram)",
             "diagramAria": "Seoul Station layout diagram",
@@ -2605,8 +2604,7 @@ window.KAG = {
             "tag": "KTX Gyeongbu Line terminus · Subway Line 1 · near Busan Port International Passenger Terminal",
             "lead": "Where a Busan trip begins. KTX Gyeongbu and Suseo trains arrive here, with Subway Line 1 and the Busan Port International Passenger Terminal close by.",
             "photoCaptions": [
-              "Busan Station concourse",
-              "KTX arriving at Busan Station platform"
+              "Busan Station concourse"
             ],
             "diagramTitle": "Busan Station layout (diagram)",
             "diagramAria": "Busan Station layout diagram",
@@ -2939,7 +2937,138 @@ window.KAG = {
           "essential": "Essentials",
           "gmp": "Gimpo Airport"
         }
-      }
+      },
+      "sisters": {
+        "kicker": "K-Series Sister Sites",
+        "aria": "K-Series sister sites",
+        "title": "K-Series Sister Sites",
+        "sub": "More guides in the K-Series family — each opens in a new tab.",
+        "newWin": "Opens in a new tab",
+        "visit": "Visit",
+        "items": {
+          "kculture": {
+            "no": "Sister site 1",
+            "name": "K-POP & K-Drama Spots Guide",
+            "short": "K-POP & K-Drama",
+            "desc": "16 pilgrimage spots for K-POP and K-Drama fans — agency buildings, TV stations and filming sets, with real addresses, nearest stations, opening hours and map directions.",
+            "cta": "Open the K-culture guide"
+          },
+          "camping": {
+            "no": "Sister site 2",
+            "name": "Korea Camping · Van Life · Fishing Map",
+            "short": "Camping & Fishing",
+            "desc": "45 camping, van-life, wild-camping and fishing spots across Korea, mapped by region with real photos — a Korean-language guide for domestic trips.",
+            "cta": "Open the camping map"
+          }
+        }
+      },
+      "maintabs": {
+        "aria": "Guide sections",
+        "items": {
+          "arrival": {
+            "emoji": "✈️",
+            "label": "Airport arrival",
+            "sub": "Video · checklist · maps"
+          },
+          "seoul": {
+            "emoji": "🏙️",
+            "label": "Seoul · Jeju",
+            "sub": "Places · areas · getting there"
+          },
+          "transit": {
+            "emoji": "🚄",
+            "label": "KTX · Bus · Ferry",
+            "sub": "Trains · express buses · ships"
+          },
+          "metro": {
+            "emoji": "🚇",
+            "label": "Metro & tips",
+            "sub": "Map · transit cards · essentials"
+          },
+          "sister": {
+            "emoji": "🔗",
+            "label": "Sister guides",
+            "sub": "K-Series sites"
+          }
+        },
+        "emptyTitle": "This section isn't ready for Gimpo Airport yet",
+        "emptyBody": "You can find it in the full Incheon (ICN) guide.",
+        "emptyCta": "Open the Incheon guide"
+      },
+      "flow": {
+        "badge": "3D guide",
+        "airport": {
+          "title": "From the plane to the train in 4 steps",
+          "intro": "Arrival hall to the airport railroad and buses — four simple steps.",
+          "alt": "3D airport flow — 1F arrival hall, currency exchange, SIM card, convenience store, restroom, escalator, B1 airport railroad and bus stop",
+          "steps": [
+            {
+              "t": "Step out into the 1F arrival hall",
+              "d": "After immigration and baggage claim, you're in the Arrivals hall (Arrival Gate 1F)."
+            },
+            {
+              "t": "Cash, SIM, convenience store, restroom",
+              "d": "Along the hall you'll find currency exchange, a SIM card counter, a convenience store and restrooms side by side."
+            },
+            {
+              "t": "Take the escalator down to B1",
+              "d": "The central escalator leads to the airport railroad and bus level. Buy tickets and transit cards at the machines on B1."
+            },
+            {
+              "t": "Airport Railroad (AREX) or bus",
+              "d": "Go through the gates for the AREX train, or walk out to the bus stop for limousine and city buses."
+            }
+          ],
+          "note": "Same flow at Gimpo Airport — from the 1F arrival hall, the escalator goes down to Line 5, Line 9 and AREX Gimpo Airport Station."
+        },
+        "seoul": {
+          "title": "Seoul Station in 3D — 2F concourse → 1F KTX → B1 subway",
+          "alt": "3D guide of Seoul Station — 2F main concourse with ticket office, convenience store and restroom, 1F KTX platform, B1 subway lines 1 and 4 and AREX",
+          "steps": [
+            {
+              "t": "Start in the 2F main concourse",
+              "d": "When you arrive at Seoul Station, the main concourse on floor 2 (Main Concourse 2F) is your reference point."
+            },
+            {
+              "t": "Tickets, convenience store, restroom on 2F",
+              "d": "Buy your KTX ticket at the ticket office, stop by the convenience store or restroom, then take the escalator down."
+            },
+            {
+              "t": "Ride the escalator down to the 1F KTX platform",
+              "d": "On floor 1, check your train and car number on the platform, then board."
+            },
+            {
+              "t": "To transfer, go down to B1 (Lines 1·4, AREX)",
+              "d": "Take the escalator to the B1 subway level, pass the gates and transfer to Line 1, Line 4 or the Airport Railroad (AREX)."
+            }
+          ],
+          "note": "Escalators link 2F, 1F and B1 directly — you don't need a ticket to change floors."
+        },
+        "busan": {
+          "title": "Busan Station in 3D — KTX platform → 2F hall → Line 1 subway & city buses",
+          "alt": "3D guide of Busan Station — KTX platform, 2F main hall with ticket counter, convenience store and restrooms, 1F subway Line 1 and city bus stop",
+          "steps": [
+            {
+              "t": "Get off the KTX at the platform",
+              "d": "Step out of the KTX at Busan Station and the escalator is right in front of you."
+            },
+            {
+              "t": "Take the escalator up to the 2F main hall",
+              "d": "On floor 2 (Main Hall 2F) you'll find the ticket counter, a convenience store, restrooms and seating."
+            },
+            {
+              "t": "Do your errands on 2F, then head back down",
+              "d": "Exchange tickets or visit the convenience store and restrooms, then take the escalator down to floor 1."
+            },
+            {
+              "t": "1F: subway Line 1 or city bus",
+              "d": "Follow the Subway Line 1 signs down, or walk out to the City Bus Stop in front of the station."
+            }
+          ],
+          "note": "At Busan Station the KTX platforms are on 1F and the main hall is on 2F — the reverse of Seoul Station."
+        }
+      },
+      "totop": "Back to top"
     },
     "ja": {
       "meta": {
@@ -2974,7 +3103,8 @@ window.KAG = {
           "列車・高速バス",
           "船便",
           "交通カード",
-          "お役立ち"
+          "お役立ち",
+          "姉妹サイト"
         ]
       },
       "verifiedChip": "空港・鉄道の公式ページで確認 · 2026年12月",
@@ -4338,8 +4468,7 @@ window.KAG = {
             "ソウル駅AREX乗車券売り場"
           ],
           "suseo": [
-            "水西駅SRT駅舎",
-            "水西駅のSRT列車"
+            "水西駅SRT駅舎"
           ],
           "gyeongbokgung": [
             "景福宮 勤政殿の正面",
@@ -5012,8 +5141,7 @@ window.KAG = {
             "tag": "KTX京釜線・空港鉄道AREX・1・4号線・GTX-A",
             "lead": "ソウルの玄関口。KTX京釜線の多くがここを出発し、空港鉄道（AREX）が仁川空港T1・T2と直結しています。",
             "photoCaptions": [
-              "ソウル駅の外観（ソウル路7017側）",
-              "ソウル駅1階コンコース"
+              "ソウル駅の外観（ソウル路7017側）"
             ],
             "diagramTitle": "ソウル駅構内の動線（図）",
             "diagramAria": "ソウル駅構内の動線案内図",
@@ -5046,8 +5174,7 @@ window.KAG = {
             "tag": "KTX京釜線終点・地下鉄1号線・釜山港国際旅客ターミナル至近",
             "lead": "釜山旅行の出発点。KTX京釜線と水西発の列車が到着し、地下鉄1号線と釜山港国際旅客ターミナルにつながっています。",
             "photoCaptions": [
-              "釜山駅コンコース",
-              "KTXが入線する釜山駅ホーム"
+              "釜山駅コンコース"
             ],
             "diagramTitle": "釜山駅構内の動線（図）",
             "diagramAria": "釜山駅構内の動線案内図",
@@ -5380,7 +5507,138 @@ window.KAG = {
           "essential": "お役立ち",
           "gmp": "金浦空港"
         }
-      }
+      },
+      "sisters": {
+        "kicker": "Kシリーズ姉妹サイト",
+        "aria": "Kシリーズ姉妹サイト",
+        "title": "Kシリーズ姉妹サイト",
+        "sub": "Kトリップガイドと一緒に運営しているKシリーズの姉妹サイトです。新しいタブで開きます。",
+        "newWin": "新しいタブで開く",
+        "visit": "見る",
+        "items": {
+          "kculture": {
+            "no": "姉妹サイト1号",
+            "name": "K-POP＆Kドラマ 聖地ガイド",
+            "short": "K-POP・Kドラマ 聖地",
+            "desc": "事務所ビル・放送局・ドラマ撮影セット16か所を、実際の住所・最寄り駅・営業時間・地図ルートつきで紹介するK-POP・Kドラマファンの聖地マップ。",
+            "cta": "聖地ガイドを見る"
+          },
+          "camping": {
+            "no": "姉妹サイト2号",
+            "name": "韓国キャンプ・車中泊・釣りマップ",
+            "short": "キャンプ・車中泊・釣り",
+            "desc": "韓国全国45か所のキャンプ場・車中泊・野営・釣り・潮干狩り・日の出スポットを地域地図と現地写真で探せる国内旅行マップ（韓国語）。",
+            "cta": "キャンプマップを見る"
+          }
+        }
+      },
+      "maintabs": {
+        "aria": "ガイドのタブ",
+        "items": {
+          "arrival": {
+            "emoji": "✈️",
+            "label": "空港到着",
+            "sub": "動画・チェック・マップ"
+          },
+          "seoul": {
+            "emoji": "🏙️",
+            "label": "ソウル・済州",
+            "sub": "名所・エリア・行き方"
+          },
+          "transit": {
+            "emoji": "🚄",
+            "label": "KTX・バス・船",
+            "sub": "列車・高速バス・船便"
+          },
+          "metro": {
+            "emoji": "🚇",
+            "label": "地下鉄・ヒント",
+            "sub": "路線図・交通カード・持ち物"
+          },
+          "sister": {
+            "emoji": "🔗",
+            "label": "姉妹ガイド",
+            "sub": "Kシリーズのサイト"
+          }
+        },
+        "emptyTitle": "金浦空港のページにはまだこの項目がありません",
+        "emptyBody": "仁川(ICN)のガイドで確認できます。",
+        "emptyCta": "仁川ガイドを見る"
+      },
+      "flow": {
+        "badge": "3D案内",
+        "airport": {
+          "title": "空港到着から乗車まで、この順番だけ",
+          "intro": "到着ロビーから空港鉄道・バスまで、4ステップで案内します。",
+          "alt": "空港の3D案内図 — 1F 到着ロビー、両替・SIM・コンビニ・トイレ、エスカレーター、地下の空港鉄道・バス停",
+          "steps": [
+            {
+              "t": "1F 到着ロビーに出ます",
+              "d": "入国審査と荷物受け取りを終えると、1F の到着ロビー（Arrival Gate）に出ます。"
+            },
+            {
+              "t": "両替・SIM・コンビニ・トイレはここで",
+              "d": "ロビー奥に両替所（Currency Exchange）、SIMカードカウンター、コンビニ、トイレが並んでいます。"
+            },
+            {
+              "t": "エスカレーターで地下1階（B1）へ",
+              "d": "ロビー中央のエスカレーターを下りると空港鉄道・バスのフロア。切符や交通カードはB1の発券機で買います。"
+            },
+            {
+              "t": "空港鉄道（AREX）かバス",
+              "d": "改札を抜けて空港鉄道（AREX）に乗るか、バス停（Bus Stop）からリムジンバス・市内バスに乗ります。"
+            }
+          ],
+          "note": "金浦空港も同じ順番です — 1F 到着ロビーからエスカレーターで下りると、5号線・9号線・AREX金浦空港駅です。"
+        },
+        "seoul": {
+          "title": "ソウル駅 3D案内 — 2F 待合ホール → 1F KTX → B1 地下鉄",
+          "alt": "ソウル駅の3D案内図 — 2F メインコンコース・切符売り場・コンビニ・トイレ、1F KTX ホーム、B1 地下鉄1・4号線・AREX",
+          "steps": [
+            {
+              "t": "2F 待合ホール（Main Concourse）へ",
+              "d": "ソウル駅に着いたら、2F のメインコンコースが基準の場所です。"
+            },
+            {
+              "t": "2F で切符・コンビニ・トイレ",
+              "d": "切符売り場（Ticket Office）で KTX の切符を買い、コンビニやトイレに寄ってからエスカレーターで下りましょう。"
+            },
+            {
+              "t": "エスカレーターで 1F KTX ホームへ",
+              "d": "1F の KTX ホームに下り、列車と号車を確認して乗ります。"
+            },
+            {
+              "t": "乗り換えは B1 地下鉄1・4号線・AREX",
+              "d": "B1 の地下鉄乗り換えフロアへ下り、改札を抜けて地下鉄1・4号線か空港鉄道（AREX）に乗り換えます。"
+            }
+          ],
+          "note": "2F・1F・B1 はエスカレーターで直接つながっています。"
+        },
+        "busan": {
+          "title": "釜山駅 3D案内 — KTX ホーム → 2F 待合ホール → 1F 地下鉄1号線・市内バス",
+          "alt": "釜山駅の3D案内図 — KTX ホーム、2F メインホール・切符売り場・コンビニ・トイレ、1F 地下鉄1号線・市内バス停",
+          "steps": [
+            {
+              "t": "KTX を降りてホームへ",
+              "d": "釜山駅の KTX ホームに降りると、目の前にエスカレーターがあります。"
+            },
+            {
+              "t": "エスカレーターで 2F メインホールへ",
+              "d": "2F メインホール（Main Hall 2F）には切符売り場、コンビニ、トイレ、待合席があります。"
+            },
+            {
+              "t": "2F で用事を済ませたら下へ",
+              "d": "切符の変更やコンビニ・トイレに寄ったら、エスカレーターで 1F に下ります。"
+            },
+            {
+              "t": "1F は地下鉄1号線・市内バス",
+              "d": "地下鉄1号線（Subway Line 1）の表示に従って下りるか、駅前の市内バス停（City Bus Stop）からバスに乗ります。"
+            }
+          ],
+          "note": "釜山駅は KTX が 1F、メインホールが 2F です — ソウル駅とは逆の順番なのでご注意ください。"
+        }
+      },
+      "totop": "ページの先頭へ"
     },
     "zh": {
       "meta": {
@@ -5415,7 +5673,8 @@ window.KAG = {
           "火车·高速巴士",
           "轮渡",
           "交通卡",
-          "实用推荐"
+          "实用推荐",
+          "姊妹网站"
         ]
       },
       "verifiedChip": "已对照航空与铁路官方页面核对 · 2026年12月",
@@ -6779,8 +7038,7 @@ window.KAG = {
             "首尔站AREX机场铁路售票处"
           ],
           "suseo": [
-            "水西站SRT站房",
-            "水西站SRT列车"
+            "水西站SRT站房"
           ],
           "gyeongbokgung": [
             "景福宫勤政殿正面",
@@ -7453,8 +7711,7 @@ window.KAG = {
             "tag": "KTX京釜线 · 机场铁路AREX · 1·4号线 · GTX-A",
             "lead": "首尔的大门。大部分KTX京釜线列车从这里出发，机场铁路（AREX）直通仁川机场T1、T2。",
             "photoCaptions": [
-              "首尔站外观（首尔路7017方向）",
-              "首尔站一层大厅"
+              "首尔站外观（首尔路7017方向）"
             ],
             "diagramTitle": "首尔站站内动线（示意图）",
             "diagramAria": "首尔站站内动线示意图",
@@ -7487,8 +7744,7 @@ window.KAG = {
             "tag": "KTX京釜线终点 · 地铁1号线 · 近釜山港国际客运码头",
             "lead": "釜山之旅的起点。KTX京釜线和来自水西的列车在此到达，连接地铁1号线和釜山港国际客运码头。",
             "photoCaptions": [
-              "釜山站大厅",
-              "KTX驶入釜山站站台"
+              "釜山站大厅"
             ],
             "diagramTitle": "釜山站站内动线（示意图）",
             "diagramAria": "釜山站站内动线示意图",
@@ -7821,7 +8077,138 @@ window.KAG = {
           "essential": "实用推荐",
           "gmp": "金浦机场"
         }
-      }
+      },
+      "sisters": {
+        "kicker": "K系列姊妹网站",
+        "aria": "K系列姊妹网站",
+        "title": "K系列姊妹网站",
+        "sub": "与 K-Trip Guide 一同运营的 K 系列姊妹网站，点击后在新窗口打开。",
+        "newWin": "在新窗口打开",
+        "visit": "前往",
+        "items": {
+          "kculture": {
+            "no": "姊妹网站1号",
+            "name": "K-POP & K-韩剧 圣地指南",
+            "short": "K-POP·韩剧圣地",
+            "desc": "收录经纪公司大楼、电视台、韩剧拍摄地共16处，附真实地址、最近车站、营业时间与地图导航的 K-POP·韩剧粉丝圣地地图。",
+            "cta": "查看圣地指南"
+          },
+          "camping": {
+            "no": "姊妹网站2号",
+            "name": "韩国露营·车宿·钓鱼地图",
+            "short": "露营·车宿·钓鱼",
+            "desc": "用韩国分区地图和实景照片查找全国45处露营、车宿、野营、钓鱼、赶海和日出胜地（韩语国内旅行指南）。",
+            "cta": "查看露营地图"
+          }
+        }
+      },
+      "maintabs": {
+        "aria": "指南栏目",
+        "items": {
+          "arrival": {
+            "emoji": "✈️",
+            "label": "到达机场",
+            "sub": "视频·清单·地图"
+          },
+          "seoul": {
+            "emoji": "🏙️",
+            "label": "首尔·济州",
+            "sub": "景点·地区·前往方式"
+          },
+          "transit": {
+            "emoji": "🚄",
+            "label": "KTX·巴士·轮渡",
+            "sub": "火车·高速巴士·船班"
+          },
+          "metro": {
+            "emoji": "🚇",
+            "label": "地铁·贴士",
+            "sub": "线路图·交通卡·必备"
+          },
+          "sister": {
+            "emoji": "🔗",
+            "label": "姊妹指南",
+            "sub": "K系列网站"
+          }
+        },
+        "emptyTitle": "金浦机场页面还没有这一部分",
+        "emptyBody": "可以在仁川(ICN)完整指南中查看。",
+        "emptyCta": "查看仁川指南"
+      },
+      "flow": {
+        "badge": "3D指引",
+        "airport": {
+          "title": "到达机场后，照着这4步走就行",
+          "intro": "从到达大厅到机场铁路和巴士，4步就够。",
+          "alt": "机场3D指引图 — 1楼到达大厅、货币兑换、SIM卡、便利店、洗手间、扶梯、地下机场铁路与巴士站",
+          "steps": [
+            {
+              "t": "走到1楼到达大厅",
+              "d": "下飞机办完入境审查、取好行李，就到1楼到达大厅（Arrival Gate）。"
+            },
+            {
+              "t": "换钱·SIM卡·便利店·洗手间",
+              "d": "大厅里一排是货币兑换（Currency Exchange）、SIM卡柜台、便利店和洗手间。"
+            },
+            {
+              "t": "坐扶梯下到地下1层（B1）",
+              "d": "大厅中央的扶梯下去就是机场铁路·巴士层，车票和交通卡在B1售票机买。"
+            },
+            {
+              "t": "机场铁路AREX或巴士",
+              "d": "过闸机乘机场铁路（AREX），或走到巴士站（Bus Stop）乘机场大巴、市内巴士。"
+            }
+          ],
+          "note": "金浦机场也完全一样 — 从1楼到达大厅坐扶梯下去，就是5号线、9号线和AREX金浦机场站。"
+        },
+        "seoul": {
+          "title": "首尔站3D指引 — 2楼大厅 → 1楼KTX → 地下1层地铁",
+          "alt": "首尔站3D指引图 — 2楼大厅·售票处·便利店·洗手间，1楼KTX站台，地下1层地铁1·4号线·AREX",
+          "steps": [
+            {
+              "t": "先到2楼大厅",
+              "d": "到首尔站，就以2楼大厅（Main Concourse 2F）为参照。"
+            },
+            {
+              "t": "在2楼买票·便利店·洗手间",
+              "d": "在售票处（Ticket Office）买KTX车票，逛一下便利店或洗手间，再乘扶梯下楼。"
+            },
+            {
+              "t": "乘扶梯下到1楼KTX站台",
+              "d": "到1楼KTX站台，确认车次和车厢号后上车。"
+            },
+            {
+              "t": "换乘就下到地下1层（1·4号线·AREX）",
+              "d": "下到地下1层换乘层，过闸机换乘地铁1号线、4号线或机场铁路（AREX）。"
+            }
+          ],
+          "note": "2楼、1楼、地下1层之间坐扶梯可直达。"
+        },
+        "busan": {
+          "title": "釜山站3D指引 — KTX站台 → 2楼大厅 → 1楼地铁1号线·市内巴士",
+          "alt": "釜山站3D指引图 — KTX站台、2楼大厅·售票处·便利店·洗手间、1楼地铁1号线·市内巴士站",
+          "steps": [
+            {
+              "t": "下KTX到站台",
+              "d": "在釜山站KTX站台下车，扶梯就在眼前。"
+            },
+            {
+              "t": "坐扶梯上到2楼大厅",
+              "d": "2楼大厅（Main Hall 2F）有售票处、便利店、洗手间和候车座位。"
+            },
+            {
+              "t": "在2楼办完事再下楼",
+              "d": "改签或去过便利店、洗手间后，坐扶梯下到1楼。"
+            },
+            {
+              "t": "1楼地铁1号线·市内巴士",
+              "d": "跟着地铁1号线（Subway Line 1）指示牌下去，或走到站前的市内巴士站（City Bus Stop）乘车。"
+            }
+          ],
+          "note": "釜山站KTX在1楼、大厅在2楼——和首尔站楼层顺序相反，别搞混。"
+        }
+      },
+      "totop": "回到顶部"
     },
     "ko": {
       "meta": {
@@ -7856,7 +8243,8 @@ window.KAG = {
           "기차·고속버스",
           "배편",
           "교통카드",
-          "여행 준비물"
+          "여행 준비물",
+          "자매사이트"
         ]
       },
       "verifiedChip": "공항·철도 공식 페이지 대조 · 2026년 12월",
@@ -9220,8 +9608,7 @@ window.KAG = {
             "서울역 AREX 공항철도 매표소"
           ],
           "suseo": [
-            "수서역 SRT 승강장 외관",
-            "수서역 SRT 열차"
+            "수서역 SRT 승강장 외관"
           ],
           "gyeongbokgung": [
             "경복궁 근정전 정면",
@@ -9894,8 +10281,7 @@ window.KAG = {
             "tag": "KTX 경부선 · 공항철도 AREX · 1·4호선 · GTX-A",
             "lead": "서울의 관문. KTX 경부선 대부분이 여기서 출발하고, 공항철도(AREX)가 인천공항 T1·T2와 직결로 이어집니다.",
             "photoCaptions": [
-              "서울역 외관 (서울로7017 방면)",
-              "서울역 1층 대합실"
+              "서울역 외관 (서울로7017 방면)"
             ],
             "diagramTitle": "서울역 구내 동선 (도식)",
             "diagramAria": "서울역 구내 동선 안내 도식",
@@ -9928,8 +10314,7 @@ window.KAG = {
             "tag": "KTX 경부선 종착 · 지하철 1호선 · 부산항 국제여객터미널 인근",
             "lead": "부산 여행의 출발점. KTX 경부선과 수서발 열차가 도착하며, 지하철 1호선과 부산항 국제여객터미널로 이어집니다.",
             "photoCaptions": [
-              "부산역 대합실",
-              "KTX가 들어오는 부산역 승강장"
+              "부산역 대합실"
             ],
             "diagramTitle": "부산역 구내 동선 (도식)",
             "diagramAria": "부산역 구내 동선 안내 도식",
@@ -10262,7 +10647,138 @@ window.KAG = {
           "essential": "준비물",
           "gmp": "김포공항"
         }
-      }
+      },
+      "sisters": {
+        "kicker": "K-시리즈 자매사이트",
+        "aria": "K-시리즈 자매사이트",
+        "title": "K-시리즈 자매사이트",
+        "sub": "K트립 가이드와 함께 운영하는 K-시리즈 자매사이트예요. 누르면 새 창에서 열립니다.",
+        "newWin": "새 창에서 열림",
+        "visit": "바로가기",
+        "items": {
+          "kculture": {
+            "no": "자매 1호",
+            "name": "K-POP & K-드라마 성지 가이드",
+            "short": "K-POP·K-드라마 성지",
+            "desc": "기획사 사옥·방송국·드라마 세트장 16곳을 실제 주소, 가까운 역, 운영시간, 지도 길찾기까지 한 번에 담은 K-POP·K-드라마 성지 지도.",
+            "cta": "성지 가이드 보기"
+          },
+          "camping": {
+            "no": "자매 2호",
+            "name": "한국 캠핑·차박·낚시 지도",
+            "short": "캠핑·차박·낚시 지도",
+            "desc": "전국 45곳 캠핑·차박·노지·낚시·해루질·일출 명소를 남한 권역 지도와 실제 사진으로 찾아보는 국내 여행 지도.",
+            "cta": "캠핑 지도 보기"
+          }
+        }
+      },
+      "maintabs": {
+        "aria": "가이드 탭",
+        "items": {
+          "arrival": {
+            "emoji": "✈️",
+            "label": "공항 도착",
+            "sub": "영상·체크리스트·지도"
+          },
+          "seoul": {
+            "emoji": "🏙️",
+            "label": "서울·제주",
+            "sub": "명소·거점·가는 법"
+          },
+          "transit": {
+            "emoji": "🚄",
+            "label": "KTX·버스·배편",
+            "sub": "기차·고속버스·배"
+          },
+          "metro": {
+            "emoji": "🚇",
+            "label": "지하철·팁",
+            "sub": "노선도·교통카드·준비물"
+          },
+          "sister": {
+            "emoji": "🔗",
+            "label": "자매 가이드",
+            "sub": "K-시리즈 사이트"
+          }
+        },
+        "emptyTitle": "김포공항 안내에는 아직 이 항목이 없어요",
+        "emptyBody": "인천공항(ICN) 전체 안내에서 확인할 수 있어요.",
+        "emptyCta": "인천공항 안내 보기"
+      },
+      "flow": {
+        "badge": "3D 길안내",
+        "airport": {
+          "title": "공항 도착, 이 순서대로만 움직이면 돼요",
+          "intro": "입국장에서 공항철도·버스 타는 곳까지 — 4단계면 충분해요.",
+          "alt": "공항 3D 안내 그림 — 1층 입국장, 환전·유심·편의점·화장실, 에스컬레이터, 지하 공항철도·버스 정류장",
+          "steps": [
+            {
+              "t": "1층 입국장으로 나와요",
+              "d": "비행기에서 내려 여권 심사와 짐 찾기를 마치면 1층 입국장(Arrival Gate)이에요."
+            },
+            {
+              "t": "환전·유심·편의점·화장실 한 번에",
+              "d": "입국장 안쪽에 환전소(Currency Exchange), 유심 카운터(SIM Card), 편의점, 화장실이 나란히 있어요."
+            },
+            {
+              "t": "에스컬레이터로 지하 1층(B1)으로",
+              "d": "홀 가운데 에스컬레이터를 타고 내려가면 공항철도·버스 타는 층. 표와 교통카드는 B1 발매기에서 사요."
+            },
+            {
+              "t": "공항철도(AREX) 아니면 버스",
+              "d": "개찰구를 지나 왼쪽 공항철도(AREX)를 타거나, 버스 정류장(Bus Stop)으로 나가 리무진·시내버스를 타요."
+            }
+          ],
+          "note": "김포공항도 똑같아요 — 1층 입국장에서 에스컬레이터로 내려가면 5호선·9호선·AREX 김포공항역이에요."
+        },
+        "seoul": {
+          "title": "서울역 3D 길안내 — 2F 대합실 → 1F KTX → B1 지하철",
+          "alt": "서울역 3D 안내 그림 — 2층 대합실·매표소·편의점·화장실, 1층 KTX 승강장, 지하 1층 지하철 1·4호선·AREX",
+          "steps": [
+            {
+              "t": "2F 대합실로 들어와요",
+              "d": "서울역에 도착하면 기준이 되는 곳은 2층 대합실(Main Concourse 2F)이에요."
+            },
+            {
+              "t": "2F에서 표 사기 · 편의점 · 화장실",
+              "d": "매표소(Ticket Office)에서 KTX 표를 사고, 편의점·화장실을 들른 뒤 에스컬레이터로 내려가요."
+            },
+            {
+              "t": "에스컬레이터로 1F KTX 승강장",
+              "d": "1층 KTX 승강장으로 내려가 타는 열차와 호차를 확인하고 타요."
+            },
+            {
+              "t": "갈아타면 B1 지하철 1·4호선 · AREX",
+              "d": "B1 지하철 환승층으로 내려가 개찰구를 지나 지하철 1·4호선이나 공항철도(AREX)로 갈아타요."
+            }
+          ],
+          "note": "2F·1F·B1은 에스컬레이터로 바로 이어져요."
+        },
+        "busan": {
+          "title": "부산역 3D 길안내 — KTX 승강장 → 2F 대합실 → 1F 지하철 1호선·시내버스",
+          "alt": "부산역 3D 안내 그림 — KTX 승강장, 2층 대합실·매표·편의점·화장실, 1층 지하철 1호선·시내버스 정류장",
+          "steps": [
+            {
+              "t": "KTX에서 내려 승강장으로",
+              "d": "부산역 KTX 승강장에 내리면 에스컬레이터가 바로 보여요."
+            },
+            {
+              "t": "에스컬레이터로 2F 대합실",
+              "d": "2층 대합실(Main Hall 2F)으로 올라가면 매표소(Ticket Counter), 편의점, 화장실, 대기 좌석이 있어요."
+            },
+            {
+              "t": "2F에서 볼일 보고 다시 내려가요",
+              "d": "표를 바꾸거나 편의점·화장실을 들른 뒤, 에스컬레이터로 1층으로 내려가요."
+            },
+            {
+              "t": "1F 지하철 1호선 · 시내버스",
+              "d": "지하철 1호선(Subway Line 1) 표지를 따라 내려가거나, 건물 앞 시내버스 정류장(City Bus Stop)에서 버스를 타요."
+            }
+          ],
+          "note": "부산역은 KTX가 1층, 대합실이 2층이에요 — 서울역과 층 순서가 반대라 헷갈리지 마세요."
+        }
+      },
+      "totop": "맨 위로"
     },
     "fr": {
       "meta": {
@@ -10297,7 +10813,8 @@ window.KAG = {
           "Train & bus",
           "Ferries",
           "Cartes de transport",
-          "Essentiels"
+          "Essentiels",
+          "Sites sœurs"
         ]
       },
       "verifiedChip": "Vérifié sur les pages officielles des aéroports et du rail · déc. 2026",
@@ -11661,8 +12178,7 @@ window.KAG = {
             "Agence de l'Airport Railroad AREX à la gare de Séoul"
           ],
           "suseo": [
-            "Entrée de la gare Suseo SRT",
-            "Train SRT à Suseo"
+            "Entrée de la gare Suseo SRT"
           ],
           "gyeongbokgung": [
             "Pavillon Geunjeongjeon, Gyeongbokgung",
@@ -12335,8 +12851,7 @@ window.KAG = {
             "tag": "KTX ligne Gyeongbu · AREX airport rail · lignes 1 et 4 · GTX-A",
             "lead": "La porte d'entrée de Séoul. La plupart des KTX Gyeongbu partent d'ici, et l'AREX relie directement les terminaux T1 et T2 d'Incheon.",
             "photoCaptions": [
-              "Façade de la gare de Séoul (côté Seoullo 7017)",
-              "Hall du rez-de-chaussée de la gare de Séoul"
+              "Façade de la gare de Séoul (côté Seoullo 7017)"
             ],
             "diagramTitle": "Circulation dans la gare de Séoul (schéma)",
             "diagramAria": "Schéma de circulation de la gare de Séoul",
@@ -12369,8 +12884,7 @@ window.KAG = {
             "tag": "Terminus KTX ligne Gyeongbu · métro ligne 1 · près du terminal international de Busan",
             "lead": "Le point de départ d'un séjour à Busan. Les KTX Gyeongbu et de Suseo arrivent ici, près du métro ligne 1 et du terminal international de passagers de Busan.",
             "photoCaptions": [
-              "Hall de la gare de Busan",
-              "KTX entrant en gare de Busan"
+              "Hall de la gare de Busan"
             ],
             "diagramTitle": "Circulation dans la gare de Busan (schéma)",
             "diagramAria": "Schéma de circulation de la gare de Busan",
@@ -12703,7 +13217,138 @@ window.KAG = {
           "essential": "Essentiels",
           "gmp": "Aéroport de Gimpo"
         }
-      }
+      },
+      "sisters": {
+        "kicker": "Sites sœurs K-Series",
+        "aria": "Sites sœurs K-Series",
+        "title": "Sites sœurs K-Series",
+        "sub": "Les autres guides de la famille K-Series — chacun s'ouvre dans un nouvel onglet.",
+        "newWin": "S'ouvre dans un nouvel onglet",
+        "visit": "Ouvrir",
+        "items": {
+          "kculture": {
+            "no": "Site sœur n°1",
+            "name": "K-POP & K-Drama : guide des lieux cultes",
+            "short": "K-POP & K-Drama",
+            "desc": "16 lieux cultes pour les fans de K-POP et de K-drama — agences, chaînes de télévision et décors de tournage, avec adresse réelle, station la plus proche, horaires et itinéraire sur carte.",
+            "cta": "Voir le guide K-culture"
+          },
+          "camping": {
+            "no": "Site sœur n°2",
+            "name": "Carte camping, van life et pêche en Corée",
+            "short": "Camping & pêche",
+            "desc": "45 spots de camping, de van life, de bivouac, de pêche et de lever de soleil, classés par région avec de vraies photos — guide en coréen pour les voyages en Corée.",
+            "cta": "Voir la carte camping"
+          }
+        }
+      },
+      "maintabs": {
+        "aria": "Sections du guide",
+        "items": {
+          "arrival": {
+            "emoji": "✈️",
+            "label": "Arrivée à l'aéroport",
+            "sub": "Vidéo · check-list · plans"
+          },
+          "seoul": {
+            "emoji": "🏙️",
+            "label": "Séoul · Jeju",
+            "sub": "Lieux · quartiers · y aller"
+          },
+          "transit": {
+            "emoji": "🚄",
+            "label": "KTX · Bus · Ferries",
+            "sub": "Trains · cars · bateaux"
+          },
+          "metro": {
+            "emoji": "🚇",
+            "label": "Métro & astuces",
+            "sub": "Plan · cartes · essentiels"
+          },
+          "sister": {
+            "emoji": "🔗",
+            "label": "Sites sœurs",
+            "sub": "Sites K-Series"
+          }
+        },
+        "emptyTitle": "Cette rubrique n'est pas encore disponible pour l'aéroport de Gimpo",
+        "emptyBody": "Retrouvez-la dans le guide complet d'Incheon (ICN).",
+        "emptyCta": "Ouvrir le guide d'Incheon"
+      },
+      "flow": {
+        "badge": "Guide 3D",
+        "airport": {
+          "title": "De l'avion au train en 4 étapes",
+          "intro": "Du hall d'arrivée à l'Airport Railroad et aux bus — quatre étapes simples.",
+          "alt": "Schéma 3D de l'aéroport — hall d'arrivée 1F, change, carte SIM, supérette, toilettes, escalator, gare AREX et arrêt de bus au B1",
+          "steps": [
+            {
+              "t": "Sortez dans le hall d'arrivée (1F)",
+              "d": "Après l'immigration et la livraison des bagages, vous êtes dans le hall d'arrivée (Arrival Gate 1F)."
+            },
+            {
+              "t": "Change, SIM, supérette, toilettes",
+              "d": "Le long du hall : bureau de change, comptoir SIM, supérette et toilettes, côte à côte."
+            },
+            {
+              "t": "Prenez l'escalator jusqu'au B1",
+              "d": "L'escalator central mène au niveau du train et des bus. Achetez billets et cartes de transport aux distributeurs du B1."
+            },
+            {
+              "t": "Airport Railroad (AREX) ou bus",
+              "d": "Passez les portiques pour le train AREX, ou sortez à l'arrêt de bus pour les navettes et les bus urbains."
+            }
+          ],
+          "note": "Même parcours à Gimpo : depuis le hall 1F, l'escalator descend vers les lignes 5, 9 et la gare AREX de Gimpo."
+        },
+        "seoul": {
+          "title": "Gare de Séoul en 3D — hall 2F → KTX 1F → métro B1",
+          "alt": "Schéma 3D de la gare de Séoul — hall 2F avec guichets, supérette et toilettes, quais KTX 1F, métro lignes 1 et 4 et AREX au B1",
+          "steps": [
+            {
+              "t": "Commencez par le hall du 2F",
+              "d": "En arrivant à la gare de Séoul, repérez le grand hall du 2e étage (Main Concourse 2F)."
+            },
+            {
+              "t": "Billets, supérette, toilettes au 2F",
+              "d": "Achetez votre billet KTX au guichet, passez à la supérette ou aux toilettes, puis prenez l'escalator."
+            },
+            {
+              "t": "Descendez aux quais KTX du 1F",
+              "d": "Au 1er étage, vérifiez le train et le numéro de voiture sur le quai, puis montez."
+            },
+            {
+              "t": "Pour changer, descendez au B1 (lignes 1·4, AREX)",
+              "d": "Prenez l'escalator jusqu'au niveau métro du B1, passez les portiques et prenez la ligne 1, la ligne 4 ou l'Airport Railroad (AREX)."
+            }
+          ],
+          "note": "Les escalators relient directement les niveaux 2F, 1F et B1."
+        },
+        "busan": {
+          "title": "Gare de Busan en 3D — quai KTX → hall 2F → métro ligne 1 et bus",
+          "alt": "Schéma 3D de la gare de Busan — quai KTX, hall 2F avec guichets, supérette et toilettes, métro ligne 1 et arrêt de bus au 1F",
+          "steps": [
+            {
+              "t": "Descendez du KTX sur le quai",
+              "d": "En sortant du KTX à la gare de Busan, l'escalator est juste devant vous."
+            },
+            {
+              "t": "Montez au hall du 2F par l'escalator",
+              "d": "Au 2e étage (Main Hall 2F) : guichets, supérette, toilettes et sièges d'attente."
+            },
+            {
+              "t": "Faites vos courses au 2F, puis redescendez",
+              "d": "Échange de billets, supérette ou toilettes, puis reprenez l'escalator pour le 1er étage."
+            },
+            {
+              "t": "1F : métro ligne 1 ou bus urbains",
+              "d": "Suivez les panneaux de la ligne 1 du métro, ou sortez à l'arrêt de bus (City Bus Stop) devant la gare."
+            }
+          ],
+          "note": "À Busan, les quais KTX sont au 1F et le hall au 2F — l'inverse de la gare de Séoul."
+        }
+      },
+      "totop": "Haut de page"
     }
   },
   "videos": {
@@ -13007,16 +13652,6 @@ window.KAG = {
             "author": "Minseong Kim",
             "license": "CC BY-SA 4.0",
             "url": "https://commons.wikimedia.org/wiki/File:Suseo_SRT_station.jpg",
-            "source": "Wikimedia Commons"
-          }
-        },
-        {
-          "src": "assets/photos/suseo-2.jpg",
-          "credit": {
-            "slot": "suseo-2",
-            "author": "jmk2765",
-            "license": "CC BY-SA 3.0",
-            "url": "https://commons.wikimedia.org/wiki/File:SRT_train_130000_Series.jpg",
             "source": "Wikimedia Commons"
           }
         }
@@ -13851,13 +14486,6 @@ window.KAG = {
       "source": "Wikimedia Commons"
     },
     {
-      "slot": "suseo-2",
-      "author": "jmk2765",
-      "license": "CC BY-SA 3.0",
-      "url": "https://commons.wikimedia.org/wiki/File:SRT_train_130000_Series.jpg",
-      "source": "Wikimedia Commons"
-    },
-    {
       "slot": "gyeongbokgung-1",
       "author": "Basile Morin",
       "license": "CC BY-SA 4.0",
@@ -14061,24 +14689,10 @@ window.KAG = {
       "source": "Wikimedia Commons"
     },
     {
-      "slot": "rail-seoul-2",
-      "author": "Minseong Kim",
-      "license": "CC BY-SA 4.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Seoul_Station_Concourse.jpg",
-      "source": "Wikimedia Commons"
-    },
-    {
       "slot": "rail-busan-1",
       "author": "bryan...",
       "license": "CC BY-SA 2.0",
       "url": "https://commons.wikimedia.org/wiki/File:Busan_Station_Busan_(31885854218).jpg",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "slot": "rail-busan-2",
-      "author": "Smiley.toerist",
-      "license": "CC BY-SA 4.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Busan_main_station_trains_01.JPG",
       "source": "Wikimedia Commons"
     }
   ],
@@ -14090,15 +14704,13 @@ window.KAG = {
     "stationMedia": {
       "seoul": {
         "photos": [
-          "assets/photos/rail-seoul-1.jpg",
-          "assets/photos/rail-seoul-2.jpg"
+          "assets/photos/rail-seoul-1.jpg"
         ],
         "maps": "https://www.google.com/maps/search/?api=1&query=Seoul+Station+Seoul"
       },
       "busan": {
         "photos": [
-          "assets/photos/rail-busan-1.jpg",
-          "assets/photos/rail-busan-2.jpg"
+          "assets/photos/rail-busan-1.jpg"
         ],
         "maps": "https://www.google.com/maps/search/?api=1&query=Busan+Station+Busan"
       }
@@ -15631,5 +16243,15 @@ window.KAG = {
     "seaspovill": "https://seaspovill.co.kr/",
     "busanport": "https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000403002000000",
     "komsa": "https://www.komsa.or.kr/"
-  }
+  },
+  "sisters": [
+    {
+      "id": "kculture",
+      "url": "https://korea-kculture-guide.vercel.app/"
+    },
+    {
+      "id": "camping",
+      "url": "https://korea-camping-guide.vercel.app/"
+    }
+  ]
 };

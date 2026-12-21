@@ -9,7 +9,7 @@
  *   - Bump CACHE_VERSION on every content release; old ktrip-* caches are removed on activate.
  */
 const CACHE_PREFIX = 'ktrip-';
-const CACHE_VERSION = 'v2026-12-21-rail-bus-ferry-search-pwa';
+const CACHE_VERSION = 'v2026-12-22-tabs-flow3d';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const SHELL = [
   './',

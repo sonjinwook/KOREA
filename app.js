@@ -20,12 +20,22 @@
     transit: 'checklist.icn.transit'
   };
   var VIEWS = ['auto', 'mobile', 'pc'];
+  var TABS = ['arrival', 'seoul', 'transit', 'metro', 'sister'];
   var PC_MIN = 960;      /* auto mode: viewports at least this wide get the PC layout */
   var PC_CANVAS = 1040;  /* forced PC mode on a narrow screen is fitted to this canvas width */
   var SITE_URL = 'https://sonjinwook.github.io/KOREA/';
   var QR_SRC = 'assets/ktrip-qr.svg';
-  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot' };
-  var JUMP_IDS = ['sec-videos', 'sec-checklist', 'sec-maps', 'sec-seoul', 'sec-hubs', 'sec-subway', 'sec-rail', 'sec-ferry', 'sec-transit', 'sec-essentials'];
+  var SISTERS = D.sisters || [];
+  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', tab: 'kag.tab', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot' };
+  var TAB_OF_ID = {
+    'sec-videos': 'arrival', 'sec-checklist': 'arrival', 'sec-maps': 'arrival',
+    'sec-seoul': 'seoul', 'sec-hubs': 'seoul',
+    'sec-rail': 'transit', 'sec-bus': 'transit', 'sec-ferry': 'transit',
+    'sec-subway': 'metro', 'sec-transit': 'metro', 'sec-essentials': 'metro',
+    'sec-jeju-spots': 'seoul', 'sec-jeju-course': 'seoul',
+    'sec-jeju-transport': 'arrival', 'sec-jeju-extras': 'arrival',
+    'sec-sister': 'sister'
+  };
   var VLANG_CODES = D.videos.nations.map(function (n) { return n.code; });
   var HUB_ORDER = D.hubs.order;
   var JEJU_ORDER = (D.jeju && D.jeju.order) || [];
@@ -111,6 +121,7 @@
     searchIdxLang: null,
     flashSel: null,
     view: safeSession(SESSION.view, VIEWS) || 'auto',
+    tab: safeSession(SESSION.tab, TABS) || 'arrival',
     sel: null
   };
 
@@ -261,6 +272,12 @@
     if (sub) sub.textContent = tx.brandSub;
     var brand = document.querySelector && document.querySelector('.brand');
     if (brand && brand.setAttribute) brand.setAttribute('aria-label', (tx.brandName || 'K-Trip Guide') + ' — ' + tx.brandSub);
+    var tb = document.getElementById('totop');
+    if (tb) {
+      var tl = tx.totop || 'Back to top';
+      tb.setAttribute('aria-label', tl);
+      tb.setAttribute('title', tl);
+    }
     var sb = document.getElementById('searchBtn');
     if (sb) {
       var sx = tx.search || {};
@@ -285,6 +302,43 @@
         }).join('') + '</div>' +
         '<button type="button" class="viewbar-share" data-act="share-qr">🔗 ' + esc(sh.button || 'Share') + '</button>';
     }
+  }
+
+  /* ---------- K-Series sister sites (1: K-POP & K-Drama, 2: Camping · Van life · Fishing) ---------- */
+  function sisterItems() {
+    var tx = c().sisters || {}, items = tx.items || {}, out = [];
+    for (var i = 0; i < SISTERS.length; i++) {
+      var s = SISTERS[i], it = s && items[s.id];
+      if (!s || !it || !s.url) continue;
+      out.push({ id: s.id, url: s.url, no: it.no || '', name: it.name || '', short: it.short || it.name || '', desc: it.desc || '', cta: it.cta || tx.visit || '' });
+    }
+    return out;
+  }
+
+  function renderSister() {
+    var tx = c().sisters || {}, list = sisterItems();
+    if (!list.length) return '';
+    return '<section class="sec" id="sec-sister">' +
+      '<div class="sec-head"><h2>' + esc(tx.title || tx.kicker || '') + '</h2><p>' + esc(tx.sub || '') + '</p></div>' +
+      '<div class="sister-grid">' + list.map(function (it) {
+        return '<a class="sister-card" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="sister-tag">' + esc(it.no) + '</span>' +
+          '<h3>' + esc(it.name) + '</h3>' +
+          '<p>' + esc(it.desc) + '</p>' +
+          '<span class="btn key sister-cta">' + esc(it.cta) + ' <span aria-hidden="true">↗</span></span></a>';
+      }).join('') + '</div></section>';
+  }
+
+  function renderFootSisters() {
+    var tx = c().sisters || {}, list = sisterItems();
+    if (!list.length) return '';
+    return '<nav class="foot-sisters" aria-label="' + esc(tx.aria || tx.kicker || 'K-Series') + '">' +
+      '<p class="foot-sisters-t">' + esc(tx.kicker || '') + '</p><ul>' + list.map(function (it, i) {
+        return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="foot-sister-no" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span>' + esc(it.no + ' · ' + it.name) + '</span>' +
+          '<span class="foot-sister-ar" aria-hidden="true">↗</span></a></li>';
+      }).join('') + '</ul></nav>';
   }
 
   function tabBtn(code, tx) {
@@ -353,25 +407,12 @@
         '<p class="hero-kicker">' + esc(h.kicker) + '</p>' +
         '<h1><span>' + esc(h.h1a) + '</span><span class="h1b">' + esc(h.h1b) + '</span></h1>' +
         '<p class="hero-lead">' + esc(h.lead) + '</p>' +
-        '<div class="hero-cta">' +
-          '<button type="button" class="btn hero-btn primary" data-scroll="sec-videos">' + esc(c().cta.primary) + '</button>' +
-          '<button type="button" class="btn hero-btn ghost2" data-scroll="sec-subway">' + esc(c().cta.secondary) + '</button>' +
-        '</div>' +
         '<div class="hero-stats">' + h.stats.map(function (s) {
           return '<div class="stat"><div class="stat-big">' + esc(s.big) + '</div><div class="stat-lbl">' + esc(s.label) + '</div></div>';
         }).join('') + '</div>' +
-        '<div class="hero-lines"><span>' + esc(h.t1line) + '</span><span>' + esc(h.t2line) + '</span></div>' +
-        '<p class="hero-verified">' + CHECK_SM + '<span>' + esc(c().verifiedChip) + '</span></p>' +
       '</div>' +
       '<div class="hero-map" aria-hidden="true">' + mapSVG(state.terminal, true) + '</div>' +
       '</section>';
-  }
-
-  function renderJump() {
-    var j = c().jump;
-    return '<nav class="jump" aria-label="' + esc(j.aria) + '">' + j.items.map(function (label, i) {
-      return '<button type="button" class="jump-item" data-scroll="' + JUMP_IDS[i] + '">' + esc(label) + '</button>';
-    }).join('') + '</nav>';
   }
 
   /* ---------- nationality videos + section guide ---------- */
@@ -810,10 +851,14 @@
         return '<figure class="photo"><img src="' + esc(src) + '" alt="' + esc(caps[i] || '') + '" loading="lazy" decoding="async">' +
           (caps[i] ? '<figcaption>' + esc(caps[i]) + '</figcaption>' : '') + '</figure>';
       }).join('') + '</div>';
+      var flowBlock = (sk === 'seoul' || sk === 'busan') && (c().flow || {})[sk]
+        ? '<div class="st-flow"><h4 class="rail-h">' + esc(((c().flow || {})[sk] || {}).title || '') + '</h4>' + flowHtml(sk) + '</div>'
+        : '';
       return '<article class="card station-card" id="station-' + esc(sk) + '">' +
         '<div class="hub-head"><h3>' + esc(st.name) + '</h3><span class="hub-tag">' + esc(st.tag) + '</span></div>' +
         gallery +
         '<p class="hub-lead">' + esc(st.lead) + '</p>' +
+        flowBlock +
         '<div class="st-layout"><div class="st-diagram"><h4 class="rail-h">' + esc(st.diagramTitle) + '</h4>' + stationDiagramSVG(sk, st) + '</div>' +
         '<div class="st-side"><h4 class="rail-h">' + esc(st.linesTitle) + '</h4><ul class="st-list">' + (st.lines || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         '<a class="btn ghost st-map" href="' + esc(media.maps) + '" target="_blank" rel="noopener noreferrer">' + esc(st.maps) + ' ↗</a></div></div>' +
@@ -1154,6 +1199,10 @@
     if (go.busRegion) { state.busRegion = go.busRegion; ssSet(SESSION.busregion, go.busRegion); }
     if (go.busSlot) { state.busSlot = go.busSlot; ssSet(SESSION.busslot, go.busSlot); }
     if (go.busQuery !== undefined) state.busQuery = go.busQuery;
+    var tgTab = tabForTarget(go.scroll);
+    if (go.airport === 'cju' && go.spot) tgTab = 'seoul';
+    if (go.scroll === '#top') tgTab = 'arrival';
+    if (tgTab && tgTab !== state.tab) { state.tab = tgTab; ssSet(SESSION.tab, tgTab); }
     render();
     setTimeout(function () {
       if (go.scroll) {
@@ -1328,20 +1377,28 @@
       '</section>';
   }
 
-  function renderIcn() {
-    return renderHero() + renderAirportPhotos('icn') + renderJump() + renderVideos() + renderChecklist() + renderMapSection() + renderSeoul() + renderHubs() + renderSubway() + renderRail() + renderBus() + renderFerry() + renderTransit() + renderEssentials();
+  function paneIcn(tab) {
+    if (tab === 'arrival') return renderAirportFlow() + renderVideos() + renderChecklist() + renderMapSection() + renderAirportPhotos('icn');
+    if (tab === 'seoul') return renderHubNav() + renderSeoul() + renderHubs();
+    if (tab === 'transit') return renderRail() + renderBus() + renderFerry();
+    if (tab === 'metro') return renderSubway() + renderTransit() + renderEssentials();
+    return '';
   }
 
-  function renderOther(key) {
+  function renderOtherHero(key) {
     var tx = c()[key];
-    var out = '<section class="hero solo">' +
+    return '<section class="hero solo">' +
       '<div class="hero-text">' +
         '<p class="hero-kicker">' + esc(tx.kicker) + '</p>' +
         '<h1><span>' + esc(tx.h1) + '</span><span class="h1b">' + esc(tx.h1b) + '</span></h1>' +
         '<p class="hero-lead">' + esc(tx.lead) + '</p>' +
         '<p class="soon-pill">' + esc(tx.soon) + '</p>' +
       '</div></section>';
-    out += renderAirportPhotos(key);
+  }
+
+  function renderOtherBody(key) {
+    var tx = c()[key];
+    var out = (key === 'gmp' ? renderAirportFlow() : '') + renderAirportPhotos(key);
     if (key === 'gmp') {
       out += tx.sections.map(function (s, si) {
         return '<section class="sec" id="gmpSec' + si + '"><div class="sec-head"><h2>' + esc(s.title) + '</h2></div>' +
@@ -1399,25 +1456,12 @@
         '<p class="hero-kicker">' + esc(h.kicker) + '</p>' +
         '<h1><span>' + esc(h.h1a) + '</span><span class="h1b">' + esc(h.h1b) + '</span></h1>' +
         '<p class="hero-lead">' + esc(h.lead) + '</p>' +
-        '<div class="hero-cta">' +
-          '<button type="button" class="btn hero-btn primary" data-scroll="sec-jeju-spots">' + esc(tx.jump.items[0]) + '</button>' +
-          '<button type="button" class="btn hero-btn ghost2" data-scroll="sec-jeju-transport">' + esc(tx.jump.items[1]) + '</button>' +
-        '</div>' +
         '<div class="hero-stats">' + h.stats.map(function (s) {
           return '<div class="stat"><div class="stat-big">' + esc(s.big) + '</div><div class="stat-lbl">' + esc(s.label) + '</div></div>';
         }).join('') + '</div>' +
-        '<p class="hero-verified">' + CHECK_SM + '<span>' + esc(h.verified) + '</span></p>' +
       '</div>' +
       '<div class="hero-map jeju-art" aria-hidden="true">' + jejuArt() + '</div>' +
       '</section>';
-  }
-
-  function renderJejuJump() {
-    var j = c().jeju.jump;
-    var ids = ['sec-jeju-spots', 'sec-jeju-transport', 'sec-jeju-course', 'sec-jeju-extras'];
-    return '<nav class="jump" aria-label="' + esc(j.aria) + '">' + j.items.map(function (label, i) {
-      return '<button type="button" class="jump-item" data-scroll="' + ids[i] + '">' + esc(label) + '</button>';
-    }).join('') + '</nav>';
   }
 
   function renderJejuSpots() {
@@ -1508,8 +1552,12 @@
       '<p class="fine">' + esc(tx.disclosure) + '</p></section>';
   }
 
-  function renderJeju() {
-    return renderJejuHero() + renderAirportPhotos('cju') + renderJejuJump() + renderJejuSpots() + renderJejuTransport() + renderJejuCourses() + renderJejuExtras();
+  function paneCju(tab) {
+    if (tab === 'arrival') return renderAirportPhotos('cju') + renderJejuTransport() + renderJejuExtras();
+    if (tab === 'seoul') return renderJejuSpots() + renderJejuCourses();
+    if (tab === 'transit') return renderFerry();
+    if (tab === 'metro') return renderTransit() + renderEssentials();
+    return '';
   }
 
   function renderPhotoCredits() {
@@ -1532,6 +1580,7 @@
         '<button type="button" class="btn share-btn ghost" data-act="share-native">' + esc(sh.native || 'Share') + '</button>' +
         '<button type="button" class="btn share-btn ghost" data-act="share-qr">' + esc(sh.qr || 'QR code') + '</button>' +
       '</div>' +
+      renderFootSisters() +
       '<details class="foot-src"><summary>' + esc(tx.sourcesTitle) + '</summary><ul>' +
       D.sources.map(function (s) {
         return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a></li>';
@@ -1613,14 +1662,94 @@
     });
   }
 
+  /* ---------- 3D flow illustrations + 4-step simple directions ---------- */
+  var FLOW_IMG = { airport: 'assets/flow-airport.jpg', seoul: 'assets/flow-seoul-station.jpg', busan: 'assets/flow-busan-station.jpg' };
+  function flowHtml(key) {
+    var fx = (c().flow || {})[key];
+    if (!fx || !FLOW_IMG[key]) return '';
+    return '<div class="flow3d">' +
+      '<figure class="flow3d-fig"><img src="' + esc(FLOW_IMG[key]) + '" alt="' + esc(fx.alt || '') + '" loading="lazy" decoding="async"></figure>' +
+      '<ol class="flowsteps">' + (fx.steps || []).map(function (st, i) {
+        return '<li class="flowstep"><span class="flowstep-no" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<div class="flowstep-body"><b class="flowstep-t">' + esc(st.t) + '</b><p class="flowstep-d">' + esc(st.d) + '</p></div></li>';
+      }).join('') + '</ol>' +
+      (fx.note ? '<p class="flow3d-note">' + esc(fx.note) + '</p>' : '') +
+      '</div>';
+  }
+
+  function renderAirportFlow() {
+    var fx = (c().flow || {}).airport;
+    if (!fx) return '';
+    return '<section class="sec flowsec" id="sec-flow">' +
+      '<div class="sec-head"><p class="flow-kicker">' + esc((c().flow || {}).badge || '') + '</p>' +
+      '<h2>' + esc(fx.title) + '</h2><p>' + esc(fx.intro || '') + '</p></div>' +
+      flowHtml('airport') + '</section>';
+  }
+
+  function renderMainTabs() {
+    var tx = c().maintabs || {}, items = tx.items || {};
+    return '<nav class="maintabs" id="maintabs" role="group" aria-label="' + esc(tx.aria || 'Sections') + '">' +
+      TABS.map(function (t, i) {
+        var it = items[t] || {}, on = state.tab === t;
+        return '<button type="button" class="maintab' + (i === TABS.length - 1 ? ' wide' : '') + '" data-tab="' + t + '" aria-pressed="' + on + '">' +
+          '<span class="mt-emoji" aria-hidden="true">' + esc(it.emoji || '') + '</span>' +
+          '<span class="mt-text"><span class="mt-label">' + esc(it.label || t) + '</span>' +
+          '<span class="mt-sub">' + esc(it.sub || '') + '</span></span></button>';
+      }).join('') + '</nav>';
+  }
+
+  function renderEmptyPane() {
+    var tx = c().maintabs || {};
+    return '<section class="sec"><div class="card empty-pane">' +
+      '<p class="empty-t">' + esc(tx.emptyTitle || '') + '</p>' +
+      '<p class="empty-b">' + esc(tx.emptyBody || '') + '</p>' +
+      '<button type="button" class="btn key" data-airport="icn">' + esc(tx.emptyCta || '') + '</button>' +
+      '</div></section>';
+  }
+
+  function renderPane(tab) {
+    var body;
+    if (tab === 'sister') body = renderSister();
+    else if (state.airport === 'icn') body = paneIcn(tab);
+    else if (state.airport === 'gmp') body = tab === 'arrival' ? renderOtherBody('gmp') : renderEmptyPane();
+    else body = paneCju(tab);
+    return '<div class="pane" id="pane-' + tab + '">' + body + '</div>';
+  }
+
+  function revealMaintabs() {
+    var el = document.getElementById('maintabs');
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    if (r.top < 0 || r.top > (window.innerHeight || 800) * 0.55) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  function tabForId(id) {
+    if (!id) return null;
+    if (TAB_OF_ID[id]) return TAB_OF_ID[id];
+    if (id.indexOf('gmpSec') === 0) return 'arrival';
+    if (id.indexOf('sec-jeju') === 0) return 'seoul';
+    if (id.indexOf('ferry-') === 0 || id.indexOf('station-') === 0 || id.indexOf('busCard-') === 0 || id.indexOf('railStop-') === 0) return 'transit';
+    if (id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0) return 'seoul';
+    if (id.indexOf('hubCard') === 0) return 'seoul';
+    if (id.indexOf('jarea') === 0) return 'arrival';
+    return null;
+  }
+  function tabForTarget(sel) {
+    if (!sel || String(sel).charAt(0) !== '#') return null;
+    return tabForId(String(sel).slice(1));
+  }
+
   function renderMain() {
     var app = document.getElementById('app');
     var keep = state.skipCapture ? null : capturePlayer();
     state.skipCapture = false;
     if (keep) { state.vt = keep.t; state.vplaying = keep.playing; }
-    var html = renderTabs();
-    if (state.airport !== 'cju') html += renderHubNav();
-    html += state.airport === 'icn' ? renderIcn() : (state.airport === 'gmp' ? renderOther('gmp') : renderJeju());
+    var tab = TABS.indexOf(state.tab) >= 0 ? state.tab : TABS[0];
+    var hero = state.airport === 'icn' ? renderHero() : (state.airport === 'gmp' ? renderOtherHero('gmp') : renderJejuHero());
+    var html = renderTabs() + hero + renderMainTabs() + renderPane(tab);
     app.innerHTML = html;
     bindPlayer();
   }
@@ -1778,7 +1907,7 @@
     }
   }
 
-  var CLICK_SEL = '[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot]';
+  var CLICK_SEL = '[data-tab],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot]';
 
   document.addEventListener('input', function (e) {
     var t = e.target;
@@ -1806,6 +1935,14 @@
     var el = e.target && e.target.closest ? e.target.closest(CLICK_SEL) : null;
     if (!el) return;
     var d = el.dataset || {};
+    if (d.tab) {
+      if (TABS.indexOf(d.tab) >= 0 && d.tab !== state.tab) {
+        state.tab = d.tab; ssSet(SESSION.tab, d.tab);
+        render();
+        revealMaintabs();
+      }
+      return;
+    }
     if (d.view) {
       if (VIEWS.indexOf(d.view) >= 0 && d.view !== state.view) {
         state.view = d.view; ssSet(SESSION.view, d.view);
@@ -1981,8 +2118,56 @@
     }
   });
 
+  /* ---------- floating back-to-top button ---------- */
+  var topBtn = document.getElementById('totop');
+  var topTick = false;
+  function updateTopBtn() {
+    topTick = false;
+    if (!topBtn) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    var show = y > 420;
+    if (topBtn.hidden === !show) return;
+    topBtn.hidden = !show;
+    document.body.classList.toggle('has-totop', show);
+  }
+  function onScrollTop() {
+    if (topTick) return;
+    topTick = true;
+    (window.requestAnimationFrame || setTimeout)(updateTopBtn);
+  }
+  if (topBtn) {
+    window.addEventListener('scroll', onScrollTop, { passive: true });
+    topBtn.addEventListener('click', function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    updateTopBtn();
+  }
+
+  function syncTabFromHash() {
+    var id = (location.hash || '').replace(/^#/, '');
+    var tab = tabForId(id);
+    if (tab && tab !== state.tab) { state.tab = tab; ssSet(SESSION.tab, tab); return true; }
+    return false;
+  }
+  function gotoHash() {
+    var id = (location.hash || '').replace(/^#/, '');
+    if (!id) return;
+    var tgt = document.getElementById(id);
+    if (!tgt) return;
+    tgt.scrollIntoView({ block: 'start' });
+    flashTarget('#' + id);
+  }
+  syncTabFromHash();
   applyView();
   window.addEventListener('resize', function () { applyView(); });
   window.addEventListener('orientationchange', function () { setTimeout(applyView, 50); });
   render();
+  if (location.hash && location.hash.length > 1) {
+    setTimeout(gotoHash, 60);
+    window.addEventListener('hashchange', function () {
+      if (syncTabFromHash()) render();
+      setTimeout(gotoHash, 50);
+    });
+  }
 })();

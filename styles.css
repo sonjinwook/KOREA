@@ -109,7 +109,8 @@ h1,h2,h3{margin:0; text-wrap:balance}
 }
 .head-in{max-width:390px; margin:0 auto; display:flex; align-items:center; gap:8px; padding:8px 16px; min-height:60px}
 .brand{display:flex; align-items:center; gap:9px; min-height:44px; min-width:0; text-decoration:none; color:inherit}
-.brand-mark{width:32px; height:32px; border-radius:10px; background:var(--key); color:var(--on-key); display:grid; place-items:center; flex:none}
+.brand-mark{width:32px; height:32px; border-radius:10px; background:#fff; color:var(--on-key); display:grid; place-items:center; flex:none; overflow:hidden}
+.brand-mark img{width:100%; height:100%; display:block; object-fit:cover}
 .brand-mark svg{width:20px; height:20px; display:block}
 .brand-text{display:flex; flex-direction:column; min-width:0; overflow:hidden}
 .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.12; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
@@ -161,7 +162,7 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .hero{
   position:relative; margin-top:14px; border-radius:26px; overflow:hidden;
   background:linear-gradient(140deg, #081A40 0%, #0F3480 55%, #1B4FD7 118%);
-  color:#fff; padding:22px 20px 16px;
+  color:#fff; padding:28px 22px 22px;
   display:grid; gap:10px;
 }
 .hero-kicker{font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#9FC2FF}
@@ -173,7 +174,7 @@ h1,h2,h3{margin:0; text-wrap:balance}
 .hero-btn{min-height:48px; padding:0 18px; border-radius:14px; font-size:14.5px; font-weight:800}
 .hero-btn.primary{background:#fff; color:#0B2458}
 .hero-btn.ghost2{background:rgba(255,255,255,.15); color:#fff}
-.hero-stats{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:16px}
+.hero-stats{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:20px}
 .stat{background:rgba(255,255,255,.1); border-radius:14px; padding:10px 11px; min-width:0}
 .stat-big{font-size:19px; font-weight:800; letter-spacing:-.01em; line-height:1.15; overflow-wrap:normal}
 .stat-lbl{font-size:11.5px; line-height:1.35; color:rgba(255,255,255,.75); margin-top:3px}
@@ -413,7 +414,7 @@ a.btn{text-decoration:none}
 .sub-h{font-size:14.5px; font-weight:800; margin:22px 0 8px}
 
 /* ---------- footer ---------- */
-.site-foot{margin-top:44px; padding:26px 0 calc(34px + env(safe-area-inset-bottom)); background:var(--card); border-radius:28px 28px 0 0}
+.site-foot{margin-top:44px; padding:26px 0 calc(84px + env(safe-area-inset-bottom)); background:var(--card); border-radius:28px 28px 0 0}
 .foot-brand{font-size:15px; font-weight:800}
 .foot-verified{font-size:13px; color:var(--quiet); line-height:1.55; margin-top:8px}
 .foot-src{margin-top:10px}
@@ -729,14 +730,17 @@ html[data-layout="pc"] .jsub-p{font-size:14px}
 /* 💻 PC mode on a narrow screen: shrink the whole desktop canvas to fit */
 html[data-layout="pc"][data-fit="1"] body{zoom:var(--fit-zoom, .5)}
 @media (max-width: 480px){
-  /* five languages (EN · 日本語 · 中文 · 한국어 · Français): brand on its own row, languages + search in a full-width row below */
-  .head-in{flex-wrap:wrap; row-gap:4px; padding-top:6px; padding-bottom:6px; min-height:0}
-  .brand{flex:1 1 100%}
+  /* five languages (EN · 日本語 · 中文 · 한국어 · Français): brand centered across the full top row, languages + search in a full-width row below */
+  .head-in{flex-wrap:wrap; row-gap:4px; padding-top:8px; padding-bottom:6px; min-height:0}
+  .brand{flex:1 1 100%; justify-content:center; text-align:center; gap:10px}
+  .brand-text{align-items:center}
   .head-tools{flex:1 1 100%; margin-left:0; min-width:0}
   .langs{flex:1 1 auto; margin-left:0; justify-content:space-between; min-width:0}
   .langs button{flex:1 1 auto; padding:0 6px; font-size:12px}
-  .brand-name{font-size:16px}
-  .brand-sub{max-width:270px}
+  .brand-mark{width:34px; height:34px; border-radius:11px}
+  .brand-mark svg{width:21px; height:21px}
+  .brand-name{font-size:19px}
+  .brand-sub{max-width:100%; font-size:11.5px}
   .sec{scroll-margin-top:120px}
   .vstep{scroll-margin-top:128px}
   .jspot-card{scroll-margin-top:124px}
@@ -746,7 +750,7 @@ html[data-layout="pc"][data-fit="1"] body{zoom:var(--fit-zoom, .5)}
 @media (max-width: 420px){
   .langs{padding:2px; gap:1px}
   .langs button{padding:0 5px; font-size:12px}
-  .brand-name{font-size:16px}
+  .brand-name{font-size:18px}
   .viewbar-lbl{display:none}
   .viewseg button{padding:0 9px}
 }
@@ -754,7 +758,7 @@ html[data-layout="pc"][data-fit="1"] body{zoom:var(--fit-zoom, .5)}
   .head-in{padding:8px 10px; gap:6px}
   .brand-sub{display:none}
   .brand-mark{width:30px; height:30px}
-  .brand-name{font-size:13.5px}
+  .brand-name{font-size:17px}
   .langs button{padding:0 6px; font-size:11.5px}
   .stat-big{font-size:17px}
 }
@@ -911,3 +915,120 @@ html[data-layout="pc"] .slot-row{grid-template-columns:120px minmax(0, 1fr)}
 html[data-layout="pc"] .bus-chips{flex-wrap:wrap}
 html[data-layout="pc"] .bus-card{padding:14px 0 8px}
 html[data-layout="pc"] .station-card{margin-top:12px}
+
+/* ==========================================================================
+   K-Series sister sites — top bar, section and footer links
+   ========================================================================== */
+.sister-bar{margin-top:12px; background:var(--card); border-radius:20px; padding:11px 12px 12px; box-shadow:var(--shadow)}
+.sister-bar-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px}
+.sister-bar-kicker{font-size:12px; font-weight:800; color:var(--key); letter-spacing:.01em}
+.sister-bar-tip{font-size:11px; color:var(--faint); white-space:nowrap}
+.sister-bar-links{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:8px}
+.sister-pill{display:flex; align-items:center; gap:8px; min-height:56px; min-width:0; padding:8px 10px; border-radius:14px; background:var(--fill); color:var(--text); text-decoration:none; transition:transform .12s ease-out, background .15s ease-out}
+.sister-pill:active{transform:scale(.97)}
+.sister-pill:hover{background:var(--fill-2)}
+.sister-no{flex:none; width:26px; height:26px; border-radius:999px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-size:13px; font-weight:800; line-height:1}
+.sister-pill-text{display:flex; flex-direction:column; gap:1px; min-width:0; flex:1 1 auto}
+.sister-pill-no{font-size:10.5px; font-weight:700; color:var(--quiet); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sister-pill-name{font-size:13px; font-weight:800; line-height:1.25; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word}
+.sister-ar{flex:none; font-size:13px; font-weight:800; color:var(--key); line-height:1}
+
+#sec-sister .sister-grid{display:grid; gap:10px}
+.sister-card{display:flex; flex-direction:column; gap:8px; min-width:0; background:var(--card); border-radius:20px; padding:16px; box-shadow:var(--shadow); color:inherit; text-decoration:none; transition:transform .12s ease-out}
+.sister-card:active{transform:scale(.99)}
+.sister-tag{align-self:flex-start; font-size:11.5px; font-weight:800; color:var(--key); background:var(--fill); padding:4px 10px; border-radius:999px; line-height:1.3}
+.sister-card h3{font-size:17px; font-weight:800; line-height:1.3; letter-spacing:-.01em}
+.sister-card p{font-size:13.5px; color:var(--quiet); line-height:1.5}
+.sister-cta{margin-top:auto; align-self:flex-start; gap:6px}
+
+.foot-sisters{margin-top:16px; padding:12px 14px; border-radius:16px; background:var(--fill)}
+.foot-sisters-t{font-size:12px; font-weight:800; color:var(--key)}
+.foot-sisters ul{margin-top:4px; display:grid; gap:2px}
+.foot-sisters a{display:flex; align-items:center; gap:8px; min-height:44px; font-size:13px; font-weight:700; color:var(--text); text-decoration:none}
+.foot-sisters a:hover{color:var(--key)}
+.foot-sister-no{flex:none; width:22px; height:22px; border-radius:999px; background:var(--card); color:var(--key); display:grid; place-items:center; font-size:11.5px; font-weight:800; line-height:1}
+.foot-sister-ar{margin-left:auto; color:var(--quiet); font-weight:800}
+
+html[data-layout="pc"] .sister-bar{display:flex; align-items:center; gap:16px; padding:12px 18px}
+html[data-layout="pc"] .sister-bar-head{flex:none; flex-direction:column; align-items:flex-start; gap:2px}
+html[data-layout="pc"] .sister-bar-links{flex:1 1 auto; margin-top:0; grid-template-columns:repeat(2, minmax(0, 1fr))}
+html[data-layout="pc"] .sister-pill{min-height:52px; padding:8px 14px}
+html[data-layout="pc"] .sister-pill-name{font-size:14px}
+html[data-layout="pc"] #sec-sister .sister-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px}
+html[data-layout="pc"] .sister-card{padding:20px}
+html[data-layout="pc"] .sister-card h3{font-size:20px}
+html[data-layout="pc"] .foot-sisters ul{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:24px}
+
+/* --- floating back-to-top button (bottom-right) --- */
+.totop{position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:70; width:48px; height:48px; border-radius:999px; background:var(--key); color:var(--on-key); display:grid; place-items:center; border:0; padding:0; box-shadow:0 6px 18px rgba(12,26,51,.28); transition:transform .12s ease-out}
+.totop[hidden]{display:none}
+.totop:active{transform:scale(.94)}
+.totop svg{width:22px; height:22px; display:block}
+body.has-totop .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+html[data-layout="pc"] .totop{right:28px; bottom:26px}
+html[data-layout="pc"][data-fit="1"] .totop{width:calc(48px / var(--fit-zoom, .5)); height:calc(48px / var(--fit-zoom, .5)); right:calc(16px / var(--fit-zoom, .5)); bottom:calc(18px / var(--fit-zoom, .5))}
+html[data-layout="pc"][data-fit="1"] .totop svg{width:calc(22px / var(--fit-zoom, .5)); height:calc(22px / var(--fit-zoom, .5))}
+
+/* ==========================================================================
+   Simple 5-tab layout — ✈️ 공항 도착 / 🏙️ 서울·제주 / 🚄 KTX·버스·배편 / 🚇 지하철·팁 / 🔗 자매 가이드
+   ========================================================================== */
+.maintabs{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:16px; scroll-margin-top:134px}
+.maintab{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; min-height:78px; min-width:0; padding:13px 14px; border-radius:18px; background:var(--card); color:var(--text); box-shadow:var(--shadow); text-align:left; transition:transform .12s ease-out, background .15s ease-out}
+.maintab:active{transform:scale(.97)}
+.mt-emoji{font-size:19px; line-height:1}
+.mt-text{display:flex; flex-direction:column; gap:2px; min-width:0; width:100%}
+.mt-label{font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.22}
+.mt-sub{font-size:11.5px; color:var(--quiet); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.maintab[aria-pressed="true"]{background:var(--key); color:var(--on-key); box-shadow:none}
+.maintab[aria-pressed="true"] .mt-sub{color:rgba(255,255,255,.82)}
+.maintab.wide{grid-column:1 / -1; flex-direction:row; align-items:center; gap:10px; min-height:60px}
+.maintab.wide .mt-text{flex-direction:row; align-items:baseline; gap:8px}
+.maintab.wide .mt-label{flex:none}
+.maintab.wide .mt-sub{flex:1 1 auto; min-width:0}
+.pane > .sec:first-child, .pane > .airport-photos:first-child{margin-top:22px}
+.pane > .hubnav:first-child{margin-top:18px}
+.empty-pane{display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding:20px 18px}
+.empty-t{font-size:16px; font-weight:800; line-height:1.3}
+.empty-b{font-size:13.5px; color:var(--quiet); line-height:1.5}
+.empty-pane .btn{margin-top:6px}
+html[data-layout="pc"] .maintabs{grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; scroll-margin-top:76px}
+html[data-layout="pc"] .maintab{min-height:96px; padding:16px 18px; gap:5px}
+html[data-layout="pc"] .mt-emoji{font-size:22px}
+html[data-layout="pc"] .mt-label{font-size:17px}
+html[data-layout="pc"] .mt-sub{font-size:12.5px}
+html[data-layout="pc"] .maintab.wide{grid-column:auto; flex-direction:column; align-items:flex-start; min-height:96px}
+html[data-layout="pc"] .maintab.wide .mt-text{flex-direction:column; align-items:flex-start; gap:2px}
+@media (max-width: 350px){
+  .mt-label{font-size:14px}
+  .mt-sub{font-size:11px}
+}
+
+/* mobile: keep the first screen compact — the terminal map lives in ✈️ 공항 도착 → 터미널 지도 */
+@media (max-width: 480px){
+  .hero .hero-map{display:none}
+}
+
+/* ==========================================================================
+   3D flow illustrations + 4-step simple directions
+   ========================================================================== */
+.flowsec .sec-head .flow-kicker{font-size:12px; font-weight:800; color:var(--key); letter-spacing:.04em; margin:0 0 4px}
+.flowsec .sec-head h2{margin-top:0}
+.flow3d{background:var(--card); border-radius:22px; padding:12px 12px 14px; box-shadow:var(--shadow)}
+.flow3d-fig{margin:0; border-radius:16px; overflow:hidden; background:var(--fill)}
+.flow3d-fig img{width:100%; height:auto; display:block}
+.flowsteps{list-style:none; margin:14px 2px 0; padding:0; display:grid; gap:12px}
+.flowstep{display:flex; gap:10px; align-items:flex-start; min-width:0}
+.flowstep-no{flex:none; width:26px; height:26px; border-radius:999px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-size:13px; font-weight:800; line-height:1; margin-top:1px}
+.flowstep-body{min-width:0}
+.flowstep-t{display:block; font-size:15px; font-weight:800; line-height:1.35; letter-spacing:-.01em}
+.flowstep-d{font-size:13.5px; color:var(--quiet); line-height:1.55; margin-top:3px}
+.flow3d-note{font-size:12px; color:var(--quiet); line-height:1.5; margin:12px 2px 0; padding:9px 11px; border-radius:12px; background:var(--fill)}
+.st-flow{margin-top:14px}
+.st-flow .rail-h{margin-top:0; margin-bottom:8px}
+.st-flow .flow3d{padding:10px 10px 12px; background:var(--fill); box-shadow:none}
+.st-flow .flow3d-fig{background:var(--card)}
+html[data-layout="pc"] .flow3d{padding:16px 16px 18px}
+html[data-layout="pc"] .flowsteps{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px 22px}
+html[data-layout="pc"] .flowstep-t{font-size:16px}
+html[data-layout="pc"] .flowstep-d{font-size:14px}
+html[data-layout="pc"] .st-flow .flowsteps{grid-template-columns:repeat(2, minmax(0, 1fr))}
