@@ -19,8 +19,7 @@ const SHELL = [
   './app.js',
   './manifest.webmanifest',
   './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/icon-180.png'
+  './assets/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
