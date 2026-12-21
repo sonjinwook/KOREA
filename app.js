@@ -24,11 +24,16 @@
   var PC_CANVAS = 1040;  /* forced PC mode on a narrow screen is fitted to this canvas width */
   var SITE_URL = 'https://sonjinwook.github.io/KOREA/';
   var QR_SRC = 'assets/ktrip-qr.svg';
-  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', view: 'kag.view', spot: 'kag.spot' };
-  var JUMP_IDS = ['sec-videos', 'sec-checklist', 'sec-maps', 'sec-seoul', 'sec-hubs', 'sec-subway', 'sec-transit', 'sec-essentials'];
+  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot' };
+  var JUMP_IDS = ['sec-videos', 'sec-checklist', 'sec-maps', 'sec-seoul', 'sec-hubs', 'sec-subway', 'sec-rail', 'sec-ferry', 'sec-transit', 'sec-essentials'];
   var VLANG_CODES = D.videos.nations.map(function (n) { return n.code; });
   var HUB_ORDER = D.hubs.order;
   var JEJU_ORDER = (D.jeju && D.jeju.order) || [];
+  var RAIL_LINES = (D.rail && D.rail.lineOrder) || ['gyeongbu', 'honam'];
+  var RAIL_DIRS = ['down', 'up'];
+  var SLOT_KEYS = ['dawn', 'morning', 'afternoon', 'evening', 'night'];
+  var BUS_REGIONS = ['all'].concat((D.bus && D.bus.routeOrder) || []);
+  var BUS_SLOTS = ['all'].concat(SLOT_KEYS);
   /* which scenes of the 5-min checklist video cover each checklist step (scene index → start time) */
   var STEP_SCENES = {
     exchange: [{ i: 2, l: 'T1' }, { i: 5, l: 'T2' }],
@@ -97,6 +102,14 @@
     skipCapture: false,
     hub: safeSession(SESSION.hub, HUB_ORDER) || HUB_ORDER[0],
     spot: safeSession(SESSION.spot, JEJU_ORDER) || JEJU_ORDER[0],
+    railLine: safeSession(SESSION.railline, RAIL_LINES) || RAIL_LINES[0],
+    railDir: safeSession(SESSION.raildir, RAIL_DIRS) || 'down',
+    busRegion: safeSession(SESSION.busregion, BUS_REGIONS) || 'all',
+    busSlot: safeSession(SESSION.busslot, BUS_SLOTS) || 'all',
+    busQuery: '',
+    searchIdx: null,
+    searchIdxLang: null,
+    flashSel: null,
     view: safeSession(SESSION.view, VIEWS) || 'auto',
     sel: null
   };
@@ -248,6 +261,12 @@
     if (sub) sub.textContent = tx.brandSub;
     var brand = document.querySelector && document.querySelector('.brand');
     if (brand && brand.setAttribute) brand.setAttribute('aria-label', (tx.brandName || 'K-Trip Guide') + ' — ' + tx.brandSub);
+    var sb = document.getElementById('searchBtn');
+    if (sb) {
+      var sx = tx.search || {};
+      sb.setAttribute('aria-label', sx.openAria || 'Search');
+      sb.setAttribute('title', sx.button || 'Search');
+    }
     var nav = document.getElementById('langs');
     nav.setAttribute('aria-label', tx.langAria);
     nav.innerHTML = D.langs.map(function (l) {
@@ -556,7 +575,7 @@
     return '<section class="sec" id="sec-hubs">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       chips +
-      '<article class="card hub-card">' +
+      '<article class="card hub-card" id="hubCard">' +
         '<div class="hub-head"><h3>' + esc(hub.name) + '</h3><span class="hub-tag">' + esc(hub.tag) + '</span></div>' +
         photoGallery(D.hubs.photos && D.hubs.photos[hid], tx.photoCaptions && tx.photoCaptions[hid], 'two-up hub-gallery') +
         '<p class="hub-lead">' + esc(hub.lead) + '</p>' +
@@ -678,6 +697,471 @@
       '</div>' +
       '<div class="card sub-official"><h3>' + esc(tx.officialTitle) + '</h3><div class="sub-links">' + links + '</div></div>' +
       '</section>';
+  }
+
+  /* ---------- Rail & Bus section (KTX, stations, express bus filter) ---------- */
+  function durStr(m) {
+    var rt = c().rail || {};
+    m = Math.max(0, Math.round(m || 0));
+    var h = Math.floor(m / 60), mm = m % 60;
+    if (h && mm) return fmt(rt.durHM || '{h}h {m}m', { h: h, m: mm });
+    if (h) return fmt(rt.durH || '{h}h', { h: h });
+    return fmt(rt.durMin || '{m}m', { m: mm });
+  }
+  function durRange(pair) {
+    if (!pair) return '';
+    if (pair[0] === pair[1]) return durStr(pair[0]);
+    return durStr(pair[0]) + '–' + durStr(pair[1]);
+  }
+  function gapStr(sl, tx) {
+    if (!sl || !sl.n) return '';
+    if (sl.n === 1) return fmt(tx.gapOne || '{n}', { n: sl.n });
+    var g = sl.gap || [0, 0];
+    if (!g[0] && !g[1]) return fmt(tx.gapOne || '{n}', { n: sl.n });
+    if (g[0] === g[1]) return fmt(tx.gapMin || '{n}', { n: g[0] });
+    return fmt(tx.gapRange || '{a}-{b}', { a: g[0], b: g[1] });
+  }
+  function railName(key) {
+    var rt = c().rail || {};
+    return (rt.stationNames && rt.stationNames[key]) || (rt.stopNames && rt.stopNames[key]) || key;
+  }
+  function nextDayOf(dep, arr) {
+    if (!dep || !arr) return false;
+    return arr < dep;
+  }
+  function stationDiagramSVG(key, txSt) {
+    var nodes = (txSt && txSt.diagram) || [];
+    var out = ['<svg class="st-svg" viewBox="0 0 360 168" role="img" aria-label="' + esc(txSt.diagramAria || txSt.name || '') + '">'];
+    out.push('<rect class="st-bg" x="2" y="2" width="356" height="164" rx="16"/>');
+    out.push('<line class="st-spine" x1="30" y1="24" x2="30" y2="144"/>');
+    nodes.slice(0, 4).forEach(function (lbl, i) {
+      var y = 24 + i * 40;
+      out.push('<circle class="st-dot' + (i === 0 ? ' on' : '') + '" cx="30" cy="' + y + '" r="7"/>');
+      out.push('<rect class="st-box" x="50" y="' + (y - 15) + '" width="298" height="30" rx="10"/>');
+      out.push('<text class="st-txt" x="62" y="' + (y + 1) + '">' + esc(lbl) + '</text>');
+    });
+    out.push('</svg>');
+    return out.join('');
+  }
+
+  function renderRail() {
+    var tx = c().rail;
+    if (!tx || !D.rail) return '';
+    var lineKey = RAIL_LINES.indexOf(state.railLine) >= 0 ? state.railLine : RAIL_LINES[0];
+    var line = D.rail.lines[lineKey];
+    var dir = state.railDir === 'up' ? 'up' : 'down';
+    var dd = line.dir[dir];
+    var lineTabs = '<div class="rail-tabs" role="group" aria-label="' + esc(tx.lineTabLabel) + '">' + RAIL_LINES.map(function (k) {
+      return '<button type="button" class="rail-tab' + (k === lineKey ? ' on' : '') + '" data-rail-line="' + k + '" aria-pressed="' + (k === lineKey) + '">' + esc(tx.lineNames[k]) + '</button>';
+    }).join('') + '</div>';
+    var dirSeg = '<div class="dir-seg" role="group" aria-label="' + esc(tx.dirLabel) + '">' + RAIL_DIRS.map(function (d) {
+      return '<button type="button" data-rail-dir="' + d + '" aria-pressed="' + (d === dir) + '">' + esc(tx.dir[lineKey][d]) + '</button>';
+    }).join('') + '</div>';
+    var stops = line.stops.slice();
+    if (dir === 'up') stops.reverse();
+    var rows = stops.map(function (st) {
+      var tt = st[dir];
+      var tstr = (tt[0] === 0 && tt[1] === 0) ? esc(tx.originWord) : esc(durRange(tt));
+      var fstr = st.fare ? '₩' + Number(st.fare).toLocaleString('en-US') : '–';
+      return '<tr class="rail-stop" id="railStop-' + esc(st.key) + '"><th scope="row">' + esc(tx.stopNames[st.key] || st.key) + '</th>' +
+        '<td>' + tstr + '</td><td>' + fstr + '</td></tr>';
+    }).join('');
+    var ndL = nextDayOf(dd.last, dd.lastArr);
+    var ndF = nextDayOf(dd.first, dd.firstArr);
+    var extras = [];
+    if (dd.lastExtra) {
+      if (lineKey === 'honam' && dd.lastExtraArr) extras.push(fmt(tx.honamExtraLast || '{t} → {a}', { t: dd.lastExtra, a: dd.lastExtraArr + ' (' + tx.nextDay + ')' }));
+      else extras.push(fmt(tx.extraLast || '{t}', { t: dd.lastExtra }));
+    }
+    if (dd.firstExtra) extras.push(fmt(tx.extraFirst || '{t}', { t: dd.firstExtra }));
+    if (lineKey === 'honam' && dir === 'up') extras.push(tx.honamExtraUp);
+    var fl = '<div class="rail-fl">' +
+      '<div class="fl"><span class="fl-lbl">' + esc(tx.first) + '</span><span class="fl-val">' + esc(dd.first) + '</span><span class="fl-sub">→ ' + esc(dd.firstArr) + (ndF ? ' (' + esc(tx.nextDay) + ')' : '') + '</span></div>' +
+      '<div class="fl"><span class="fl-lbl">' + esc(tx.last) + '</span><span class="fl-val">' + esc(dd.last) + '</span><span class="fl-sub">→ ' + esc(dd.lastArr) + (ndL ? ' (' + esc(tx.nextDay) + ')' : '') + '</span></div>' +
+      '<div class="fl"><span class="fl-lbl">' + esc(tx.fastest) + '</span><span class="fl-val">' + esc(durRange(dd.fastest)) + '</span><span class="fl-sub">' + esc(fmt(tx.dailyCount, { n: dd.daily, m: dd.total })) + '</span></div>' +
+      '</div>';
+    var extraHtml = extras.length ? '<p class="rail-extra">' + extras.map(esc).join(' · ') + '</p>' : '';
+    var slotRows = SLOT_KEYS.map(function (sk) {
+      var sl = dd.slots[sk];
+      if (!sl) return '';
+      return '<li class="slot-row"><span class="slot-name">' + esc(tx.slotNames[sk]) + '</span><span class="slot-val">' +
+        esc(fmt(tx.slotLine, { n: sl.n, gap: gapStr(sl, tx), sample: sl.sample.join(', ') })) + '</span></li>';
+    }).join('');
+    var srtRows = Object.keys(line.srt || {}).map(function (k) {
+      var r = line.srt[k];
+      return '<li>' + esc(fmt(tx.srtLine, {
+        from: railName(r.from), to: railName(r.to), first: r.first, last: r.last, n: r.n, fast: durStr(r.fastest), fare: r.fare
+      })) + '</li>';
+    }).join('');
+    var klook = affUrl('korailpass');
+    var bookLinks = [
+      ['url', D.links.korail, tx.bookingLinks.korail],
+      ['url', D.links.korailpass, tx.bookingLinks.pass],
+      ['aff', klook, tx.bookingLinks.klook],
+      ['url', D.links.klookrail, tx.bookingLinks.klookRail]
+    ].map(function (b) {
+      return '<a class="sub-link" href="' + esc(b[1]) + '" target="_blank" rel="' + (b[0] === 'aff' ? 'sponsored ' : '') + 'noopener noreferrer">' +
+        esc(b[2]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+    }).join('');
+    var stationCards = D.rail.stationOrder.map(function (sk) {
+      var media = D.rail.stationMedia[sk], st = tx.stations[sk];
+      var caps = st.photoCaptions || [];
+      var gallery = '<div class="photo-gallery two-up rail-gallery">' + media.photos.map(function (src, i) {
+        return '<figure class="photo"><img src="' + esc(src) + '" alt="' + esc(caps[i] || '') + '" loading="lazy" decoding="async">' +
+          (caps[i] ? '<figcaption>' + esc(caps[i]) + '</figcaption>' : '') + '</figure>';
+      }).join('') + '</div>';
+      return '<article class="card station-card" id="station-' + esc(sk) + '">' +
+        '<div class="hub-head"><h3>' + esc(st.name) + '</h3><span class="hub-tag">' + esc(st.tag) + '</span></div>' +
+        gallery +
+        '<p class="hub-lead">' + esc(st.lead) + '</p>' +
+        '<div class="st-layout"><div class="st-diagram"><h4 class="rail-h">' + esc(st.diagramTitle) + '</h4>' + stationDiagramSVG(sk, st) + '</div>' +
+        '<div class="st-side"><h4 class="rail-h">' + esc(st.linesTitle) + '</h4><ul class="st-list">' + (st.lines || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<a class="btn ghost st-map" href="' + esc(media.maps) + '" target="_blank" rel="noopener noreferrer">' + esc(st.maps) + ' ↗</a></div></div>' +
+        '<div class="chk-tip st-tips"><b>' + esc(st.tipsTitle) + '</b><ul class="chk-list">' + (st.tips || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        '</article>';
+    }).join('');
+
+    return '<section class="sec" id="sec-rail">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      lineTabs + dirSeg +
+      '<div class="card rail-card" id="railLineCard">' +
+        '<div class="rail-head"><h3>' + esc(tx.lineNames[lineKey]) + '</h3><span class="rail-tag">' + esc(tx.lineTags[lineKey]) + '</span></div>' +
+        fl + extraHtml +
+        '<h4 class="rail-h">' + esc(tx.stopsTitle) + '</h4>' +
+        '<div class="rail-table-wrap"><table class="rail-stops"><thead><tr><th scope="col">' + esc(tx.stopCols.station) + '</th><th scope="col">' + esc(tx.stopCols.time) + '</th><th scope="col">' + esc(tx.stopCols.fare) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="rail-note">' + esc(tx.stopsNote) + '</p>' +
+        '<h4 class="rail-h">' + esc(tx.slotsTitle) + '</h4>' +
+        '<ul class="slot-list">' + slotRows + '</ul>' +
+        '<p class="rail-note">' + esc(tx.firstLastNote) + '</p>' +
+        '<div class="rail-srt"><h4 class="rail-h">' + esc(tx.srtTitle) + '</h4><p class="rail-note">' + esc(tx.srtSub) + '</p><ul class="srt-list">' + srtRows + '</ul></div>' +
+      '</div>' +
+      '<h3 class="sub-h">' + esc(tx.stationCardsTitle) + '</h3>' + stationCards +
+      '<div class="card rail-book"><h3>' + esc(tx.bookingTitle) + '</h3><div class="sub-links">' + bookLinks + '</div>' +
+        '<h4 class="rail-h">' + esc(tx.tipsTitle) + '</h4><ul class="chk-list rail-tips">' + (tx.tips || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<p class="route-note">' + esc(tx.verified) + '</p>' +
+      '</section>';
+  }
+
+  /* ---------- Express bus search / filter ---------- */
+  function busDestAll(rk) {
+    return D.langs.map(function (l) { return (D.copy[l.code].rail.bus.dest || {})[rk] || ''; }).join(' ') + ' ' + rk;
+  }
+  function busMatches() {
+    var tx = c().rail.bus;
+    var q = (state.busQuery || '').trim().toLowerCase();
+    return D.bus.routeOrder.filter(function (rk) {
+      var r = D.bus.routes[rk];
+      if (state.busRegion !== 'all' && state.busRegion !== rk) return false;
+      if (state.busSlot !== 'all' && !(r.slots[state.busSlot] && r.slots[state.busSlot].n)) return false;
+      if (q) {
+        var hay = (busDestAll(rk) + ' ' + tx.terminals[r.terminal] + ' ' + tx.terminalShort[r.terminal]).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function busFareHtml(r, tx) {
+    var parts = [];
+    var map = [['std', 'std'], ['ex', 'ex'], ['pr', 'pr'], ['nightEx', 'nightEx'], ['nightPr', 'nightPr']];
+    map.forEach(function (m) {
+      if (r.fares[m[0]]) parts.push('<span class="fare-chip"><i>' + esc(tx.grades[m[1]]) + '</i> ₩' + esc(r.fares[m[0]]) + '</span>');
+    });
+    return parts.join('');
+  }
+  function renderBusResults() {
+    var tx = c().rail.bus;
+    var keys = busMatches();
+    if (!keys.length) return '<p class="bus-empty">' + esc(tx.noResults) + '</p>';
+    return keys.map(function (rk) {
+      var r = D.bus.routes[rk];
+      var slotKeys = state.busSlot === 'all' ? SLOT_KEYS : [state.busSlot];
+      var slotHtml = slotKeys.map(function (sk) {
+        var sl = r.slots[sk];
+        if (!sl) return '';
+        return '<div class="bus-slot"><span class="bs-name">' + esc(tx.slotNames[sk]) + '</span><span class="bs-val">' +
+          esc(fmt(tx.slotLine, { n: sl.n, gap: gapStr(sl, tx), sample: sl.sample.join(', ') })) + '</span></div>';
+      }).join('');
+      return '<article class="bus-card" id="busCard-' + esc(rk) + '" data-bus-card="' + esc(rk) + '">' +
+        '<div class="bus-head"><h4>' + esc(tx.dest[rk]) + '</h4><span class="bus-term">' + esc(tx.terminalShort[r.terminal]) + '</span></div>' +
+        '<div class="bus-meta">' +
+          '<span><b>' + esc(tx.firstLastLabel) + '</b> ' + esc(r.first) + ' – ' + esc(r.last) + (r.extra ? ' <em>(' + esc(fmt(tx.nightExtra, { t: r.extra })) + ')</em>' : '') + '</span>' +
+          '<span><b>' + esc(tx.durLabel) + '</b> ' + esc(durRange(r.dur)) + '</span>' +
+          '<span>' + esc(fmt(tx.dailyLabel, { n: Object.keys(r.slots).reduce(function (a, k) { return a + (r.slots[k].n || 0); }, 0) })) + '</span>' +
+        '</div>' +
+        '<div class="bus-fares"><b>' + esc(tx.fareLabel) + '</b> ' + busFareHtml(r, tx) + '</div>' +
+        '<div class="bus-slots"><div class="bus-slots-h">' + esc(tx.slotHeading) + '</div>' + slotHtml + '</div>' +
+        '</article>';
+    }).join('');
+  }
+  function renderBus() {
+    var tx = c().rail.bus;
+    var regionChips = BUS_REGIONS.map(function (rk) {
+      var lbl = rk === 'all' ? tx.regionAll : tx.dest[rk];
+      return '<button type="button" class="chip" data-bus-region="' + esc(rk) + '" aria-pressed="' + (state.busRegion === rk) + '">' + esc(lbl) + '</button>';
+    }).join('');
+    var slotChips = BUS_SLOTS.map(function (sk) {
+      var lbl = sk === 'all' ? tx.slotAll : tx.slotNames[sk];
+      return '<button type="button" class="chip" data-bus-slot="' + esc(sk) + '" aria-pressed="' + (state.busSlot === sk) + '">' + esc(lbl) + '</button>';
+    }).join('');
+    var keys = busMatches();
+    return '<section class="sec" id="sec-bus">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<div class="card bus-filter">' +
+        '<label class="sr-only" for="busSearch">' + esc(tx.searchLabel) + '</label>' +
+        '<div class="bus-search-row"><input id="busSearch" class="bus-input" type="search" autocomplete="off" placeholder="' + esc(tx.searchPlaceholder) + '" value="' + esc(state.busQuery) + '">' +
+        (state.busRegion !== 'all' || state.busSlot !== 'all' || state.busQuery ? '<button type="button" class="linkbtn bus-clear" data-act="bus-clear">' + esc(tx.clear) + '</button>' : '') + '</div>' +
+        '<div class="bus-chips-lbl">' + esc(tx.regionLabel) + '</div>' +
+        '<div class="chips bus-chips" role="group" aria-label="' + esc(tx.regionLabel) + '">' + regionChips + '</div>' +
+        '<div class="bus-chips-lbl">' + esc(tx.slotLabel) + '</div>' +
+        '<div class="chips bus-chips" role="group" aria-label="' + esc(tx.slotLabel) + '">' + slotChips + '</div>' +
+        '<div class="bus-count" id="busCount" aria-live="polite">' + esc(fmt(tx.resultsCount, { n: keys.length })) + '</div>' +
+        '<div id="busResults">' + renderBusResults() + '</div>' +
+      '</div>' +
+      '<div class="card rail-book"><h3>' + esc(tx.bookTitle) + '</h3><ol class="bus-book-list">' + tx.bookRows.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+      '<p class="route-note">' + esc(tx.note) + '</p>' +
+      '</section>';
+  }
+  function updateBusResults() {
+    var res = document.getElementById('busResults');
+    if (res) res.innerHTML = renderBusResults();
+    var cnt = document.getElementById('busCount');
+    if (cnt) cnt.textContent = fmt(c().rail.bus.resultsCount, { n: busMatches().length });
+  }
+
+  /* ---------- Ferries section ---------- */
+  function renderFerry() {
+    var tx = c().ferry;
+    if (!tx || !D.ferry) return '';
+    var altCards = D.ferry.jejuAltOrder.map(function (k) {
+      var fc = tx.altCards[k];
+      return '<article class="card ferry-card" id="ferry-' + esc(k) + '">' +
+        '<div class="hub-head"><h4>' + esc(fc.name) + '</h4><span class="ferry-tag">' + esc(fc.tag) + '</span></div>' +
+        '<p class="ferry-lead">' + esc(fc.lead) + '</p>' +
+        '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.dep) + '</span><span>' + esc(fc.shipsNote) + '</span></div>' +
+        (fc.backNote ? '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.back) + '</span><span>' + esc(fc.backNote) + '</span></div>' : '') +
+        '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.fare) + '</span><span>' + esc(fc.fareNote) + '</span></div>' +
+        '<p class="ferry-tip">' + esc(fc.tip) + '</p>' +
+        '<a class="sub-link" href="' + esc(fc.link) + '" target="_blank" rel="noopener noreferrer">' + esc(tx.altLink) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>' +
+        '</article>';
+    }).join('');
+    var portCards = D.ferry.ulleungPortOrder.map(function (k) {
+      var p = tx.ports[k], st = D.ferry.ulleungPorts[k];
+      var status = tx.portStatus[st.status] || '';
+      var rows = [];
+      if (p.lead) rows.push('<p class="ferry-lead">' + esc(p.lead) + '</p>');
+      rows.push('<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.status) + '</span><span class="ferry-status s-' + esc(st.status) + '">' + esc(status) + '</span></div>');
+      if (st.dep) rows.push('<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.dep) + '</span><span>' + esc(st.dep + ' → ' + st.arr + ' · ' + durStr(st.dur)) + (st.back ? ' · ' + esc(tx.portLabels.back) + ' ' + esc(st.back + ' → ' + st.backArr) : '') + '</span></div>');
+      rows.push('<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.fare) + '</span><span>' + esc(p.fare) + '</span></div>');
+      if (p.phone && p.phone !== '—') rows.push('<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.phone) + '</span><span>' + esc(p.phone) + '</span></div>');
+      return '<article class="card ferry-card" id="ferry-' + esc(k) + '">' +
+        '<div class="hub-head"><h4>' + esc(p.name) + '</h4><span class="ferry-tag">' + esc(p.tag) + '</span></div>' + rows.join('') +
+        '<a class="sub-link" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + esc(p.phone && p.phone !== '—' ? p.phone : tx.altLink) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>' +
+        '</article>';
+    }).join('');
+    var dk = tx.dokdo;
+    var dokdoHtml = '<article class="card ferry-card" id="ferry-dokdo">' +
+      '<div class="hub-head"><h4>' + esc(dk.name) + '</h4><span class="ferry-tag">' + esc(dk.tag) + '</span></div>' +
+      '<p class="ferry-lead">' + esc(dk.lead) + '</p>' +
+      '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.fare) + '</span><span>' + esc(dk.fare) + '</span></div>' +
+      '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.phone) + '</span><span>' + esc(dk.phone) + '</span></div>' +
+      '<p class="ferry-note">' + esc(dk.season) + '</p>' +
+      '<h4 class="rail-h">' + esc(dk.conditionsTitle) + '</h4>' +
+      '<ul class="chk-list ferry-cond">' + (dk.conditions || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<a class="sub-link" href="' + esc(dk.link) + '" target="_blank" rel="noopener noreferrer">' + esc(dk.phone) + ' ↗</a>' +
+      '</article>';
+    var bookLinks = Object.keys(tx.bookLinks).map(function (k) {
+      var u = D.links[k] || '#';
+      return '<a class="sub-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(tx.bookLinks[k]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+    }).join('');
+    return '<section class="sec" id="sec-ferry">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<h3 class="sub-h">' + esc(tx.jejuTitle) + '</h3>' +
+      '<div class="banner ferry-alert" id="ferry-busan-jeju" role="note"><span class="bmark" aria-hidden="true">!</span><span><b>' + esc(tx.busanAlertTitle) + '</b><br>' + esc(tx.busanAlert) + '</span></div>' +
+      '<h4 class="rail-h">' + esc(tx.altsTitle) + '</h4>' +
+      '<div class="ferry-grid">' + altCards + '</div>' +
+      '<h3 class="sub-h">' + esc(tx.ulleungTitle) + '</h3>' +
+      '<div class="banner ferry-alert" id="ferry-ulleung-status" role="note"><span class="bmark" aria-hidden="true">!</span><span><b>' + esc(tx.ulleungAlertTitle) + '</b><br>' + esc(tx.ulleungAlert) + '</span></div>' +
+      '<h4 class="rail-h">' + esc(tx.portsTitle) + '</h4>' +
+      '<div class="ferry-grid">' + portCards + '</div>' +
+      '<h3 class="sub-h">' + esc(tx.dokdoTitle) + '</h3>' + dokdoHtml +
+      '<div class="card rail-book"><h3>' + esc(tx.bookTitle) + '</h3><div class="sub-links">' + bookLinks + '</div>' +
+        '<ul class="chk-list rail-tips">' + (tx.bookRows || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<p class="route-note">' + esc(tx.verified) + '</p>' +
+      '</section>';
+  }
+
+  /* ---------- whole-site search (magnifier) ---------- */
+  function buildSearchIndex() {
+    if (state.searchIdx && state.searchIdxLang === state.lang) return state.searchIdx;
+    var tx = c(), out = [];
+    var allNames = function (getter) {
+      return D.langs.map(function (l) { try { return getter(D.copy[l.code]) || ''; } catch (e) { return ''; } }).join(' ');
+    };
+    function add(cat, title, sub, hay, go) {
+      out.push({ cat: cat, title: title || '', sub: sub || '', hay: ((title || '') + ' ' + (sub || '') + ' ' + (hay || '')).toLowerCase(), go: go || {} });
+    }
+    ['icn', 'gmp', 'cju'].forEach(function (k) {
+      var t = tx.tabs[k];
+      add('airport', t.full || t.city, t.city, k + ' ' + allNames(function (x) { return x.tabs[k].full + ' ' + x.tabs[k].city; }), { airport: k, scroll: '#top' });
+    });
+    add('section', tx.videos.title, tx.videos.sub, 'video guide', { airport: 'icn', scroll: '#sec-videos' });
+    add('section', tx.chk.title, tx.chk.sub, 'checklist arrival 5 minutes', { airport: 'icn', scroll: '#sec-checklist' });
+    add('section', tx.map.title, tx.map.sub, 'terminal map T1 T2', { airport: 'icn', scroll: '#sec-maps' });
+    add('section', tx.seoul.title, tx.seoul.sub, 'AREX airport railroad limousine bus T-money', { airport: 'icn', scroll: '#sec-seoul' });
+    add('section', tx.hubs.title, tx.hubs.sub, 'Seoul districts attractions', { airport: 'icn', scroll: '#sec-hubs' });
+    add('section', tx.subway.title, tx.subway.sub, 'subway metro line map', { airport: 'icn', scroll: '#sec-subway' });
+    add('section', tx.rail.title, tx.rail.sub, 'KTX SRT train station rail bus', { airport: 'icn', scroll: '#sec-rail' });
+    add('section', tx.ferry.title, tx.ferry.sub, 'ferry ship jeju ulleungdo dokdo busan mokpo', { airport: 'icn', scroll: '#sec-ferry' });
+    add('section', tx.transit.title, tx.transit.sub, 'T-money climate card wowpass transit card', { airport: 'icn', scroll: '#sec-transit' });
+    add('section', tx.cards.title, tx.cards.sub, 'essentials esim klook', { airport: 'icn', scroll: '#sec-essentials' });
+    HUB_ORDER.forEach(function (hid) {
+      var h = tx.hubs.items[hid];
+      if (!h) return;
+      var hay = [h.name, h.tag, h.lead, (h.routes || []).map(function (r) { return [r.label, r.fare, r.time, r.where, r.note].join(' '); }).join(' '), (h.pending || []).join(' '), allNames(function (x) { return x.hubs.items[hid].name + ' ' + x.hubs.items[hid].tag; })].join(' ');
+      add('hub', h.name, h.tag, hay, { airport: 'icn', hub: hid, scroll: '#sec-hubs', flash: '#hubCard' });
+    });
+    Object.keys(tx.subway.stations || {}).forEach(function (k) {
+      var nm = tx.subway.stations[k];
+      var alias = ({ hongik: 'Hongdae Hongik Univ. 홍대 홍대입구 弘大 弘益大学 ホンデ 홍대입구역' })[k] || '';
+      add('subway', nm, tx.subway.title, k + ' ' + alias + ' ' + allNames(function (x) { return (x.subway.stations || {})[k]; }), { airport: 'icn', scroll: '#sec-subway', flash: '.sub-card' });
+    });
+    tx.chk.items.forEach(function (it) {
+      add('checklist', it.title, it.lead, [it.lead, (it.t1 || []).join(' '), (it.t2 || []).join(' '), it.tip, it.warn, it.id].join(' '), { airport: 'icn', scroll: '#sec-checklist', flash: '.chk[data-chk="' + it.id + '"]' });
+    });
+    ['t1', 't2'].forEach(function (term) {
+      (tx.map.places[term] || []).forEach(function (p) {
+        add('place', p.name, tx.map.floorStrip[term] + ' · ' + p.floor + ' ' + p.where, [p.name, p.floor, p.where, p.time, p.id].join(' '), { airport: 'icn', terminal: term, cat: 'all', scroll: '#sec-maps', flash: '.place[data-loc="' + p.id + '"]' });
+      });
+    });
+    (tx.gmp.sections || []).forEach(function (s, i) {
+      add('gmp', s.title, '', (s.rows || []).map(function (r) { return r.join(' '); }).join(' '), { airport: 'gmp', scroll: '#gmpSec' + i });
+    });
+    JEJU_ORDER.forEach(function (id) {
+      var it = tx.jeju.spots.items[id];
+      if (!it) return;
+      add('jeju', it.name, it.area, [it.name, it.area, it.tag, it.line, it.lead, it.notice, (it.routes || []).map(function (r) { return [r.label, r.fare, r.time, r.where, r.note].join(' '); }).join(' '), allNames(function (x) { return x.jeju.spots.items[id].name + ' ' + x.jeju.spots.items[id].area; })].join(' '), { airport: 'cju', spot: id, scroll: '#sec-jeju-spots', flash: '#jspotDetail' });
+    });
+    tx.jeju.courses.items.forEach(function (it, i) {
+      add('jeju', it.title, it.meta, [it.title, it.meta, it.body, it.tip].join(' '), { airport: 'cju', scroll: '#sec-jeju-course', flash: '#jejuCourse' + i });
+    });
+    tx.jeju.transport.areas.forEach(function (a, i) {
+      add('jeju', a.dest, a.time, [a.dest, a.mode, a.time, a.where, a.fare].join(' '), { airport: 'cju', scroll: '#sec-jeju-transport', flash: '#jarea' + i });
+    });
+    D.rail.lineOrder.forEach(function (lineKey) {
+      var ln = D.rail.lines[lineKey];
+      ln.stops.forEach(function (st) {
+        var nm = tx.rail.stopNames[st.key];
+        add('rail', nm, tx.rail.lineNames[lineKey], [nm, tx.rail.lineTags[lineKey], lineKey, st.key, allNames(function (x) { return x.rail.stopNames[st.key]; })].join(' '), { airport: 'icn', railLine: lineKey, railDir: 'down', scroll: '#sec-rail', flash: '#railStop-' + st.key });
+      });
+    });
+    D.rail.stationOrder.forEach(function (sk) {
+      var st = tx.rail.stations[sk];
+      add('rail', st.name, st.tag, [st.name, st.tag, st.lead, (st.lines || []).join(' '), (st.tips || []).join(' '), allNames(function (x) { return x.rail.stations[sk].name + ' ' + x.rail.stations[sk].tag; })].join(' '), { airport: 'icn', scroll: '#station-' + sk, flash: '#station-' + sk });
+    });
+    D.bus.routeOrder.forEach(function (rk) {
+      var r = D.bus.routes[rk];
+      var dest = tx.rail.bus.dest[rk];
+      add('bus', dest, tx.rail.bus.title, [dest, tx.rail.bus.terminals[r.terminal], rk, 'express bus gosok', allNames(function (x) { return x.rail.bus.dest[rk] + ' ' + x.rail.bus.terminals[r.terminal]; })].join(' '), { airport: 'icn', busRegion: rk, busSlot: 'all', busQuery: '', scroll: '#sec-bus', flash: '#busCard-' + rk });
+    });
+    D.ferry.jejuAltOrder.forEach(function (k) {
+      var fc = tx.ferry.altCards[k];
+      add('ferry', fc.name, fc.tag, [fc.name, fc.tag, fc.lead, fc.shipsNote, fc.backNote, fc.fareNote, fc.tip, k, 'jeju ferry busan'].join(' '), { airport: 'icn', scroll: '#ferry-' + k, flash: '#ferry-' + k });
+    });
+    add('ferry', tx.ferry.busanAlertTitle, tx.ferry.jejuTitle, 'busan jeju ferry suspended 부산항 제주 배', { airport: 'icn', scroll: '#ferry-busan-jeju', flash: '#ferry-busan-jeju' });
+    D.ferry.ulleungPortOrder.forEach(function (k) {
+      var p = tx.ferry.ports[k];
+      add('ferry', p.name, p.tag, [p.name, p.tag, p.lead, p.fare, p.phone, k, 'ulleungdo ulleung ferry'].join(' '), { airport: 'icn', scroll: '#ferry-' + k, flash: '#ferry-' + k });
+    });
+    add('ferry', tx.ferry.ulleungAlertTitle, tx.ferry.ulleungTitle, 'ulleungdo ulleung ferry suspended 울릉도', { airport: 'icn', scroll: '#ferry-ulleung-status', flash: '#ferry-ulleung-status' });
+    add('ferry', tx.ferry.dokdo.name, tx.ferry.dokdo.tag, [tx.ferry.dokdo.lead, tx.ferry.dokdo.season, tx.ferry.dokdo.fare, (tx.ferry.dokdo.conditions || []).join(' '), 'dokdo 독도 ferry'].join(' '), { airport: 'icn', scroll: '#ferry-dokdo', flash: '#ferry-dokdo' });
+    add('transit', tx.transit.title, tx.transit.sub, ['T-money', 'Climate Card', 'WOWPASS', tx.transit.warn, tx.transit.rule, (tx.transit.buyRows || []).join(' ')].join(' '), { airport: 'icn', scroll: '#sec-transit' });
+    (tx.cards.items || []).forEach(function (it) {
+      add('essential', it.title, it.tag, [it.title, it.tag, it.text, it.cta].join(' '), { airport: 'icn', scroll: '#sec-essentials' });
+    });
+    state.searchIdx = out; state.searchIdxLang = state.lang;
+    return out;
+  }
+  function searchQuery(q) {
+    var toks = String(q || '').toLowerCase().split(/\s+/).filter(function (x) { return x.length > 0; });
+    if (!toks.length) return [];
+    var idx = buildSearchIndex(), hits = [];
+    idx.forEach(function (e, i) {
+      var score = 0, ok = true;
+      toks.forEach(function (t) {
+        var ttl = e.title.toLowerCase();
+        if (e.hay.indexOf(t) < 0) { ok = false; return; }
+        score += 5;
+        if (ttl.indexOf(t) === 0) score += 25; else if (ttl.indexOf(t) >= 0) score += 15;
+        if ((e.sub || '').toLowerCase().indexOf(t) >= 0) score += 6;
+      });
+      if (ok) hits.push({ i: i, e: e, s: score });
+    });
+    hits.sort(function (a, b) { return b.s - a.s; });
+    return hits.slice(0, 18);
+  }
+  function renderSearchResults(q) {
+    var sx = c().search, box = document.getElementById('searchResults'), hint = document.getElementById('searchHint');
+    if (!box) return;
+    var query = String(q || '').trim();
+    if (!query) { box.innerHTML = ''; if (hint) { hint.hidden = false; hint.textContent = sx.prompt; } return; }
+    var hits = searchQuery(query);
+    if (hint) { hint.hidden = false; hint.textContent = fmt(sx.results, { n: hits.length }); }
+    if (!hits.length) { box.innerHTML = '<p class="search-empty">' + esc(fmt(sx.noResults, { q: query })) + '</p>'; return; }
+    box.innerHTML = hits.map(function (h) {
+      var e = h.e, ty = (sx.types && sx.types[e.cat]) || e.cat;
+      return '<button type="button" class="sres" role="listitem" data-sr="' + h.i + '">' +
+        '<span class="sres-type">' + esc(ty) + '</span>' +
+        '<span class="sres-main"><span class="sres-title">' + esc(e.title) + '</span>' +
+        (e.sub ? '<span class="sres-sub">' + esc(e.sub) + '</span>' : '') + '</span>' +
+        '<span class="sres-go" aria-hidden="true">›</span></button>';
+    }).join('');
+  }
+  function openSearchModal() {
+    var sx = c().search;
+    openModal('<div class="modal-head"><h3>' + esc(sx.title) + '</h3>' +
+      '<button type="button" class="btn ghost" data-act="search-close">' + esc(sx.close) + '</button></div>' +
+      '<div class="search-box"><span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></span>' +
+      '<input id="searchInput" class="search-input" type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(sx.placeholder) + '" aria-label="' + esc(sx.title) + '"></div>' +
+      '<p class="search-hint" id="searchHint">' + esc(sx.prompt) + '</p>' +
+      '<p class="search-subhint">' + esc(sx.hint) + '</p>' +
+      '<div class="search-results" id="searchResults" role="list"></div>');
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) panel.classList.add('panel-search');
+    var inp = document.getElementById('searchInput');
+    if (inp) inp.focus();
+  }
+  function flashTarget(sel) {
+    if (!sel) return;
+    var el = document.querySelector(sel);
+    if (!el) return;
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 2600);
+  }
+  function applySearchResult(entry) {
+    if (!entry) return;
+    var go = entry.go || {};
+    closeModal();
+    if (go.airport && go.airport !== state.airport) {
+      state.airport = go.airport; ssSet(SESSION.airport, go.airport);
+      state.sel = null; if (go.airport !== 'icn') { state.cat = 'all'; ssSet(SESSION.cat, 'all'); }
+    }
+    if (go.terminal) { state.terminal = go.terminal; ssSet(SESSION.terminal, go.terminal); }
+    if (go.cat) { state.cat = go.cat; ssSet(SESSION.cat, go.cat); }
+    if (go.hub) { state.hub = go.hub; ssSet(SESSION.hub, go.hub); }
+    if (go.spot) { state.spot = go.spot; ssSet(SESSION.spot, go.spot); }
+    if (go.railLine) { state.railLine = go.railLine; ssSet(SESSION.railline, go.railLine); }
+    if (go.railDir) { state.railDir = go.railDir; ssSet(SESSION.raildir, go.railDir); }
+    if (go.busRegion) { state.busRegion = go.busRegion; ssSet(SESSION.busregion, go.busRegion); }
+    if (go.busSlot) { state.busSlot = go.busSlot; ssSet(SESSION.busslot, go.busSlot); }
+    if (go.busQuery !== undefined) state.busQuery = go.busQuery;
+    render();
+    setTimeout(function () {
+      if (go.scroll) {
+        var tgt = go.scroll === '#top' ? document.getElementById('top') : (document.querySelector(go.scroll) || document.getElementById(go.scroll.slice(1)));
+        if (tgt) tgt.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+      flashTarget(go.flash);
+    }, 40);
   }
 
   function renderChecklist() {
@@ -845,7 +1329,7 @@
   }
 
   function renderIcn() {
-    return renderHero() + renderAirportPhotos('icn') + renderJump() + renderVideos() + renderChecklist() + renderMapSection() + renderSeoul() + renderHubs() + renderSubway() + renderTransit() + renderEssentials();
+    return renderHero() + renderAirportPhotos('icn') + renderJump() + renderVideos() + renderChecklist() + renderMapSection() + renderSeoul() + renderHubs() + renderSubway() + renderRail() + renderBus() + renderFerry() + renderTransit() + renderEssentials();
   }
 
   function renderOther(key) {
@@ -859,8 +1343,8 @@
       '</div></section>';
     out += renderAirportPhotos(key);
     if (key === 'gmp') {
-      out += tx.sections.map(function (s) {
-        return '<section class="sec"><div class="sec-head"><h2>' + esc(s.title) + '</h2></div>' +
+      out += tx.sections.map(function (s, si) {
+        return '<section class="sec" id="gmpSec' + si + '"><div class="sec-head"><h2>' + esc(s.title) + '</h2></div>' +
           '<div class="card"><dl class="kv">' + s.rows.map(function (r) {
             return '<div class="kv-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
           }).join('') + '</dl></div></section>';
@@ -979,8 +1463,8 @@
       return '<article class="card gate"><div class="gate-no"><span class="gate-word">' + esc(gateWord) + '</span>' + esc(g.gate) + '</div>' +
         '<div class="gate-body"><h3>' + esc(g.title) + '</h3><ul>' + g.rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div></article>';
     }).join('');
-    var areas = tx.areas.map(function (a) {
-      return '<article class="jarea">' +
+    var areas = tx.areas.map(function (a, ai) {
+      return '<article class="jarea" id="jarea' + ai + '">' +
         '<div class="jarea-head"><h4>' + esc(a.dest) + '</h4><span class="jarea-fare">' + esc(a.fare) + '</span></div>' +
         '<div class="jarea-mode">' + esc(a.mode) + '</div>' +
         '<div class="jarea-time">' + esc(a.time) + '</div>' +
@@ -1005,8 +1489,8 @@
     var tx = c().jeju.courses;
     return '<section class="sec" id="sec-jeju-course">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
-      '<div class="jcourses">' + tx.items.map(function (it) {
-        return '<article class="card jcourse"><h3>' + esc(it.title) + '</h3>' +
+      '<div class="jcourses">' + tx.items.map(function (it, ci) {
+        return '<article class="card jcourse" id="jejuCourse' + ci + '"><h3>' + esc(it.title) + '</h3>' +
           '<div class="jcourse-meta">' + esc(it.meta) + '</div>' +
           '<p class="jcourse-body">' + esc(it.body) + '</p>' +
           '<p class="jcourse-tip">' + esc(it.tip) + '</p></article>';
@@ -1294,7 +1778,29 @@
     }
   }
 
-  var CLICK_SEL = '[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot]';
+  var CLICK_SEL = '[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot]';
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === 'searchInput') { renderSearchResults(t.value); return; }
+    if (t.id === 'busSearch') {
+      state.busQuery = t.value;
+      updateBusResults();
+      var clearBtn = document.querySelector('.bus-clear');
+      var showClear = state.busRegion !== 'all' || state.busSlot !== 'all' || !!state.busQuery;
+      if (showClear && !clearBtn) {
+        var row = t.closest ? t.closest('.bus-search-row') : null;
+        if (row) {
+          clearBtn = document.createElement('button');
+          clearBtn.type = 'button'; clearBtn.className = 'linkbtn bus-clear';
+          clearBtn.setAttribute('data-act', 'bus-clear');
+          clearBtn.textContent = c().rail.bus.clear;
+          row.appendChild(clearBtn);
+        }
+      } else if (!showClear && clearBtn) { clearBtn.remove(); }
+    }
+  });
 
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest(CLICK_SEL) : null;
@@ -1415,6 +1921,47 @@
     if (d.act === 'reset') { resetChk(); return; }
     if (d.act === 'unselect') { state.sel = null; render(); return; }
     if (d.act === 'modal-close') { closeModal(); return; }
+    if (d.act === 'search-open') { openSearchModal(); return; }
+    if (d.act === 'search-close') { closeModal(); return; }
+    if (d.act === 'bus-clear') {
+      state.busRegion = 'all'; ssSet(SESSION.busregion, 'all');
+      state.busSlot = 'all'; ssSet(SESSION.busslot, 'all');
+      state.busQuery = '';
+      render();
+      var sr = document.getElementById('sec-bus');
+      if (sr) sr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (d.railLine) {
+      if (RAIL_LINES.indexOf(d.railLine) >= 0 && d.railLine !== state.railLine) {
+        state.railLine = d.railLine; ssSet(SESSION.railline, d.railLine); render();
+      }
+      return;
+    }
+    if (d.railDir) {
+      if (RAIL_DIRS.indexOf(d.railDir) >= 0 && d.railDir !== state.railDir) {
+        state.railDir = d.railDir; ssSet(SESSION.raildir, d.railDir); render();
+      }
+      return;
+    }
+    if (d.busRegion) {
+      if (BUS_REGIONS.indexOf(d.busRegion) >= 0 && d.busRegion !== state.busRegion) {
+        state.busRegion = d.busRegion; ssSet(SESSION.busregion, d.busRegion); render();
+      }
+      return;
+    }
+    if (d.busSlot) {
+      if (BUS_SLOTS.indexOf(d.busSlot) >= 0 && d.busSlot !== state.busSlot) {
+        state.busSlot = d.busSlot; ssSet(SESSION.busslot, d.busSlot); render();
+      }
+      return;
+    }
+    if (d.sr !== undefined) {
+      var idx = buildSearchIndex();
+      var hit = idx[parseInt(d.sr, 10)];
+      applySearchResult(hit);
+      return;
+    }
   });
 
   document.addEventListener('keydown', function (e) {
