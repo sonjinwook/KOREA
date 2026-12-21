@@ -315,6 +315,24 @@
     return out;
   }
 
+  /* Top shortcut bar — right under the header, above the airport tabs, hero and main tabs */
+  function renderTopSisters() {
+    var tx = c().sisters || {}, list = sisterItems();
+    if (!list.length) return '';
+    var nw = tx.newWin || '';
+    return '<nav class="sister-bar top-sisters" id="topSisters" aria-label="' + esc(tx.aria || tx.kicker || 'K-Series') + '">' +
+      '<div class="sister-bar-head"><span class="sister-bar-kicker">' + esc(tx.kicker || '') + '</span>' +
+      '<span class="sister-bar-tip">' + esc(nw) + '</span></div>' +
+      '<div class="sister-bar-links">' + list.map(function (it, i) {
+        return '<a class="sister-pill" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+          esc(it.no + ' · ' + it.name + ' (' + nw + ')') + '">' +
+          '<span class="sister-no" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="sister-pill-text"><span class="sister-pill-no">' + esc(it.no) + '</span>' +
+          '<span class="sister-pill-name">' + esc(it.short) + '</span></span>' +
+          '<span class="sister-ar" aria-hidden="true">↗</span></a>';
+      }).join('') + '</div></nav>';
+  }
+
   function renderSister() {
     var tx = c().sisters || {}, list = sisterItems();
     if (!list.length) return '';
@@ -1749,7 +1767,7 @@
     if (keep) { state.vt = keep.t; state.vplaying = keep.playing; }
     var tab = TABS.indexOf(state.tab) >= 0 ? state.tab : TABS[0];
     var hero = state.airport === 'icn' ? renderHero() : (state.airport === 'gmp' ? renderOtherHero('gmp') : renderJejuHero());
-    var html = renderTabs() + hero + renderMainTabs() + renderPane(tab);
+    var html = renderTopSisters() + renderTabs() + hero + renderMainTabs() + renderPane(tab);
     app.innerHTML = html;
     bindPlayer();
   }
