@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>K트립 가이드 — K-Trip Guide</title>
-<meta name="description" content="K-Trip Guide (K트립 가이드) — Incheon & Gimpo airports to Seoul: T1/T2 arrival checklist, terminal maps, Seoul districts and attractions (Gyeongbokgung, 63 Building, Seoul Sky, Lotte World, Namsan Tower, Hangang Park) — plus a dedicated Jeju Island guide: Seongsan Ilchulbong, Udo, Hallasan, Hyeopjae, Jusangjeolli Cliff, Dongmun Market and Jeju Airport transport. In English, 日本語, 中文, 한국어 and Français.">
+<meta name="description" content="K-Trip Guide (K트립 가이드) — Incheon & Gimpo airports to Seoul: T1/T2 arrival checklist, terminal maps, Seoul districts and attractions, KTX Gyeongbu & Honam line timetables and fares, express bus search by region and time, ferries to Jeju, Ulleungdo and Dokdo — plus a dedicated Jeju Island guide: Seongsan Ilchulbong, Udo, Hallasan, Hyeopjae, Jusangjeolli Cliff, Dongmun Market and Jeju Airport transport. In English, 日本語, 中文, 한국어 and Français.">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1F5CFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="K-Trip Guide">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./assets/icon-192.png">
 <meta name="theme-color" content="#1F5CFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#081120" media="(prefers-color-scheme: dark)">
 <!-- Open Graph / social share preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="K-Trip Guide">
 <meta property="og:title" content="K트립 가이드 — K-Trip Guide">
-<meta property="og:description" content="Incheon & Gimpo airports → Seoul in 5 minutes, and a dedicated Jeju travel guide with 8 places to visit, express buses, ferries and rental-car tips — in English, 日本語, 中文, 한국어 and Français.">
+<meta property="og:description" content="Incheon & Gimpo airports → Seoul in 5 minutes: KTX & express bus timetables, Seoul Station & Busan Station guides, ferries to Jeju·Ulleungdo·Dokdo, a Jeju travel guide and a whole-site search — in English, 日本語, 中文, 한국어 and Français. Works as an offline-ready web app.">
 <meta property="og:url" content="https://sonjinwook.github.io/KOREA/">
 <meta property="og:image" content="https://sonjinwook.github.io/KOREA/assets/og-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -43,7 +51,12 @@
         <span class="brand-sub" id="brandSub">K-Trip Guide</span>
       </span>
     </a>
-    <nav class="langs" id="langs" aria-label="Language"></nav>
+    <div class="head-tools">
+      <nav class="langs" id="langs" aria-label="Language"></nav>
+      <button type="button" class="head-search" id="searchBtn" data-act="search-open" aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -62,5 +75,15 @@
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>
+/* K-Trip Guide — offline-ready web app (service worker). Relative scope works at /KOREA/ and at the domain root. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (!/^https?:$/.test(location.protocol)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+})();
+</script>
 </body>
 </html>
