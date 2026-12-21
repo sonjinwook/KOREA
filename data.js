@@ -6,28 +6,45 @@ window.KAG = {
   "langs": [
     {
       "code": "en",
-      "label": "EN",
-      "htmlLang": "en"
+      "label": "English",
+      "htmlLang": "en",
+      "short": "EN"
     },
     {
       "code": "ja",
       "label": "日本語",
-      "htmlLang": "ja"
+      "htmlLang": "ja",
+      "short": "JA"
     },
     {
       "code": "zh",
       "label": "中文",
-      "htmlLang": "zh-Hans"
+      "htmlLang": "zh-Hans",
+      "short": "ZH"
     },
     {
       "code": "ko",
       "label": "한국어",
-      "htmlLang": "ko"
+      "htmlLang": "ko",
+      "short": "KO"
     },
     {
       "code": "fr",
       "label": "Français",
-      "htmlLang": "fr"
+      "htmlLang": "fr",
+      "short": "FR"
+    },
+    {
+      "code": "th",
+      "label": "ไทย",
+      "htmlLang": "th",
+      "short": "TH"
+    },
+    {
+      "code": "vi",
+      "label": "Tiếng Việt",
+      "htmlLang": "vi",
+      "short": "VI"
     }
   ],
   "geo": {
@@ -1276,7 +1293,7 @@ window.KAG = {
         "h1": "Gimpo Airport (GMP)",
         "h1b": "Seoul’s close-in airport.",
         "lead": "Gimpo sits at the edge of Seoul — Line 5, Line 9 and AREX leave from the domestic terminal, and a free shuttle links the two terminals.",
-        "soon": "Guide in preparation — core facts below",
+        "soon": "Core facts first — more detail is being added along the way",
         "sections": [
           {
             "title": "Getting into Seoul",
@@ -1355,20 +1372,25 @@ window.KAG = {
             ]
           }
         ],
-        "soonTitle": "Coming in the full guide",
+        "soonTitle": "More detail still to be added",
         "soonList": [
           "Gimpo 5-minute checklist",
           "Terminal map & bus stop map",
           "Limousine routes & fares",
           "ICN ↔ GMP transfer walk-through"
-        ]
+        ],
+        "note": {
+          "seoul": "The Seoul districts and sights guide is the same from Gimpo — take Line 5, Line 9 or AREX from the west side of Domestic 1F.",
+          "transit": "Intercity and city bus stops and taxis are on Domestic 1F. For KTX and ferries, ride AREX or Line 5 to Seoul Station first, then use the guide below.",
+          "metro": "Gimpo Airport station (Line 5 · Line 9 · AREX) is on the Seoul subway map below. T-money, transit cards and travel essentials work the same from every airport."
+        }
       },
       "cju": {
         "kicker": "Jeju International Airport · CJU",
         "h1": "Jeju Airport (CJU)",
         "h1b": "Five gates, five ways out.",
         "lead": "Which gate you leave by decides your bus, taxi, limousine or rental-car shuttle. One glance is enough.",
-        "soon": "Guide in preparation — core facts below",
+        "soon": "Core facts first — more detail is being added along the way",
         "gateWord": "Gate",
         "gatesTitle": "Gate by gate (1F)",
         "gates": [
@@ -1422,7 +1444,7 @@ window.KAG = {
           "Limousine 600 · 601 first and last times",
           "Walk between the International and Domestic 1F arrivals"
         ],
-        "soonTitle": "Coming in the full guide",
+        "soonTitle": "More detail still to be added",
         "soonList": [
           "Jeju 5-minute checklist",
           "Luggage storage rates & exact locations",
@@ -1451,10 +1473,10 @@ window.KAG = {
         "seekAria": "Play the video from {t}",
         "nowPlaying": "Now playing",
         "guideLocked": "Tap the video card above to open its section guide.",
-        "inProductionTitle": "The {name} video is coming soon",
-        "inProductionBody": "The {name} version is being recorded. Its section guide is already available below in {name}.",
-        "upcomingTitle": "{name} — coming in an update",
-        "upcomingBody": "The {name} video and section guide are being prepared. English and Japanese are ready to watch now.",
+        "inProductionTitle": "A {name} video is next on the list",
+        "inProductionBody": "For now only the English and Japanese videos are available. The {name} step-by-step guide is right below.",
+        "upcomingTitle": "{name} — next up",
+        "upcomingBody": "The video and step guide are in the works. English and Japanese videos are ready to watch now.",
         "upcomingCta": "Watch the English video",
         "nextTitle": "Next updates",
         "nextList": [
@@ -2938,7 +2960,8 @@ window.KAG = {
           "place": "Terminal map",
           "transit": "Transit card",
           "essential": "Essentials",
-          "gmp": "Gimpo Airport"
+          "gmp": "Gimpo Airport",
+          "flow": "3D map facility"
         }
       },
       "sisters": {
@@ -3071,6 +3094,49 @@ window.KAG = {
             }
           ],
           "note": "At Busan Station the KTX platforms are on 1F and the main hall is on 2F — the reverse of Seoul Station."
+        },
+        "ui": {
+          "play": "Play",
+          "pause": "Pause",
+          "restart": "Walk again from the start",
+          "here": "Here it is!",
+          "walking": "Walking…",
+          "tap": "Tap a facility or search for one — the character walks there",
+          "stepAria": "Show step {n} — {t}",
+          "spotAria": "Walk to {name}",
+          "start": "Start"
+        },
+        "spots": {
+          "airport": {
+            "arrival": "1F arrival hall",
+            "exchange": "Currency exchange",
+            "sim": "SIM card",
+            "store": "Convenience store",
+            "restroom": "Restroom",
+            "pharmacy": "Pharmacy",
+            "escalator": "Escalator",
+            "arex": "AREX airport railroad",
+            "bus": "Bus stop"
+          },
+          "seoul": {
+            "concourse": "2F main concourse",
+            "ticket": "Ticket office",
+            "store": "Convenience store",
+            "restroom": "Restroom",
+            "escalator": "Escalator",
+            "ktx": "KTX platform",
+            "subway": "B1 subway"
+          },
+          "busan": {
+            "platform": "KTX platform",
+            "ticket": "Ticket counter",
+            "store": "Convenience store",
+            "restroom": "Restrooms",
+            "hall": "2F main hall",
+            "escalator": "Escalator",
+            "subway": "Subway Line 1",
+            "bus": "City bus stop"
+          }
         }
       },
       "totop": "Back to top",
@@ -3859,7 +3925,7 @@ window.KAG = {
         "h1": "金浦空港（GMP）",
         "h1b": "ソウルに一番近い空港。",
         "lead": "金浦はソウルのすぐ外。国内線ターミナルの1階から5号線・9号線・空港鉄道（AREX）に乗れ、無料シャトルバスが2つのターミナルを結びます。",
-        "soon": "ガイド準備中 — 主要情報のみ掲載",
+        "soon": "まず要点をまとめています — 詳しい案内は随時追加中です",
         "sections": [
           {
             "title": "ソウル市内へ",
@@ -3938,20 +4004,25 @@ window.KAG = {
             ]
           }
         ],
-        "soonTitle": "完全版ガイドで追加予定",
+        "soonTitle": "これから追加していく案内",
         "soonList": [
           "金浦の5分チェックリスト",
           "ターミナルマップ・バス乗り場マップ",
           "リムジン路線・運賃",
           "ICN ↔ GMP 乗り継ぎガイド"
-        ]
+        ],
+        "note": {
+          "seoul": "ソウルの主要エリアと名所は、金浦空港からでも同じガイドが使えます。国内線1F西側から5号線・9号線・AREXに乗ってください。",
+          "transit": "高速バス・市内バスのりばとタクシーは国内線1Fにあります。KTXと船は、まずAREXか5号線でソウル駅へ行き、下の案内をご覧ください。",
+          "metro": "金浦空港駅（5号線・9号線・AREX）は下のソウル地下鉄路線図に載っています。T-moneyや交通カード、旅の準備物はどの空港からでも同じです。"
+        }
       },
       "cju": {
         "kicker": "済州国際空港 · CJU",
         "h1": "済州空港（CJU）",
         "h1b": "5つのゲート、5つの出口。",
         "lead": "どのゲートから出るかで、バス・タクシー・リムジン・レンタカーの送迎が決まります。ひと目でわかる早見表。",
-        "soon": "ガイド準備中 — 主要情報のみ掲載",
+        "soon": "まず要点をまとめています — 詳しい案内は随時追加中です",
         "gateWord": "ゲート",
         "gatesTitle": "ゲート別（1階）",
         "gates": [
@@ -4005,7 +4076,7 @@ window.KAG = {
           "リムジン 600 · 601 の始発・終電",
           "国際線1階と国内線1階の徒歩動線"
         ],
-        "soonTitle": "完全版ガイドで追加予定",
+        "soonTitle": "これから追加していく案内",
         "soonList": [
           "済州の5分チェックリスト",
           "荷物預かりの料金と詳しい場所",
@@ -4034,10 +4105,10 @@ window.KAG = {
         "seekAria": "{t} から動画を再生",
         "nowPlaying": "再生中",
         "guideLocked": "上の動画カードをタップすると、セクション別の解説が開きます。",
-        "inProductionTitle": "{name}版の動画は準備中です",
-        "inProductionBody": "{name}版の動画は制作中です。下のセクション別解説は {name} で先に公開しています。",
-        "upcomingTitle": "{name} — 今後のアップデートで追加",
-        "upcomingBody": "{name}版の動画と解説を準備中です。今は英語と日本語の動画をご覧いただけます。",
+        "inProductionTitle": "{name}版の動画は次に作る予定です",
+        "inProductionBody": "今は英語・日本語の動画だけです。{name}のステップ解説は下にそのままあります。",
+        "upcomingTitle": "{name} — 次の更新で",
+        "upcomingBody": "動画とステップ解説を制作中です。今は英語・日本語の動画をご覧いただけます。",
         "upcomingCta": "英語の動画を見る",
         "nextTitle": "次のアップデート",
         "nextList": [
@@ -5521,7 +5592,8 @@ window.KAG = {
           "place": "ターミナル地図",
           "transit": "交通カード",
           "essential": "お役立ち",
-          "gmp": "金浦空港"
+          "gmp": "金浦空港",
+          "flow": "3Dマップ施設"
         }
       },
       "sisters": {
@@ -5654,6 +5726,49 @@ window.KAG = {
             }
           ],
           "note": "釜山駅は KTX が 1F、メインホールが 2F です — ソウル駅とは逆の順番なのでご注意ください。"
+        },
+        "ui": {
+          "play": "再生",
+          "pause": "一時停止",
+          "restart": "最初から歩く",
+          "here": "ここです！",
+          "walking": "歩いています…",
+          "tap": "施設を押すか検索すると、キャラクターが歩いて向かいます",
+          "stepAria": "ステップ{n}を見る — {t}",
+          "spotAria": "{name}へ歩く",
+          "start": "スタート"
+        },
+        "spots": {
+          "airport": {
+            "arrival": "1F 到着ロビー",
+            "exchange": "両替",
+            "sim": "SIMカード",
+            "store": "コンビニ",
+            "restroom": "トイレ",
+            "pharmacy": "薬局",
+            "escalator": "エスカレーター",
+            "arex": "AREX 空港鉄道",
+            "bus": "バス乗り場"
+          },
+          "seoul": {
+            "concourse": "2F 待合ホール",
+            "ticket": "きっぷうりば",
+            "store": "コンビニ",
+            "restroom": "トイレ",
+            "escalator": "エスカレーター",
+            "ktx": "KTX ホーム",
+            "subway": "B1 地下鉄"
+          },
+          "busan": {
+            "platform": "KTX ホーム",
+            "ticket": "きっぷうりば",
+            "store": "コンビニ",
+            "restroom": "トイレ",
+            "hall": "2F 待合ホール",
+            "escalator": "エスカレーター",
+            "subway": "地下鉄1号線",
+            "bus": "市内バス乗り場"
+          }
         }
       },
       "totop": "ページの先頭へ",
@@ -6442,7 +6557,7 @@ window.KAG = {
         "h1": "金浦机场（GMP）",
         "h1b": "离首尔最近的机场。",
         "lead": "金浦就在首尔边上——国内航站楼 1 层可以直接搭 5 号线、9 号线和机场铁路（AREX），免费循环巴士连接两个航站楼。",
-        "soon": "指南整理中 — 先看核心信息",
+        "soon": "先整理核心信息 — 详细指南持续补充中",
         "sections": [
           {
             "title": "进首尔",
@@ -6521,20 +6636,25 @@ window.KAG = {
             ]
           }
         ],
-        "soonTitle": "完整版将加入",
+        "soonTitle": "之后继续补充的内容",
         "soonList": [
           "金浦 5 分钟清单",
           "航站楼地图与巴士站台图",
           "机场大巴线路与票价",
           "ICN ↔ GMP 换乘指南"
-        ]
+        ],
+        "note": {
+          "seoul": "首尔的主要地区和景点，从金浦机场来也是同一份指南。在1楼国内线大厅西侧乘坐5号线、9号线或AREX即可。",
+          "transit": "高速巴士·市内巴士站台和出租车在1楼国内线大厅。前往KTX和轮渡，请先乘AREX或5号线到首尔站，再使用下方指南。",
+          "metro": "金浦机场站（5号线·9号线·AREX）就在下方的首尔地铁路线图上。T-money交通卡和出行准备与从哪个机场入境无关。"
+        }
       },
       "cju": {
         "kicker": "济州国际机场 · CJU",
         "h1": "济州机场（CJU）",
         "h1b": "五个门，五种走法。",
         "lead": "从哪个门出去，决定你坐巴士、出租车、大巴还是租车接驳。看这一眼就够了。",
-        "soon": "指南整理中 — 先看核心信息",
+        "soon": "先整理核心信息 — 详细指南持续补充中",
         "gateWord": "号门",
         "gatesTitle": "按门看（1 层）",
         "gates": [
@@ -6588,7 +6708,7 @@ window.KAG = {
           "机场大巴 600 · 601 首末班时间",
           "国际线 1 层与国内线 1 层之间的步行路线"
         ],
-        "soonTitle": "完整版将加入",
+        "soonTitle": "之后继续补充的内容",
         "soonList": [
           "济州 5 分钟清单",
           "行李寄存价格与具体位置",
@@ -6617,10 +6737,10 @@ window.KAG = {
         "seekAria": "从 {t} 开始播放视频",
         "nowPlaying": "正在播放",
         "guideLocked": "点击上方的视频卡即可展开分节解说。",
-        "inProductionTitle": "{name} 版视频即将上线",
-        "inProductionBody": "{name} 版视频正在制作中。下方的分节解说已先行以 {name} 发布。",
-        "upcomingTitle": "{name} — 将在后续更新中加入",
-        "upcomingBody": "我们正在准备 {name} 版视频和解说。目前可以先看英语和日语视频。",
+        "inProductionTitle": "{name}版视频排在下一个",
+        "inProductionBody": "目前只有英语和日语视频。{name}的分步说明就在下方。",
+        "upcomingTitle": "{name} — 下次更新见",
+        "upcomingBody": "视频和分步说明正在制作中。现在可以先看英语·日语视频。",
         "upcomingCta": "观看英语视频",
         "nextTitle": "后续更新",
         "nextList": [
@@ -8104,7 +8224,8 @@ window.KAG = {
           "place": "航站楼地图",
           "transit": "交通卡",
           "essential": "实用推荐",
-          "gmp": "金浦机场"
+          "gmp": "金浦机场",
+          "flow": "3D地图设施"
         }
       },
       "sisters": {
@@ -8237,6 +8358,49 @@ window.KAG = {
             }
           ],
           "note": "釜山站KTX在1楼、大厅在2楼——和首尔站楼层顺序相反，别搞混。"
+        },
+        "ui": {
+          "play": "播放",
+          "pause": "暂停",
+          "restart": "从头再走一遍",
+          "here": "就在这里！",
+          "walking": "正在走…",
+          "tap": "点一下设施或搜索，小人会走过去",
+          "stepAria": "查看第{n}步 — {t}",
+          "spotAria": "走到{name}",
+          "start": "出发点"
+        },
+        "spots": {
+          "airport": {
+            "arrival": "1楼到达大厅",
+            "exchange": "货币兑换",
+            "sim": "SIM卡",
+            "store": "便利店",
+            "restroom": "洗手间",
+            "pharmacy": "药房",
+            "escalator": "自动扶梯",
+            "arex": "AREX 机场铁路",
+            "bus": "巴士站"
+          },
+          "seoul": {
+            "concourse": "2楼大厅",
+            "ticket": "售票处",
+            "store": "便利店",
+            "restroom": "洗手间",
+            "escalator": "自动扶梯",
+            "ktx": "KTX站台",
+            "subway": "地下一层地铁"
+          },
+          "busan": {
+            "platform": "KTX站台",
+            "ticket": "售票处",
+            "store": "便利店",
+            "restroom": "洗手间",
+            "hall": "2楼大厅",
+            "escalator": "自动扶梯",
+            "subway": "地铁1号线",
+            "bus": "市内巴士站"
+          }
         }
       },
       "totop": "回到顶部",
@@ -9025,7 +9189,7 @@ window.KAG = {
         "h1": "김포공항 (GMP)",
         "h1b": "서울에서 가장 가까운 공항.",
         "lead": "김포는 서울 바로 옆에 있습니다. 국내선 1층 서편 에스컬레이터로 내려가면 5호선·9호선·공항철도(AREX) 김포공항역, 두 터미널 사이는 무료 순환버스가 연결합니다.",
-        "soon": "가이드 준비 중 — 핵심 정보만 먼저",
+        "soon": "핵심 정보 먼저 정리 — 상세 안내는 계속 보강 중이에요",
         "sections": [
           {
             "title": "서울 시내로",
@@ -9104,20 +9268,25 @@ window.KAG = {
             ]
           }
         ],
-        "soonTitle": "전체 가이드에 추가 예정",
+        "soonTitle": "앞으로 더 채워 갈 안내",
         "soonList": [
           "김포 5분 체크리스트",
           "터미널·버스 승차장 지도",
           "리무진 노선·운임",
           "ICN ↔ GMP 환승 안내"
-        ]
+        ],
+        "note": {
+          "seoul": "서울의 주요 거점과 명소는 김포공항에서 와도 같은 가이드를 씁니다. 국내선 1층 서쪽에서 5호선·9호선·AREX를 타세요.",
+          "transit": "고속버스·시내버스 승강장과 택시는 국내선 1층에 있어요. KTX와 배편은 먼저 AREX나 5호선으로 서울역까지 간 뒤 아래 안내를 이용하세요.",
+          "metro": "김포공항역(5호선·9호선·AREX)은 아래 서울 지하철 노선도에 표시되어 있어요. 티머니와 교통카드, 여행 준비물 안내는 어느 공항에서 와도 같아요."
+        }
       },
       "cju": {
         "kicker": "제주국제공항 · CJU",
         "h1": "제주공항 (CJU)",
         "h1b": "다섯 개 게이트, 다섯 가지 출구.",
         "lead": "어느 게이트로 나가느냐에 따라 버스·택시·리무진·렌터카 셔틀이 갈립니다. 한눈에 정리했어요.",
-        "soon": "가이드 준비 중 — 핵심 정보만 먼저",
+        "soon": "핵심 정보 먼저 정리 — 상세 안내는 계속 보강 중이에요",
         "gateWord": "게이트",
         "gatesTitle": "게이트별 (1층)",
         "gates": [
@@ -9171,7 +9340,7 @@ window.KAG = {
           "리무진 600 · 601 첫차·막차 시간",
           "국제선 1층과 국내선 1층 사이 도보 동선"
         ],
-        "soonTitle": "전체 가이드에 추가 예정",
+        "soonTitle": "앞으로 더 채워 갈 안내",
         "soonList": [
           "제주 5분 체크리스트",
           "짐 보관 요금과 정확한 위치",
@@ -9200,10 +9369,10 @@ window.KAG = {
         "seekAria": "{t}부터 영상 재생",
         "nowPlaying": "재생 중",
         "guideLocked": "위 영상 카드를 탭하면 섹션별 설명이 열립니다.",
-        "inProductionTitle": "{name} 버전 영상은 준비 중입니다",
-        "inProductionBody": "{name} 버전 영상은 제작 중입니다. 아래 섹션별 설명은 {name}(으)로 먼저 볼 수 있어요.",
-        "upcomingTitle": "{name} — 다음 업데이트에서 추가",
-        "upcomingBody": "{name} 버전 영상과 설명을 준비하고 있습니다. 지금은 영어·일본어 영상을 볼 수 있어요.",
+        "inProductionTitle": "{name} 영상은 다음 차례예요",
+        "inProductionBody": "지금은 영어·일본어 영상만 있어요. {name} 단계 설명은 아래에 그대로 있으니 함께 보세요.",
+        "upcomingTitle": "{name} — 다음 업데이트에서 만나요",
+        "upcomingBody": "영상과 단계 설명을 만들고 있어요. 지금은 영어·일본어 영상을 볼 수 있어요.",
         "upcomingCta": "영어 영상 보기",
         "nextTitle": "다음 업데이트",
         "nextList": [
@@ -10687,7 +10856,8 @@ window.KAG = {
           "place": "터미널 지도",
           "transit": "교통카드",
           "essential": "준비물",
-          "gmp": "김포공항"
+          "gmp": "김포공항",
+          "flow": "3D 지도 시설"
         }
       },
       "sisters": {
@@ -10820,6 +10990,49 @@ window.KAG = {
             }
           ],
           "note": "부산역은 KTX가 1층, 대합실이 2층이에요 — 서울역과 층 순서가 반대라 헷갈리지 마세요."
+        },
+        "ui": {
+          "play": "재생",
+          "pause": "정지",
+          "restart": "처음부터 걷기",
+          "here": "여기예요!",
+          "walking": "걷는 중…",
+          "tap": "시설을 누르거나 검색하면 캐릭터가 걸어가요",
+          "stepAria": "{n}단계 보기 — {t}",
+          "spotAria": "{name} 위치로 이동",
+          "start": "출발점"
+        },
+        "spots": {
+          "airport": {
+            "arrival": "1F 입국장",
+            "exchange": "환전",
+            "sim": "유심 카드",
+            "store": "편의점",
+            "restroom": "화장실",
+            "pharmacy": "약국",
+            "escalator": "에스컬레이터",
+            "arex": "AREX 공항철도",
+            "bus": "버스 승강장"
+          },
+          "seoul": {
+            "concourse": "2F 대합실",
+            "ticket": "매표소",
+            "store": "편의점",
+            "restroom": "화장실",
+            "escalator": "에스컬레이터",
+            "ktx": "KTX 승강장",
+            "subway": "B1 지하철"
+          },
+          "busan": {
+            "platform": "KTX 승강장",
+            "ticket": "매표소",
+            "store": "편의점",
+            "restroom": "화장실",
+            "hall": "2F 대합실",
+            "escalator": "에스컬레이터",
+            "subway": "지하철 1호선",
+            "bus": "시내버스 승강장"
+          }
         }
       },
       "totop": "맨 위로",
@@ -11608,7 +11821,7 @@ window.KAG = {
         "h1": "Aéroport de Gimpo (GMP)",
         "h1b": "L'aéroport proche de Séoul.",
         "lead": "Gimpo est en bordure de Séoul — les lignes 5, 9 et l'AREX partent du terminal domestique, et une navette gratuite relie les deux terminaux.",
-        "soon": "Guide en préparation — l'essentiel ci-dessous",
+        "soon": "L'essentiel d'abord — les détails s'ajoutent au fur et à mesure",
         "sections": [
           {
             "title": "Entrer dans Séoul",
@@ -11687,20 +11900,25 @@ window.KAG = {
             ]
           }
         ],
-        "soonTitle": "À venir dans le guide complet",
+        "soonTitle": "Détails qui seront complétés progressivement",
         "soonList": [
           "Check-list 5 minutes de Gimpo",
           "Plan du terminal et des arrêts de bus",
           "Lignes de limousine et tarifs",
           "Parcours de correspondance ICN ↔ GMP"
-        ]
+        ],
+        "note": {
+          "seoul": "Le guide des quartiers et sites de Séoul fonctionne aussi depuis Gimpo — prenez la ligne 5, la ligne 9 ou AREX côté ouest du hall 1F des vols intérieurs.",
+          "transit": "Les quais de bus interurbains et urbains et les taxis sont au hall 1F des vols intérieurs. Pour le KTX et les ferries, rejoignez d'abord Seoul Station par AREX ou la ligne 5, puis suivez le guide ci-dessous.",
+          "metro": "La station Gimpo Airport (ligne 5 · ligne 9 · AREX) figure sur le plan du métro de Séoul ci-dessous. T-money, cartes de transport et essentiels sont les mêmes depuis tous les aéroports."
+        }
       },
       "cju": {
         "kicker": "Aéroport international de Jeju · CJU",
         "h1": "Aéroport de Jeju (CJU)",
         "h1b": "Cinq portes, cinq façons de partir.",
         "lead": "La porte par laquelle vous sortez détermine votre bus, taxi, limousine ou navette de location. Un coup d'œil suffit.",
-        "soon": "Guide en préparation — l'essentiel ci-dessous",
+        "soon": "L'essentiel d'abord — les détails s'ajoutent au fur et à mesure",
         "gateWord": "Porte",
         "gatesTitle": "Porte par porte (1F)",
         "gates": [
@@ -11754,7 +11972,7 @@ window.KAG = {
           "Premiers et derniers horaires des limousines 600 · 601",
           "Trajet à pied entre les arrivées des terminaux international et domestique au 1F"
         ],
-        "soonTitle": "À venir dans le guide complet",
+        "soonTitle": "Détails qui seront complétés progressivement",
         "soonList": [
           "Check-list 5 minutes de Jeju",
           "Tarifs et emplacements exacts de la consigne",
@@ -11783,10 +12001,10 @@ window.KAG = {
         "seekAria": "Lire la vidéo à partir de {t}",
         "nowPlaying": "Lecture en cours",
         "guideLocked": "Touchez la carte vidéo ci-dessus pour ouvrir son guide par sections.",
-        "inProductionTitle": "La vidéo en {name} arrive bientôt",
-        "inProductionBody": "La version en {name} est en cours d'enregistrement. Son guide par sections est déjà disponible ci-dessous en {name}.",
-        "upcomingTitle": "{name} — à venir dans une mise à jour",
-        "upcomingBody": "La vidéo et le guide par sections en {name} sont en cours de préparation. Les versions anglaise et japonaise sont déjà disponibles.",
+        "inProductionTitle": "La vidéo en {name} est la prochaine sur la liste",
+        "inProductionBody": "Pour l'instant, seules les vidéos anglaise et japonaise sont disponibles. Le guide étape par étape en {name} est juste en dessous.",
+        "upcomingTitle": "{name} — la suite",
+        "upcomingBody": "La vidéo et le guide sont en cours de réalisation. Les vidéos anglaise et japonaise sont prêtes à regarder.",
         "upcomingCta": "Voir la vidéo en anglais",
         "nextTitle": "Prochaines mises à jour",
         "nextList": [
@@ -13270,7 +13488,8 @@ window.KAG = {
           "place": "Plan du terminal",
           "transit": "Carte de transport",
           "essential": "Essentiels",
-          "gmp": "Aéroport de Gimpo"
+          "gmp": "Aéroport de Gimpo",
+          "flow": "Équipement carte 3D"
         }
       },
       "sisters": {
@@ -13403,6 +13622,49 @@ window.KAG = {
             }
           ],
           "note": "À Busan, les quais KTX sont au 1F et le hall au 2F — l'inverse de la gare de Séoul."
+        },
+        "ui": {
+          "play": "Lire",
+          "pause": "Pause",
+          "restart": "Rejouer depuis le début",
+          "here": "C'est ici !",
+          "walking": "En marche…",
+          "tap": "Touchez un équipement ou cherchez-en un — le personnage marche jusque-là",
+          "stepAria": "Voir l'étape {n} — {t}",
+          "spotAria": "Aller à {name}",
+          "start": "Départ"
+        },
+        "spots": {
+          "airport": {
+            "arrival": "Hall d'arrivée 1F",
+            "exchange": "Change",
+            "sim": "Carte SIM",
+            "store": "Supérette",
+            "restroom": "Toilettes",
+            "pharmacy": "Pharmacie",
+            "escalator": "Escalier mécanique",
+            "arex": "AREX train aéroport",
+            "bus": "Arrêt de bus"
+          },
+          "seoul": {
+            "concourse": "Hall principal 2F",
+            "ticket": "Guichet",
+            "store": "Supérette",
+            "restroom": "Toilettes",
+            "escalator": "Escalier mécanique",
+            "ktx": "Quai KTX",
+            "subway": "Métro B1"
+          },
+          "busan": {
+            "platform": "Quai KTX",
+            "ticket": "Guichet",
+            "store": "Supérette",
+            "restroom": "Toilettes",
+            "hall": "Hall principal 2F",
+            "escalator": "Escalier mécanique",
+            "subway": "Métro ligne 1",
+            "bus": "Arrêt de bus urbain"
+          }
         }
       },
       "totop": "Haut de page",
@@ -13412,6 +13674,5270 @@ window.KAG = {
         "home": {
           "emoji": "✈️",
           "name": "Aéroport & Transport"
+        }
+      }
+    },
+    "th": {
+      "meta": {
+        "title": "K-Trip Guide — คู่มือสนามบินเกาหลีและโซล"
+      },
+      "brandSub": "คู่มือสนามบินและโซล เกาหลี",
+      "langAria": "ภาษา",
+      "airportLabel": "สนามบิน",
+      "tabs": {
+        "icn": {
+          "city": "อินชอน",
+          "full": "สนามบินนานาชาติอินชอน",
+          "chip": "อินชอน"
+        },
+        "gmp": {
+          "city": "กิมโพ",
+          "full": "สนามบินนานาชาติกิมโพ",
+          "chip": "กิมโพ"
+        },
+        "cju": {
+          "city": "เชจู",
+          "full": "สนามบินนานาชาติเชจู",
+          "chip": "เชจู"
+        }
+      },
+      "jump": {
+        "aria": "ในหน้านี้",
+        "items": [
+          "วิดีโอ",
+          "เช็กลิสต์",
+          "แผนที่อาคารผู้โดยสาร",
+          "ไปโซล",
+          "ย่านในโซล",
+          "แผนที่รถไฟใต้ดิน",
+          "รถไฟและรถบัส",
+          "เรือเฟอร์รี่",
+          "บัตรโดยสาร",
+          "ของใช้จำเป็น",
+          "ซีรีส์ K-Trip"
+        ]
+      },
+      "verifiedChip": "ตรวจทานกับหน้าทางการของสนามบินและรถไฟ · ธ.ค. 2026",
+      "hero": {
+        "kicker": "สนามบินนานาชาติอินชอน · ICN",
+        "h1a": "เพิ่งลงเครื่องที่อินชอนใช่ไหม?",
+        "h1b": "5 นาทีแรกของคุณ จัดให้ครบ",
+        "lead": "เงินสด ซิม บัตร T-money และรถไฟเข้าโซล — ไปทางไหนที่อาคารผู้โดยสาร 1 และ 2 ดูได้ในพริบตา",
+        "stats": [
+          {
+            "big": "43 / 51 นาที",
+            "label": "AREX ด่วนพิเศษถึงสถานีโซล — T1 / T2"
+          },
+          {
+            "big": "₩13,000",
+            "label": "ตั๋วผู้ใหญ่ รถด่วนพิเศษ"
+          },
+          {
+            "big": "5 ขั้นตอน",
+            "label": "จากประตูถึงรถไฟ"
+          }
+        ],
+        "t1line": "T1 · โถง A–F · ทางออก 1–14",
+        "t2line": "T2 · โถง A–B · ทางออก 1–10"
+      },
+      "chk": {
+        "title": "เช็กลิสต์การมาถึงใน 5 นาที",
+        "sub": "แตะแต่ละขั้นตอนเมื่อทำเสร็จ — เครื่องหมายจะถูกบันทึกไว้ในอุปกรณ์นี้",
+        "progress": "เสร็จแล้ว {n} จาก 5",
+        "reset": "รีเซ็ต",
+        "terminal": "อาคารผู้โดยสาร",
+        "t1": "อาคารผู้โดยสาร 1",
+        "t2": "อาคารผู้โดยสาร 2",
+        "footnote": "ห้องน้ำ: โซนขาเข้า 1F และศูนย์คมนาคม B1 — ทำตามป้าย",
+        "tipLabel": "เคล็ดลับ",
+        "warnLabel": "ข้อควรระวัง",
+        "items": [
+          {
+            "id": "exchange",
+            "no": "1",
+            "title": "แลกเงินวอน — เคาน์เตอร์แลกเงินและตู้ ATM",
+            "lead": "ตอนแรกเลือกที่เปิด 24 ชม. ก่อน; เคาน์เตอร์กลางวันเปิด 06:00–22:00",
+            "t1": [
+              "Woori Bank — 24 ชม. ใกล้ทางออก 6 และ 11",
+              "ตู้ ATM 24 ชม. — ใกล้ทางออก 4, 6, 9, 11; ชั้น B1 ข้างตู้ขายตั๋ว AREX ก็มี",
+              "กลางวัน (06:00–22:00): Hana ใกล้ทางออก 4 · KB ใกล้ทางออก 9"
+            ],
+            "t2": [
+              "Woori Bank — 24 ชม. ใกล้ทางออก 7",
+              "ตู้ ATM 24 ชม. — ใกล้ทางออก 3 และ 7; ชั้น B1 ฝั่งตะวันออก ใน Woori Bank",
+              "กลางวัน (06:00–22:00): KB ระหว่างทางออก 1–2 · Hana ใกล้ทางออก 4 · Hana ใกล้ทางออก 10"
+            ]
+          },
+          {
+            "id": "sim",
+            "no": "2",
+            "title": "ออนไลน์ให้พร้อม — ซิมและ eSIM",
+            "lead": "บูธเครือข่ายอยู่ชั้น 1F เตรียมหนังสือเดินทางไว้",
+            "t1": [
+              "ใกล้โถง A — KT · SKT · LG U+ (06:00–22:00)",
+              "ใกล้โถง F — KT · SKT · LG U+ (24 ชม.)"
+            ],
+            "t2": [
+              "ใกล้ทางออก 4 — KT (24 ชม.) · LG U+ (24 ชม.)",
+              "ใกล้ทางออก 7 — SKT (24 ชม.) · LG U+ (06:00–22:00)"
+            ],
+            "aff": "esim"
+          },
+          {
+            "id": "tmoney",
+            "no": "3",
+            "title": "ซื้อบัตร T-money — ร้านสะดวกซื้อ 24 ชม.",
+            "lead": "บัตรราคาประมาณ ₩3,000–5,000 เติมเงินแยกต่างหาก (ส่วนใหญ่เงินสด)",
+            "t1": [
+              "CU — ใกล้โถง B และ E, ใกล้ทางออก 2 และ 13 (เปิด 24 ชม. ทั้งหมด)"
+            ],
+            "t2": [
+              "GS25 — ใกล้โถง A (24 ชม.)",
+              "CU — ใกล้ทางออก 10, ชั้น 1F โซนกลาง และศูนย์คมนาคม B1 (24 ชม. ทั้งหมด)"
+            ],
+            "tip": "ไม่มีเงินสด? ตู้ในสถานี AREX ชั้น B1 ขายบัตร T-money แบบเติมเงินแล้วราคา ₩15,000 (ค่าบัตร ₩5,000 + ยอดเงิน ₩10,000) — จ่ายด้วยเงินสดหรือบัตรเครดิต",
+            "warn": "บัตร Climate Card (แบบระยะสั้น) ไม่มีขายและเติมเงินไม่ได้ที่สนามบินอินชอน — เริ่มจาก T-money ก่อน"
+          },
+          {
+            "id": "luggage",
+            "no": "4",
+            "title": "ฝากกระเป๋า",
+            "lead": "เคาน์เตอร์ฝากสัมภาระอยู่ชั้นขาออก (3F) หรือใกล้ประตู 1",
+            "t1": [
+              "Jimcari — ชั้น 3F ใกล้เช็กอิน B (07:00–21:00)",
+              "Jimcari — ชั้น 3F ใกล้เช็กอิน N (24 ชม.)"
+            ],
+            "t2": [
+              "Hanjin Express — ชั้น 1F ใกล้ประตู 1 ฝั่งตะวันตก (07:00–21:00)",
+              "ฝากสัมภาระ — ชั้น 1F ใกล้ทางออก 10 (07:00–21:00)",
+              "Hanjin Express — ชั้น 3F ใกล้ประตู 1 ฝั่งตะวันตก (24 ชม.)"
+            ]
+          },
+          {
+            "id": "transit",
+            "no": "5",
+            "title": "ไปขึ้นรถไฟหรือรถบัส — ศูนย์คมนาคม B1",
+            "lead": "รถ AREX ออกจากชั้น B1 ทั้งสองอาคารผู้โดยสาร",
+            "t1": [
+              "AREX ด่วนพิเศษและรถธรรมดา — ศูนย์คมนาคม B1",
+              "รถบัสสนามบิน — ชั้น 1F ช่อง 3–13 · เคาน์เตอร์ขายตั๋วและตู้ขายตั๋ว 24 ชม. อยู่ชั้น 1F"
+            ],
+            "t2": [
+              "AREX ด่วนพิเศษและรถธรรมดา — ศูนย์คมนาคม B1",
+              "รถบัสสนามบิน — สถานีรถบัส B1 ช่อง 6–44 · เคาน์เตอร์ขายตั๋ว 04:00–24:00, ตู้ขายตั๋ว 24 ชม."
+            ]
+          }
+        ],
+        "affLabel": "ดู eSIM เกาหลีบน Klook"
+      },
+      "map": {
+        "title": "แผนที่อาคารผู้โดยสาร",
+        "sub": "โซนขาเข้าชั้น 1F ดูได้ในพริบตา เลือกหมวดหรือสถานที่ — หมุดจะสว่างบนแผนที่",
+        "cats": {
+          "all": "ทั้งหมด",
+          "exchange": "แลกเงิน",
+          "atm": "ATM",
+          "sim": "ซิมและ eSIM",
+          "convenience": "ร้าน 24 ชม.",
+          "luggage": "ฝากกระเป๋า",
+          "restroom": "ห้องน้ำ",
+          "info": "ประชาสัมพันธ์",
+          "transit": "รถไฟและรถบัส"
+        },
+        "floorNote": "แผนที่แสดงชั้น 1F โซนขาเข้า (พื้นที่สาธารณะ) สถานที่ชั้น B1 และ 3F อยู่ในรายการด้านล่าง",
+        "selectedLabel": "ที่เลือก",
+        "listTitle": "สถานที่ในแผนที่นี้",
+        "cardTitle": "การ์ดแผนที่ขนาดเต็ม",
+        "cardSub": "แผนที่อาคารผู้โดยสารแบบเดียวกับที่แชร์ได้ — ภาษาอังกฤษและภาษาญี่ปุ่น",
+        "cardEn": "English",
+        "cardJa": "日本語",
+        "open": "เปิดขนาดเต็ม",
+        "close": "ปิด",
+        "svgAria": "แผนที่ขาเข้า {term} — ทางออกและสิ่งอำนวยความสะดวกสำคัญ",
+        "floorStrip": {
+          "t1": "B1: รถไฟ AREX · 1F ริมถนน: ช่องรถบัสสนามบิน 3–13 · 3F: เช็กอินและฝากกระเป๋า",
+          "t2": "B1: รถไฟ AREX · ช่องรถบัสสนามบิน 6–44 · CU (กลาง) · 3F: เช็กอินและฝากกระเป๋า"
+        },
+        "places": {
+          "t1": [
+            {
+              "id": "t1-ex-woori",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "Woori Bank",
+              "where": "ใกล้ทางออก 6 และ 11"
+            },
+            {
+              "id": "t1-ex-hana",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "ใกล้ทางออก 4 · ในโซนรับกระเป๋าโถง E ก็มี"
+            },
+            {
+              "id": "t1-ex-kb",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KB Kookmin Bank",
+              "where": "ใกล้ทางออก 9"
+            },
+            {
+              "id": "t1-ex-kb-duty",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "KB Kookmin Bank (ปลอดภาษี)",
+              "where": "พื้นที่ปลอดภาษีใกล้โถง B"
+            },
+            {
+              "id": "t1-atm-public",
+              "cat": "atm",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "ตู้ ATM สาธารณะ",
+              "where": "ใกล้ทางออก 4, 6, 9, 11"
+            },
+            {
+              "id": "t1-atm-b1",
+              "cat": "atm",
+              "floor": "B1",
+              "time": "24 ชม.",
+              "name": "ตู้ ATM สาธารณะ",
+              "where": "ใกล้ตู้ขายตั๋ว AREX รถธรรมดา"
+            },
+            {
+              "id": "t1-sim-a",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KT · SKT · LG U+",
+              "where": "ใกล้โถง A"
+            },
+            {
+              "id": "t1-sim-f",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "KT · SKT · LG U+",
+              "where": "ใกล้โถง F"
+            },
+            {
+              "id": "t1-cv-b",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "CU",
+              "where": "ใกล้โถง B"
+            },
+            {
+              "id": "t1-cv-e",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "CU",
+              "where": "ใกล้โถง E"
+            },
+            {
+              "id": "t1-cv-2",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "CU",
+              "where": "ใกล้ทางออก 2"
+            },
+            {
+              "id": "t1-cv-13",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "CU",
+              "where": "ใกล้ทางออก 13"
+            },
+            {
+              "id": "t1-lug-b",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "07:00–21:00",
+              "name": "ฝากสัมภาระ Jimcari",
+              "where": "ใกล้เช็กอิน B"
+            },
+            {
+              "id": "t1-lug-n",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "24 ชม.",
+              "name": "ฝากสัมภาระ Jimcari",
+              "where": "ใกล้เช็กอิน N"
+            },
+            {
+              "id": "t1-wc-1f",
+              "cat": "restroom",
+              "floor": "1F",
+              "time": "",
+              "name": "ห้องน้ำ",
+              "where": "ใกล้ทุกโถงขาเข้า (A–F)"
+            },
+            {
+              "id": "t1-wc-b1",
+              "cat": "restroom",
+              "floor": "B1",
+              "time": "",
+              "name": "ห้องน้ำ",
+              "where": "ศูนย์คมนาคม B1"
+            },
+            {
+              "id": "t1-info-5",
+              "cat": "info",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "เคาน์เตอร์ประชาสัมพันธ์",
+              "where": "ใกล้ทางออก 5"
+            },
+            {
+              "id": "t1-info-10",
+              "cat": "info",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "เคาน์เตอร์ประชาสัมพันธ์",
+              "where": "ใกล้ทางออก 10"
+            },
+            {
+              "id": "t1-businfo",
+              "cat": "info",
+              "floor": "1F",
+              "time": "06:00–22:00 · 24 ชม.",
+              "name": "ข้อมูลรถบัสสนามบิน",
+              "where": "ทางออก 11 (06:00–22:00) · ทางออก 9 (24 ชม.)"
+            },
+            {
+              "id": "t1-arex",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "AREX — ด่วนพิเศษและรถธรรมดา",
+              "where": "ศูนย์คมนาคม B1"
+            },
+            {
+              "id": "t1-bus",
+              "cat": "transit",
+              "floor": "1F",
+              "time": "",
+              "name": "รถบัสสนามบิน",
+              "where": "ชั้น 1F ช่อง 3–13 · เคาน์เตอร์ขายตั๋วและตู้ขายตั๋ว 24 ชม. อยู่ชั้น 1F"
+            }
+          ],
+          "t2": [
+            {
+              "id": "t2-ex-woori",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "Woori Bank",
+              "where": "ใกล้ทางออก 7"
+            },
+            {
+              "id": "t2-ex-kb",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KB Kookmin Bank",
+              "where": "ระหว่างทางออก 1 และ 2"
+            },
+            {
+              "id": "t2-ex-hana4",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "ใกล้ทางออก 4"
+            },
+            {
+              "id": "t2-ex-hana10",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "ใกล้ทางออก 10"
+            },
+            {
+              "id": "t2-atm-37",
+              "cat": "atm",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "ตู้ ATM สาธารณะ",
+              "where": "ใกล้ทางออก 3 และ 7"
+            },
+            {
+              "id": "t2-atm-b1",
+              "cat": "atm",
+              "floor": "B1",
+              "time": "24 ชม.",
+              "name": "ตู้ ATM สาธารณะ",
+              "where": "ชั้น B1 ฝั่งตะวันออก ในสาขา Woori Bank"
+            },
+            {
+              "id": "t2-sim-4",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "KT · LG U+",
+              "where": "ใกล้ทางออก 4"
+            },
+            {
+              "id": "t2-sim-7",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24 ชม. · LG U+ 06:00–22:00",
+              "name": "SKT · LG U+",
+              "where": "ใกล้ทางออก 7"
+            },
+            {
+              "id": "t2-cv-a",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "GS25",
+              "where": "ใกล้โถง A"
+            },
+            {
+              "id": "t2-cv-10",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "CU",
+              "where": "ใกล้ทางออก 10"
+            },
+            {
+              "id": "t2-cv-center",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24 ชม.",
+              "name": "CU",
+              "where": "ชั้น 1F โซนกลาง"
+            },
+            {
+              "id": "t2-cv-b1",
+              "cat": "convenience",
+              "floor": "B1",
+              "time": "24 ชม.",
+              "name": "CU",
+              "where": "ศูนย์คมนาคม B1 (กลาง)"
+            },
+            {
+              "id": "t2-lug-g1-1f",
+              "cat": "luggage",
+              "floor": "1F",
+              "time": "07:00–21:00",
+              "name": "ฝากสัมภาระ Hanjin Express",
+              "where": "ใกล้ประตู 1 (ฝั่งตะวันตก)"
+            },
+            {
+              "id": "t2-lug-10",
+              "cat": "luggage",
+              "floor": "1F",
+              "time": "07:00–21:00",
+              "name": "ฝากสัมภาระ",
+              "where": "ใกล้ทางออก 10"
+            },
+            {
+              "id": "t2-lug-g1-3f",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "24 ชม.",
+              "name": "ฝากสัมภาระ Hanjin Express",
+              "where": "ใกล้ประตู 1 (ฝั่งตะวันตก)"
+            },
+            {
+              "id": "t2-wc-1f",
+              "cat": "restroom",
+              "floor": "1F",
+              "time": "",
+              "name": "ห้องน้ำ",
+              "where": "โซนขาเข้าชั้น 1F"
+            },
+            {
+              "id": "t2-wc-b1",
+              "cat": "restroom",
+              "floor": "B1",
+              "time": "24 ชม.",
+              "name": "ห้องน้ำ",
+              "where": "ศูนย์คมนาคม B1"
+            },
+            {
+              "id": "t2-info",
+              "cat": "info",
+              "floor": "1F",
+              "time": "",
+              "name": "เคาน์เตอร์ประชาสัมพันธ์ (2 จุด)",
+              "where": "โถงขาเข้าชั้น 1F"
+            },
+            {
+              "id": "t2-arex",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "AREX — ด่วนพิเศษและรถธรรมดา",
+              "where": "ศูนย์คมนาคม B1"
+            },
+            {
+              "id": "t2-bus",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "สถานีรถบัสสนามบิน",
+              "where": "ชั้น B1 ช่อง 6–44 · เคาน์เตอร์ขายตั๋ว 04:00–24:00 · ตู้ขายตั๋ว 24 ชม."
+            }
+          ]
+        }
+      },
+      "seoul": {
+        "title": "ไปโซล — AREX กับรถลีมูซีน",
+        "sub": "สามวิธีออกจากอินชอน เลือกตามที่พักและจำนวนกระเป๋า",
+        "cols": [
+          "AREX ด่วนพิเศษ",
+          "AREX รถธรรมดา",
+          "รถลีมูซีนสนามบิน"
+        ],
+        "colTags": [
+          "เร็วที่สุด",
+          "ถูกที่สุด",
+          "ใกล้โรงแรมของคุณ"
+        ],
+        "rowLabels": [
+          "ถึงสถานีโซล",
+          "ค่าโดยสารผู้ใหญ่",
+          "ที่นั่งและตั๋ว",
+          "จุดจอด",
+          "ขึ้นที่",
+          "เที่ยวแรก / สุดท้าย",
+          "ความถี่",
+          "เหมาะกับ"
+        ],
+        "rows": [
+          [
+            "T1 43 นาที · T2 51 นาที",
+            "T1 59 นาที · T2 66 นาที (บางขบวน +2–6 นาที)",
+            "ขึ้นกับการจราจร — ตรวจสอบเส้นทางของคุณ"
+          ],
+          [
+            "₩13,000 (เด็ก ₩9,500)",
+            "T1 ₩4,750 · T2 ₩5,350 เมื่อใช้ T-money (ตั๋วเที่ยวเดียว +₩100; ค่ามัดจำบัตร ₩500 คืนที่ปลายทาง)",
+            "₩17,000–18,000 (แล้วแต่เส้นทาง)"
+          ],
+          [
+            "ที่นั่งระบุที่. ตั๋วแยกต่างหาก — ใช้ T-money ไม่ได้",
+            "นั่งฟรี ไม่ระบุที่ แตะ T-money",
+            "ซื้อตั๋วที่เคาน์เตอร์หรือตู้ — อย่าแค่แตะ T-money"
+          ],
+          [
+            "ไม่จอดระหว่างทาง",
+            "สนามบินกิมโพ · มากงนารู · DMC · ฮงแด · คงด็อก · สถานีโซล",
+            "จุดจอดใกล้โรงแรมของคุณ — ดูเส้นทางด้านล่าง"
+          ],
+          [
+            "ศูนย์คมนาคม B1 — เคาน์เตอร์ AREX Express",
+            "ศูนย์คมนาคม B1 — ประตูรถธรรมดา",
+            "T1: ชั้น 1F ช่อง 3–13 · T2: ชั้น B1 ช่อง 6–44"
+          ],
+          [
+            "จากสนามบิน: เที่ยวแรก T2 05:16 · T1 05:24 / เที่ยวสุดท้าย T2 22:40 · T1 22:48",
+            "ตรวจสอบตารางเวลาของสถานีคุณ",
+            "แล้วแต่เส้นทาง — ดู Bus Search ของ airport.kr"
+          ],
+          [
+            "56 เที่ยวต่อวัน · เฉลี่ยประมาณทุก 35 นาที เวลา 11:00–18:00",
+            "ถี่กว่ารถด่วนพิเศษ",
+            "แล้วแต่เส้นทาง"
+          ],
+          [
+            "เร็วที่สุดถึงสถานีโซล; พกกระเป๋าง่ายที่สุด",
+            "ถูกที่สุด; เหมาะกับฮงแดและคงด็อก (ลงที่ฮงแด)",
+            "เมื่อจุดจอดอยู่ใกล้โรงแรมของคุณ"
+          ]
+        ],
+        "quickTitle": "เลือกเร็ว ๆ",
+        "quick": [
+          "ถูกที่สุดถึงสถานีโซล → รถธรรมดา (₩4,750 จาก T1)",
+          "เร็วที่สุดและได้ที่นั่งแน่นอน → ด่วนพิเศษ (43 นาทีจาก T1)",
+          "พักที่ฮงแดหรือคงด็อก → รถธรรมดา ลงที่นั่น",
+          "โรงแรมใกล้จุดจอดลีมูซีน → ดูเส้นทางด้านล่าง"
+        ],
+        "routesTitle": "เส้นทางและช่องรถลีมูซีนสนามบิน",
+        "routeCols": [
+          "ปลายทาง",
+          "สาย",
+          "ช่อง T1",
+          "ช่อง T2",
+          "ผู้ใหญ่"
+        ],
+        "routeNote": "เลขช่อง T1 คือช่องจอดรถบัส ไม่ใช่เลขทางออก ข้อมูลจากผู้ให้บริการและหน้าเส้นทางของ airport.kr ธ.ค. 2026 — ตรวจสอบอีกครั้งในวันเดินทางที่ airport.kr → Bus Search",
+        "routes": [
+          {
+            "dest": "เมียงดง",
+            "no": "6015",
+            "t1": "5 (5B-2)",
+            "t2": "28",
+            "fare": "₩17,000",
+            "via": "ปลายทางสถานีเมียงดง · ผ่านชองจองโน, คงด็อก, มาพอ"
+          },
+          {
+            "dest": "คังนัม · COEX · สถานีซัมซอง",
+            "no": "6703",
+            "t1": "3 (3B)",
+            "t2": "19",
+            "fare": "₩18,000",
+            "via": "ผ่านชินนนฮยอน, บงอึนซา, สถานีซัมซอง, ยอกซัม, นนฮยอน"
+          },
+          {
+            "dest": "ยอกซัม · สถานีคังนัม · สถานีรถบัสด่วน",
+            "no": "6020",
+            "t1": "4 (4A/4B)",
+            "t2": "16",
+            "fare": "₩17,000",
+            "via": "ปลายทางสถานียอกซัม · ผ่านคังนัม, คโยแด, สถานีรถบัสด่วน"
+          },
+          {
+            "dest": "สถานีจัมซิล",
+            "no": "6200",
+            "t1": "4 (4A/4B)",
+            "t2": "14",
+            "fare": "₩17,000",
+            "via": "ปลายทางสถานีจัมซิล · ผ่านชอนโฮ, สำนักงานเขตคังดง"
+          },
+          {
+            "dest": "สถานีซัมซอง (City Airport)",
+            "no": "6103",
+            "t1": "7",
+            "t2": "21",
+            "fare": "₩18,000",
+            "via": "ตรงไปสถานีซัมซอง · COEX (City Airport)"
+          },
+          {
+            "dest": "สถานีวังซิมนี",
+            "no": "6010",
+            "t1": "5",
+            "t2": "32",
+            "fare": "₩17,000",
+            "via": "ผ่านฮันนัม, ดงบูอิชอน"
+          },
+          {
+            "dest": "สถานีชองยังนี",
+            "no": "6002",
+            "t1": "6",
+            "t2": "30",
+            "fare": "₩17,000",
+            "via": "ผ่านดงแดมุน, จงโน, ชินชอน, ฮับจอง"
+          },
+          {
+            "dest": "ซินโดริม · มกดง",
+            "no": "6018",
+            "t1": "5",
+            "t2": "32",
+            "fare": "₩17,000",
+            "via": "ผ่านโอโมกโย, มกดง"
+          }
+        ]
+      },
+      "transit": {
+        "title": "T-money กับ Climate Card",
+        "sub": "ควรซื้อบัตรโดยสารแบบไหนที่สนามบิน — และแบบที่ซื้อที่นี่ไม่ได้",
+        "cols": [
+          "T-money",
+          "Climate Card · ระยะสั้น"
+        ],
+        "colTags": [
+          "ซื้อได้ที่สนามบิน",
+          "เฉพาะโซล"
+        ],
+        "rowLabels": [
+          "คืออะไร",
+          "ราคา",
+          "ที่สนามบินอินชอน",
+          "ขึ้น AREX จากสนามบินได้ไหม?",
+          "ใช้ได้ที่ไหน",
+          "จ่ายเงินสำหรับนักท่องเที่ยว",
+          "เริ่มนับเมื่อไร",
+          "เหมาะกับ"
+        ],
+        "rows": [
+          [
+            "บัตรเติมเงิน — จ่ายตามเที่ยว",
+            "รถไฟใต้ดินและรถเมล์ในโซลไม่จำกัดเที่ยว 1–7 วัน"
+          ],
+          [
+            "ค่าบัตร ≈ ₩3,000–5,000 + เติมเงิน",
+            "ค่าบัตร ₩3,000 + 1 วัน ₩5,000 · 2 วัน ₩8,000 · 3 วัน ₩10,000 · 5 วัน ₩15,000 · 7 วัน ₩20,000"
+          ],
+          [
+            "ขายที่ CU/GS25 24 ชม. บัตรเติมเงินแล้ว ₩15,000 (ค่าบัตร ₩5,000 + ยอดเงิน ₩10,000) ที่ตู้ในสถานี AREX ชั้น B1 — จ่ายเงินสดหรือบัตรเครดิต",
+            "ไม่มีขายและเติมเงินไม่ได้ที่สนามบินอินชอน ซื้อที่ตู้ในสถานีรถไฟใต้ดินโซลสาย 1–8 หรือร้านสะดวกซื้อใกล้ ๆ ในโซล"
+          ],
+          [
+            "ได้ — รถธรรมดา (รถด่วนพิเศษต้องซื้อตั๋วแยก)",
+            "ไม่ได้ — ขึ้นที่สนามบินไม่ได้ ขึ้นได้เฉพาะจากโซลมุ่งหน้าสนามบินแล้วลงที่ T1/T2 ใช้กับรถด่วนพิเศษ รถลีมูซีน หรือรถบัสเขตไกลไม่ได้"
+          ],
+          [
+            "รถไฟใต้ดิน รถบัส แท็กซี่ และร้านสะดวกซื้อทั่วเกาหลี",
+            "เฉพาะรถไฟใต้ดินโซลและรถเมล์เมือง/หมู่บ้านของโซล ไม่รวมชินบุนดัง, GTX, รถไฟใต้ดินนอกโซล หรือรถบัสสนามบิน/เขตไกล"
+          ],
+          [
+            "เติมเงินส่วนใหญ่เป็นเงินสด บัตรเติมเงินที่สนามบินรับบัตรเครดิต",
+            "ตู้สาย 1–8 รับ Visa/Master ต่างประเทศตั้งแต่ มี.ค. 2026 (ค่าธรรมเนียม ~3.7%) Android 12 ขึ้นไปใช้บัตรมือถือได้; iPhone ต้องใช้บัตรจริง"
+          ],
+          [
+            "นับจากวินาทีที่เติมเงิน",
+            "วันที่เติมเงินคือวันแรก — เติมล่วงหน้าไม่ได้"
+          ],
+          [
+            "อยู่โซล 1–2 วัน หรือนั่งรถบัส/แท็กซี่สนามบิน",
+            "อยู่โซล 3 วันขึ้นไป นั่งวันละ 2 ครั้งขึ้นไป"
+          ]
+        ],
+        "warn": "ที่สนามบินอินชอนซื้อหรือเติม Climate Card ไม่ได้ — และขึ้น AREX ด้วยบัตรนี้ไม่ได้ เริ่มจาก T-money ก่อน",
+        "buyTitle": "ซื้อ T-money ที่สนามบินได้ที่ไหน",
+        "buyRows": [
+          "CU / GS25 24 ชม. — T1: โถง B และ E, ทางออก 2 และ 13 · T2: โถง A, ทางออก 10, ชั้น 1F กลาง, ชั้น B1 กลาง",
+          "ตู้ในสถานี AREX ชั้น B1 — บัตรเติมเงินแล้ว ₩15,000 (ค่าบัตร ₩5,000 + ยอดเงิน ₩10,000) · เงินสดหรือบัตรเครดิต"
+        ],
+        "breakTitle": "คุ้มทุนที่ค่าโดยสารรถไฟใต้ดิน ₩1,550",
+        "breakRows": [
+          "1 วัน ₩5,000 ≈ 3.2 เที่ยว",
+          "3 วัน ₩10,000 ≈ 6.5 เที่ยว (≈ 2.2 ต่อวัน)",
+          "5 วัน ₩15,000 ≈ 9.7 เที่ยว (≈ 1.9 ต่อวัน)",
+          "7 วัน ₩20,000 ≈ 12.9 เที่ยว (≈ 1.8 ต่อวัน)"
+        ],
+        "breakNote": "ยังไม่รวมค่าบัตร (₩3,000) ค่าโดยสารพื้นฐานรถไฟใต้ดินโซลประมาณ ₩1,550 (2026)",
+        "rule": "กฎง่าย ๆ: อยู่โซล 1–2 วัน หรือนั่งรถบัส/แท็กซี่สนามบิน → T-money อยู่ 3 วันขึ้นไปและนั่งวันละ 2 ครั้ง → Climate Card"
+      },
+      "cards": {
+        "title": "ของใช้จำเป็นสำหรับเดินทาง",
+        "sub": "ไม่กี่อย่างที่ควรจองไว้ก่อนลงเครื่อง",
+        "badge": "ลิงก์พันธมิตร Klook",
+        "items": [
+          {
+            "tag": "eSIM",
+            "title": "eSIM เกาหลี — ออนไลน์ได้ทันทีที่ลงเครื่อง",
+            "text": "ติดตั้งก่อนบินแล้วเปิดใช้เมื่อล้อแตะพื้น ไม่ต้องต่อคิวที่บูธเครือข่าย",
+            "cta": "ดูแพ็กเกจ eSIM",
+            "key": "esim"
+          },
+          {
+            "tag": "AREX",
+            "title": "ตั๋ว AREX ด่วนพิเศษ — ถึงสถานีโซลใน 43 นาที",
+            "text": "ที่นั่งระบุที่ ไม่จอดระหว่างทาง ต้องใช้ตั๋วแยก (T-money ใช้ไม่ได้) จองล่วงหน้าสำหรับขบวนเช้า",
+            "cta": "จองตั๋วด่วนพิเศษ",
+            "key": "arex"
+          },
+          {
+            "tag": "สวนสนุก",
+            "title": "ตั๋ว Lotte World Adventure — สวนสนุกในร่มจัมซิล",
+            "text": "บัตร 1 วัน และ After4 บน Klook ทางเดินใต้ดินตรงจากทางออก 4 สถานีจัมซิล (สาย 2 และ 8)",
+            "cta": "ดูตั๋ว Lotte World",
+            "key": "lotteworld"
+          },
+          {
+            "tag": "จุดชมวิว",
+            "title": "Lotte World Tower Seoul Sky — ชั้น 117–123",
+            "text": "วิวโซล 360° จากความสูง 555 ม. ทางเข้าที่ Lotte World Mall ชั้น B1 ทางออก 1–2 สถานีจัมซิล",
+            "cta": "ดูตั๋ว Seoul Sky",
+            "key": "seoulsky"
+          }
+        ],
+        "disclosure": "หน้านี้มีลิงก์พันธมิตร หากจองผ่านลิงก์เหล่านี้ เราอาจได้รับค่าคอมมิชชันเล็กน้อยโดยไม่มีค่าใช้จ่ายเพิ่มสำหรับคุณ"
+      },
+      "gmp": {
+        "kicker": "สนามบินนานาชาติกิมโพ · GMP",
+        "h1": "สนามบินกิมโพ (GMP)",
+        "h1b": "สนามบินใกล้ตัวของโซล",
+        "lead": "กิมโพอยู่ริมโซล — สาย 5 สาย 9 และ AREX ออกจากอาคารผู้โดยสารในประเทศ และมีรถรับส่งฟรีระหว่างสองอาคาร",
+        "soon": "สรุปข้อมูลสำคัญก่อน — รายละเอียดจะค่อยๆ เพิ่มเติมให้",
+        "sections": [
+          {
+            "title": "เข้าโซล",
+            "rows": [
+              [
+                "รถไฟใต้ดินและ AREX",
+                "ลงบันไดเลื่อนจากฝั่งตะวันตกของอาคารในประเทศ ชั้น 1F ไปสถานีสนามบินกิมโพ — สาย 5 · สาย 9 · AREX (รวม Gimpo Goldline และสายซอแฮ)"
+              ],
+              [
+                "ค่าโดยสาร AREX รถธรรมดาจากสนามบินกิมโพ (ผู้ใหญ่, T-money)",
+                "สถานีโซล ₩1,750 · คงด็อก ₩1,750 · ฮงแด ₩1,650 · DMC ₩1,650 · มากงนารู ₩1,550"
+              ],
+              [
+                "รถด่วนพิเศษ",
+                "AREX Express ไม่จอดที่สนามบินกิมโพ"
+              ],
+              [
+                "สาย 5",
+                "ยออีโด · ควังฮวามุน · จงโน 3-กา · ดงแดมุนประวัติศาสตร์และวัฒนธรรม · สวนโอลิมปิก"
+              ],
+              [
+                "สาย 9",
+                "ดังซาน · ยออีโด · สถานีรถบัสด่วน · ชินนนฮยอน · สนามกีฬา · สวนโอลิมปิก"
+              ]
+            ]
+          },
+          {
+            "title": "ระหว่างสองอาคาร",
+            "rows": [
+              [
+                "รถรับส่งสนามบินฟรี",
+                "อาคารในประเทศและนานาชาติเป็นคนละอาคาร รถรับส่งผู้โดยสาร+สัมภาระ 06:00–23:00 · ผู้โดยสารอย่างเดียว 08:00–23:00"
+              ],
+              [
+                "ความถี่",
+                "ผู้โดยสารอย่างเดียวทุก 12–15 นาที · ผู้โดยสาร+สัมภาระทุก 15–20 นาที เวลา 07:00–20:00 (นอกเวลานั้นทุก 25 นาที)"
+              ],
+              [
+                "ขึ้นรถที่ไหน",
+                "นานาชาติ 1F: ออกจากประตู 1 เลี้ยวขวา → ป้าย 5 · ในประเทศ 1F: ออกจากประตู 4 เลี้ยวซ้าย → ป้าย 8"
+              ]
+            ]
+          },
+          {
+            "title": "รถบัสและแท็กซี่",
+            "rows": [
+              [
+                "รถบัสระหว่างเมือง",
+                "11-1 · 11-2 · 11-3 · 11-4 — ในประเทศ 1F ฝั่งตะวันตก ใกล้ประตู 1"
+              ],
+              [
+                "รถเมล์ในเมือง",
+                "ในประเทศ 1F ฝั่งตะวันออก ป้าย 2–6 (ปลายทาง & ไปโซล) · ฝั่งตะวันตก ป้าย 9–10 (ไปอิลซาน & อินชอน)"
+              ],
+              [
+                "ลีมูซีน",
+                "ข้ามทางม้าลาย ป้าย 12–15"
+              ],
+              [
+                "แท็กซี่",
+                "ประตู 6 และ 8 ของอาคารในประเทศ → ข้ามทางม้าลายไปแท็กซี่สแตนด์"
+              ]
+            ]
+          },
+          {
+            "title": "อินชอน (ICN) ↔ กิมโพ (GMP)",
+            "rows": [
+              [
+                "AREX รถธรรมดา",
+                "T1 → สนามบินกิมโพ ₩4,350 · T2 → สนามบินกิมโพ ₩4,950 (ผู้ใหญ่, T-money) หน้าทางการไม่ระบุเวลาเดินทาง — ตรวจสอบในวันเดินทาง"
+              ],
+              [
+                "รถด่วนพิเศษ",
+                "ไม่จอดที่สนามบินกิมโพ"
+              ]
+            ]
+          }
+        ],
+        "soonTitle": "รายละเอียดที่จะเพิ่มเติมต่อไป",
+        "soonList": [
+          "เช็กลิสต์ 5 นาทีของกิมโพ",
+          "แผนที่อาคารผู้โดยสารและแผนที่ป้ายรถบัส",
+          "เส้นทางและค่าโดยสารลีมูซีน",
+          "ขั้นตอนเปลี่ยนเครื่อง ICN ↔ GMP"
+        ],
+        "note": {
+          "seoul": "คู่มือย่านและสถานที่ท่องเที่ยวในโซลใช้ได้เหมือนกันเมื่อมาลงสนามบินกิมโพ — ขึ้นสาย 5 สาย 9 หรือ AREX ฝั่งตะวันตกของอาคารผู้โดยสารในประเทศ ชั้น 1F",
+          "transit": "ป้ายรถบัสระหว่างเมือง รถเมล์ในเมือง และแท็กซี่ อยู่ที่อาคารผู้โดยสารในประเทศ ชั้น 1F ส่วน KTX และเรือเฟอร์รี่ ให้ขึ้น AREX หรือสาย 5 ไปสถานีโซลก่อน แล้วใช้คู่มือด้านล่าง",
+          "metro": "สถานีสนามบินกิมโพ (สาย 5 · สาย 9 · AREX) อยู่ในแผนที่รถไฟใต้ดินโซลด้านล่าง บัตร T-money บัตรโดยสาร และของใช้จำเป็นเหมือนกันทุกสนามบิน"
+        }
+      },
+      "cju": {
+        "kicker": "สนามบินนานาชาติเชจู · CJU",
+        "h1": "สนามบินเชจู (CJU)",
+        "h1b": "ห้าประตู ห้าทางออก",
+        "lead": "ออกประตูไหนกำหนดรถบัส แท็กซี่ ลีมูซีน หรือรถรับส่งรถเช่าของคุณ ดูครั้งเดียวก็พอ",
+        "soon": "สรุปข้อมูลสำคัญก่อน — รายละเอียดจะค่อยๆ เพิ่มเติมให้",
+        "gateWord": "ประตู",
+        "gatesTitle": "ทีละประตู (1F)",
+        "gates": [
+          {
+            "gate": "2",
+            "title": "รถเมล์ในเมืองและรถบัสระหว่างเมือง",
+            "rows": [
+              "ป้ายรถเมล์ในเมืองและระหว่างเมืองอยู่หน้าประตูเลย",
+              "รถบัสกลางคืน 3001 · 3003 · 3004 จอดที่ประตู 2 และ 5 ด้วย (3003 วิ่งเฉพาะวันธรรมดา)",
+              "รถบัสเที่ยวเมือง 1111 จากประตู 2 — บัตรรายวัน ₩12,000 · เที่ยวเดียว ₩5,000 · ไม่วิ่งวันจันทร์"
+            ]
+          },
+          {
+            "gate": "3",
+            "title": "แท็กซี่และรถรับส่งรถเช่า",
+            "rows": [
+              "ข้ามทางม้าลายด้านหน้า → แท็กซี่สแตนด์",
+              "รถรับส่งรถเช่า: ออกจากประตู 3 หรือ 5 → ข้ามทางม้าลาย → ตามป้าย “Way to Rental Car House” → ดูเลขช่องของบริษัทรถเช่าคุณ"
+            ]
+          },
+          {
+            "gate": "4",
+            "title": "รถบัสด่วน 800 · 800-1 · 801",
+            "rows": [
+              "ป้าย ⑤ (Pyeonghwa-ro) หน้าประตู 4 → สถานีรถบัสซอกวีโพ ฯลฯ",
+              "ค่าโดยสาร ₩1,300–5,000 · สาย 800 วิ่ง 06:50–20:15 ทุก 40–80 นาที"
+            ]
+          },
+          {
+            "gate": "5",
+            "title": "ลีมูซีน 600 · 601 และรถรับส่งรถเช่า",
+            "rows": [
+              "เลี้ยวขวา 10 ม. จากประตู → ป้ายลีมูซีน",
+              "600 → โรงแรม Seogwipo KAL · ทุก 50 นาที — ค่าโดยสาร ₩1,300–5,500",
+              "601 → ICC Jeju · ทุก 20–60 นาที — ค่าโดยสาร ₩1,300–5,500",
+              "รถรับส่งรถเช่าก็ออกจากประตู 3 หรือ 5"
+            ]
+          }
+        ],
+        "goodTitle": "ควรรู้ไว้",
+        "good": [
+          "รถบัสเชจูส่วนใหญ่ไม่รับเงินสดตั้งแต่ ก.ค. 2024 — เตรียมบัตรโดยสาร (T-money หรือบัตรเติมเงินที่ใช้ได้ทั่วประเทศ)",
+          "ฝากสัมภาระ: นานาชาติ 1F 06:00–22:00 · นานาชาติ 3F 06:00–21:20 (จากรายการสิ่งอำนวยความสะดวกของสนามบิน) ผู้ให้บริการ Jimcari ระบุ 1F ประตู 5, 06:00–21:30 — ตรวจสอบหน้างาน",
+          "รถบัสกลางคืน 3001 · 3003 · 3004 จอดที่ประตู 2 และ 5 — 3003 วิ่งเฉพาะวันธรรมดา"
+        ],
+        "verifyTitle": "ยังอยู่ระหว่างตรวจสอบ — เช็กในวันเดินทาง",
+        "verifyList": [
+          "ช่องรถรับส่งรถเช่าของแต่ละบริษัท (สอบถามบริษัทรถเช่า)",
+          "ซื้อและเติมบัตรโดยสารที่สนามบินเชจูได้ที่ไหน",
+          "อัตราค่าฝากสัมภาระ",
+          "เวลาเที่ยวแรกและสุดท้ายของลีมูซีน 600 · 601",
+          "ทางเดินระหว่างโถงขาเข้านานาชาติและในประเทศ ชั้น 1F"
+        ],
+        "soonTitle": "รายละเอียดที่จะเพิ่มเติมต่อไป",
+        "soonList": [
+          "เช็กลิสต์ 5 นาทีของเชจู",
+          "อัตราและสถานที่ฝากสัมภาระ",
+          "ตารางเวลาลีมูซีน 600 · 601",
+          "ช่องรถรับส่งรถเช่าของแต่ละบริษัท",
+          "จุดเติมบัตรโดยสารที่สนามบินเชจู"
+        ]
+      },
+      "footer": {
+        "verified": "ตรวจทานกับหน้าทางการของสนามบิน AREX และรถไฟใต้ดินโซล — ธันวาคม 2026 เวลา ค่าโดยสาร และจุดจอดอาจเปลี่ยนได้ โปรดดูป้ายในวันเดินทาง",
+        "sourcesTitle": "แหล่งข้อมูลทางการ",
+        "disclosure": "หน้านี้มีลิงก์พันธมิตร หากจองผ่านลิงก์เหล่านี้ เราอาจได้รับค่าคอมมิชชันเล็กน้อยโดยไม่มีค่าใช้จ่ายเพิ่มสำหรับคุณ",
+        "preview": "เวอร์ชันพรีวิว · ธ.ค. 2026 · K-Trip Guide"
+      },
+      "videos": {
+        "title": "วิดีโอตามสัญชาติ — เลือกภาษา อ่านทุกขั้นตอน",
+        "sub": "เลือกภาษาแล้วแตะวิดีโอ คู่มือทีละช่วงจะเปิดด้านล่าง และทุกขั้นตอนจะกระโดดไปฉากนั้นในวิดีโอ",
+        "catLabel": "สัญชาติ / ภาษา",
+        "soonBadge": "เร็ว ๆ นี้",
+        "videoTitle": "มาถึงสนามบินอินชอน — เช็กลิสต์ 5 นาที (ฉบับแผนที่)",
+        "videoMeta": "อินชอน (ICN) · T1 & T2 · 10 ฉาก",
+        "pickHint": "แตะเพื่อเปิดคู่มือ",
+        "selectedTag": "เลือกแล้ว",
+        "stepsTitle": "ทีละช่วง",
+        "stepsSub": "แตะป้ายเวลา — วิดีโอจะกระโดดไปฉากนั้นและเล่น",
+        "seekAria": "เล่นวิดีโอตั้งแต่ {t}",
+        "nowPlaying": "กำลังเล่น",
+        "guideLocked": "แตะการ์ดวิดีโอด้านบนเพื่อเปิดคู่มือทีละช่วง",
+        "inProductionTitle": "วิดีโอภาษา{name}เป็นคิวถัดไป",
+        "inProductionBody": "ตอนนี้มีวิดีโอภาษาอังกฤษและภาษาญี่ปุ่นเท่านั้น คำอธิบายทีละขั้นภาษา{name}อยู่ด้านล่างแล้ว",
+        "upcomingTitle": "{name} — คิวถัดไป",
+        "upcomingBody": "วิดีโอและคู่มือกำลังทำอยู่ ตอนนี้ดูวิดีโอภาษาอังกฤษและภาษาญี่ปุ่นได้",
+        "upcomingCta": "ดูวิดีโอภาษาอังกฤษ",
+        "nextTitle": "อัปเดตถัดไป",
+        "nextList": [
+          "วิดีโอสนามบินกิมโพ (GMP) และเชจู (CJU) ตามสัญชาติ",
+          "เวอร์ชันเยอรมัน · อิตาลี · รัสเซีย",
+          "ย่านใหม่ ๆ ในโซล เพิ่มทีละแห่งเมื่อตรวจสอบแล้ว"
+        ],
+        "playerNote": "ฉบับสไลด์ของคลิปสั้น — 10 ฉากพร้อมเสียงบรรยายต้นฉบับ แตะป้ายเวลาเพื่อไปฉากนั้น",
+        "playAria": "เล่นเสียงบรรยาย",
+        "pauseAria": "หยุดเสียงบรรยาย",
+        "sceneOf": "ฉากที่ {n} จาก {total}"
+      },
+      "hubs": {
+        "title": "การเดินทางไปย่านและสถานที่เที่ยวในโซล — เมียงดง · อีแทวอน · จงโน · สถานีโซล · ซูซอ · คยองบกกุง · ตึก 63 · Lotte World Tower · Lotte World · หอคอยนัมซาน · สวนฮันกัง",
+        "sub": "จากสนามบินอินชอน (ICN) แสดงเฉพาะเส้นทางและรายละเอียดการให้บริการที่ตรวจสอบจากหน้าทางการหรือหน้าสาธารณะ รายการที่ยังอยู่ระหว่างตรวจสอบจะระบุไว้",
+        "tabLabel": "ย่านในโซล",
+        "fromLabel": "จาก ICN",
+        "soonTitle": "กำลังตรวจสอบ · จะมาในอัปเดต",
+        "sourceNote": "เส้นทาง ค่าโดยสาร และเวลา ตรวจทานกับ airport.kr, AREX, Seoul Metro และผู้ให้บริการรถบัส; รายละเอียดสถานที่เที่ยวตรวจทานกับสำนักงานมรดกวัฒนธรรม, Pompidou Center Hanwha, 63 SkyPicnic, Lotte World, N Seoul Tower และสำนักงานฮันกังโซลอนาคต ธ.ค. 2026 โปรดตรวจป้ายหน้างานในวันเดินทางอีกครั้ง",
+        "navLabel": "ย่านและสถานที่เที่ยวในโซล",
+        "groupLabels": {
+          "districts": "ย่านในโซล",
+          "attractions": "สถานที่เที่ยวในโซล"
+        },
+        "explore": {
+          "title": "ดูภาพและวิดีโอจากสถานที่จริง",
+          "maps": "ภาพและรีวิวจากผู้มาเยือน (Google Maps)",
+          "youtube": "วิดีโอบรรยากาศจริง (YouTube)",
+          "instagram": "ภาพสดจากผู้มาเยือน (Instagram)"
+        },
+        "aff": {
+          "seoulsky": "ดูตั๋ว Seoul Sky",
+          "lotteworld": "ดูตั๋ว Lotte World",
+          "seoul": "จอง AREX Express",
+          "note": "ลิงก์พันธมิตร Klook — เราอาจได้รับค่าคอมมิชชันเล็กน้อยโดยไม่มีค่าใช้จ่ายเพิ่มสำหรับคุณ"
+        },
+        "photoCaptions": {
+          "myeongdong": [
+            "ถนนช้อปปิ้งเมียงดง",
+            "แผงอาหารตลาดกลางคืนเมียงดง"
+          ],
+          "itaewon": [
+            "ถนนและร้านค้าอีแทวอน",
+            "บรรยากาศถนนอีแทวอน-ro"
+          ],
+          "jongno": [
+            "ตรอกหมู่บ้านฮันอกบุกชอน",
+            "ตรอกฮันอกอิคซอนดง"
+          ],
+          "seoul": [
+            "ลานสถานีโซล",
+            "เคาน์เตอร์ AREX สถานีโซล"
+          ],
+          "suseo": [
+            "ทางเข้าสถานี SRT ซูซอ"
+          ],
+          "gyeongbokgung": [
+            "พระที่นั่งคึนจองจอน คยองบกกุง",
+            "พิธีผลัดเวรทหารรักษาพระองค์ คยองบกกุง"
+          ],
+          "b63": [
+            "ตึก 63",
+            "ตึก 63 ยามค่ำจากสวนฮันกัง"
+          ],
+          "seoulsky": [
+            "Lotte World Tower",
+            "ทะเลสาบซอกชนจาก Seoul Sky"
+          ],
+          "lotteworld": [
+            "Lotte World Adventure ในร่ม",
+            "ปราสาท Magic Island และทะเลสาบซอกชน"
+          ],
+          "namsan": [
+            "N Seoul Tower ยามอาทิตย์ตก",
+            "กระเช้านัมซาน"
+          ],
+          "hangang": [
+            "สวนฮันกังยออีโดและตึก 63",
+            "น้ำพุนัมจุง บันโพ (สายรุ้งยามค่ำ)"
+          ]
+        },
+        "items": {
+          "myeongdong": {
+            "name": "เมียงดง",
+            "tag": "ลีมูซีน 6015 · AREX + สาย 4",
+            "lead": "ลีมูซีน 6015 สุดสายที่สถานีเมียงดง ถ้าไปรถไฟ ขึ้น AREX ถึงสถานีโซลแล้วเปลี่ยนไปสาย 4",
+            "routes": [
+              {
+                "label": "รถลีมูซีนสนามบิน 6015",
+                "time": "ขึ้นกับการจราจร — ตรวจสอบเส้นทางของคุณ",
+                "fare": "₩17,000",
+                "where": "T1: ชั้น 1F ช่อง 5 (5B-2) · T2: ชั้น B1 ช่อง 28",
+                "note": "ปลายทางสถานีเมียงดง · ผ่านชองจองโน, คงด็อก, มาพอ · ซื้อตั๋วที่เคาน์เตอร์หรือตู้ (อย่าแค่แตะ T-money)"
+              },
+              {
+                "label": "AREX + สาย 4",
+                "time": "AREX ถึงสถานีโซล → สาย 4 ถึงเมียงดง",
+                "fare": "รถธรรมดา T1 ₩4,750 · T2 ₩5,350 · ด่วนพิเศษ ₩13,000",
+                "where": "AREX: ศูนย์คมนาคม B1 → สถานีโซล",
+                "note": "ลงที่สถานีโซลแล้วเปลี่ยนไปสาย 4 มุ่งหน้าเมียงดง"
+              }
+            ],
+            "pending": [
+              "เวลาเที่ยวแรก / สุดท้ายและตำแหน่งป้ายของสาย 6015 — กำลังตรวจสอบ"
+            ]
+          },
+          "itaewon": {
+            "name": "อีแทวอน",
+            "tag": "AREX + สาย 6 · ลีมูซีน 6702",
+            "lead": "รถลีมูซีนอีแทวอนตรง (6030) หยุดวิ่งชั่วคราว ให้ขึ้น AREX รถธรรมดาถึงคงด็อกแล้วเปลี่ยนไปสาย 6 — หรือใช้ลีมูซีน 6702 ไปป้ายอีแทวอน 2-dong",
+            "notice": "ลีมูซีน 6030 (ฮันนัมดง · อีแทวอน · ยงซาน) หยุดวิ่งชั่วคราว — ผู้ให้บริการขยายเวลาถึง 3 มี.ค. 2027 (ประกาศ 27 ส.ค. 2026) ไม่ต้องรอ",
+            "routes": [
+              {
+                "label": "AREX รถธรรมดา + สาย 6",
+                "time": "AREX ถึงคงด็อก → สาย 6 ถึงอีแทวอน",
+                "fare": "T1 ₩4,750 · T2 ₩5,350 เมื่อใช้ T-money",
+                "where": "ศูนย์คมนาคม B1 — ประตูรถธรรมดา",
+                "note": "ใช้ได้เฉพาะรถธรรมดา: รถด่วนพิเศษวิ่งตรงถึงสถานีโซล สถานีคงด็อกเชื่อมสาย 5 และ 6 — เปลี่ยนไปสาย 6 มุ่งหน้าอีแทวอน"
+              },
+              {
+                "label": "รถลีมูซีนสนามบิน 6702 (นัมซาน / ดงแดมุน)",
+                "time": "จากสนามบิน: T1 06:05–23:05 · T2 05:45–22:45 · ทุก 35–45 นาที",
+                "fare": "₩18,000 (เด็ก ₩12,000)",
+                "where": "T1: ชั้น 1F ช่อง 3B · T2: ชั้น B1 ช่อง 18",
+                "note": "Korea Airport Limousine จุดจอดรวม 'ศูนย์บริการชุมชนอีแทวอน 2-dong' และ 'นัมซาน (โรงแรม Grand Hyatt Seoul)' — ขึ้นเนินจากสถานีอีแทวอน เลขช่องจากข้อมูลรถบัส airport.kr ธ.ค. 2026 — ดูป้ายในวันเดินทาง"
+              }
+            ],
+            "pending": [
+              "เส้นทางเดินจากป้าย 6702 ถึงสถานีอีแทวอน — กำลังเพิ่ม"
+            ]
+          },
+          "jongno": {
+            "name": "จงโน",
+            "tag": "ลีมูซีน 6002 · AREX + สาย 1",
+            "lead": "ลีมูซีน 6002 วิ่งผ่านจงโนไปสถานีชองยังนี ถ้าไปรถไฟ ขึ้น AREX ถึงสถานีโซลแล้วเปลี่ยนไปสาย 1",
+            "routes": [
+              {
+                "label": "รถลีมูซีนสนามบิน 6002",
+                "time": "",
+                "fare": "₩17,000",
+                "where": "T1: ชั้น 1F ช่อง 6 · T2: ชั้น B1 ช่อง 30",
+                "note": "ไปสถานีชองยังนี · ผ่านดงแดมุน, จงโน, ชินชอน, ฮับจอง · ซื้อตั๋วที่เคาน์เตอร์หรือตู้ เลขช่องและค่าโดยสารจากหน้าเส้นทาง airport.kr (ธ.ค. 2026) — ตรวจสอบอีกครั้งในวันเดินทาง"
+              },
+              {
+                "label": "AREX + สาย 1",
+                "time": "AREX ถึงสถานีโซล → สาย 1 มุ่งหน้าจงกัก / จงโน 3-กา",
+                "fare": "รถธรรมดา T1 ₩4,750 · T2 ₩5,350 · ด่วนพิเศษ ₩13,000",
+                "where": "AREX: ศูนย์คมนาคม B1 → สถานีโซล",
+                "note": "ลงที่สถานีโซลแล้วเปลี่ยนไปสาย 1"
+              }
+            ],
+            "pending": [
+              "ชื่อป้ายที่แน่นอนของสาย 6002 ในย่านจงโน — กำลังเพิ่ม"
+            ]
+          },
+          "seoul": {
+            "name": "สถานีโซล",
+            "tag": "ปลายทาง AREX · สาย 1 และ 4 · KTX",
+            "lead": "รถไฟสนามบินสิ้นสุดที่สถานีโซล — ทางเข้าใจกลางโซลที่เร็วและคาดเดาเวลาได้ที่สุด สาย 1 และ 4 กับ KTX ต่อจากที่นี่",
+            "routes": [
+              {
+                "label": "AREX ด่วนพิเศษ",
+                "time": "T1 43 นาที · T2 51 นาที",
+                "fare": "₩13,000 (เด็ก ₩9,500)",
+                "where": "ศูนย์คมนาคม B1 — เคาน์เตอร์ AREX Express",
+                "note": "ที่นั่งระบุที่ · ตั๋วแยก (ใช้ T-money ไม่ได้) · จากสนามบินเที่ยวแรก T2 05:16 / T1 05:24, สุดท้าย T2 22:40 / T1 22:48 · 56 เที่ยวต่อวัน เฉลี่ยประมาณทุก 35 นาที เวลา 11:00–18:00"
+              },
+              {
+                "label": "AREX รถธรรมดา",
+                "time": "T1 59 นาที · T2 66 นาที (บางขบวน +2–6 นาที)",
+                "fare": "T1 ₩4,750 · T2 ₩5,350 เมื่อใช้ T-money",
+                "where": "ศูนย์คมนาคม B1 — ประตูรถธรรมดา",
+                "note": "ถูกที่สุด · จอดที่สนามบินกิมโพ, มากงนารู, DMC, ฮงแด, คงด็อก, สถานีโซล · ตั๋วเที่ยวเดียว +₩100, ค่ามัดจำ ₩500 คืนที่ปลายทาง"
+              },
+              {
+                "label": "ต่อรถที่สถานีโซล",
+                "time": "",
+                "fare": "",
+                "where": "สาย 1 · สาย 4 · KTX · สายคยองอึย",
+                "note": "สำหรับซีตี้ฮอลล์ เมียงดง และดงแดมุน ให้ต่อสาย 1 หรือสาย 4 ที่นี่"
+              }
+            ],
+            "pending": [
+              "แท็กซี่และตัวเลือกหลังรถเที่ยวสุดท้าย — กำลังเพิ่ม"
+            ]
+          },
+          "suseo": {
+            "name": "สถานีซูซอ",
+            "tag": "SRT · สาย 3 · สาย Suin–Bundang",
+            "lead": "ซูซอคือสถานีปลายทางรถไฟความเร็วสูง SRT ในคังนัม ลีมูซีน 6300 วิ่งจากสนามบินอินชอน; ถ้าไปรถไฟ ขึ้น AREX แล้วต่อรถไฟใต้ดิน",
+            "routes": [
+              {
+                "label": "รถลีมูซีนสนามบิน 6300",
+                "time": "จากสนามบิน: เที่ยวแรก 05:50 · สุดท้าย 23:07 · 42 เที่ยวต่อวัน ทุก 15–60 นาที",
+                "fare": "₩17,000 (เด็ก ₩11,000)",
+                "where": "T1: ชั้น 1F ช่อง 4A–4B · T2: ชั้น B1 ช่อง 14–16",
+                "note": "Seoul Airport Limousine (ไป Gangil Riverpark 10-danji / Misagangbyeon) · จอดที่สถานีซูซอ (Hyundai Venture-Ville) · ซื้อตั๋วที่เคาน์เตอร์หรือตู้"
+              },
+              {
+                "label": "AREX + สาย 3",
+                "time": "AREX ถึงสถานีโซล → สาย 4 ถึงชุงมูโร → สาย 3 ถึงซูซอ",
+                "fare": "รถธรรมดา T1 ₩4,750 · T2 ₩5,350 เมื่อใช้ T-money",
+                "where": "AREX: ศูนย์คมนาคม B1 → สถานีโซล",
+                "note": "SRT, สาย 3 และสาย Suin–Bundang มาบรรจบที่สถานีซูซอ (ทางการ SRT) เวลาและค่าโดยสารรถไฟใต้ดิน — กำลังตรวจสอบ"
+              }
+            ],
+            "pending": [
+              "เส้นทางเดินระหว่างป้าย 6300 กับทางเข้า SRT / รถไฟใต้ดิน — กำลังเพิ่ม",
+              "เวลาและค่าโดยสารรถไฟใต้ดินล้วนจากอินชอน — กำลังตรวจสอบ"
+            ]
+          },
+          "gyeongbokgung": {
+            "name": "พระวังคยองบกกุง",
+            "tag": "สาย 3 สถานีคยองบกกุง ทางออก 5 · ลีมูซีน 6011 · ปิดวันอังคาร",
+            "lead": "วังหลวงหลักของราชวงศ์โชซอน ทางออก 5 สถานีคยองบกกุง (สาย 3) เดิน 2 นาทีถึง ในฤดูหนาว (พ.ย.–ก.พ.) เปิด 09:00–17:00 เข้าชมรอบสุดท้าย 16:00 และปิดทุกวันอังคาร",
+            "notice": "ปิดทุกวันอังคาร (ถ้าวันอังคารนั้นเป็นวันหยุดนักขัตฤกษ์ วังจะเปิดในวันนั้นและปิดในวันทำการถัดไปแทน)",
+            "routes": [
+              {
+                "label": "รถลีมูซีนสนามบิน 6011",
+                "time": "จากสนามบิน T1 05:44–23:14 · T2 05:24–22:54 · ทุก 20–30 นาที · จากสนามบินประมาณ 65–80 นาที",
+                "fare": "ผู้ใหญ่ ₩17,000 · เด็ก ₩12,000",
+                "where": "T1: ชั้น 1F ช่อง 5B-3 · T2: ชั้น B1 ช่อง 31",
+                "note": "Airport Limousine ลงที่ป้าย 'สถานีคยองบกกุง' (ฝั่งทางออก 7) → เดินประมาณ 10 นาที (620 ม.) ถึงที่ขายตั๋ว Hyeopsaengmun"
+              },
+              {
+                "label": "AREX + สาย 3",
+                "time": "AREX ถึงสถานีโซล → สาย 4 ถึงชุงมูโร → สาย 3 ถึงคยองบกกุง",
+                "fare": "เมื่อใช้ T-money T1 ₩4,750 · T2 ₩5,350 (AREX รถธรรมดา)",
+                "where": "AREX: ศูนย์คมนาคม B1 → สถานีโซล",
+                "note": "ทางออก 5 สถานีคยองบกกุงออกมาอยู่หน้าพิพิธภัณฑสถานแห่งชาติพระราชวัง — เดิน 2 นาที หรือจะขึ้นสาย 1 จากสถานีโซลไปจงโน 3-กา แล้วต่อสาย 3 ก็ได้"
+              },
+              {
+                "label": "ข้อมูลผู้เข้าชม",
+                "time": "ฤดูหนาว (พ.ย.–ก.พ.) 09:00–17:00 · เข้ารอบสุดท้าย 16:00 · ปิดทุกวันอังคาร",
+                "fare": "ผู้ใหญ่ ₩3,000 · ชาวต่างชาติอายุ 7–18 ปี ₩1,500 · ฟรี: คนใส่ชุดฮันบก, อายุต่ำกว่า 6 ปี, 65 ปีขึ้นไป",
+                "where": "ที่ขายตั๋ว: ข้างประตู Hyeopsaengmun (161 Sajik-ro, Jongno-gu) · สาย 3 สถานีคยองบกกุง ทางออก 5 (2 นาที) / สาย 5 สถานีควังฮวามุน ทางออก 2 (6 นาที)",
+                "note": "ฟรีทุกวัยในวันพุธสุดท้ายของเดือน ('วันวัฒนธรรม') ผู้ใหญ่ต่างชาติ (19–64) ₩3,000 ชุดฮันบกต้องใส่ครบทั้งบนและล่าง และไม่โป๊จนเกินไป"
+              },
+              {
+                "label": "พิธีผลัดเวรทหารรักษาพระองค์ · ควังฮวามุน",
+                "time": "ผลัดเวร 10:00 & 14:00 (ประมาณ 20 นาที) · พิธีทหารประตูควังฮวามุน 11:00 & 13:00 (ประมาณ 10 นาที) · ฝึกซ้อมเปิดให้ชม 09:35 & 13:35 (ประมาณ 15 นาที)",
+                "fare": "ฟรี (ตั๋วเข้าชมวังแยกต่างหาก)",
+                "where": "บริเวณประตู Heungnyemun · ควังฮวามุน · หน้าประตู Hyeopsaengmun",
+                "note": "งดแสดงในวันอังคารและวันปิดวังอื่น ๆ เวลาอาจเปลี่ยนตามอากาศหรือเงื่อนไขผู้จัด ไม่ต้องจอง — ยืนดูได้เลย"
+              }
+            ],
+            "pending": [
+              "ตารางเปิดชมยามค่ำปี 2027 (ฤดูใบไม้ผลิ/ใบไม้ร่วง) — กำลังตรวจสอบ"
+            ]
+          },
+          "b63": {
+            "name": "ตึก 63 (63 Square)",
+            "tag": "สาย 5 สถานียออีนารู · 63 SkyPicnic · Pompidou Center Hanwha",
+            "lead": "ตึก 63 บนยออีโดเปิดใหม่เมื่อ มิ.ย. 2026 เป็นคอมเพล็กซ์วัฒนธรรมแบบผสม จุดชมวิวใหม่ '63 SkyPicnic' (ชั้น 60 & 63) และพิพิธภัณฑ์ศิลปะ 'Pompidou Center Hanwha' เปิดแล้ว โดยมีสวนฮันกังยออีโดอยู่หลังชั้นร้านอาหาร จุดชมวิว '63 Art' และพิพิธภัณฑ์สัตว์น้ำ 'Aqua Planet 63' เดิมปิดเมื่อ 30 มิ.ย. 2024",
+            "notice": "จุดชมวิว '63 Art' และพิพิธภัณฑ์สัตว์น้ำ 'Aqua Planet 63' เดิมปิดเมื่อ 30 มิ.ย. 2024 ณ เดือนธันวาคม 2026 สถานที่ท่องเที่ยวที่เปิดในตึก 63 คือ 63 SkyPicnic (ชั้น 60 & 63) และ Pompidou Center Hanwha (อาคารพิพิธภัณฑ์เสริม) ส่วนที่เหลือของตึกเป็นร้านอาหาร คาเฟ่ และร้านไลฟ์สไตล์",
+            "routes": [
+              {
+                "label": "รถลีมูซีนสนามบิน 6007",
+                "time": "จากสนามบิน T1 06:59–22:54 · T2 06:39–22:34 · ทุก 20–30 นาที (27 เที่ยวต่อวัน)",
+                "fare": "ผู้ใหญ่ ₩17,000 · เด็ก ₩12,000",
+                "where": "T1: ชั้น 1F ช่อง 6B · T2: ชั้น B1 ช่อง 27",
+                "note": "Airport Limousine ลงที่ 'สถานียออีนารู' (ทางออก 2) หรือ 'Kensington Hotel' → เดินประมาณ 20 นาที (1.1 กม.) ถึงตึก 63 หรือนั่งรถบัส 261, 5633, 5634 หรือยองดึงโพ 11 มาที่ตึก ผ่านสถานียองดึงโพและสถานีดังซาน"
+              },
+              {
+                "label": "AREX รถธรรมดา + สาย 5",
+                "time": "AREX ถึงคงด็อก → สาย 5 ถึงยออีนารู (2 ป้ายผ่านมาพอ)",
+                "fare": "เมื่อใช้ T-money T1 ₩4,750 · T2 ₩5,350 (AREX รถธรรมดา)",
+                "where": "AREX: ศูนย์คมนาคม B1 — ประตูรถธรรมดา",
+                "note": "เปลี่ยนที่สถานีคงด็อกไปสาย 5 (มุ่งหน้ายออีนารู) แล้วออกทางออก 1 สถานียออีนารู จากนั้นขึ้นรถบัส 261, 5633, 5634 หรือยองดึงโพ 11 หรือเดินประมาณ 20 นาที (1.1 กม.)"
+              },
+              {
+                "label": "63 SkyPicnic (จุดชมวิวชั้น 60 & 63)",
+                "time": "ทุกวัน 10:00–22:00 · ขายตั๋ว 09:50–21:30 · ไม่มีวันปิดประจำ (ยกเว้นวันจัดกิจกรรมส่วนตัว)",
+                "fare": "ผู้ใหญ่ (13–64) ₩27,000 · เด็ก (36 เดือน–12 ปี) และผู้สูงอายุ (65+) ₩23,000 · ต่ำกว่า 36 เดือนฟรี",
+                "where": "ตู้ขายตั๋วตึก 63 ชั้น 1F → จุดชมวิวชั้น 60 · ดาดฟ้าชั้น 63",
+                "note": "จุดชมวิวใหม่เปิดเมื่อ 4 มิ.ย. 2026 ชั้น 60 มี Sky Infinity, โรงละคร immersive และ Starbucks; ชั้น 63 เป็นดาดฟ้าเฮลิปเปีย (ปิดเมื่อฝนตก ลมแรง หรือฟ้าผ่า) ลด 30% สำหรับผู้ถือตั๋ว Pompidou Center Hanwha วันเดียวกัน (หนึ่งคน)"
+              },
+              {
+                "label": "Pompidou Center Hanwha (พิพิธภัณฑ์เสริม)",
+                "time": "จ./อ./พฤ./ศ./อา. 10:00–18:00 (เข้าสุดท้าย 17:30) · พ./ส. 10:00–21:00 (เข้าสุดท้าย 20:30) · ปิดจันทร์ที่ 2 และ 4 ของเดือน",
+                "fare": "ผู้ใหญ่ ₩25,000 (Chagall) / ₩20,000 (Refik Anadol) / รวม ₩35,000 · เด็ก (4–12) ₩15,000 / ₩12,000 / ₩21,000",
+                "where": "50 63-ro, Yeongdeungpo-gu อาคารเสริมของตึก 63 · รถบัสหรือเดิน 20 นาทีจากทางออก 1 สถานียออีนารู",
+                "note": "พิพิธภัณฑ์ศิลปะร่วมสมัยเปิดเมื่อ 4 มิ.ย. 2026 ธันวาคม 2026 จัดแสดง 'Chagall, A Journey Beyond' (Gallery 1) และ 'Refik Anadol, Machine Memory: Space' (Gallery 2) — ทั้งคู่ถึง 28 มี.ค. 2027 ตั๋วออนไลน์เดือนถัดไปเปิดวันที่ 15 เวลา 10:00 มีตั๋วหน้างาน ออกแล้วเข้าใหม่ไม่ได้"
+              },
+              {
+                "label": "ร้านอาหาร · สวนฮันกังยออีโด",
+                "time": "ร้านอาหารและคาเฟ่ในตึกเปิดตลอดปี (เวลาแล้วแต่ร้าน) · สวนฮันกังยออีโดเปิด 24 ชม.",
+                "fare": "ฟรี (สวน)",
+                "where": "ร้านอาหารชั้น B1 ถึงชั้นถนนของตึก 63 · สวนฮันกังยออีโดหลังตึก (ไปทางทางออก 2 สถานียออีนารู)",
+                "note": "25 ร้าน รวม Pavilion ที่ติดมิชลิน, แบครีฮยัง, ชูชิกุ และ Walking on the Cloud พร้อมคาเฟ่และร้านไลฟ์สไตล์ ลด 20% สำหรับ 63 SkyPicnic เมื่อมีใบเสร็จร้านอาหารในตึก 63 วันเดียวกัน (สูงสุด 4 คน ถึง 31 ธ.ค. 2026)"
+              }
+            ],
+            "pending": [
+              "กำหนดการเปิดส่วนอื่น ๆ ของตึก 63 เพิ่มเติม — กำลังตรวจสอบ"
+            ]
+          },
+          "seoulsky": {
+            "name": "Lotte World Tower · Seoul Sky",
+            "tag": "สาย 2·8 สถานีจัมซิล · ลีมูซีน 6705A · จุดชมวิวชั้น 117–123",
+            "lead": "จุดชมวิวบนชั้น 117–123 ของ Lotte World Tower สูง 555 ม. เชื่อมต่อทางเดินใต้ดินจากสถานีจัมซิล (สาย 2 & 8; สาย 2 ทางออก 1–2 / สาย 8 ทางออก 10–11) ผ่าน Lotte World Mall",
+            "routes": [
+              {
+                "label": "รถลีมูซีนสนามบิน 6705A",
+                "time": "จากสนามบิน T1 05:20–23:15 · T2 05:00–22:55 · ทุก 25–45 นาที (33 เที่ยวต่อวัน)",
+                "fare": "ผู้ใหญ่ ₩18,000 · เด็ก ₩12,000",
+                "where": "T1: ชั้น 1F ช่อง 4A · T2: ชั้น B1 ช่อง 19",
+                "note": "K Airport Limousine ลงที่ 'Jamsil Lotte World (direct)' — ป้ายริมถนน 24620 หลัง Lotte Hotel World (ข้างโรงละคร Charlotte) เดินไป Lotte World Mall และตึก"
+              },
+              {
+                "label": "AREX + สาย 2",
+                "time": "AREX ถึงสถานีโซล → สาย 4 ถึงดงแดมุนประวัติศาสตร์และวัฒนธรรม → สาย 2 ถึงจัมซิล",
+                "fare": "เมื่อใช้ T-money T1 ₩4,750 · T2 ₩5,350 (AREX รถธรรมดา)",
+                "where": "AREX: ศูนย์คมนาคม B1 → สถานีโซล",
+                "note": "จากสถานีโซลขึ้นสาย 4 สี่ป้ายถึงดงแดมุนประวัติศาสตร์และวัฒนธรรม แล้วเปลี่ยนไปสาย 2 (มุ่งหน้าจัมซิล) ที่ขายตั๋วและทางเข้าของ Seoul Sky อยู่ที่ Lotte World Mall ชั้น B1 ฝั่งทางออก 1–2 สถานีจัมซิล"
+              },
+              {
+                "label": "ข้อมูลผู้เข้าชม Seoul Sky",
+                "time": "อา.–พฤ. 10:30–22:00 · ศ.–ส. 10:30–23:00 (ขายตั๋วและเข้าชมปิดก่อนปิด 1 ชม.) · 24, 25 และ 31 ธ.ค. ขยายถึง 00:30",
+                "fare": "ผู้ใหญ่ (13+) ₩33,000 · เด็ก (36 เดือน–12 ปี) ₩29,000 · Fast Pass ₩62,000",
+                "where": "Lotte World Tower ชั้น 117–123 · ที่ขายตั๋ว: Lotte World Mall ชั้น B1",
+                "note": "เปิดตลอดปี ชั้น 118 Sky Deck (พื้นกระจก), จุดชมวิวและคาเฟ่ชั้น 121–123 Sky Bridge Tour ปิดฤดูหนาวตั้งแต่ 30 พ.ย. 2026 ถึง 28 ก.พ. 2027"
+              },
+              {
+                "label": "จากสถานีจัมซิล",
+                "time": "สาย 2 & 8 สถานีจัมซิล · เชื่อมต่อ Lotte World Mall ด้วยทางเดินใต้ดิน",
+                "fare": "",
+                "where": "สาย 2 ทางออก 1–2 / สาย 8 ทางออก 10–11 → Lotte World Mall ชั้น B1",
+                "note": "จากทางออก 2 สาย 2 ถึงตึกประมาณ 311 ม. ทางเดินใต้ดินของสถานีพาไปที่ขายตั๋ว Seoul Sky บน Lotte World Mall ชั้น B1"
+              }
+            ],
+            "pending": [
+              "เวลาเปิดขยายวันที่ 24, 25, 31 ธ.ค. (ถึง 00:30) — ตามประกาศ Lotte World (18 ธ.ค. 2026); ตรวจสอบเว็บทางการในวันนั้น"
+            ]
+          },
+          "lotteworld": {
+            "name": "Lotte World Adventure",
+            "tag": "สาย 2·8 สถานีจัมซิล ทางออก 4 · ลีมูซีน 6705A · สวนสนุกในร่ม",
+            "lead": "สวนสนุกที่แบ่งเป็นโซนในร่ม 'Adventure' และโซนกลางแจ้ง 'Magic Island' บนทะเลสาบซอกชน เชื่อมด้วยทางเดินใต้ดินฝั่งทางออก 4 สถานีจัมซิล เครื่องเล่นในร่มจึงเล่นได้ทั้งวันฝนตกหรือหิมะตก",
+            "routes": [
+              {
+                "label": "รถลีมูซีนสนามบิน 6705A",
+                "time": "จากสนามบิน T1 05:20–23:15 · T2 05:00–22:55 · ทุก 25–45 นาที (33 เที่ยวต่อวัน)",
+                "fare": "ผู้ใหญ่ ₩18,000 · เด็ก ₩12,000",
+                "where": "T1: ชั้น 1F ช่อง 4A · T2: ชั้น B1 ช่อง 19",
+                "note": "K Airport Limousine ลงที่ 'Jamsil Lotte World (direct)' — ป้ายริมถนน 24620 หลัง Lotte Hotel World (ข้างโรงละคร Charlotte)"
+              },
+              {
+                "label": "AREX + สาย 2",
+                "time": "AREX ถึงสถานีโซล → สาย 4 ถึงดงแดมุนประวัติศาสตร์และวัฒนธรรม → สาย 2 ถึงจัมซิล",
+                "fare": "เมื่อใช้ T-money T1 ₩4,750 · T2 ₩5,350 (AREX รถธรรมดา)",
+                "where": "AREX: ศูนย์คมนาคม B1 → สถานีโซล",
+                "note": "จากสถานีโซลขึ้นสาย 4 ไปดงแดมุนประวัติศาสตร์และวัฒนธรรม แล้วเปลี่ยนไปสาย 2 (มุ่งหน้าจัมซิล) ทางเดินใต้ดินฝั่งทางออก 4 สถานีจัมซิลพาไปถึงทางเข้า Adventure"
+              },
+              {
+                "label": "ข้อมูลผู้เข้าชม",
+                "time": "อา.–พฤ. 10:00–21:00 · ศ.–ส. 10:00–22:00 (รวม 25 ธ.ค.) · 31 ธ.ค. 10:00–23:59 · ขายตั๋วและเข้าชมปิดก่อนปิด 1 ชม.",
+                "fare": "บัตรรวม 1 วัน ผู้ใหญ่ ₩67,000 · After4 (หลัง 16:00) ₩55,000 / วัยรุ่น ₩58,000·₩47,000 / เด็ก ₩50,000·₩39,000",
+                "where": "สถานีจัมซิล ทางออก 4 → ทางเดินใต้ดิน → Lotte World Adventure",
+                "note": "เปิดตลอดปี บัตรรวมใช้เข้าพิพิธภัณฑ์พื้นบ้าน (Folk Museum) (เข้าสุดท้าย 18:00) ได้ด้วย; บัตร Park (ผู้ใหญ่ ₩64,000 · After4 ₩52,000) ไม่รวม พิพิธภัณฑ์ Magic Pass ขายแยกในแอป Lotte World เท่านั้น ผู้ใหญ่ 19+ · วัยรุ่น 13–18 · เด็ก 36 เดือน–12 ปี"
+              },
+              {
+                "label": "เครื่องเล่นปิดในฤดูหนาว",
+                "time": "เครื่องเล่นกลางแจ้ง Magic Island อาจปิดเมื่อหนาว ลมแรง หรือฝนตก",
+                "fare": "",
+                "where": "ในร่ม Adventure · กลางแจ้ง Magic Island",
+                "note": "เครื่องเล่นกลางแจ้งอาจหยุดเมื่ออุณหภูมิต่ำกว่าจุดเยือกแข็ง ลมแรง หรือมีฝน 14–20 ธันวาคม 2026 'Sinbad's Adventure' ปิดตรวจสอบตามกำหนด — ดูปฏิทิน 'เปิด / ปิด' รายวันบนเว็บทางการของแต่ละเครื่องเล่น"
+              }
+            ],
+            "pending": [
+              "เครื่องเล่นที่ปิดรายวัน — ตรวจสอบปฏิทินทางการในวันเดินทาง"
+            ]
+          },
+          "namsan": {
+            "name": "N Seoul Tower (หอคอยนัมซาน)",
+            "tag": "สาย 4 สถานีเมียงดง · สถานีชุงมูโร · รถรับส่ง 01A/01B · กระเช้านัมซาน",
+            "lead": "จุดชมวิวบนยอดเขานัมซาน รถส่วนตัวขึ้นไปไม่ได้ จึงต้องเลือกรถบัสวนนัมซาน (01A·01B) กระเช้านัมซาน หรือเดินขึ้น เริ่มจากสถานีเมียงดง (สาย 4) สำหรับกระเช้า หรือสถานีชุงมูโร (สาย 3·4) สำหรับรถบัสวน",
+            "notice": "จุดชมวิว N Seoul Tower จะปิดปรับปรุงครั้งใหญ่ตั้งแต่ ม.ค.–มี.ค. 2027 (ประกาศ YTN 3 ธ.ค. 2026) ร้านอาหารและคาเฟ่ใน Seoul Tower Plaza ด้านล่างยังเปิดระหว่างงาน และ ณ ธ.ค. 2026 หอคอยยังเปิดปกติ ยังไม่กำหนดวันเปิดอีกครั้ง",
+            "routes": [
+              {
+                "label": "รถลีมูซีนสนามบิน 6702 (นัมซาน)",
+                "time": "จากสนามบิน T1 06:05–23:05 · T2 05:45–22:45 · ทุก 35–45 นาที",
+                "fare": "ผู้ใหญ่ ₩18,000 · เด็ก ₩12,000",
+                "where": "T1: ชั้น 1F ช่อง 3B · T2: ชั้น B1 ช่อง 18",
+                "note": "K Airport Limousine ลงที่ 'Namsan (Grand Hyatt Seoul)' → เดินประมาณ 10–15 นาทีถึงสถานีกระเช้านัมซาน หรือเปลี่ยนไปรถบัสวน 01A·01B"
+              },
+              {
+                "label": "AREX + สาย 4 (เมียงดง)",
+                "time": "AREX ถึงสถานีโซล → สาย 4 ถึงเมียงดง",
+                "fare": "เมื่อใช้ T-money T1 ₩4,750 · T2 ₩5,350 (AREX รถธรรมดา)",
+                "where": "AREX: ศูนย์คมนาคม B1 → สถานีโซล",
+                "note": "จากทางออก 3 สถานีเมียงดง เดินขึ้นถนนด้านขวาของ Pacific Hotel ประมาณ 10 นาทีถึงสถานีกระเช้านัมซาน รถบัสวนให้ใช้ทางออก 2 สถานีชุงมูโร"
+              },
+              {
+                "label": "กระเช้านัมซาน",
+                "time": "ทุกวัน 10:00–23:00 · ขายตั๋วถึง 22:30 (ไป-กลับ) / 22:45 (เที่ยวเดียว) · ประมาณ 3 นาทีต่อเที่ยว",
+                "fare": "ผู้ใหญ่ไป-กลับ ₩15,000 · เที่ยวเดียว ₩12,000 / เด็ก (36 เดือน–12 ปี) ไป-กลับ ₩11,500 · เที่ยวเดียว ₩9,000",
+                "where": "สถานี: 83 Sopa-ro, Jung-gu · เดินประมาณ 10 นาทีจากทางออก 3 สถานีเมียงดง สาย 4",
+                "note": "ขายตั๋วหน้างานเท่านั้น (ไม่รับจอง) มีลิฟต์เอียงฟรี Namsan Orumi (09:00–23:00; ซ่อมบำรุง จ. 09:00–14:00) ขึ้นไปสถานี หยุดเมื่อลมแรง ฝนหนัก หรือซ่อมบำรุง"
+              },
+              {
+                "label": "รถบัสวนนัมซาน 01A · 01B",
+                "time": "ทุกวัน 06:30–23:00 · 01A ทุก ~9 นาที · 01B ทุก ~14 นาที",
+                "fare": "₩1,500 (ใช้บัตรโดยสารเท่านั้น · ต่อรถได้)",
+                "where": "สถานีชุงมูโร (สาย 3·4) ทางออก 2 · สถานีมหาวิทยาลัยดงกุก (สาย 3) ทางออก 6",
+                "note": "ลงที่ 'Namsan Seoul Tower' → เดินประมาณ 5 นาที 01A เป็นวงยาวผ่านคยองบกกุง, อันกุก, อินซาดง, เมียงดง และตลาดนัมแดมุน; 01B เป็นวงสั้นเชื่อมชุงมูโร, มหาวิทยาลัยดงกุก และกระเช้านัมซาน"
+              },
+              {
+                "label": "จุดชมวิว N Seoul Tower",
+                "time": "วันธรรมดา 10:00–22:30 · เสาร์-อาทิตย์และวันหยุด 10:00–23:00 (เข้าสุดท้ายก่อนปิด 30 นาที) · เปิด 365 วัน",
+                "fare": "ผู้ใหญ่ (13+) ₩29,000 · เด็ก (3–12) และผู้สูงอายุ (65+) ₩23,000 · ต่ำกว่า 36 เดือนฟรี (หนึ่งคนต่อผู้ปกครอง)",
+                "where": "105 Namsangongwon-gil, Yongsan-gu · จุดชมวิวชั้น 5 ของหอคอย",
+                "note": "ไม่รับจอง — ซื้อตั๋ววันเดียวกันที่เคาน์เตอร์ ร้านอาหาร คาเฟ่ และ Starbucks The Namsan Seoul Tower ใน Seoul Tower Plaza แยกต่างหาก จุดชมวิวปิด ม.ค.–มี.ค. 2027 เพื่อปรับปรุง"
+              }
+            ],
+            "pending": [
+              "การเดินรถกระเช้าและรถบัสวนระหว่างปรับปรุง ม.ค.–มี.ค. 2027 — กำลังตรวจสอบ"
+            ]
+          },
+          "hangang": {
+            "name": "สวนฮันกัง (บันโพ · ยออีโด)",
+            "tag": "น้ำพุนัมจุง บันโพ · สถานียออีนารู · รามยอนฮันกัง · โซนส่งอาหาร",
+            "lead": "จุดปิกนิกคลาสสิกของโซล — ปูเสื่อ กินไก่ทอดกับรามยอนฮันกัง รับลมริมแม่น้ำ สวนฮันกังบันโพ (น้ำพุนัมจุง · เซบิตซอม) และสวนฮันกังยออีโด (ลานมุลบิต · ตึก 63) ทั้งคู่ฟรีและเปิด 24 ชม.",
+            "notice": "น้ำพุนัมจุง บันโพ ไม่แสดงในฤดูหนาว ฤดูกาล 2026 จบวันที่ 31 ตุลาคม (ฤดู 15 มี.ค.–ต.ค.) — ในเดือนธันวาคมให้ชมไฟกลางคืนสะพานบันโพและเซบิตซอม กับปิกนิกริมน้ำแทน",
+            "routes": [
+              {
+                "label": "สวนฮันกังบันโพ · น้ำพุนัมจุง",
+                "time": "ฤดู 15 มี.ค.–ต.ค. (ฤดู 2026 จบ 31 ต.ค.) · รอบกลางคืน 2026 เวลา 19:30, 20:00, 20:30 — 3 รอบ × 20 นาที",
+                "fare": "ฟรี",
+                "where": "สาย 3·7·9 สถานีรถบัสด่วน ทางออก 8-1·8-2 (เดินประมาณ 15 นาที) · สาย 9 สถานีชินบันโพ ทางออก 1 · สาย 4 สถานีดงจัก ทางออก 1·2",
+                "note": "หยุดฤดูหนาว (พ.ย.–กลาง มี.ค.) เพื่อถนอมอุปกรณ์ ตั้งแต่ 1 มิ.ย. 2026 โซลลดรอบกลางคืนเพื่อประหยัดพลังงาน (5 → 3 รอบ) หยุดเมื่อคาดว่าฝนตก ลม ≥ 7 ม./วินาที หรือความขุ่น ≥ 15 NTU ยาว 1,140 ม. ตามสะพานบันโพ — น้ำพุบนสะพานที่ยาวที่สุดในโลก"
+              },
+              {
+                "label": "ปิกนิกบันโพ · รามยอนฮันกัง · โซนส่งอาหาร",
+                "time": "สวนเปิด 24 ชม. · ร้านสะดวกซื้อ หม้อต้มรามยอน และร้านเช่ามีเวลาเปิดของตัวเอง",
+                "fare": "สวนฟรี · รามยอนฮันกัง (มาม่า + ชามเฉพาะ) ประมาณ ₩4,000–4,500 · ชุดเช่าเสื่อแยกต่างหาก",
+                "where": "ทางลอดบันโพ (ฝั่งทางออก 8-1 สถานีรถบัสด่วน) · CU Hangang Renaissance Banpo 1 · 7-Eleven Seoraenaru · GS25 Hangang Renaissance Banpo 2",
+                "note": "ซื้อมาม่าและชามเฉพาะที่ร้านสะดวกซื้อแล้วต้มที่หม้อต้มกลางแจ้ง (สแกนบาร์โค้ดชาม → เริ่ม; ใส่ไข่เมื่อเหลือ 1 นาที) ถ้าสั่งส่ง ให้ตั้งที่อยู่เป็น 'Banpo Delivery Zone 1' (ลานดัลบิตใต้สะพานบันโพ) หรือ 'Banpo Delivery Zone 2' (ลานจอดรถ Banpo 2) — มอเตอร์ไซค์ส่งอาหารเข้าสวนไม่ได้"
+              },
+              {
+                "label": "สวนฮันกังยออีโด · ลานมุลบิต · ตึก 63",
+                "time": "เปิด 24 ชม. · ตลอดปี",
+                "fare": "ฟรี",
+                "where": "สาย 5 สถานียออีนารู ทางออก 2·3 (เดินประมาณ 3 นาที) → ลานมุลบิตและสนามหญ้า · สาย 9 สถานีรัฐสภา ทางออก 1 (ประมาณ 12 นาที)",
+                "note": "ทางออก 2 สถานียออีนารูออกมาตรงสนามหญ้าและร้านสะดวกซื้อ วิวพระอาทิตย์ตกและกลางคืนจากบันไดริมน้ำลานมุลบิต; วิวตึก 63 จากสนามหญ้าปลายใต้สะพานมาพอ ทางเดินริมน้ำต่อไปถึงตึก 63 (63 SkyPicnic · Pompidou Center Hanwha)"
+              },
+              {
+                "label": "รามยอนฮันกังยออีโด · โซนส่งอาหาร · เสื่อ",
+                "time": "ร้านสะดวกซื้อและร้านเช่ามีเวลาของตัวเอง (คิวช่วงเย็นวันหยุดสุดสัปดาห์)",
+                "fare": "รามยอนฮันกังประมาณ ₩4,000–4,500 · ชุดเสื่อ + โต๊ะเล็กประมาณ ₩10,000–15,000 ต่อ 4 ชม. (แล้วแต่ร้าน)",
+                "where": "CU Hangang Yeouido 1·3·4 · Emart24 Hangang Paradise · CU Yeouido Ferry 1·2 และอื่น ๆ — 8 ร้าน · ร้านเช่าข้างทางออก 2 สถานียออีนารู",
+                "note": "สี่โซนส่งอาหาร: ① ทางลอดยออีโดด้านหน้า, ทางออก 3 สถานียออีนารู ② Kiosk 2 ยออีโด ใกล้ทางออก 2 ③ บันไดหน้า Kiosk 3 ยออีโด ข้างลานมุลบิต ④ โซนชั่วคราวในลานจอดรถสาธารณะใต้สะพานโซกัง ใส่ที่อยู่ 'Yeouido Delivery Zone + หมายเลข' แล้วไปรับที่จุดนั้น เต็นท์บังแดดได้เฉพาะโซนที่กำหนด มี.ค.–พ.ย. (ไม่ใช่ ธ.ค.–ก.พ.); ปูเสื่อได้ตลอดปี"
+              },
+              {
+                "label": "รถลีมูซีนสนามบิน 6007 (ยออีโด)",
+                "time": "จากสนามบิน T1 06:59–22:54 · T2 06:39–22:34 · ทุก 20–30 นาที (27 เที่ยวต่อวัน)",
+                "fare": "ผู้ใหญ่ ₩17,000 · เด็ก ₩12,000",
+                "where": "T1: ชั้น 1F ช่อง 6B · T2: ชั้น B1 ช่อง 27",
+                "note": "Airport Limousine ลงที่ 'สถานียออีนารู' (ทางออก 2) → เดินประมาณ 3 นาทีถึงสวนฮันกังยออีโด สำหรับบันโพ ให้นั่งรถบัสหรือแท็กซี่จากสถานียออีนารู (หรือใช้รถไฟใต้ดินด้านล่าง)"
+              },
+              {
+                "label": "AREX + รถไฟใต้ดิน (ยออีโด · บันโพ)",
+                "time": "AREX ถึงคงด็อก (ยออีโด) หรือสถานีโซล (บันโพ) → ต่อรถไฟใต้ดิน",
+                "fare": "เมื่อใช้ T-money T1 ₩4,750 · T2 ₩5,350 (AREX รถธรรมดา)",
+                "where": "AREX: ศูนย์คมนาคม B1 — ประตูรถธรรมดา",
+                "note": "ยออีโด: AREX รถธรรมดาถึงคงด็อก → สาย 5 ถึงยออีนารู (ผ่านมาพอ) บันโพ: จากสถานีโซลขึ้นสาย 4 ถึงดงจัก (ทางออก 1–2 เดินประมาณ 15 นาที) หรือสาย 4 ถึงชุงมูโรแล้วต่อสาย 3 ถึงสถานีรถบัสด่วน (ทางออก 8-1·8-2)"
+              }
+            ],
+            "pending": [
+              "วันเปิดฤดูน้ำพุ 2027 และรอบการแสดง — กำลังตรวจสอบ",
+              "ร้านไหนส่งถึงสวนไหนในแต่ละแอป และจ่ายเงินอย่างไร — กำลังตรวจสอบ"
+            ]
+          }
+        }
+      },
+      "subway": {
+        "title": "แผนที่เปลี่ยนเส้นทางรถไฟใต้ดินโซล — จาก AREX ถึงสถานที่เที่ยว",
+        "sub": "แผนเดียวสำหรับ AREX จากสนามบินอินชอน สถานีเปลี่ยนเส้นทางหลักของรถไฟใต้ดินโซลสาย 1, 2, 3, 4, 5, 6 และ 9 และสถานีที่พาไปแต่ละย่านและสถานที่เที่ยว",
+        "aria": "แผนผังเปลี่ยนเส้นทางรถไฟใต้ดินโซล",
+        "zoom": "ขยาย",
+        "close": "ปิด",
+        "note": "สีเส้นตามสีทางการของ Seoul Metro และ AREX แผนแสดงเฉพาะสถานีเปลี่ยนเส้นทางหลักแบบย่อ — เส้นจริงผ่านสถานีมากกว่านี้",
+        "officialTitle": "แผนที่รถไฟใต้ดินทางการ",
+        "links": [
+          {
+            "label": "Visit Seoul — คู่มือและแผนที่รถไฟใต้ดิน (ภาษาอังกฤษ)",
+            "url": "https://english.visitseoul.net/getting-around-seoul"
+          },
+          {
+            "label": "Seoul Metro — แผนที่รถไฟใต้ดินกรุงโซล 4 ภาษา (data.go.kr)",
+            "url": "https://www.data.go.kr/data/15120713/fileData.do"
+          },
+          {
+            "label": "Seoul Metro Cyber Station",
+            "url": "https://www.seoulmetro.co.kr/kr/cyberStation.do"
+          }
+        ],
+        "badges": {
+          "suin": "Suin–Bundang",
+          "KTX": "KTX",
+          "SRT": "SRT"
+        },
+        "stations": {
+          "t2": "สนามบินอินชอน T2",
+          "t1": "สนามบินอินชอน T1",
+          "gimpo": "สนามบินนานาชาติกิมโพ",
+          "hongik": "มหาวิทยาลัยฮงอิก",
+          "gongdeok": "คงด็อก",
+          "seoul": "สถานีโซล",
+          "jonggak": "จงกัก",
+          "jongno3": "จงโน 3-กา",
+          "dghcp": "ดงแดมุนประวัติศาสตร์และวัฒนธรรม",
+          "jamsil": "จัมซิล",
+          "gyeongbokgung": "คยองบกกุง",
+          "chungmuro": "ชุงมูโร",
+          "express": "สถานีรถบัสด่วน",
+          "suseo": "ซูซอ",
+          "myeongdong": "เมียงดง",
+          "yeouido": "ยออีโด",
+          "yeouinaru": "ยออีนารู",
+          "gwanghwamun": "ควังฮวามุน",
+          "itaewon": "อีแทวอน"
+        },
+        "hints": {
+          "jamsil": "Lotte Tower · Lotte World",
+          "chungmuro": "N Seoul Tower (รถบัส)",
+          "express": "สวนฮันกังบันโพ",
+          "suseo": "SRT",
+          "yeouinaru": "สวนฮันกังยออีโด · ตึก 63",
+          "myeongdong": "กระเช้านัมซาน",
+          "yeouido": "สวนฮันกังยออีโด"
+        },
+        "lineNames": {
+          "arex": "AREX รถไฟสนามบิน",
+          "1": "สาย 1",
+          "2": "สาย 2",
+          "3": "สาย 3",
+          "4": "สาย 4",
+          "5": "สาย 5",
+          "6": "สาย 6",
+          "9": "สาย 9"
+        }
+      },
+      "brandName": "K-Trip Guide",
+      "view": {
+        "label": "หน้าจอ",
+        "auto": "อัตโนมัติ",
+        "mobile": "📱 มือถือ",
+        "pc": "💻 PC",
+        "aria": "โหมดหน้าจอ"
+      },
+      "cta": {
+        "primary": "▶ ดูคู่มือ",
+        "secondary": "🚇 แผนที่รถไฟใต้ดิน"
+      },
+      "share": {
+        "button": "แชร์",
+        "title": "แชร์ K-Trip Guide",
+        "urlLabel": "ลิงก์",
+        "copy": "🔗 คัดลอกลิงก์",
+        "copied": "คัดลอกลิงก์แล้ว!",
+        "copyFail": "กดลิงก์ด้านล่างค้างไว้เพื่อคัดลอก",
+        "native": "📤 แชร์…",
+        "nativeUnavailable": "คัดลอกลิงก์แล้ว — วางที่ไหนก็ได้",
+        "qr": "📱 คิวอาร์โค้ด",
+        "qrTitle": "สแกนเพื่อเปิด K-Trip Guide",
+        "qrNote": "ส่องกล้องโทรศัพท์ที่โค้ด",
+        "close": "ปิด",
+        "text": "K-Trip Guide — สนามบินอินชอนถึงโซล: เช็กลิสต์ 5 นาที แผนที่อาคารผู้โดยสาร และแผนที่รถไฟใต้ดิน"
+      },
+      "tabGroups": {
+        "seoul": "โซลและปริมณฑล",
+        "jeju": "เชจู"
+      },
+      "jeju": {
+        "hero": {
+          "kicker": "สนามบินนานาชาติเชจู · CJU",
+          "h1a": "เชจูไม่ใช่แค่จุดแวะ",
+          "h1b": "เป็นทริปของตัวเอง",
+          "lead": "ซองซานและอูโดทางตะวันออก ฮัลลาซานตรงกลาง ชุงมุนและซอกวีโพทางใต้ แอวอลและฮยอพแจทางตะวันตก แปดสถานที่ที่คู่ควรกับหนึ่งวัน พร้อมเวลาทำการ ค่าธรรมเนียมปี 2026 และรถบัสหรือเรือจากสนามบินเชจูแบบเจาะจง",
+          "stats": [
+            {
+              "big": "₩1,150",
+              "label": "ค่าโดยสารรถเมล์ในเมืองด้วยบัตร T-money — ไม่รับเงินสด"
+            },
+            {
+              "big": "101 · 111 · 181",
+              "label": "รถบัสด่วนจากสนามบินไปสี่มุมของเชจู"
+            },
+            {
+              "big": "₩11,000",
+              "label": "เรือไป-กลับอูโด (ผู้ใหญ่ รวมค่าอุทยาน)"
+            }
+          ],
+          "verified": "ตรวจทานกับแหล่งข้อมูลทางการของเชจู · ธันวาคม 2026"
+        },
+        "jump": {
+          "aria": "ทางลัดคู่มือเชจู",
+          "items": [
+            "สถานที่เที่ยว",
+            "การเดินทางจากสนามบิน",
+            "คอร์สหนึ่งวัน",
+            "ของใช้จำเป็น"
+          ]
+        },
+        "spots": {
+          "title": "สถานที่เที่ยวในเชจู",
+          "sub": "แปดสถานที่สำหรับวางแผนหนึ่งวัน — เวลาเปิด ค่าธรรมเนียมปี 2026 และวิธีไปจากสนามบินเชจู แตะสถานที่เพื่อดูรายละเอียด",
+          "navLabel": "เลือกสถานที่ในเชจู",
+          "explore": {
+            "title": "ภาพและวิดีโอจากสถานที่จริง",
+            "maps": "ภาพและรีวิวจากผู้มาเยือน (Google Maps)",
+            "youtube": "วิดีโอบรรยากาศจริง (YouTube)",
+            "instagram": "ภาพที่แท็กล่าสุด (Instagram)"
+          },
+          "sourceNote": "เวลา ค่าธรรมเนียม และเวลารถเรือมาจาก Visit Jeju, จังหวัดปกครองตนเองพิเศษเชจู, อุทยานแห่งชาติฮัลลาซาน, Seogwipo E-Ticket, ระบบข้อมูลรถบัสเชจู และ Korea Airports Corporation (ตรวจ ธ.ค. 2026) อาจปิดตามอากาศหรือตารางเวลาเปลี่ยน — ตรวจสอบในวันเดินทาง",
+          "items": {
+            "seongsan": {
+              "name": "ซองซานอิลชุลบง",
+              "area": "ตะวันออก · ซองซาน, ซอกวีโพ",
+              "line": "มรดกโลกธรรมชาติ UNESCO · ยอดพระอาทิตย์ขึ้น",
+              "tag": "ฤดูหนาว 06:00–18:00 · ผู้ใหญ่ ₩5,000 · ปิดจันทร์แรกของเดือน",
+              "lead": "กรวยภูเขาไฟขนาดใหญ่โผล่ขึ้นจากทะเลโดยตรง ขึ้นบันไดประมาณ 30–40 นาที มองเห็นเกาะอูโดข้ามน้ำ",
+              "notice": "พ.ย.–ก.พ. 06:00–18:00 ขายตั๋วสุดท้าย 17:00 ปิดจันทร์แรกของทุกเดือน (ถ้าเป็นวันหยุด เลื่อนเป็นวันถัดไป) ผู้ใหญ่ ₩5,000 · เยาวชนและเด็ก ₩2,500 ที่จอดรถฟรี ห้ามนำอาหารจากนอกเข้ามา",
+              "routes": [
+                {
+                  "label": "รถบัสด่วนสนามบิน 111",
+                  "time": "สนามบิน 07:20–21:30 · ทุก 35–70 นาที · ประมาณ 75–85 นาทีถึงทางเข้า",
+                  "fare": "T-money ₩2,000–3,000 (ตามระยะทาง)",
+                  "where": "สนามบินประตู 1 ป้าย ① (พยอซอน · ซองซาน · นัมวอน) → ทางเข้าซองซานอิลชุลบง",
+                  "note": "เดินประมาณ 10 นาทีจากป้ายถึงที่ขายตั๋ว รถบัส 101 (Iljudong-ro) ก็ผ่านซองซาน"
+                },
+                {
+                  "label": "รถเช่า · แท็กซี่",
+                  "time": "ขับรถจากสนามบินประมาณ 70 นาที",
+                  "fare": "นักขับรถเช่าต้องมีใบอนุญาตขับระหว่างประเทศ (IDP)",
+                  "where": "รถรับส่งรถเช่าที่ประตู 3 และ 5",
+                  "note": "ที่จอดรถฟรี ถ้าจะดูพระอาทิตย์ขึ้นมาให้ถึงก่อนหนึ่งชั่วโมง"
+                }
+              ],
+              "photos": [
+                "ซองซานอิลชุลบงจากมุมสูง",
+                "ดอกไฮเดรนเยียหน้าซองซานอิลชุลบง"
+              ]
+            },
+            "udo": {
+              "name": "เกาะอูโด",
+              "area": "ตะวันออก · อูโด-มยอน, เมืองเชจู",
+              "line": "นั่งเรือ 10–15 นาทีจากท่าเรือซองซาน",
+              "tag": "ผู้ใหญ่ไป-กลับ ₩11,000 · เรือกลับสุดท้าย 17:00 (พ.ย.–ก.พ.) · จำกัดรถเช่าภายนอก",
+              "lead": "นั่งเรือ 10–15 นาทีจากท่าเรือซองซานไปเกาะรูปร่างเหมือนวัวนอน จุดชมวิวอูโดบง หาดคอมมอซอล หาดซานโฮ และไอศกรีมถั่วลิสงคือลูปรวมคลาสสิก",
+              "notice": "จากท่าเรือซองซาน 08:00–17:00 ทุก 30 นาที; จากอูโด 07:30–17:00 (พ.ย.–ก.พ.) ผู้ใหญ่ไป-กลับ ₩11,000 (รวมค่าอุทยานจังหวัด ₩1,000) รถเช่าภายนอกถูกจำกัดบนอูโดตั้งแต่ ส.ค. 2026 ถึง ก.ค. 2029 (ยกเว้นค้างคืนบนอูโด ฯลฯ)",
+              "routes": [
+                {
+                  "label": "รถบัสด่วนสนามบิน 111 → ท่าเรือซองซาน",
+                  "time": "สนามบิน 07:20–21:30 · ประมาณ 85–90 นาที",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "สนามบินประตู 1 ป้าย ① → ท่าเรือซองซาน (Seongsan Harbor)",
+                  "note": "เดินประมาณ 5 นาทีถึงอาคารผู้โดยสารเรือ ทิศทางเดียวกับซองซานอิลชุลบง จึงจัดคู่กันได้"
+                },
+                {
+                  "label": "เรืออูโด",
+                  "time": "ซองซาน 08:00–17:00 · ทุก 30 นาที · ข้ามฟาก 10–15 นาที",
+                  "fare": "ผู้ใหญ่ไป-กลับ ₩11,000 (ขาไป ₩6,000 + ขากลับ ₩5,000)",
+                  "where": "อาคารผู้โดยสารท่าเรือซองซานโพ (112-7 Seongsan-deungyong-ro, Seongsan-eup)",
+                  "note": "ต้องมีหนังสือเดินทางหรือบัตรมีรูป และใบแจ้งขึ้นเรือ เรือหยุดเมื่อลมแรงหรือหมอกลง — โทรห้องพักซองซาน (064-782-5671) ในวันนั้น"
+                },
+                {
+                  "label": "เที่ยวบนอูโด",
+                  "time": "รถกอล์ฟไฟฟ้า · เช่าจักรยาน หรือเดิน (รอบเกาะประมาณ 17 กม.)",
+                  "fare": "ราคาท้องถิ่น",
+                  "where": "ท่าเรือชอนจิน · ท่าเรือฮาอุมอกดง",
+                  "note": "รถเช่าภายนอกเข้าไม่ได้นอกจากกรณีค้างคืน ฯลฯ รถเมล์หมู่บ้าน 921 และ 922 ก็วิ่ง"
+                }
+              ],
+              "photos": [
+                "ชายฝั่งเกาะอูโด",
+                "หาดอูโดและหน้าผาไฟฉาย"
+              ]
+            },
+            "hallasan": {
+              "name": "ฮัลลาซาน",
+              "area": "กลาง · อุทยานแห่งชาติฮัลลาซาน",
+              "line": "1,950 ม. · ยองซิลและออรีมกไม่ต้องจอง",
+              "tag": "เข้าฟรี · แบงнокดัมต้องจอง · ด่านฤดูหนาวปิด 11:30–12:00",
+              "lead": "เส้นทางยองซิลและออรีมกไปถึงวิทซออึม (1,700 ม.) โดยไม่ต้องจอง ปล่องภูเขาไฟยอดเขาแบงнокดัม (ซองพันจัก · ควันอึมซา) ต้องจองล่วงหน้า",
+              "notice": "ฤดูหนาว (ต.ค.–มี.ค.): เริ่มเข้าชม 05:00 ด่านออรีมก/ยองซิลปิด 12:00 ซองพันจัก/ควันอึมซาปิด 11:30 เปิดจองยอดเขาวันทำการแรกของเดือน เวลา 09:00 สำหรับเดือนถัดไป (สูงสุด 4 คนต่อการจอง สัปดาห์ละครั้ง) ตรวจคิวอาร์และบัตรมีรูปในวันนั้น",
+              "routes": [
+                {
+                  "label": "รถบัสด่วนสนามบิน 181 → ซองพันจัก",
+                  "time": "สนามบิน 06:05–22:30 · ประมาณ 50–60 นาที",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "สนามบินประตู 1 ป้าย ② (5·16-ro · Iljudong-ro) → ซองพันจัก",
+                  "note": "ลงตรงจุดเริ่มเส้นทางซองพันจัก สาย 181 เป็นวงผ่านชุงมุนและซอกวีโพกลับสนามบิน"
+                },
+                {
+                  "label": "สถานีรถบัสเชจู 240 → ออรีมก · ยองซิล",
+                  "time": "จากสถานีถึงออรีมกประมาณ 35 นาที · ถึงยองซิล 50 นาที",
+                  "fare": "T-money ₩1,150",
+                  "where": "สถานีรถบัสเชจู (จากสนามบินประมาณ 15–20 นาทีด้วย 315 · 332 ฯลฯ)",
+                  "note": "เดินประมาณ 10 นาทีจากทางเข้าออรีมกถึงเส้นทาง; ประมาณ 40 นาทีจากที่ขายตั๋วยองซิล"
+                },
+                {
+                  "label": "ข้อมูลผู้เข้าชม",
+                  "time": "ฤดูหนาวเริ่มเข้า 05:00 · ออรีมก/ยองซิลปิด 12:00 / ซองพันจัก/ควันอึมซาปิด 11:30",
+                  "fare": "ฟรี (ไม่มีค่าเข้าอุทยานแห่งชาติ)",
+                  "where": "เส้นทางซองพันจัก · ควันอึมซา · ออรีมก · ยองซิล",
+                  "note": "จองที่ visithalla.jeju.go.kr เส้นทางอาจปิดเมื่ออากาศไม่ดี เริ่มเดินลงจากวิทซออึมก่อน 15:00 และจากยอดเขาก่อน 13:30"
+                }
+              ],
+              "photos": [
+                "ปล่องแบงнокดัมในหิมะ",
+                "เส้นทางยองซิลและฮัลลาซาน"
+              ]
+            },
+            "saryeoni": {
+              "name": "เส้นทางป่าสารยอนี",
+              "area": "กลางภูเขา · โจชอน-อึบ, เมืองเชจู",
+              "line": "Hallasan Dulle-gil · เส้นทางป่า 10 กม.",
+              "tag": "09:00–17:00 · ฟรี · เปิดตลอดปี",
+              "lead": "ช่วงที่รู้จักดีที่สุดของ Hallasan Dulle-gil: เส้นทางป่าสนซีดาร์ 10 กม. ฝั่งทางเข้าอออึมแดง (Red Oreum) เรียบกว่าและเดินง่ายกว่า",
+              "notice": "09:00–17:00 (ออกก่อน 17:00) เข้าและจอดรถฟรี ทางเข้าบีจาริม-โรไม่มีที่จอดรถ — ใช้ลานอออึมแดงบนถนนนัมโจ-โร ห้ามนำอาหารจากนอกเข้ามา (น้ำได้) บางช่วงอาจปิดเมื่อฝนตกหรือหิมะหนัก",
+              "routes": [
+                {
+                  "label": "รถบัสด่วนสนามบิน 101 · 111 · 112 · 132",
+                  "time": "ประมาณ 25–35 นาที",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "สนามบินประตู 1 ป้าย ① (111·112·132) หรือ ② (101) → สี่แยกคโยแร · ทางเข้าอออึมแดง",
+                  "note": "ป้ายเส้นทางป่าสารยอนีบนถนนนัมโจ-โรอยู่ใกล้ทางเข้า"
+                },
+                {
+                  "label": "รถเช่า · แท็กซี่",
+                  "time": "จากสนามบินประมาณ 30–40 นาที",
+                  "fare": "นักขับรถเช่าต้องมีใบอนุญาตขับระหว่างประเทศ (IDP)",
+                  "where": "รถรับส่งรถเช่าที่ประตู 3 และ 5",
+                  "note": "ใช้ลานจอดรถทางเข้าอออึมแดงฟรีบนถนนนัมโจ-โร เผื่อเวลาไป-กลับประมาณ 2–2.5 ชั่วโมง"
+                }
+              ],
+              "photos": [
+                "เส้นทางป่าสารยอนี",
+                "ทางเดินในป่าสารยอนี"
+              ]
+            },
+            "hyeopjae": {
+              "name": "หาดฮยอพแจและหาดแอวอล",
+              "area": "ตะวันตก · ฮัลลิม-อึบ · แอวอล-อึบ, เมืองเชจู",
+              "line": "หาดทรายขาวหันหน้าไปเกาะบีดังโด และถนนเลียบชายฝั่ง",
+              "tag": "หาดเปิดทั้งวัน · ฟรี · ตั๋วสวนฮัลลิม 09:00–16:30 (พ.ย.–ม.ค.)",
+              "lead": "น้ำมรกตตื้นมีเกาะบีดังโดอยู่ไกลออกไป จับคู่กับสวนฮัลลิม (ถ้ำฮยอพแจและซังยง) และทางเดินเลียบชายฝั่งแอวอลฮันดัม",
+              "notice": "หาดฮยอพแจเปิดทั้งวันและฟรี; ฤดูมีเจ้าหน้าที่ lifesaver คือ มิ.ย.–ก.ย. สวนฮัลลิมขายตั๋ว 09:00–16:30 ในเดือน พ.ย.–ม.ค.: ผู้ใหญ่ ₩15,000 · วัยรุ่น ₩10,000 · เด็ก ₩9,000 ที่จอดรถสาธารณะฮยอพแจฟรีในเดือนธันวาคม",
+              "routes": [
+                {
+                  "label": "รถบัสด่วนสนามบิน 102",
+                  "time": "แอวอลประมาณ 32–37 นาที · ฮยอพแจประมาณ 50–60 นาที",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "สนามบินประตู 4 ป้าย ④ (แดจอง · ฮวาซุน · Iljuseo-ro) → ป้ายต่อรถแอวอลหรือฮัลลิม",
+                  "note": "ลงที่แอวอลสำหรับถนนเลียบชายฝั่งและทางเดินฮันดัม ลงที่ฮัลลิมสำหรับหาดฮยอพแจและสวนฮัลลิม"
+                },
+                {
+                  "label": "รถเช่า · แท็กซี่",
+                  "time": "จากสนามบินถึงฮยอพแจประมาณ 50 นาที",
+                  "fare": "นักขับรถเช่าต้องมีใบอนุญาตขับระหว่างประเทศ (IDP)",
+                  "where": "รถรับส่งรถเช่าที่ประตู 3 และ 5",
+                  "note": "ขับถนนเลียบชายฝั่งแอวอล–ฮยอพแจ พระอาทิตย์ตกเดือนธันวาคมมาตั้งแต่หัวค่ำ — ไปช่วงบ่ายต้น ๆ"
+                }
+              ],
+              "photos": [
+                "หาดฮยอพแจจากมุมสูง",
+                "หาดกวักจีในแอวอล"
+              ]
+            },
+            "jungmun": {
+              "name": "หน้าผาจูซังจอลลี ชุงมุน · น้ำตกชอนจียอน",
+              "area": "ใต้ · ชุงมุนและเมืองซอกวีโพ",
+              "line": "หน้าผาหินบะซอลต์หกเหลี่ยมและน้ำตกที่เปิดถึง 22:00",
+              "tag": "หน้าผา 09:00–17:50 · ชอนจียอน 09:00–22:00 · ₩2,000 ต่อแห่ง (ผู้ใหญ่)",
+              "lead": "สองสิ่งจำเป็นของเชจูตอนใต้: เสาหินบะซอลต์หกเหลี่ยมที่ชุงมุน ซึ่งเกิดตรงที่ลาวาพบทะเล และน้ำตกชอนจียอนใจกลางซอกวีโพที่เปิดถึงดึก",
+              "notice": "จูซังจอลลี 09:00–17:50 (ขายตั๋วถึง 17:30) · ชอนจียอน 09:00–22:00 (เข้าสุดท้าย 21:20) ผู้ใหญ่ ₩2,000 เยาวชนและเด็ก ₩1,000 ต่อแห่ง ที่จอดรถจูซังจอลลี ₩2,000",
+              "routes": [
+                {
+                  "label": "รถลีมูซีนสนามบิน 600 · 601",
+                  "time": "ชุงมุนประมาณ 50–70 นาที · โรงแรม Seogwipo KAL ประมาณ 100–110 นาที",
+                  "fare": "ชุงมุน ₩4,500 · ซอกวีโพ ₩5,500 (ตามระยะทาง)",
+                  "where": "สนามบินประตู 5 ป้ายลีมูซีน",
+                  "note": "601 สุดสายที่ศูนย์การประชุมชุงมุน; 600 ไปต่อถึงโรงแรม Seogwipo KAL จูซังจอลลีอยู่ห่างจากป้ายศูนย์การประชุมประมาณ 15 นาทีเดิน"
+                },
+                {
+                  "label": "รถบัสด่วนสนามบิน 181 · 182",
+                  "time": "ชุงมุนประมาณ 50–60 นาที · ซอกวีโพประมาณ 65–75 นาที",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "ประตู 1 ป้าย ② (181) หรือประตู 4 ป้าย ⑤ (182)",
+                  "note": "ลงที่ป้ายต่อรถชุงมุนหรือสถานีรถบัสซอกวีโพ แล้วต่อรถเมล์ในเมือง"
+                }
+              ],
+              "photos": [
+                "หน้าผาแทโพจูซังจอลลี",
+                "น้ำตกชอนจียอนยามค่ำ"
+              ]
+            },
+            "dongmun": {
+              "name": "ตลาดดงมุน · ตลาดกลางคืน",
+              "area": "ใจกลางเมืองเชจู · 20 Gwandeok-ro 14-gil",
+              "line": "ตลาดหลักของเมืองเก่าและซอยอาหารกลางคืน",
+              "tag": "ตลาด 07:00–21:00 · ตลาดกลางคืน 18:00–24:00 (พ.ย.–เม.ย.) · ฟรี",
+              "lead": "ตลาดคลาสสิกของเมืองเชจูสำหรับส้ม ถุงปลาแห้ง และของฝาก พร้อมตลาดกลางคืนข้างประตู 8 และซอยอาหารระหว่างประตู 8 กับ 10",
+              "notice": "ตลาดประมาณ 07:00–21:00 (แต่ละร้านต่างกัน) เปิดทุกวันรวมวันหยุด ตลาดกลางคืน 18:00–24:00 ใน พ.ย.–เม.ย. (19:00– ใน พ.ค.–ต.ค.) ร้านอาจปิดเร็วเมื่อของหมด ที่จอดรถสาธารณะฟรี 30 นาทีแรก",
+              "routes": [
+                {
+                  "label": "รถเมล์ในเมืองสนามบิน 315 · 332",
+                  "time": "ประมาณ 15–20 นาที (ประมาณ 10 ป้าย)",
+                  "fare": "T-money ₩1,150",
+                  "where": "สนามบินประตู 2 ป้าย ③ หรือประตู 5 ป้าย ⑥ → จุงอัง-โร (ตลาดดงมุน)",
+                  "note": "ตรวจดูว่ารถมุ่งเข้าใจกลางเมือง แท็กซี่จากสนามบินใช้เวลาประมาณ 10–15 นาที"
+                },
+                {
+                  "label": "แท็กซี่สนามบิน",
+                  "time": "ประมาณ 10–15 นาที",
+                  "fare": "ตามมิเตอร์",
+                  "where": "สนามบินประตู 3 → ข้ามทางม้าลายไปแท็กซี่สแตนด์",
+                  "note": "หลังตลาดกลางคืน ตรวจเวลาเที่ยวสุดท้ายของรถเมล์จากวงเวียนดงมุน"
+                }
+              ],
+              "photos": [
+                "ทางเข้าตลาดดงมุน",
+                "ซอยอาหารตลาดดงมุน"
+              ]
+            },
+            "seopjikoji": {
+              "name": "ซอบจีโกจี · หาดควังชีกี",
+              "area": "ตะวันออก · ซองซาน-อึบ, ซอกวีโพ",
+              "line": "ทางเดินเลียบชายฝั่งหันหน้าไปซองซานอิลชุลบง",
+              "tag": "ฟรี · เปิดทั้งวัน · ตลอดปี",
+              "lead": "ทางเดินเลียบชายฝั่งที่มีซองซานอิลชุลบงอยู่ตรงหน้า พร้อมหาดควังชีกี จัดคู่กับซองซานและอูโดได้ง่าย",
+              "notice": "ทั้งซอบจีโกจีและหาดควังชีกีฟรีและเปิดทั้งวัน ตรวจค่าจอดรถและข้อจำกัดการเข้าออกหน้างาน ลมฤดูหนาวแรง — เตรียมเสื้อกันลม",
+              "routes": [
+                {
+                  "label": "รถบัสด่วนสนามบิน 111",
+                  "time": "ประมาณ 75–85 นาที",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "สนามบินประตู 1 ป้าย ① → ทางเข้าซองซานอิลชุลบง · โกซอง-รี",
+                  "note": "จากป้าย เดินหรือนั่งแท็กซี่/รถบัสสั้น ๆ ไปซอบจีโกจีและหาดควังชีกี"
+                },
+                {
+                  "label": "ข้อมูลผู้เข้าชม",
+                  "time": "เปิดทั้งวัน · ตลอดปี",
+                  "fare": "ฟรี",
+                  "where": "โกซอง-รี, ซองซาน-อึบ, ซอกวีโพ",
+                  "note": "จุดชมพระอาทิตย์ขึ้นและตก ใกล้ที่ขายตั๋วซองซานอิลชุลบง"
+                }
+              ],
+              "photos": [
+                "ชายฝั่งซอบจีโกจี",
+                "หาดควังชีกีและซองซานอิลชุลบง"
+              ]
+            }
+          }
+        },
+        "transport": {
+          "title": "จากสนามบินเชจูไปทุกมุมของเกาะ",
+          "sub": "ประตูไหน รถไหน ค่าโดยสารเท่าไร — หน้าหนึ่งสำหรับออกจากสนามบินและข้ามเชจูโดยไม่ต้องมีรถ (หรือมีรถเช่า)",
+          "gatesTitle": "ป้ายรถบัสชั้น 1F ตามประตู",
+          "gatesSub": "เลือกป้ายก่อนเดินออกไป: รถบัสด่วนออกจากประตู 1 และ 4 ลีมูซีนออกจากประตู 5",
+          "gates": [
+            {
+              "gate": "1",
+              "title": "รถบัสด่วน · รถเมล์ในเมือง (เมืองเก่า)",
+              "rows": [
+                "① ด่วน (พยอซอน · ซองซาน · นัมวอน): 111 · 112 · 121 · 122 · 131 · 132",
+                "② ด่วน (5·16-ro · Iljudong-ro): 101 · 181",
+                "รถเมล์ในเมือง (เมืองเชจูเก่า): สาย 90 · 100 · 500",
+                "ด่วนผู้ใหญ่ T-money ₩2,000–3,000 · รถเมล์ในเมือง ₩1,150"
+              ]
+            },
+            {
+              "gate": "2",
+              "title": "รถเมล์ในเมืองและกลางคืน · รถเมล์ในเมือง (เมืองใหม่)",
+              "rows": [
+                "③ ในเมือง/กลางคืน (ยงดัม · ศาลากลาง): 315 · 325 · 331 · 343 · 365 ฯลฯ, กลางคืน 3003 · 3004",
+                "รถเมล์ในเมือง (เมืองเชจูใหม่): สาย 200 · 36 · 37",
+                "ไปตลาดดงมุนและศาลากลาง ลอง 315 · 332"
+              ]
+            },
+            {
+              "gate": "3",
+              "title": "แท็กซี่ · รถรับส่งรถเช่า",
+              "rows": [
+                "ข้ามทางม้าลายนอกประตูไปแท็กซี่สแตนด์",
+                "รถรับส่งรถเช่า: ประตู 3 หรือ 5 → ทางม้าลาย → ตามป้าย 'Rental Car House' → ดูช่องของบริษัทคุณ"
+              ]
+            },
+            {
+              "gate": "4",
+              "title": "รถบัสด่วน (แดจอง · ฮวาซุน · Pyeonghwa-ro)",
+              "rows": [
+                "④ ด่วน (แดจอง · ฮวาซุน · Iljuseo-ro): 102 · 151 · 152",
+                "⑤ ด่วน (Pyeonghwa-ro): 182 · 800 · 800-1 — สาย 800 ไปสถานีซอกวีโพและ Innovation City"
+              ]
+            },
+            {
+              "gate": "5",
+              "title": "ลีมูซีน 600 · 601 · รถเมล์ในเมือง/กลางคืน",
+              "rows": [
+                "10 ม. ทางขวานอกประตู → ป้ายลีมูซีน",
+                "600 → ชุงมุน → โรงแรม Seogwipo KAL (06:30–22:20, ₩1,300–5,500)",
+                "601 → ศูนย์การประชุมชุงมุน (06:00–21:02, ₩1,300–4,500)",
+                "⑥ ในเมือง/กลางคืน (โนฮยอง · ยอนดง): 315 · 325 · 453 · 454 ฯลฯ, กลางคืน 3001"
+              ]
+            }
+          ],
+          "areasTitle": "เลือกทิศทางของคุณ",
+          "areasSub": "เวลาและค่าโดยสารเป็นอัตราผู้ใหญ่ด้วย T-money หรืออัตราที่ประกาศ; ตารางกลางคืนและวันหยุดอาจต่างออกไป",
+          "areas": [
+            {
+              "dest": "ซองซาน · อูโด",
+              "mode": "ประตู 1 ① ด่วน 111 · 112",
+              "time": "ประมาณ 80–90 นาที",
+              "fare": "₩2,000–3,000",
+              "where": "ลงที่ทางเข้าซองซานอิลชุลบงหรือท่าเรือซองซาน → เรือไปอูโด"
+            },
+            {
+              "dest": "ชุงมุน · ซอกวีโพ",
+              "mode": "ประตู 5 ลีมูซีน 600 · 601 / ด่วน 181 · 182 · 800",
+              "time": "ชุงมุน 50–70 นาที · ซอกวีโพ 65–110 นาที",
+              "fare": "ลีมูซีน ₩4,500–5,500 · ด่วน ₩2,000–3,000",
+              "where": "หน้าผาจูซังจอลลี · น้ำตกชอนจียอน · โรงแรมชุงมุน · ซอกวีโพ"
+            },
+            {
+              "dest": "ฮัลลาซาน · สารยอนี",
+              "mode": "① 111·112·132 → คโยแร / ② 181 → ซองพันจัก / สถานี 240 → ออรีมก·ยองซิล",
+              "time": "คโยแร 25–35 นาที · ซองพันจัก 50–60 นาที",
+              "fare": "ด่วน ₩2,000–3,000 · 240 ₩1,150",
+              "where": "เส้นทางป่าสารยอนี · ซองพันจัก · ออรีมก · ยองซิล"
+            },
+            {
+              "dest": "แอวอล · ฮยอพแจ",
+              "mode": "ประตู 4 ④ ด่วน 102",
+              "time": "แอวอล 32–37 นาที · ฮยอพแจ 50–60 นาที",
+              "fare": "₩2,000–3,000",
+              "where": "ป้ายต่อรถแอวอล · ป้ายต่อรถฮัลลิม"
+            },
+            {
+              "dest": "เมืองเชจู · ตลาดดงมุน",
+              "mode": "ประตู 2 ③ / ประตู 5 ⑥ รถเมล์ในเมือง 315 · 332 ฯลฯ",
+              "time": "ประมาณ 15–20 นาที",
+              "fare": "T-money ₩1,150",
+              "where": "จุงอัง-โร (ตลาดดงมุน) · วงเวียนดงมุน"
+            }
+          ],
+          "notesTitle": "กฎการเดินทางที่ควรรู้",
+          "notes": [
+            {
+              "title": "บัตรโดยสาร · ค่าโดยสาร · ต่อรถ",
+              "rows": [
+                "ตั้งแต่ 1 ตุลาคม 2024 รถเมล์ประจำทางเชจูไม่รับเงินสด ใช้บัตรเติมเงิน T-money หรือ Cashbee ที่ใช้ได้ทั่วประเทศ (บัตร T-money จากโซลใช้ที่นี่ได้) หรือบัตรเครดิต/เดบิตเกาหลีที่รองรับการแตะจ่ายย้อนหลัง",
+                "รถเมล์ในเมือง หมู่บ้าน และสายท่องเที่ยว: ผู้ใหญ่ ₩1,150 ด้วยบัตร ด่วน: ₩2,000 สำหรับ 20 กม. แรก สูงสุด ₩3,000 เกิน 40 กม. — แตะขาออกเพื่อคำนวณค่าระยะทาง",
+                "แตะขาออกแล้วต่อรถภายใน 40 นาที ต่อได้สูงสุด 2 ครั้งฟรี/ลดราคา สายเดียวกัน (ทั้งไปและกลับ) ไม่นับเป็นการต่อรถ",
+                "ไม่มีบัตร? สแกนคิวอาร์ในรถเพื่อจ่ายด้วย Alipay หรือ WeChat Pay บัตร Visa ต่างประเทศแบบแตะจ่ายใช้ได้ในรถเมล์บางสาย แต่ไม่ทุกคันมีเครื่องอ่าน — เก็บ T-money ไว้เป็นตัวสำรอง",
+                "Climate Card (Gihudonghaeng) เฉพาะโซลใช้ในเชจูไม่ได้"
+              ]
+            },
+            {
+              "title": "รถเช่า · ใบอนุญาตขับระหว่างประเทศ (IDP)",
+              "rows": [
+                "นักขับต่างชาติต้องมีใบขับขี่จากประเทศตัวเอง + ใบอนุญาตขับระหว่างประเทศ (IDP) + หนังสือเดินทาง รับเฉพาะ IDP ที่ออกโดยหน่วยงานมีอำนาจตามอนุสัญญาเจนีวา 1949 หรือเวียนนา 1968 (หรือประเทศที่ตกลงรับร่วมกัน) และใช้ได้หนึ่งปีนับจากวันเข้าเมือง",
+                "เอกสารที่ดูคล้ายกันซึ่งเขียนว่า 'INTERNATIONAL DRIVING LICENSE' หรือเอกสารแปลไม่ได้รับการยอมรับ และอาจถือเป็นการขับขี่โดยไม่มีใบอนุญาต",
+                "บริษัทอาจกำหนดอายุ 21+ (บางที่ 26+), มีใบขับขี่มาแล้ว 1 ปีขึ้นไป, เบอร์โทรที่ติดต่อได้ และประกันเต็มรูปแบบ — ตรวจสอบก่อนจอง",
+                "รถเช่าภายนอกถูกจำกัดบนอูโดตั้งแต่ ส.ค. 2026 ถึง ก.ค. 2029 (ยกเว้นการค้างคืนบนอูโด ฯลฯ)"
+              ]
+            },
+            {
+              "title": "รถบัสกลางคืน · แท็กซี่ · สัมภาระ",
+              "rows": [
+                "รถบัสกลางคืน 3001 · 3003 · 3004 จอดที่ประตู 2 และ 5 (3003 เฉพาะวันธรรมดา)",
+                "แท็กซี่สแตนด์: ข้ามทางม้าลายจากประตู 3 รถรับส่งรถเช่า: ประตู 3 และ 5",
+                "ฝากสัมภาระ: นานาชาติ 1F 06:00–22:00 · นานาชาติ 3F 06:00–21:20 (ข้อมูลสิ่งอำนวยความสะดวกสนามบิน) ประกาศผู้ให้บริการต่างกัน — ยืนยันหน้างาน",
+                "เรืออูโดต้องมีบัตรมีรูป (หนังสือเดินทาง) และใบแจ้งขึ้นเรือ และหยุดเมื่อลมแรงหรือหมอกลง"
+              ]
+            }
+          ],
+          "sourceNote": "แหล่งข้อมูล: สนามบินนานาชาติเชจู (airport.co.kr), ระบบข้อมูลรถบัสเชจู (bus.jeju.go.kr), ข้อมูลรถบัส Korea Airports Corporation, ประกาศอุทยานทางทะเลจังหวัดอูโดเชจู (ตรวจ ธ.ค. 2026) เที่ยวแรก/สุดท้ายและค่าโดยสารอาจเปลี่ยน — ตรวจข้อมูลเรียลไทม์ก่อนขึ้นรถ"
+        },
+        "courses": {
+          "title": "ไอเดียคอร์สหนึ่งวันในเชจู",
+          "sub": "สี่ลูปจากสนามบิน แต่ละลูปทำได้ในหนึ่งวันด้วยรถบัสหรือรถเช่า",
+          "items": [
+            {
+              "title": "ตะวันออก — ซองซานอิลชุลบงและอูโด",
+              "meta": "1 วัน · จากสนามบินประมาณ 80 นาที",
+              "body": "สนามบินเชจู → ด่วน 111 → ซองซานอิลชุลบง → ท่าเรือซองซาน → อูโด → ตลาดดงมุน",
+              "tip": "รถสาย 111 เที่ยวแรก 07:20 จึงต้องออกแต่เช้า เรืออูโดเที่ยวสุดท้าย 17:00 ใน พ.ย.–ก.พ."
+            },
+            {
+              "title": "ใต้ — ชุงมุนและซอกวีโพ",
+              "meta": "1 วัน · จากสนามบิน 50–70 นาที",
+              "body": "สนามบินเชจู → ลีมูซีน 600 · 601 → หน้าผาจูซังจอลลี ชุงมุน → น้ำตกชอนจียอน → ซอกวีโพ",
+              "tip": "น้ำตกชอนจียอนเปิดถึง 22:00 — เหมาะเป็นจุดแวะช่วงเย็น"
+            },
+            {
+              "title": "ตะวันตก — แอวอลและฮยอพแจ",
+              "meta": "1 day · จากสนามบิน 30–60 นาที",
+              "body": "สนามบินเชจู → ด่วน 102 → ทางเดินเลียบชายฝั่งแอวอลฮันดัม → หาดฮยอพแจ → สวนฮัลลิม",
+              "tip": "ช่องขายตั๋วสวนฮัลลิมปิด 16:30 ตั้งแต่ พ.ย. ถึง ม.ค."
+            },
+            {
+              "title": "กลางภูเขา — ฮัลลาซานและเส้นทางป่าสารยอนี",
+              "meta": "1 วัน · ด่านฤดูหนาวปิด 11:30–12:00",
+              "body": "สนามบินเชจู → 181 → ซองพันจัก (หรือสถานี 240 ไปออรีมก/ยองซิล) → เส้นทางป่าสารยอนี → ตลาดดงมุน",
+              "tip": "แบงнокดัมต้องจอง; ยองซิลและออรีมกไม่ต้อง ออกแต่เช้า"
+            }
+          ]
+        },
+        "essentials": {
+          "title": "ของใช้จำเป็น",
+          "sub": "eSIM เกาหลีใช้ได้ทั่วเชจูเหมือนกัน",
+          "badge": "ลิงก์พาร์ตเนอร์ Klook",
+          "tag": "ทั่วเกาหลี",
+          "itemTitle": "eSIM เกาหลี · เปิดใช้ทันทีด้วยคิวอาร์",
+          "itemText": "eSIM 4G/5G ที่เปิดใช้งานด้วยคิวอาร์ทันทีที่คุณลงเครื่อง ใช้ได้ทั่วเชจู และเป็นตัวสำรอง handy สำหรับจ่ายผ่านคิวอาร์บนรถเมล์ก่อนซื้อบัตร T-money",
+          "cta": "ดู eSIM เกาหลี",
+          "disclosure": "ลิงก์พาร์ตเนอร์ Klook — จองไม่มีค่าใช้จ่ายเพิ่มและเราอาจได้รับค่าคอมมิชชันเล็กน้อย"
+        }
+      },
+      "airportPhotoCaptions": {
+        "icn": [
+          "โถงขาออกสนามบินอินชอน T1",
+          "เช็กอินสนามบินอินชอน T2"
+        ],
+        "gmp": [
+          "สนามบินกิมโพจากมุมสูง",
+          "โถงนานาชาติสนามบินกิมโพ"
+        ],
+        "cju": [
+          "อาคารผู้โดยสารสนามบินเชจู",
+          "โถงขาออกสนามบินเชจู"
+        ]
+      },
+      "photoCredits": {
+        "title": "ที่มาของภาพ",
+        "note": "ภาพสนามบินและสถานที่เที่ยวมาจาก Wikimedia Commons ภายใต้สัญญาอนุญาตเสรี (CC, public domain, KOGL) และภาพที่สร้างด้วย AI หนึ่งภาพ แต่ละรายการลิงก์ไปยังหน้าไฟล์ต้นฉบับและสัญญาอนุญาต"
+      },
+      "rail": {
+        "title": "สถานีรถไฟ · รถบัสด่วน (รถไฟและรถบัส)",
+        "sub": "ตารางเวลาและค่าโดยสาร KTX สายคยองบูและโฮนัมทั้งสองทิศทาง คู่มือสถานีโซลและสถานีปูซาน และค้นหารถบัสด่วนตามภูมิภาคและช่วงเวลา",
+        "verified": "ตรวจเมื่อ 21 ธ.ค. 2026 · ตารางเวลาและตารางค่าโดยสาร Korail KTX (มีผล 1 ก.ย. 2026) และข้อมูลรถบัสด่วนของกระทรวงที่ดิน โครงสร้างพื้นฐาน และการขนส่ง ยืนยันเวลาและที่นั่งล่าสุดในเว็บจอง",
+        "lineTabLabel": "เลือกสาย",
+        "lineNames": {
+          "gyeongbu": "สายคยองบู (KTX)",
+          "honam": "สายโฮนัม (KTX)"
+        },
+        "lineTags": {
+          "gyeongbu": "สถานีโซล ↔ สถานีปูซาน",
+          "honam": "ยงซาน ↔ มกโพ · ควังจูซองจอง"
+        },
+        "dirLabel": "ทิศทาง",
+        "dir": {
+          "gyeongbu": {
+            "down": "ขาลงใต้ · โซล → ปูซาน",
+            "up": "ขาขึ้นเหนือ · ปูซาน → โซล"
+          },
+          "honam": {
+            "down": "ขาลงใต้ · ยงซาน → มกโพ",
+            "up": "ขาขึ้นเหนือ · มกโพ → ยงซาน"
+          }
+        },
+        "stopsTitle": "จุดจอดหลัก · เวลาเดินทาง · ค่าโดยสาร",
+        "stopsNote": "เวลาเดินทางนับจากสถานีต้นทางของทิศทางที่เลือกถึงแต่ละจุด (เร็วสุด–ทั่วไป) ค่าโดยสารเป็นชั้นมาตรฐานผู้ใหญ่ เที่ยวเดียว (โซล/ยงซาน ↔ สถานีนั้น เท่ากันทั้งสองทิศทาง)",
+        "stopCols": {
+          "station": "สถานี",
+          "time": "จากสถานีต้นทาง",
+          "fare": "ชั้นมาตรฐานผู้ใหญ่ เที่ยวเดียว"
+        },
+        "originWord": "ต้นทาง",
+        "first": "เที่ยวแรก",
+        "last": "เที่ยวสุดท้าย",
+        "fastest": "เร็วที่สุด",
+        "nextDay": "+1 วัน",
+        "dailyCount": "{n} เที่ยว/วัน · รวมขบวนเฉพาะวัน {m}",
+        "firstLastNote": "เวลาเที่ยวแรกและสุดท้ายเป็นของขบวนรายวัน ตรวจหน้าจองสำหรับวันที่คุณเดินทางเพื่อดูขบวนเพิ่มช่วงสุดสัปดาห์และวันจันทร์",
+        "extraLast": "ศุกร์–อาทิตย์ เที่ยวสุดท้ายเพิ่มเติม {t}",
+        "extraFirst": "วันจันทร์ เที่ยวแรกเพิ่มเติม {t}",
+        "honamExtraLast": "เที่ยวสุดท้ายไปควังจูซองจอง {t} → {a}",
+        "honamExtraUp": "ควังจูซองจอง 22:25 (KTX ไปซูซอ) → ซูซอ 00:54",
+        "slotsTitle": "ขบวนตามช่วงเวลา · ความถี่ (ขบวนรายวัน)",
+        "slotNames": {
+          "dawn": "รุ่งเช้า 05–08",
+          "morning": "เช้า 08–12",
+          "afternoon": "บ่าย 12–17",
+          "evening": "เย็น 17–21",
+          "night": "ดึก 21+"
+        },
+        "slotLine": "{n} ขบวน · {gap} · เช่น {sample}",
+        "gapMin": "ประมาณทุก {n} นาที",
+        "gapRange": "ประมาณทุก {a}–{b} นาที",
+        "gapOne": "{n} ต่อวัน",
+        "srtTitle": "จากสถานีซูซอ (อดีต SRT · KTX-Sancheon)",
+        "srtSub": "ตั้งแต่รวม KTX–SRT เมื่อ 1 ก.ย. 2026 ขบวนจากซูซอก็วิ่งเป็น KTX (KTX-Sancheon) และจองบน Korail+ รวมกับขบวนอื่นทั้งหมด",
+        "srtLine": "{from} → {to} · {first}–{last} · {n} ต่อวัน · เร็วสุด {fast} · ชั้นมาตรฐานผู้ใหญ่ ₩{fare}",
+        "bookingTitle": "จองตั๋วรถไฟที่ไหน",
+        "bookingLinks": {
+          "korail": "Korail จองทั่วโลก (ภาษาอังกฤษ)",
+          "pass": "จอง KORAIL PASS",
+          "klook": "KORAIL PASS บน Klook (พันธมิตร)",
+          "klookRail": "เวลาและตั๋วรถไฟ Klook (พันธมิตร)"
+        },
+        "tipsTitle": "เคล็ดลับการจองและการขึ้นรถ",
+        "tips": [
+          "ซื้อตั๋ว KTX บนแอป Korail+ หรือเว็บอังกฤษของ Korail (korail.com/global/eng) ด้วยอีเมลและรหัสผ่าน (รับบัตรต่างประเทศ) หรือที่เคาน์เตอร์และตู้ขายตั๋วในสถานี ตู้ขายตั๋วหยุดขายก่อนออก 10 นาที",
+          "เปิดจองที่นั่ง 07:00 หนึ่งเดือนก่อนออกเดินทาง ขบวนโซล–ปูซาน คยองจู และจอนจูเต็มเร็วในช่วงสุดสัปดาห์และวันหยุด — จองล่วงหน้า",
+          "ตั้งแต่ 1 ก.ย. 2026 KTX และ SRT เป็นบริการเดียว: ขบวนจากโซล ยงซาน และซูซอ ค้นหาและจองบน Korail+ ทั้งหมด ขบวนจากซูซอบางครั้งถูกกว่าสถานีโซลเล็กน้อย",
+          "KORAIL PASS สำหรับนักท่องเที่ยว (เลือก 2/3/4/5 วันภายใน 10 วัน; ผู้ใหญ่ ₩131,000 / ₩186,000 / ₩234,000 / ₩275,000) ขึ้นรถ KTX, ITX และ Mugunghwa ได้ไม่จำกัด จองที่นั่งฟรีสูงสุด 2 ครั้งต่อวัน ไม่รวมรถไฟใต้ดินและ AREX",
+          "มักประกาศชานชาลา (รางขึ้นรถ) ล่วงหน้า 15–20 นาทีก่อนออก ตรวจป้ายสถานีและแอป และขึ้นชานชาลาก่อน 10 นาที",
+          "กระเป๋าใบใหญ่ใส่ชั้นวางสัมภาระท้ายตู้หรือชั้นวางเหนือศีรษะได้ KTX ชั้นหนึ่งราคาประมาณ 1.4 เท่าของชั้นมาตรฐาน"
+        ],
+        "stationCardsTitle": "สถานีโซลและสถานีปูซานในพริบตา",
+        "durH": "{h} ชม.",
+        "durHM": "{h} ชม. {m} นาที",
+        "durMin": "{m} นาที",
+        "stopNames": {
+          "seoul": "โซล",
+          "cheonan": "ชอนอัน-อาซาน",
+          "osong": "โอซอง",
+          "daejeon": "แดจอน",
+          "gimcheon": "กิมชอน-กูมี",
+          "dongdaegu": "ดงแดกู",
+          "gyeongju": "คยองจู",
+          "ulsan": "อุลซาน",
+          "busan": "ปูซาน",
+          "yongsan": "ยงซาน",
+          "gongju": "คงจู",
+          "iksan": "อีกซาน",
+          "jeongeup": "จองอึบ",
+          "gwangju": "ควังจูซองจอง",
+          "naju": "นาจู",
+          "mokpo": "มกโพ",
+          "suseo": "ซูซอ"
+        },
+        "stationNames": {
+          "seoul": "โซล",
+          "cheonan": "ชอนอัน-อาซาน",
+          "osong": "โอซอง",
+          "daejeon": "แดจอน",
+          "gimcheon": "กิมชอน-กูมี",
+          "dongdaegu": "ดงแดกู",
+          "gyeongju": "คยองจู",
+          "ulsan": "อุลซาน",
+          "busan": "ปูซาน",
+          "yongsan": "ยงซาน",
+          "gongju": "คงจู",
+          "iksan": "อีกซาน",
+          "jeongeup": "จองอึบ",
+          "gwangju": "ควังจูซองจอง",
+          "naju": "นาจู",
+          "mokpo": "มกโพ",
+          "suseo": "ซูซอ"
+        },
+        "stations": {
+          "seoul": {
+            "name": "สถานีโซล",
+            "tag": "KTX สายคยองบู · AREX รถไฟสนามบิน · สาย 1 และ 4 · GTX-A",
+            "lead": "ประตูหลักของโซล ขบวน KTX สายคยองบูส่วนใหญ่เริ่มที่นี่ และ AREX รถไฟสนามบินเชื่อมตรงถึงสนามบินอินชอน T1 และ T2",
+            "photoCaptions": [
+              "ด้านนอกสถานีโซล (ฝั่งโซอึลโล 7017)"
+            ],
+            "diagramTitle": "ผังสถานีโซล (แผนผัง)",
+            "diagramAria": "แผนผังสถานีโซล",
+            "linesTitle": "การเชื่อมต่อสำคัญ",
+            "lines": [
+              "KTX สายคยองบู — ปูซาน, ดงแดกู, แดจอน (ชานชาลาอยู่ชั้น B2–B3)",
+              "AREX รถไฟสนามบิน ด่วนพิเศษและรถธรรมดา — สนามบินอินชอน T1/T2 (B2)",
+              "รถไฟใต้ดินสาย 1 และสาย 4 · GTX-A — ใจกลางโซล, เมียงดง, ดงแดมุน",
+              "โซอึลโล 7017 · Lotte Outlets · ศูนย์ต่อรถบัสสถานีโซล"
+            ],
+            "tipsTitle": "เคล็ดลับต่อรถ สัมภาระ และตั๋ว",
+            "tips": [
+              "ตั๋ว KTX: แอป Korail+, เว็บอังกฤษของ Korail, เคาน์เตอร์สถานี หรือตู้ขายตั๋ว ตู้ขายตั๋วปิดก่อนออก 10 นาที",
+              "จาก AREX ไป KTX ให้ลงจาก B2 ไปชานชาลา B3 ตั๋ว AREX ด่วนพิเศษแยกจากตั๋ว KTX",
+              "สัมภาระ: ล็อกเกอร์เสียเงินที่ชั้น B1–B2 และในโถง ใส่กระเป๋าใบใหญ่ที่ชั้นระหว่างตู้ KTX หรือชั้นเหนือศีรษะ",
+              "มักกำหนดรางขึ้นรถแน่นอน 15–20 นาทีก่อนออกและแสดงบนป้าย มาถึงก่อน 10 นาทีสบาย ๆ",
+              "โถงชั้นถนนมีร้านสะดวกซื้อ คาเฟ่ และร้านอาหาร; ทางเดินโซอึลโล 7017 เริ่มที่ชั้น 2",
+              "ขบวนปูซาน คยองจู และจอนจูเต็มช่วงสุดสัปดาห์และวันหยุด; เปิดจองที่นั่ง 07:00 หนึ่งเดือนล่วงหน้า"
+            ],
+            "maps": "เปิดสถานีโซลใน Google Maps",
+            "diagram": [
+              "KTX คยองบู (B3)",
+              "AREX รถไฟสนามบิน (B2)",
+              "โถง 1F · ตั๋วและร้านค้า",
+              "โซอึลโล 7017 · สาย 1 และ 4"
+            ]
+          },
+          "busan": {
+            "name": "สถานีปูซาน",
+            "tag": "ปลายทาง KTX สายคยองบู · รถไฟใต้ดินสาย 1 · ใกล้ท่าเรือผู้โดยสารนานาชาติปูซาน",
+            "lead": "จุดเริ่มทริปปูซาน ขบวน KTX คยองบูและขบวนจากซูซอมาถึงที่นี่ พร้อมรถไฟใต้ดินสาย 1 และท่าเรือผู้โดยสารนานาชาติปูซานอยู่ใกล้ ๆ",
+            "photoCaptions": [
+              "โถงสถานีปูซาน"
+            ],
+            "diagramTitle": "ผังสถานีปูซาน (แผนผัง)",
+            "diagramAria": "แผนผังสถานีปูซาน",
+            "linesTitle": "การเชื่อมต่อสำคัญ",
+            "lines": [
+              "ขบวน KTX ทั้งหมด — โซล, แดจอน, ดงแดกู, ซูซอ (ยืนยันราง 15–20 นาทีก่อนถึง)",
+              "รถไฟใต้ดินสาย 1 สถานีปูซาน — นัมโพ, จากัลชี, ซอมยอน, ดงแน (เชื่อมใต้ดิน)",
+              "ท่าเรือผู้โดยสารนานาชาติปูซาน — แท็กซี่หรือรถบัสประมาณ 10–15 นาที (เรือสำราญระหว่างประเทศ)",
+              "ศูนย์ต่อรถบัสสถานีปูซาน — รถเมล์ในเมืองไปแฮอุนแด, ควังอัลลี, แทจงแด"
+            ],
+            "tipsTitle": "เคล็ดลับต่อรถ สัมภาระ และตั๋ว",
+            "tips": [
+              "ตั๋ว KTX กลับโซล: เคาน์เตอร์โถง, ตู้ขายตั๋ว หรือแอป Korail+ ตู้ขายตั๋วปิดก่อนออก 10 นาที",
+              "ล็อกเกอร์เสียเงินอยู่ในโถงและชั้นใต้ดิน — สะดวกสำหรับฝากกระเป๋าไว้ในวันสุดท้ายระหว่างเที่ยว",
+              "KTX เที่ยวแรกไปโซล 05:09 (เพิ่ม 04:38 วันจันทร์), สุดท้าย 22:10 ถ้าถึงดึก ตรวจเวลารถบัสและรถไฟใต้ดินเที่ยวสุดท้าย",
+              "ไปแฮอุนแดหรือควังอัลลี ขึ้นสาย 1 ถึงซอมยอนแล้วเปลี่ยนเป็นสาย 2",
+              "ชานชาลาสาย 1 อยู่ใต้ดิน; ชานชาลา KTX อยู่บนดิน ใช้ลิฟต์หรือบันไดเลื่อน",
+              "รถบัสไปท่าเรือผู้โดยสารนานาชาติออกจากป้ายหน้าสถานีปูซาน ใช้แท็กซี่ในวันเรือสำราญ"
+            ],
+            "maps": "เปิดสถานีปูซานใน Google Maps",
+            "diagram": [
+              "ชานชาลา KTX (บนดิน)",
+              "โถง 1F · ตั๋วและล็อกเกอร์",
+              "สาย 1 สถานีปูซาน (B1)",
+              "ท่าเรือผู้โดยสารนานาชาติปูซาน"
+            ]
+          }
+        },
+        "bus": {
+          "title": "รถบัสด่วน — ค้นหาตามภูมิภาคและช่วงเวลา",
+          "sub": "ค้นหาเที่ยวออก ค่าโดยสาร และเวลาเดินทางจากสถานีรถบัสด่วนโซล (สายคยองบู·ยองดง) และสถานี Central City (สายโฮนัม) ไปเมืองหลักทั่วเกาหลี",
+          "searchLabel": "ค้นหาปลายทางรถบัสด่วน",
+          "searchPlaceholder": "ค้นหาภูมิภาคหรือเมือง (เช่น ปูซาน, คังนึง, จอนจู)",
+          "regionLabel": "ภูมิภาค",
+          "regionAll": "ทั้งหมด",
+          "slotLabel": "ช่วงเวลาออก",
+          "slotAll": "ทุกช่วงเวลา",
+          "resultsCount": "{n} เส้นทาง",
+          "noResults": "ไม่มีเส้นทางที่ตรง ลองชื่อภูมิภาคอื่นหรือรีเซ็ตตัวกรอง",
+          "clear": "รีเซ็ตตัวกรอง",
+          "dest": {
+            "busan": "ปูซาน",
+            "daegu": "แดกู (ดงแดกู)",
+            "daejeon": "แดจอน",
+            "gwangju": "ควังจู",
+            "jeonju": "จอนจู",
+            "gangneung": "คังนึง",
+            "sokcho": "ซกโช",
+            "gyeongju": "คยองจู",
+            "mokpo": "มกโพ"
+          },
+          "terminals": {
+            "gyeongbu": "สถานีรถบัสด่วนโซล (คยองบู·ยองดง)",
+            "central": "สถานี Central City (สายโฮนัม)"
+          },
+          "terminalShort": {
+            "gyeongbu": "สถานีคยองบู·ยองดง",
+            "central": "Central City (สายโฮนัม)"
+          },
+          "grades": {
+            "std": "มาตรฐาน",
+            "ex": "Excellent",
+            "pr": "Premium",
+            "nightEx": "Night Excellent",
+            "nightPr": "Night Premium"
+          },
+          "fareLabel": "ค่าโดยสาร",
+          "firstLastLabel": "เที่ยวแรก / สุดท้าย",
+          "durLabel": "เวลาเดินทาง",
+          "dailyLabel": "{n} ต่อวัน",
+          "nightExtra": "กลางคืน/รุ่งเช้า {t}",
+          "slotHeading": "ขบวนตามช่วงเวลา",
+          "slotNames": {
+            "dawn": "รุ่งเช้า 05–08",
+            "morning": "เช้า 08–12",
+            "afternoon": "บ่าย 12–17",
+            "evening": "เย็น 17–21",
+            "night": "ดึก 21+"
+          },
+          "slotLine": "{n} ขบวน · {gap} · ออก {sample}",
+          "gapMin": "ประมาณทุก {n} นาที",
+          "gapRange": "ประมาณทุก {a}–{b} นาที",
+          "gapOne": "{n} ต่อวัน",
+          "note": "ตารางรถบัสด่วนของกระทรวงที่ดิน โครงสร้างพื้นฐาน และการขนส่ง (TAGO) ณ 21 ธ.ค. 2026 เที่ยวแรก/สุดท้ายนับจากโซล; ค่าโดยสารเป็นผู้ใหญ่เที่ยวเดียวเป็นวอน รถที่ออก 22:00–04:00 คิดค่าโดยสารกลางคืน เวลาและค่าโดยสารต่างกันในวันหยุดสุดสัปดาห์ วันหยุดนักขัตฤกษ์ และตามราคาน้ำมัน",
+          "bookTitle": "วิธีจองรถบัสด่วน",
+          "bookRows": [
+            "KOBUS (จองรถบัสด่วนรวม) — ที่ kobus.co.kr เปลี่ยนภาษามุมขวาบนเป็นอังกฤษ แล้วเลือกต้นทาง (Seoul Gyeongbu / Seoul Honam ฯลฯ) ปลายทาง และวันที่ จองแบบไม่เป็นสมาชิกและบัตรต่างประเทศใช้ได้ และตั๋วมือถือให้ขึ้นรถได้เลย",
+            "เคาน์เตอร์และตู้ที่สถานี — เคาน์เตอร์และตู้ขายตั๋วมีคำแนะนำภาษาอังกฤษ เคาน์เตอร์สถานีรับบัตรต่างประเทศในวันเดินทาง",
+            "แตะบัตรโดยสาร — ถ้ามีที่นั่งว่าง แตะ T-money หรือบัตรเครดิตบนรถเหมือนรถเมล์ในเมือง (เลือกที่นั่งไม่ได้; จองล่วงหน้าในวันหยุดสุดสัปดาห์และฤดูท่องเที่ยว)",
+            "สถานีไหน — สายคยองบู·ยองดง (ปูซาน, แดกู, แดจอน, คังนึง, ซกโช, คยองจู) ออกจากสถานีรถบัสด่วนโซล; สายโฮนัม (ควังจู, จอนจู, มกโพ) ออกจากสถานี Central City ทั้งสองเชื่อมกับสถานีรถไฟใต้ดิน Express Bus Terminal (สาย 3·7·9) ผ่านทางลอด Goto Mall",
+            "ไปอย่างไร — ขึ้นรถไฟใต้ดินสาย 3, 7 หรือ 9 ถึงสถานี Express Bus Terminal แล้วตามป้ายไปทางออก 1·8 (คยองบู) หรือโฮนัม (Central City) ทั้งสองสถานีเดิน 5–8 นาที"
+          ]
+        }
+      },
+      "ferry": {
+        "title": "เรือเฟอร์รี่ — เชจู · อุลลึงโด · ดกโด",
+        "sub": "เรือเฟอร์รี่บรรทุกรถไปเชจูจากปูซาน มกโพ วันโด และยอซู; เรือโดยสารไปอุลลึงโดจากโพฮัง มุกโฮ คังนึง และฮูโพ; และเส้นทางอุลลึงโด–ดกโด พร้อมสถานะการเดินเรือ ณ 21 ธ.ค. 2026",
+        "verified": "ข้อมูลการเดินเรือ ณ 21 ธ.ค. 2026 (การท่าเรือปูซาน, ประกาศผู้ให้บริการ, ข้อมูลสถานะ KOMSA) ทะเลฤดูหนาวนอกชายฝั่งตะวันออกยกเลิกบ่อย — ยืนยันกับผู้ให้บริการก่อนออกเดินทาง",
+        "jejuTitle": "เรือเฟอร์รี่ไปเชจู",
+        "busanAlertTitle": "เรือตรงปูซาน ↔ เชจู หยุดให้บริการชั่วคราว",
+        "busanAlert": "ประกาศการท่าเรือปูซาน (ธ.ค. 2026): เรือโดยสารชายฝั่งปูซาน–เชจูหยุดให้บริการชั่วคราวด้วยเหตุผลของผู้ให้บริการ และยังไม่กำหนดวันกลับมาเดินเรือ อย่าไปท่าเรือปูซานตามตาราง Newsstar เดิม ให้ใช้เรือจากมกโพ, วันโด, ยอซู, นกดง, ซัมชอนโพ หรือจินโดแทน",
+        "altsTitle": "เส้นทางทางเลือกไปเชจู (มกโพ · วันโด · ยอซู · นกดง · ซัมชอนโพ · จินโด)",
+        "altLink": "เว็บจองทางการ",
+        "altCards": {
+          "mokpo": {
+            "name": "ท่าเรือผู้โดยสารนานาชาติมกโพ → ท่าเรือเชจู",
+            "tag": "เรือเฟอร์รี่บรรทุกรถขนาดใหญ่ · นำรถขึ้นได้",
+            "lead": "Seaworld Queen Jenuvia, Queen Jenuvia 2 และ Queen Mary ออกจากท่าเรือผู้โดยสารนานาชาติมกโพ (14 Haean-ro 148beon-gil)",
+            "shipsNote": "Queen Jenuvia 01:00 (อ.–ส.) · Queen Jenuvia 2 08:30 (งด จ. ที่ 1·3·5) · Queen Mary 14:00",
+            "backNote": "เชจู → มกโพ 13:40 · 16:45",
+            "fareNote": "ชั้นประหยัดผู้ใหญ่เที่ยวเดียว ₩35,400 (จ.–ศ.) · ₩38,800 (ส.–อา.), ค่าธรรมเนียมเชื้อเพลิงแยกต่างหาก รถยนต์ตั้งแต่ ₩108,740 (รถเล็ก)",
+            "tip": "เรือบรรทุกรถที่ใหญ่ที่สุดในบรรดาทางเลือก — เลือกดีถ้านำรถมาด้วย ขึ้นรถเมล์หรือแท็กซี่จากท่าเรือเชจู",
+            "link": "https://www.jejudoferry.co.kr/"
+          },
+          "wando": {
+            "name": "ท่าเรือวันโด → ท่าเรือเชจู",
+            "tag": "เรือเฟอร์รี่บรรทุกรถด่วน · ประมาณ 2 ชม. 40 นาที",
+            "lead": "Silver Cloud และ Hanil Gold Stella — ข้ามฟากที่สั้นที่สุดไปเชจู",
+            "shipsNote": "วันโดออก 02:30 · 09:20 · 15:00",
+            "backNote": "เชจู → วันโด 08:40 · 16:00 · 19:30",
+            "fareNote": "ตรวจค่าโดยสารและการบรรทุกในหน้าจองของผู้ให้บริการ",
+            "tip": "วันโดห่างปูซานทางถนนประมาณ 3 ชั่วโมง; ดีเมื่ออยากใช้เวลาบนทะเลน้อยที่สุด",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "yeosu": {
+            "name": "ท่าเรือ Yeosu Expo → ท่าเรือเชจู",
+            "tag": "เรือเฟอร์รี่บรรทุกรถ · ประมาณ 5 ชม. 50 นาที",
+            "lead": "Gold Stella ออกจากอาคารผู้โดยสาร Yeosu Expo; งดวันอาทิตย์",
+            "shipsNote": "ยอซูออก 01:20",
+            "backNote": "เชจู → ยอซู ข้ามคืน",
+            "fareNote": "ตรวจค่าโดยสารในหน้าจองของผู้ให้บริการ",
+            "tip": "สถานี KTX Yeosu Expo อยู่ใกล้ท่าเรือ",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "nokdong": {
+            "name": "ท่าเรือ นกดง (โกฮึง) → ท่าเรือเชจู",
+            "tag": "เรือเฟอร์รี่บรรทุกรถ · ประมาณ 3 ชม. 30 นาที–4 ชม.",
+            "lead": "Arion Jeju ออกจากท่าเรือ นกดง ทุกเช้า",
+            "shipsNote": "นกดงออก 09:00",
+            "backNote": "เชจู → นกดง ช่วงบ่าย",
+            "fareNote": "ห้องรวมชั้น 3 ผู้ใหญ่ ₩33,200 (ต.ค. 2026)",
+            "tip": "เส้นทางที่มีประโยชน์เมื่อเทียบตัวเลือกในการนำรถมาด้วย",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "samcheonpo": {
+            "name": "ท่าเรือซัมชอนโพ (ซาชอน) → ท่าเรือเชจู",
+            "tag": "เรือเฟอร์รี่บรรทุกรถข้ามคืน · ประมาณ 6 ชม. 30 นาที · ท่าเรือเชจูที่ใกล้ปูซานที่สุด",
+            "lead": "Ocean Vista Jeju ออกจากซัมชอนโพ 23:30 และถึงเชจู 06:00 วิ่ง อา.–ศ. (งด เสาร์)",
+            "shipsNote": "ซัมชอนโพ 23:30 → เชจู 06:00",
+            "backNote": "เชจู → ซัมชอนโพ 14:30",
+            "fareNote": "ชั้นประหยัดผู้ใหญ่ ₩48,000 (ค่าท่าและค่าธรรมเนียมเชื้อเพลิงแยก) รถเล็กตั้งแต่ ₩130,000",
+            "tip": "ห่างปูซานทางถนนประมาณ 2 ชั่วโมง — เวลาเดินทางรวมน้อยที่สุดถ้านำรถมาด้วย",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "jindo": {
+            "name": "ท่าเรือจินโด → ท่าเรือเชจู",
+            "tag": "เรือด่วน · ประมาณ 1 ชม. 30 นาที–2 ชม. · ปิดให้บริการสิ้นเดือน",
+            "lead": "Santa Monica (Seaworld) — ข้ามฟากที่สั้นที่สุด แต่ Seaworld แจ้งว่าหยุดให้บริการ 31 ธ.ค. 2026",
+            "shipsNote": "จินโดออก 08:00 · 13:30",
+            "backNote": "เชจู → จินโด 15:00",
+            "fareNote": "ตรวจค่าโดยสารในหน้าจองของผู้ให้บริการ",
+            "tip": "อย่าวางแผนออกจากจินโดหลัง 31 ธ.ค. 2026; ตรวจมกโพหรือวันโดแทน",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "ulleungTitle": "เรือเฟอร์รี่อุลลึงโด · ดกโด",
+        "ulleungAlertTitle": "ณ 21 ธ.ค. 2026 — เรือลำใหญ่สองลำจากโพฮังหยุดให้บริการ",
+        "ulleungAlert": "New Sea Dao Pearl เสียหายจากการชนท่าเทียบเรือที่ท่าเรือโพฮังยองอิลมานเมื่อ 14 ธ.ค. และอยู่ระหว่างซ่อม (เป้าหมายกลับมา 31 ธ.ค.); El Dorado Express ซ่อมบำรุงตามกำหนดตั้งแต่ 9 ธ.ค. เรือทดแทน Dokdo Dream วิ่งหนึ่งเที่ยวเมื่อ 16 ธ.ค. หยุด 17 ธ.ค. เพราะคลื่นสูง และกำหนดกลับมาวิ่ง 22 ธ.ค. (วันที่ 22 ธ.ค. เต็มแล้ว) เส้นทางมุกโฮ คังนึง และฮูโพก็ไม่วิ่ง (ดูด้านล่าง) ยืนยันกับผู้ให้บริการหรือระบบจองเรือ KSA ก่อนเดินทาง",
+        "portsTitle": "ท่าเรือออกไปอุลลึงโด (ฤดูหนาว)",
+        "portStatus": {
+          "winter-reverse": "ให้บริการ (ตารางฤดูหนาว)",
+          "repair": "หยุดซ่อมเรือ (เป้าหมายกลับมา 31 ธ.ค.)",
+          "winter-off": "หยุดฤดูหนาว (คาดกลับมาฤดูใบไม้ผลิ)",
+          "stopped": "หยุดให้บริการ (ไม่กำหนดวันกลับ)",
+          "closed": "ปิดให้บริการแล้ว (เลิกกิจการ)"
+        },
+        "ports": {
+          "pohang-daejeo": {
+            "name": "ท่าเรือเก่าโพฮัง · อาคารผู้โดยสารโพฮัง → อุลลึง โดดง (บางวันซาดง)",
+            "tag": "Daejeo Ferry El Dorado Express · เรือด่วน · ไม่รับรถ",
+            "lead": "เรือแคทามาราน 3,158 ตัน (970 ผู้โดยสาร) ประมาณ 2 ชม. 50 นาทีต่อเที่ยว ในฤดูหนาว (1 ธ.ค.–3 ม.ค.) วิ่งสลับทิศ: อุลลึง 09:00 → โพฮัง 11:50, โพฮัง 13:30 → อุลลึง 16:20",
+            "fare": "ชั้นประหยัด ₩81,000 (ค่าธรรมเนียมเชื้อเพลิง ₩14,300 แยก) · ธุรกิจ ₩121,500 · ชั้นหนึ่ง ₩171,500 ส่วนลด 70% ฤดูหนาวสำหรับผู้เข้าพักค้างคืนอย่างน้อยหนึ่งคืน (รวมชาวต่างชาติ) ถึง 28 ก.พ. 2027 — จองทางโทรศัพท์ 1899-8114",
+            "phone": "Daejeo Ferry 1899-8114",
+            "link": "https://daezer.com/main/main.html"
+          },
+          "pohang-cruise": {
+            "name": "ท่าเรือโพฮังยองอิลมาน → ท่าเรืออุลลึงซาดง",
+            "tag": "Ulleung Cruise New Sea Dao Pearl · เรือเฟอร์รี่บรรทุกรถ 19,988 ตัน · นำรถขึ้นได้",
+            "lead": "1,170 ผู้โดยสาร ออก 23:00 ถึงท่าเรือซาดงประมาณ 06:00 เช้าวันรุ่งขึ้น ขากลับ: ซาดง 12:00 → โพฮัง 18:30 ข้ามคืน นอนในห้องพักแล้วตื่นมาที่อุลลึงโด",
+            "fare": "ห้อง 6 เตียง (In) ₩81,500 (ค่าธรรมเนียมเชื้อเพลิง ₩14,400 แยก) · 6 เตียง (Sea) ₩87,500 · 4 เตียง (In) ₩108,500 · 4 เตียง (Sea) ₩119,500",
+            "phone": "Ulleung Cruise 1533-3370",
+            "link": "https://www.ulcruise.co.kr/"
+          },
+          "mukho": {
+            "name": "ท่าเรือมุกโฮ (ดงแฮ) → ท่าเรืออุลลึงโดดง",
+            "tag": "Seaspovill Sea Star 1 · เรือด่วน · ไม่รับรถ",
+            "lead": "442 ผู้โดยสาร ประมาณ 2 ชม. 40 นาทีต่อเที่ยว ทุกฤดูหนาว (พฤศจิกายนถึงปลายมีนาคม) เส้นทางพักและกลับมาวิ่งฤดูใบไม้ผลิ; ยังไม่ประกาศวันกลับมาฤดูหนาว 2026–27",
+            "fare": "เมื่อวิ่ง: ผู้ใหญ่เที่ยวเดียว ₩65,500 (รวมค่าท่า ค่าธรรมเนียมเชื้อเพลิงแยก)",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "gangneung": {
+            "name": "ท่าเรือคังนึง → ท่าเรืออุลลึงจอดง",
+            "tag": "Seaspovill Sea Star 5 · เรือด่วน · หยุดให้บริการ",
+            "lead": "ประมาณ 3 ชั่วโมงต่อเที่ยว หยุดให้บริการ พ.ย. 2025 จากใบอนุญาตสิ่งอำนวยความสะดวกท่าเรือ; ศาลตัดสิน 25 พ.ย. 2026 ว่าคำสั่งของคังนึงควรถูกเพิกถอน แต่ยังไม่กำหนดวันกลับมาวิ่ง",
+            "fare": "เมื่อกลับมาวิ่ง: ชั้นมาตรฐานผู้ใหญ่ ₩66,500",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "hupo": {
+            "name": "ท่าเรือฮูโพ (อุลจิน) → ท่าเรืออุลลึงซาดง",
+            "tag": "H Coastal Ferry Ulleung Sunflower Cruise · ปิดให้บริการแล้ว",
+            "lead": "หยุด ก.ย. 2025; ใบอนุญาตเรือโดยสารชายฝั่งของผู้ให้บริการปิดอย่างเป็นทางการ ก.พ. 2026 ไม่มีเรือประจำทางวิ่งแล้ว",
+            "fare": "—",
+            "phone": "—",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "portLabels": {
+          "dep": "ออก",
+          "back": "ขากลับ",
+          "dur": "เวลาเดินทาง",
+          "fare": "ค่าโดยสาร",
+          "phone": "จอง",
+          "status": "สถานะปัจจุบัน"
+        },
+        "dokdoTitle": "เรือโดยสารอุลลึงโด ↔ ดกโด",
+        "dokdo": {
+          "name": "Dokdo Cruise (จากท่าเรือซาดง)",
+          "tag": "Ulleung Cruise Queen Star 2 · ไป-กลับประมาณ 4 ชม. · อยู่บนดกโด 30 นาที",
+          "lead": "ไปดกโดได้ทางอุลลึงโดเท่านั้น ด้วยเรือไป-กลับในวันเดียวจากซาดง จอดง หรือโดดง Dokdo Cruise ของ Ulleung Cruise (Queen Star 2, 444 ผู้โดยสาร) ออกจากซาดง 06:40 (รอบ 1) และ 14:45 (รอบ 2) — เวลาเลื่อนตามฤดูและการจัดเรือ; ธันวาคม 2026 วิ่ง 08:00",
+          "season": "ฤดู: ปกติประมาณ 15 มี.ค.–15 พ.ย. (ผู้ให้บริการแต่ละรายกำหนดเอง) ณ ธันวาคม 2026 Dokdo Cruise จากซาดงวิ่งอยู่; Sunrise (จอดง) และ Seaspovill (โดดง) วิ่งตามตารางฤดูของตน",
+          "fare": "ผู้ใหญ่ ₩63,500 (รวมค่าท่า ค่าธรรมเนียมเชื้อเพลิงแยก) · เด็ก ₩31,750 · ผู้สูงอายุ ₩51,100",
+          "conditionsTitle": "กฎการขึ้นฝั่งและหมายเหตุ",
+          "conditions": [
+            "ไม่ต้องมีใบอนุญาตขึ้นฝั่งแยก: ซื้อตั๋วแล้วผู้ให้บริการยื่นรายงานการขึ้นฝั่งให้ จำกัดขึ้นฝั่งครั้งละ 470 คน",
+            "ผู้มาเยือนเดินได้เฉพาะบริเวณท่าเรือดงโด (20–30 นาที); ห้ามขึ้นเซโดและบันไดประภาคาร",
+            "ถ้าคลื่นสูง เรืออาจไม่เทียบท่า และทริปจะกลายเป็นล่องรอบเกาะโดยไม่ขึ้นฝั่ง",
+            "ต้องมีบัตรมีรูปจริง — ชาวต่างชาติใช้หนังสือเดินทาง — เพื่อขึ้นเรือ ไม่มีบัตรไม่ให้ขึ้น ห้ามนำสัตว์เลี้ยง",
+            "ถ้าเมาเรือง่าย ควรเตรียมยาและเลือกรอบเช้าซึ่งทะเลมักสงบกว่า",
+            "จองรอบเช้าของวันแรกที่อุลลึงโด เพื่อมีโอกาสอีกครั้งถ้าเรือเทียบท่าไม่ได้",
+            "ชาวต่างชาติจองด้วยชื่อ วันเกิด และเลขหนังสือเดินทางตรงตามหนังสือเดินทาง ระบบจองเรือ KSA (island.theksa.co.kr) ส่วนใหญ่เป็นภาษาเกาหลี — โทรหาผู้ให้บริการ (1533-3370) หรือใช้การจองแบบรวม KTX ด้วย"
+          ],
+          "phone": "Ulleung Cruise 1533-3370",
+          "link": "https://www.ulcruise.co.kr/www/ulleungdo/tourism/dokdo"
+        },
+        "bookTitle": "การจองเรือและหมายเหตุ",
+        "bookLinks": {
+          "ksa": "จองเรือ KSA (อดีต 'Gasigo Sip-eun Seom')",
+          "jejudoferry": "เรือเชจู (มกโพ · จินโด)",
+          "seaferry": "Seaworld High-speed Ferry",
+          "ulcruise": "Ulleung Cruise",
+          "daejeo": "Daejeo Ferry",
+          "seaspovill": "Seaspovill",
+          "busanport": "ข้อมูลการเดินเรือการท่าเรือปูซาน",
+          "komsa": "สถานะการเดินเรือสด KOMSA"
+        },
+        "bookRows": [
+          "จองเรือ KSA — island.theksa.co.kr (อดีต 'Gasigo Sip-eun Seom'; island.haewoon.co.kr เดิม รวมมาที่นี่แล้ว) หรือแอป KSA Passenger Ferry Booking ค้นหาและจองประมาณ 100 เส้นทางเกาะ จองแบบไม่เป็นสมาชิกต้องยืนยันทางโทรศัพท์และหน้าอังกฤษอาจไม่ครบ ควรใช้สายโทรศัพท์ของผู้ให้บริการหรือเคาน์เตอร์ควบคู่กัน",
+          "เชจู (มกโพ·วันโด·จินโด) — จองกับ Seaworld High-speed Ferry (seaferry.co.kr; เรือเชจูที่ jejudoferry.co.kr) เส้นทางวันโด·ยอซู·นกดง·ซัมชอนโพ ผ่าน KSA หรือผู้ให้บริการ",
+          "อุลลึงโด·ดกโด — เว็บ Daejeo Ferry (daezer.com), Ulleung Cruise (ulcruise.co.kr) และ Seaspovill (seaspovill.co.kr) ทางโทรศัพท์หรือเคาน์เตอร์ มีการจองแบบรวม KTX จากสถานีโพฮัง",
+          "พกบัตรมีรูปจริง (หนังสือเดินทางสำหรับชาวต่างชาติ) พร้อมตั๋ว มาถึงอาคารผู้โดยสารก่อนออก 30–60 นาทีเพื่อรับตั๋ว",
+          "ชายฝั่งตะวันออก (อุลลึงโด·ดกโด) มีการยกเลิกบ่อยในฤดูหนาว ตรวจสถานะสดของผู้ให้บริการและ KOMSA (komsa.or.kr) วันก่อนหน้าและเช้าวันออกเรือ และเผื่อวันสำรองหลังวันกลับ",
+          "ถ้าจะนำรถไปเชจู จองการบรรทุกรถแยกจากตั๋วผู้โดยสาร เวลาตัดของรถต่างกันตามลำเรือ — มาถึงก่อนออก 1–1.5 ชั่วโมง"
+        ]
+      },
+      "search": {
+        "button": "ค้นหา",
+        "title": "ค้นหาทั้งเว็บไซต์",
+        "placeholder": "ค้นหาสนามบิน สถานที่เที่ยว สถานี รถบัส เรือเฟอร์รี่ (เช่น ฮงแด, สถานีปูซาน, คยองบกกุง)",
+        "hint": "ค้นหาสนามบิน ย่านและสถานที่เที่ยวในโซล สถานีรถไฟใต้ดิน สถานีและเส้น KTX รถบัสด่วน เรือเฟอร์รี่ และเช็กลิสต์การมาถึงได้ในที่เดียว",
+        "results": "พบ {n} รายการ",
+        "noResults": "ไม่พบอะไรตรงกับ \"{q}\" ลองคำอื่นดู",
+        "prompt": "พิมพ์คำค้นแล้วผลลัพธ์จะขึ้นทันที",
+        "close": "ปิด",
+        "openAria": "เปิดค้นหาเว็บไซต์",
+        "types": {
+          "airport": "สนามบิน",
+          "section": "คู่มือ",
+          "hub": "ย่าน · สถานที่เที่ยวโซล",
+          "subway": "สถานีรถไฟใต้ดิน",
+          "rail": "รถไฟ",
+          "bus": "รถบัสด่วน",
+          "ferry": "เรือเฟอร์รี่",
+          "jeju": "เชจู",
+          "checklist": "เช็กลิสต์",
+          "place": "แผนที่อาคารผู้โดยสาร",
+          "transit": "บัตรโดยสาร",
+          "essential": "ของใช้จำเป็น",
+          "gmp": "สนามบินกิมโพ",
+          "flow": "สถานที่ในแผนที่ 3D"
+        }
+      },
+      "sisters": {
+        "kicker": "ซีรีส์ K-Trip",
+        "aria": "คู่มือซีรีส์ K-Trip",
+        "title": "ซีรีส์ K-Trip",
+        "sub": "คู่มืออื่น ๆ ในครอบครัว K-Trip — เปิดในแท็บใหม่",
+        "newWin": "เปิดในแท็บใหม่",
+        "visit": "เยี่ยมชม",
+        "items": {
+          "kculture": {
+            "emoji": "🎬",
+            "no": "K-Culture",
+            "name": "คู่มือสถานที่ K-POP และซีรีส์เกาหลี",
+            "short": "K-POP & ซีรีส์",
+            "desc": "16 สถานที่ศักดิ์สิทธิ์สำหรับแฟน K-POP และซีรีส์เกาหลี — อาคารต้นสังกัด สถานีโทรทัศน์ และกองถ่าย พร้อมที่อยู่จริง สถานีใกล้สุด เวลาเปิด และเส้นทางแผนที่",
+            "cta": "เปิดคู่มือ K-culture"
+          },
+          "camping": {
+            "emoji": "🏕️",
+            "no": "กิจกรรมกลางแจ้ง",
+            "name": "แผนที่แคมป์ปิ้ง · รถตู้ · ตกปลาเกาหลี",
+            "short": "แคมป์ปิ้ง & ตกปลา",
+            "desc": "45 จุดแคมป์ปิ้ง รถตู้ camping และตกปลาทั่วเกาหลี แผนที่ตามภูมิภาคพร้อมภาพจริง — คู่มือภาษาเกาหลีสำหรับเที่ยวในประเทศ",
+            "cta": "เปิดแผนที่แคมป์ปิ้ง"
+          }
+        }
+      },
+      "maintabs": {
+        "aria": "หัวข้อคู่มือ",
+        "items": {
+          "arrival": {
+            "emoji": "✈️",
+            "label": "มาถึงสนามบิน",
+            "sub": "วิดีโอ · เช็กลิสต์ · แผนที่"
+          },
+          "seoul": {
+            "emoji": "🏙️",
+            "label": "โซล · เชจู",
+            "sub": "สถานที่ · ย่าน · การเดินทาง"
+          },
+          "transit": {
+            "emoji": "🚄",
+            "label": "KTX · รถบัส · เรือ",
+            "sub": "รถไฟ · รถบัสด่วน · เรือ"
+          },
+          "metro": {
+            "emoji": "🚇",
+            "label": "รถไฟใต้ดิน & เคล็ดลับ",
+            "sub": "แผนที่ · บัตรโดยสาร · ของใช้จำเป็น"
+          },
+          "sister": {
+            "emoji": "🌐",
+            "label": "คู่มือ K อื่น ๆ",
+            "sub": "ซีรีส์ K-Trip"
+          }
+        },
+        "emptyTitle": "หัวข้อนี้ยังไม่มีสำหรับสนามบินกิมโพ",
+        "emptyBody": "ดูได้ในคู่มืออินชอน (ICN) ฉบับเต็ม",
+        "emptyCta": "เปิดคู่มืออินชอน"
+      },
+      "flow": {
+        "badge": "3D ไกด์",
+        "airport": {
+          "title": "จากเครื่องบินถึงรถไฟใน 4 ขั้นตอน",
+          "intro": "จากโถงขาเข้าถึงรถไฟสนามบินและรถบัส — สี่ขั้นตอนง่าย ๆ",
+          "alt": "เส้นทาง 3D สนามบิน — โถงขาเข้า 1F, แลกเงิน, ซิมการ์ด, ร้านสะดวกซื้อ, ห้องน้ำ, บันไดเลื่อน, รถไฟสนามบิน B1 และป้ายรถเมล์",
+          "steps": [
+            {
+              "t": "ออกสู่โถงขาเข้าชั้น 1F",
+              "d": "หลังผ่านด่านตรวจคนเข้าเมืองและรับกระเป๋า คุณจะอยู่ในโถงขาเข้า (ประตูขาเข้า 1F)"
+            },
+            {
+              "t": "เงินสด ซิม ร้านสะดวกซื้อ ห้องน้ำ",
+              "d": "ริมโถงจะมีเคาน์เตอร์แลกเงิน เคาน์เตอร์ซิมการ์ด ร้านสะดวกซื้อ และห้องน้ำเรียงอยู่ด้วยกัน"
+            },
+            {
+              "t": "ลงบันไดเลื่อนไปชั้น B1",
+              "d": "บันไดเลื่อนตรงกลางพาไปชั้นรถไฟสนามบินและรถบัส ซื้อตั๋วและบัตรโดยสารได้ที่ตู้ขายตั๋วชั้น B1"
+            },
+            {
+              "t": "รถไฟสนามบิน (AREX) หรือรถบัส",
+              "d": "ผ่านประตูเพื่อขึ้นรถ AREX หรือเดินออกไปป้ายรถบัสสำหรับลีมูซีนและรถเมล์ในเมือง"
+            }
+          ],
+          "note": "ที่สนามบินกิมโพก็เหมือนกัน — จากโถงขาเข้า 1F บันไดเลื่อนลงไปสู่สาย 5 สาย 9 และ AREX สถานีสนามบินกิมโพ"
+        },
+        "seoul": {
+          "title": "สถานีโซลแบบ 3D — โถง 2F → KTX 1F → รถไฟใต้ดิน B1",
+          "alt": "คู่มือ 3D สถานีโซล — โถงหลัก 2F พร้อมที่ขายตั๋ว ร้านสะดวกซื้อ และห้องน้ำ, ชานชาลา KTX 1F, รถไฟใต้ดินสาย 1 และ 4 และ AREX ชั้น B1",
+          "steps": [
+            {
+              "t": "เริ่มที่โถงหลักชั้น 2F",
+              "d": "เมื่อมาถึงสถานีโซล โถงหลักชั้น 2 (Main Concourse 2F) คือจุดอ้างอิงของคุณ"
+            },
+            {
+              "t": "ตั๋ว ร้านสะดวกซื้อ ห้องน้ำ ที่ชั้น 2F",
+              "d": "ซื้อตั๋ว KTX ที่ที่ขายตั๋ว แวะร้านสะดวกซื้อหรือห้องน้ำ แล้วลงบันไดเลื่อน"
+            },
+            {
+              "t": "ลงบันไดเลื่อนไปชานชาลา KTX ชั้น 1F",
+              "d": "ที่ชั้น 1 ตรวจสอบขบวนและเลขตู้โบกี้บนชานชาลา แล้วขึ้นรถ"
+            },
+            {
+              "t": "จะต่อรถ ให้ลงไปชั้น B1 (สาย 1·4, AREX)",
+              "d": "ลงบันไดเลื่อนไปชั้นรถไฟใต้ดิน B1 ผ่านประตูแล้วต่อสาย 1 สาย 4 หรือรถไฟสนามบิน (AREX)"
+            }
+          ],
+          "note": "บันไดเลื่อนเชื่อม 2F, 1F และ B1 ตรงถึงกัน — เปลี่ยนชั้นไม่ต้องใช้ตั๋ว"
+        },
+        "busan": {
+          "title": "สถานีปูซานแบบ 3D — ชานชาลา KTX → โถง 2F → รถไฟใต้ดินสาย 1 และรถเมล์",
+          "alt": "คู่มือ 3D สถานีปูซาน — ชานชาลา KTX, โถงหลัก 2F พร้อมเคาน์เตอร์ตั๋ว ร้านสะดวกซื้อ และห้องน้ำ, รถไฟใต้ดินสาย 1 และป้ายรถเมล์ชั้น 1F",
+          "steps": [
+            {
+              "t": "ลงจาก KTX ที่ชานชาลา",
+              "d": "ก้าวออกจาก KTX ที่สถานีปูซาน แล้วบันไดเลื่อนจะอยู่ตรงหน้าคุณ"
+            },
+            {
+              "t": "ขึ้นบันไดเลื่อนไปโถงหลักชั้น 2F",
+              "d": "ที่ชั้น 2 (Main Hall 2F) มีเคาน์เตอร์ขายตั๋ว ร้านสะดวกซื้อ ห้องน้ำ และที่นั่งรอ"
+            },
+            {
+              "t": "ธุระที่ชั้น 2F แล้วกลับลงไป",
+              "d": "แลกตั๋วหรือแวะร้านสะดวกซื้อและห้องน้ำ แล้วลงบันไดเลื่อนไปชั้น 1"
+            },
+            {
+              "t": "ชั้น 1F: รถไฟใต้ดินสาย 1 หรือรถเมล์",
+              "d": "ทำตามป้ายรถไฟใต้ดินสาย 1 ลงไป หรือเดินออกไปป้ายรถเมล์หน้าสถานี"
+            }
+          ],
+          "note": "ที่สถานีปูซาน ชานชาลา KTX อยู่ชั้น 1F และโถงหลักอยู่ชั้น 2F — ตรงข้ามกับสถานีโซล"
+        },
+        "ui": {
+          "play": "เล่น",
+          "pause": "หยุดชั่วคราว",
+          "restart": "เดินใหม่ตั้งแต่ต้น",
+          "here": "อยู่ที่นี่!",
+          "walking": "กำลังเดิน…",
+          "tap": "แตะสถานที่หรือค้นหา ตัวละครจะเดินไปที่นั่น",
+          "stepAria": "ดูขั้นที่ {n} — {t}",
+          "spotAria": "เดินไปที่ {name}",
+          "start": "จุดเริ่มต้น"
+        },
+        "spots": {
+          "airport": {
+            "arrival": "โถงผู้โดยสารขาเข้า ชั้น 1F",
+            "exchange": "แลกเงิน",
+            "sim": "ซิมการ์ด",
+            "store": "ร้านสะดวกซื้อ",
+            "restroom": "ห้องน้ำ",
+            "pharmacy": "ร้านขายยา",
+            "escalator": "บันไดเลื่อน",
+            "arex": "รถไฟ AREX",
+            "bus": "ป้ายรถเมล์"
+          },
+          "seoul": {
+            "concourse": "โถงผู้โดยสาร ชั้น 2F",
+            "ticket": "ตู้ขายตั๋ว",
+            "store": "ร้านสะดวกซื้อ",
+            "restroom": "ห้องน้ำ",
+            "escalator": "บันไดเลื่อน",
+            "ktx": "ชานชาลา KTX",
+            "subway": "รถไฟใต้ดิน ชั้น B1"
+          },
+          "busan": {
+            "platform": "ชานชาลา KTX",
+            "ticket": "ตู้ขายตั๋ว",
+            "store": "ร้านสะดวกซื้อ",
+            "restroom": "ห้องน้ำ",
+            "hall": "โถงผู้โดยสาร ชั้น 2F",
+            "escalator": "บันไดเลื่อน",
+            "subway": "รถไฟใต้ดินสาย 1",
+            "bus": "ป้ายรถเมล์"
+          }
+        }
+      },
+      "totop": "กลับขึ้นด้านบน",
+      "series": {
+        "aria": "คู่มือซีรีส์ K-Trip",
+        "kicker": "ซีรีส์ K-Trip",
+        "home": {
+          "emoji": "✈️",
+          "name": "สนามบิน & การเดินทาง"
+        }
+      }
+    },
+    "vi": {
+      "meta": {
+        "title": "K-Trip Guide — Cẩm nang sân bay Hàn Quốc & Seoul"
+      },
+      "brandSub": "Cẩm nang sân bay Hàn Quốc & Seoul",
+      "langAria": "Ngôn ngữ",
+      "airportLabel": "Sân bay",
+      "tabs": {
+        "icn": {
+          "city": "Incheon",
+          "full": "Sân bay Quốc tế Incheon",
+          "chip": "Incheon"
+        },
+        "gmp": {
+          "city": "Gimpo",
+          "full": "Sân bay Quốc tế Gimpo",
+          "chip": "Gimpo"
+        },
+        "cju": {
+          "city": "Jeju",
+          "full": "Sân bay Quốc tế Jeju",
+          "chip": "Jeju"
+        }
+      },
+      "jump": {
+        "aria": "Trong trang này",
+        "items": [
+          "Video",
+          "Danh sách kiểm",
+          "Sơ đồ nhà ga",
+          "Đi Seoul",
+          "Các khu ở Seoul",
+          "Sơ đồ tàu điện ngầm",
+          "Tàu hỏa & xe buýt",
+          "Phà",
+          "Thẻ đi lại",
+          "Đồ cần thiết",
+          "Series K-Trip"
+        ]
+      },
+      "verifiedChip": "Đã đối chiếu với trang chính thức của sân bay & đường sắt · 12/2026",
+      "hero": {
+        "kicker": "Sân bay Quốc tế Incheon · ICN",
+        "h1a": "Vừa hạ cánh tại Incheon?",
+        "h1b": "5 phút đầu tiên, xong gọn.",
+        "lead": "Tiền mặt, SIM, thẻ T-money và tàu vào Seoul — đi đâu ở Nhà ga 1 và Nhà ga 2, nhìn một cái là biết.",
+        "stats": [
+          {
+            "big": "43 / 51 phút",
+            "label": "AREX Express đến ga Seoul — T1 / T2"
+          },
+          {
+            "big": "₩13,000",
+            "label": "Vé người lớn tàu Express"
+          },
+          {
+            "big": "5 bước",
+            "label": "từ cửa ra đến tàu"
+          }
+        ],
+        "t1line": "T1 · Sảnh A–F · Lối ra 1–14",
+        "t2line": "T2 · Sảnh A–B · Lối ra 1–10"
+      },
+      "chk": {
+        "title": "Danh sách kiểm 5 phút khi đến",
+        "sub": "Chạm vào từng bước khi xong — dấu tick được lưu trên thiết bị này.",
+        "progress": "Đã xong {n}/5",
+        "reset": "Đặt lại",
+        "terminal": "Nhà ga",
+        "t1": "Nhà ga 1",
+        "t2": "Nhà ga 2",
+        "footnote": "Nhà vệ sinh: khu đến tầng 1 và Trung tâm giao thông B1 — đi theo biển chỉ dẫn.",
+        "tipLabel": "Mẹo",
+        "warnLabel": "Lưu ý",
+        "items": [
+          {
+            "id": "exchange",
+            "no": "1",
+            "title": "Đổi tiền won — quầy đổi tiền & ATM",
+            "lead": "Ưu tiên chỗ mở 24h trước; quầy ban ngày mở 06:00–22:00.",
+            "t1": [
+              "Woori Bank — 24h, gần lối ra 6 & 11",
+              "ATM 24h — gần lối ra 4, 6, 9, 11; tầng B1 cạnh máy bán vé AREX cũng có",
+              "Ban ngày (06:00–22:00): Hana gần lối ra 4 · KB gần lối ra 9"
+            ],
+            "t2": [
+              "Woori Bank — 24h, gần lối ra 7",
+              "ATM 24h — gần lối ra 3 & 7; tầng B1 phía đông, trong Woori Bank",
+              "Ban ngày (06:00–22:00): KB giữa lối ra 1–2 · Hana gần lối ra 4 · Hana gần lối ra 10"
+            ]
+          },
+          {
+            "id": "sim",
+            "no": "2",
+            "title": "Kết nối mạng — SIM & eSIM",
+            "lead": "Quầy nhà mạng ở tầng 1. Chuẩn bị hộ chiếu.",
+            "t1": [
+              "Gần Sảnh A — KT · SKT · LG U+ (06:00–22:00)",
+              "Gần Sảnh F — KT · SKT · LG U+ (24h)"
+            ],
+            "t2": [
+              "Gần lối ra 4 — KT (24h) · LG U+ (24h)",
+              "Gần lối ra 7 — SKT (24h) · LG U+ (06:00–22:00)"
+            ],
+            "aff": "esim"
+          },
+          {
+            "id": "tmoney",
+            "no": "3",
+            "title": "Mua thẻ T-money — cửa hàng tiện lợi 24h",
+            "lead": "Thẻ giá khoảng ₩3,000–5,000, nạp tiền riêng (chủ yếu tiền mặt).",
+            "t1": [
+              "CU — gần Sảnh B & E, gần lối ra 2 & 13 (tất cả 24h)"
+            ],
+            "t2": [
+              "GS25 — gần Sảnh A (24h)",
+              "CU — gần lối ra 10, tầng 1 khu giữa, và Trung tâm giao thông B1 (tất cả 24h)"
+            ],
+            "tip": "Không có tiền mặt? Máy bán hàng ở ga AREX tầng B1 bán thẻ T-money đã nạp sẵn giá ₩15,000 (thẻ ₩5,000 + tiền ₩10,000) — trả bằng tiền mặt hoặc thẻ tín dụng.",
+            "warn": "Thẻ Climate Card (ngắn hạn) KHÔNG bán hoặc nạp được tại Sân bay Incheon — hãy bắt đầu bằng T-money."
+          },
+          {
+            "id": "luggage",
+            "no": "4",
+            "title": "Gửi hành lý",
+            "lead": "Quầy gửi hành lý ở tầng đi (3F) hoặc cạnh Cửa 1.",
+            "t1": [
+              "Jimcari — 3F gần Check-in B (07:00–21:00)",
+              "Jimcari — 3F gần Check-in N (24h)"
+            ],
+            "t2": [
+              "Hanjin Express — 1F gần Cửa 1, phía tây (07:00–21:00)",
+              "Gửi hành lý — 1F gần lối ra 10 (07:00–21:00)",
+              "Hanjin Express — 3F gần Cửa 1, phía tây (24h)"
+            ]
+          },
+          {
+            "id": "transit",
+            "no": "5",
+            "title": "Ra tàu hoặc xe buýt — Trung tâm giao thông B1",
+            "lead": "Tàu AREX khởi hành từ tầng B1 ở cả hai nhà ga.",
+            "t1": [
+              "AREX Express & tàu thường — Trung tâm giao thông B1",
+              "Xe buýt sân bay — tầng 1 bến 3–13 · quầy bán vé & máy bán vé 24h ở tầng 1"
+            ],
+            "t2": [
+              "AREX Express & tàu thường — Trung tâm giao thông B1",
+              "Xe buýt sân bay — bến xe tầng B1, bến 6–44 · quầy vé 04:00–24:00, máy bán vé 24h"
+            ]
+          }
+        ],
+        "affLabel": "Xem eSIM Hàn Quốc trên Klook"
+      },
+      "map": {
+        "title": "Sơ đồ nhà ga",
+        "sub": "Khu đến tầng 1 nhìn một cái là rõ. Chọn một danh mục hoặc địa điểm — ghim của nó sẽ sáng trên bản đồ.",
+        "cats": {
+          "all": "Tất cả",
+          "exchange": "Đổi tiền",
+          "atm": "ATM",
+          "sim": "SIM & eSIM",
+          "convenience": "Cửa hàng 24h",
+          "luggage": "Hành lý",
+          "restroom": "Nhà vệ sinh",
+          "info": "Thông tin",
+          "transit": "Tàu & xe buýt"
+        },
+        "floorNote": "Bản đồ hiển thị khu đến tầng 1 (khu vực công cộng). Các địa điểm tầng B1 và tầng 3 nằm trong danh sách bên dưới.",
+        "selectedLabel": "Đã chọn",
+        "listTitle": "Địa điểm trên bản đồ này",
+        "cardTitle": "Thẻ bản đồ cỡ lớn",
+        "cardSub": "Cùng sơ đồ nhà ga dưới dạng thẻ chia sẻ được — tiếng Anh và tiếng Nhật.",
+        "cardEn": "English",
+        "cardJa": "日本語",
+        "open": "Mở cỡ lớn",
+        "close": "Đóng",
+        "svgAria": "Sơ đồ khu đến {term} — lối ra và tiện ích chính",
+        "floorStrip": {
+          "t1": "B1: tàu AREX · tầng 1 ven đường: bến xe buýt sân bay 3–13 · tầng 3: check-in & hành lý",
+          "t2": "B1: tàu AREX · bến xe buýt sân bay 6–44 · CU (giữa) · tầng 3: check-in & hành lý"
+        },
+        "places": {
+          "t1": [
+            {
+              "id": "t1-ex-woori",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Woori Bank",
+              "where": "gần lối ra 6 & 11"
+            },
+            {
+              "id": "t1-ex-hana",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "gần lối ra 4 · cũng có trong khu nhận hành lý Sảnh E"
+            },
+            {
+              "id": "t1-ex-kb",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KB Kookmin Bank",
+              "where": "gần lối ra 9"
+            },
+            {
+              "id": "t1-ex-kb-duty",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24h",
+              "name": "KB Kookmin Bank (miễn thuế)",
+              "where": "khu miễn thuế gần Sảnh B"
+            },
+            {
+              "id": "t1-atm-public",
+              "cat": "atm",
+              "floor": "1F",
+              "time": "24h",
+              "name": "ATM công cộng",
+              "where": "gần lối ra 4, 6, 9, 11"
+            },
+            {
+              "id": "t1-atm-b1",
+              "cat": "atm",
+              "floor": "B1",
+              "time": "24h",
+              "name": "ATM công cộng",
+              "where": "gần máy bán vé tàu AREX thường"
+            },
+            {
+              "id": "t1-sim-a",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KT · SKT · LG U+",
+              "where": "gần Sảnh A"
+            },
+            {
+              "id": "t1-sim-f",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24h",
+              "name": "KT · SKT · LG U+",
+              "where": "gần Sảnh F"
+            },
+            {
+              "id": "t1-cv-b",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "gần Sảnh B"
+            },
+            {
+              "id": "t1-cv-e",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "gần Sảnh E"
+            },
+            {
+              "id": "t1-cv-2",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "gần lối ra 2"
+            },
+            {
+              "id": "t1-cv-13",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "gần lối ra 13"
+            },
+            {
+              "id": "t1-lug-b",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "07:00–21:00",
+              "name": "Gửi hành lý Jimcari",
+              "where": "gần Check-in B"
+            },
+            {
+              "id": "t1-lug-n",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "24h",
+              "name": "Gửi hành lý Jimcari",
+              "where": "gần Check-in N"
+            },
+            {
+              "id": "t1-wc-1f",
+              "cat": "restroom",
+              "floor": "1F",
+              "time": "",
+              "name": "Nhà vệ sinh",
+              "where": "gần mọi sảnh đến (A–F)"
+            },
+            {
+              "id": "t1-wc-b1",
+              "cat": "restroom",
+              "floor": "B1",
+              "time": "",
+              "name": "Nhà vệ sinh",
+              "where": "Trung tâm giao thông B1"
+            },
+            {
+              "id": "t1-info-5",
+              "cat": "info",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Quầy thông tin",
+              "where": "gần lối ra 5"
+            },
+            {
+              "id": "t1-info-10",
+              "cat": "info",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Quầy thông tin",
+              "where": "gần lối ra 10"
+            },
+            {
+              "id": "t1-businfo",
+              "cat": "info",
+              "floor": "1F",
+              "time": "06:00–22:00 · 24h",
+              "name": "Thông tin xe buýt sân bay",
+              "where": "lối ra 11 (06:00–22:00) · lối ra 9 (24h)"
+            },
+            {
+              "id": "t1-arex",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "AREX — Express & tàu thường",
+              "where": "Trung tâm giao thông B1"
+            },
+            {
+              "id": "t1-bus",
+              "cat": "transit",
+              "floor": "1F",
+              "time": "",
+              "name": "Xe buýt sân bay",
+              "where": "tầng 1 bến 3–13 · quầy bán vé & máy bán vé 24h ở tầng 1"
+            }
+          ],
+          "t2": [
+            {
+              "id": "t2-ex-woori",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Woori Bank",
+              "where": "gần lối ra 7"
+            },
+            {
+              "id": "t2-ex-kb",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KB Kookmin Bank",
+              "where": "giữa lối ra 1 & 2"
+            },
+            {
+              "id": "t2-ex-hana4",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "gần lối ra 4"
+            },
+            {
+              "id": "t2-ex-hana10",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "gần lối ra 10"
+            },
+            {
+              "id": "t2-atm-37",
+              "cat": "atm",
+              "floor": "1F",
+              "time": "24h",
+              "name": "ATM công cộng",
+              "where": "gần lối ra 3 & 7"
+            },
+            {
+              "id": "t2-atm-b1",
+              "cat": "atm",
+              "floor": "B1",
+              "time": "24h",
+              "name": "ATM công cộng",
+              "where": "tầng B1 phía đông, trong chi nhánh Woori Bank"
+            },
+            {
+              "id": "t2-sim-4",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24h",
+              "name": "KT · LG U+",
+              "where": "gần lối ra 4"
+            },
+            {
+              "id": "t2-sim-7",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24h · LG U+ 06:00–22:00",
+              "name": "SKT · LG U+",
+              "where": "gần lối ra 7"
+            },
+            {
+              "id": "t2-cv-a",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "GS25",
+              "where": "gần Sảnh A"
+            },
+            {
+              "id": "t2-cv-10",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "gần lối ra 10"
+            },
+            {
+              "id": "t2-cv-center",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "tầng 1 khu giữa"
+            },
+            {
+              "id": "t2-cv-b1",
+              "cat": "convenience",
+              "floor": "B1",
+              "time": "24h",
+              "name": "CU",
+              "where": "Trung tâm giao thông B1 (giữa)"
+            },
+            {
+              "id": "t2-lug-g1-1f",
+              "cat": "luggage",
+              "floor": "1F",
+              "time": "07:00–21:00",
+              "name": "Gửi hành lý Hanjin Express",
+              "where": "gần Cửa 1 (phía tây)"
+            },
+            {
+              "id": "t2-lug-10",
+              "cat": "luggage",
+              "floor": "1F",
+              "time": "07:00–21:00",
+              "name": "Gửi hành lý",
+              "where": "gần lối ra 10"
+            },
+            {
+              "id": "t2-lug-g1-3f",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "24h",
+              "name": "Gửi hành lý Hanjin Express",
+              "where": "gần Cửa 1 (phía tây)"
+            },
+            {
+              "id": "t2-wc-1f",
+              "cat": "restroom",
+              "floor": "1F",
+              "time": "",
+              "name": "Nhà vệ sinh",
+              "where": "khu đến tầng 1"
+            },
+            {
+              "id": "t2-wc-b1",
+              "cat": "restroom",
+              "floor": "B1",
+              "time": "24h",
+              "name": "Nhà vệ sinh",
+              "where": "Trung tâm giao thông B1"
+            },
+            {
+              "id": "t2-info",
+              "cat": "info",
+              "floor": "1F",
+              "time": "",
+              "name": "Quầy thông tin (2)",
+              "where": "sảnh đến tầng 1"
+            },
+            {
+              "id": "t2-arex",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "AREX — Express & tàu thường",
+              "where": "Trung tâm giao thông B1"
+            },
+            {
+              "id": "t2-bus",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "Bến xe buýt sân bay",
+              "where": "tầng B1 bến 6–44 · quầy vé 04:00–24:00 · máy bán vé 24h"
+            }
+          ]
+        }
+      },
+      "seoul": {
+        "title": "Đi Seoul — AREX hay xe limousine",
+        "sub": "Ba cách ra khỏi Incheon. Chọn theo chỗ ở và lượng hành lý.",
+        "cols": [
+          "AREX Express",
+          "AREX tàu thường",
+          "Xe limousine sân bay"
+        ],
+        "colTags": [
+          "Nhanh nhất",
+          "Rẻ nhất",
+          "Gần khách sạn của bạn"
+        ],
+        "rowLabels": [
+          "Đến ga Seoul",
+          "Giá vé người lớn",
+          "Chỗ ngồi & vé",
+          "Điểm dừng",
+          "Lên tàu/xe ở",
+          "Chuyến đầu / cuối",
+          "Tần suất",
+          "Hợp nhất với"
+        ],
+        "rows": [
+          [
+            "T1 43 phút · T2 51 phút",
+            "T1 59 phút · T2 66 phút (một số chuyến +2–6 phút)",
+            "Tùy giao thông — kiểm tra tuyến của bạn"
+          ],
+          [
+            "₩13,000 (trẻ em ₩9,500)",
+            "T1 ₩4,750 · T2 ₩5,350 khi dùng T-money (vé một chiều +₩100; tiền đặt cọc ₩500 hoàn tại ga đến)",
+            "₩17,000–18,000 (tùy tuyến)"
+          ],
+          [
+            "Ghế đặt trước. Vé riêng — không dùng T-money được.",
+            "Ngồi tự do. Chạm T-money.",
+            "Mua vé ở quầy hoặc máy bán vé — đừng chỉ chạm T-money"
+          ],
+          [
+            "Không dừng giữa đường",
+            "Sân bay Gimpo · Magongnaru · DMC · Hongdae · Gongdeok · Ga Seoul",
+            "Một điểm dừng gần khách sạn của bạn — xem tuyến bên dưới"
+          ],
+          [
+            "Trung tâm giao thông B1 — quầy AREX Express",
+            "Trung tâm giao thông B1 — cổng tàu thường",
+            "T1: tầng 1 bến 3–13 · T2: tầng B1 bến 6–44"
+          ],
+          [
+            "Từ sân bay: chuyến đầu T2 05:16 · T1 05:24 / chuyến cuối T2 22:40 · T1 22:48",
+            "Xem thời gian biểu của ga bạn",
+            "Tùy tuyến — xem Bus Search trên airport.kr"
+          ],
+          [
+            "56 chuyến/ngày · trung bình khoảng 35 phút/chuyến, 11:00–18:00",
+            "Dày hơn tàu Express",
+            "Tùy tuyến"
+          ],
+          [
+            "Nhanh nhất đến ga Seoul; dễ nhất khi mang hành lý",
+            "Rẻ nhất; hợp với Hongdae & Gongdeok (xuống ở Hongdae)",
+            "Khi có điểm dừng gần khách sạn của bạn"
+          ]
+        ],
+        "quickTitle": "Chọn nhanh",
+        "quick": [
+          "Rẻ nhất đến ga Seoul → tàu thường (₩4,750 từ T1)",
+          "Nhanh nhất, chắc chắn có ghế → Express (43 phút từ T1)",
+          "Ở Hongdae hoặc Gongdeok → tàu thường, xuống ở đó",
+          "Khách sạn gần điểm dừng limousine → xem tuyến bên dưới"
+        ],
+        "routesTitle": "Tuyến & bến xe limousine sân bay",
+        "routeCols": [
+          "Điểm đến",
+          "Tuyến",
+          "Bến T1",
+          "Bến T2",
+          "Người lớn"
+        ],
+        "routeNote": "Số bến T1 là bến xe buýt, không phải số lối ra. Theo trang của nhà vận hành và airport.kr, tháng 12/2026 — kiểm tra lại trong ngày tại airport.kr → Bus Search.",
+        "routes": [
+          {
+            "dest": "Myeongdong",
+            "no": "6015",
+            "t1": "5 (5B-2)",
+            "t2": "28",
+            "fare": "₩17,000",
+            "via": "Bến cuối ga Myeongdong · qua Chungjeongno, Gongdeok, Mapo"
+          },
+          {
+            "dest": "Gangnam · COEX · Ga Samsung",
+            "no": "6703",
+            "t1": "3 (3B)",
+            "t2": "19",
+            "fare": "₩18,000",
+            "via": "qua Sinnonhyeon, Bongeunsa, Ga Samsung, Yeoksam, Nonhyeon"
+          },
+          {
+            "dest": "Yeoksam · Ga Gangnam · Bến xe buýt tốc hành",
+            "no": "6020",
+            "t1": "4 (4A/4B)",
+            "t2": "16",
+            "fare": "₩17,000",
+            "via": "Bến cuối ga Yeoksam · qua Gangnam, Gyodae, Bến xe buýt tốc hành"
+          },
+          {
+            "dest": "Ga Jamsil",
+            "no": "6200",
+            "t1": "4 (4A/4B)",
+            "t2": "14",
+            "fare": "₩17,000",
+            "via": "Bến cuối ga Jamsil · qua Cheonho, Văn phòng quận Gangdong"
+          },
+          {
+            "dest": "Ga Samsung (City Airport)",
+            "no": "6103",
+            "t1": "7",
+            "t2": "21",
+            "fare": "₩18,000",
+            "via": "đi thẳng Ga Samsung · COEX (City Airport)"
+          },
+          {
+            "dest": "Ga Wangsimni",
+            "no": "6010",
+            "t1": "5",
+            "t2": "32",
+            "fare": "₩17,000",
+            "via": "qua Hannam, Dongbuichon"
+          },
+          {
+            "dest": "Ga Cheongnyangni",
+            "no": "6002",
+            "t1": "6",
+            "t2": "30",
+            "fare": "₩17,000",
+            "via": "qua Dongdaemun, Jongno, Sinchon, Hapjeong"
+          },
+          {
+            "dest": "Sindorim · Mokdong",
+            "no": "6018",
+            "t1": "5",
+            "t2": "32",
+            "fare": "₩17,000",
+            "via": "qua Omokgyo, Mokdong"
+          }
+        ]
+      },
+      "transit": {
+        "title": "T-money so với Climate Card",
+        "sub": "Nên mua thẻ đi lại nào ở sân bay — và loại thẻ không thể mua ở đây.",
+        "cols": [
+          "T-money",
+          "Climate Card · ngắn hạn"
+        ],
+        "colTags": [
+          "Mua tại sân bay",
+          "Chỉ Seoul"
+        ],
+        "rowLabels": [
+          "Là gì",
+          "Giá",
+          "Tại Sân bay Incheon",
+          "Đi AREX từ sân bay được không?",
+          "Dùng ở đâu",
+          "Thanh toán cho khách du lịch",
+          "Bắt đầu tính từ khi nào",
+          "Hợp nhất với"
+        ],
+        "rows": [
+          [
+            "Thẻ trả trước — trả theo lượt",
+            "Tàu điện ngầm & xe buýt thành phố Seoul không giới hạn 1–7 ngày"
+          ],
+          [
+            "Giá thẻ ≈ ₩3,000–5,000 + tiền nạp",
+            "Thẻ ₩3,000 + 1 ngày ₩5,000 · 2 ngày ₩8,000 · 3 ngày ₩10,000 · 5 ngày ₩15,000 · 7 ngày ₩20,000"
+          ],
+          [
+            "Bán tại CU/GS25 24h. Thẻ nạp sẵn ₩15,000 (thẻ ₩5,000 + tiền ₩10,000) ở máy bán hàng ga AREX tầng B1 — tiền mặt hoặc thẻ tín dụng.",
+            "KHÔNG bán và KHÔNG nạp được tại Sân bay Incheon. Mua ở máy bán tại ga tàu điện ngầm Seoul tuyến 1–8, hoặc cửa hàng tiện lợi gần đó ở Seoul."
+          ],
+          [
+            "Được — tàu thường (tàu Express phải mua vé riêng)",
+            "Không — không thể lên tàu ở sân bay. Chỉ đi từ Seoul về phía sân bay rồi ra ở T1/T2. Không dùng cho tàu Express, limousine hay xe buýt khu vực rộng."
+          ],
+          [
+            "Tàu điện ngầm, xe buýt, taxi và cửa hàng tiện lợi trên khắp Hàn Quốc",
+            "Chỉ tàu điện ngầm Seoul + xe buýt thành phố & làng của Seoul. Không dùng cho Shinbundang, GTX, tàu điện ngầm ngoài Seoul, hay xe buýt sân bay/khu vực rộng."
+          ],
+          [
+            "Nạp tiền chủ yếu bằng tiền mặt. Thẻ nạp sẵn ở sân bay nhận thẻ tín dụng.",
+            "Máy tuyến 1–8 nhận Visa/Master nước ngoài từ tháng 3/2026 (phí ~3,7%). Android 12+ dùng thẻ điện thoại được; iPhone cần thẻ vật lý."
+          ],
+          [
+            "Từ lúc bạn nạp tiền",
+            "Ngày nạp tiền là ngày 1 — không nạp trước được"
+          ],
+          [
+            "Ở Seoul 1–2 ngày, hoặc đi xe buýt sân bay / taxi",
+            "Ở Seoul từ 3 ngày, đi từ 2 lượt trở lên mỗi ngày"
+          ]
+        ],
+        "warn": "Tại Sân bay Incheon bạn không thể mua hay nạp Climate Card — và cũng không thể lên AREX bằng thẻ này. Hãy bắt đầu bằng T-money.",
+        "buyTitle": "Mua T-money ở sân bay tại đâu",
+        "buyRows": [
+          "CU / GS25 24h — T1: Sảnh B & E, lối ra 2 & 13 · T2: Sảnh A, lối ra 10, tầng 1 khu giữa, tầng B1 khu giữa",
+          "Máy bán hàng tại ga AREX tầng B1 — thẻ nạp sẵn ₩15,000 (thẻ ₩5,000 + tiền ₩10,000) · tiền mặt hoặc thẻ tín dụng"
+        ],
+        "breakTitle": "Hoàn vốn với giá vé tàu điện ngầm ₩1,550",
+        "breakRows": [
+          "1 ngày ₩5,000 ≈ 3,2 lượt",
+          "3 ngày ₩10,000 ≈ 6,5 lượt (≈ 2,2/ngày)",
+          "5 ngày ₩15,000 ≈ 9,7 lượt (≈ 1,9/ngày)",
+          "7 ngày ₩20,000 ≈ 12,9 lượt (≈ 1,8/ngày)"
+        ],
+        "breakNote": "Chưa gồm giá thẻ (₩3,000). Giá vé cơ bản tàu điện ngầm Seoul khoảng ₩1,550 (2026).",
+        "rule": "Quy tắc nhanh: ở Seoul 1–2 ngày, hoặc đi xe buýt/taxi sân bay → T-money. Từ 3 ngày và đi 2 lượt/ngày → Climate Card."
+      },
+      "cards": {
+        "title": "Đồ cần thiết cho chuyến đi",
+        "sub": "Vài thứ nên đặt trước khi hạ cánh.",
+        "badge": "Liên kết tiếp thị Klook",
+        "items": [
+          {
+            "tag": "eSIM",
+            "title": "eSIM Hàn Quốc — có mạng ngay khi hạ cánh",
+            "text": "Cài trước khi bay và bật khi bánh chạm đất. Không phải xếp hàng ở quầy nhà mạng.",
+            "cta": "Xem gói eSIM",
+            "key": "esim"
+          },
+          {
+            "tag": "AREX",
+            "title": "Vé AREX Express — ga Seoul trong 43 phút",
+            "text": "Ghế đặt trước, không dừng. Cần vé riêng (T-money không dùng được). Đặt trước cho chuyến sáng sớm.",
+            "cta": "Đặt vé Express",
+            "key": "arex"
+          },
+          {
+            "tag": "Công viên giải trí",
+            "title": "Vé Lotte World Adventure — công viên trong nhà Jamsil",
+            "text": "Vé 1 ngày và After4 trên Klook. Đi bộ ngầm thẳng từ lối ra 4 ga Jamsil (tuyến 2 & 8).",
+            "cta": "Xem vé Lotte World",
+            "key": "lotteworld"
+          },
+          {
+            "tag": "Đài quan sát",
+            "title": "Lotte World Tower Seoul Sky — tầng 117–123",
+            "text": "Toàn cảnh Seoul 360° từ độ cao 555 m. Lối vào ở Lotte World Mall tầng B1, ga Jamsil lối ra 1–2.",
+            "cta": "Xem vé Seoul Sky",
+            "key": "seoulsky"
+          }
+        ],
+        "disclosure": "Trang này có liên kết tiếp thị. Nếu bạn đặt qua các liên kết đó, chúng tôi có thể nhận một khoản hoa hồng nhỏ mà bạn không phải trả thêm."
+      },
+      "gmp": {
+        "kicker": "Sân bay Quốc tế Gimpo · GMP",
+        "h1": "Sân bay Gimpo (GMP)",
+        "h1b": "Sân bay sát ngay Seoul.",
+        "lead": "Gimpo nằm ở rìa Seoul — tuyến 5, tuyến 9 và AREX khởi hành từ nhà ga nội địa, và xe buýt miễn phí nối hai nhà ga.",
+        "soon": "Thông tin chính trước — chi tiết sẽ được bổ sung dần",
+        "sections": [
+          {
+            "title": "Đi vào Seoul",
+            "rows": [
+              [
+                "Tàu điện ngầm & AREX",
+                "Đi thang cuốn xuống từ phía tây nhà ga nội địa tầng 1 đến ga Sân bay Gimpo — tuyến 5 · tuyến 9 · AREX (cả Gimpo Goldline & tuyến Seohae)."
+              ],
+              [
+                "Giá AREX tàu thường từ Sân bay Gimpo (người lớn, T-money)",
+                "Ga Seoul ₩1,750 · Gongdeok ₩1,750 · Hongdae ₩1,650 · DMC ₩1,650 · Magongnaru ₩1,550"
+              ],
+              [
+                "Tàu Express",
+                "AREX Express không dừng ở Sân bay Gimpo."
+              ],
+              [
+                "Tuyến 5",
+                "Yeouido · Gwanghwamun · Jongno 3-ga · Công viên Lịch sử & Văn hóa Dongdaemun · Công viên Olympic"
+              ],
+              [
+                "Tuyến 9",
+                "Dangsan · Yeouido · Bến xe buýt tốc hành · Sinnonhyeon · Khu liên hợp thể thao · Công viên Olympic"
+              ]
+            ]
+          },
+          {
+            "title": "Giữa hai nhà ga",
+            "rows": [
+              [
+                "Xe buýt sân bay miễn phí",
+                "Nhà ga nội địa và quốc tế là hai tòa riêng. Xe khách + hàng 06:00–23:00 · chỉ khách 08:00–23:00."
+              ],
+              [
+                "Tần suất",
+                "Chỉ khách mỗi 12–15 phút · khách + hàng mỗi 15–20 phút 07:00–20:00 (ngoài giờ đó mỗi 25 phút)."
+              ],
+              [
+                "Đón ở đâu",
+                "Quốc tế tầng 1: ra Cửa 1, rẽ phải → bến 5 · Nội địa tầng 1: ra Cửa 4, rẽ trái → bến 8"
+              ]
+            ]
+          },
+          {
+            "title": "Xe buýt & taxi",
+            "rows": [
+              [
+                "Xe buýt liên tỉnh",
+                "11-1 · 11-2 · 11-3 · 11-4 — nội địa tầng 1 phía tây, gần Cửa 1"
+              ],
+              [
+                "Xe buýt thành phố",
+                "Nội địa tầng 1 phía đông bến 2–6 (bến cuối & đi Seoul) · phía tây bến 9–10 (đi Ilsan & Incheon)"
+              ],
+              [
+                "Limousine",
+                "Qua vạch sang đường, bến 12–15"
+              ],
+              [
+                "Taxi",
+                "Cửa 6 & 8 nhà ga nội địa → qua vạch sang đường đến trạm taxi"
+              ]
+            ]
+          },
+          {
+            "title": "Incheon (ICN) ↔ Gimpo (GMP)",
+            "rows": [
+              [
+                "Tàu AREX thường",
+                "T1 → Sân bay Gimpo ₩4,350 · T2 → Sân bay Gimpo ₩4,950 (người lớn, T-money). Trang chính thức không ghi thời gian đi — kiểm tra trong ngày."
+              ],
+              [
+                "Tàu Express",
+                "Không dừng ở Sân bay Gimpo."
+              ]
+            ]
+          }
+        ],
+        "soonTitle": "Nội dung sẽ bổ sung thêm",
+        "soonList": [
+          "Danh sách kiểm 5 phút cho Gimpo",
+          "Sơ đồ nhà ga & sơ đồ bến xe buýt",
+          "Tuyến & giá xe limousine",
+          "Hướng dẫn chuyển ICN ↔ GMP"
+        ],
+        "note": {
+          "seoul": "Cẩm nang các quận và điểm tham quan Seoul vẫn dùng được từ Sân bay Gimpo — hãy bắt tuyến số 5, số 9 hoặc AREX ở phía tây sảnh nội địa tầng 1.",
+          "transit": "Bến xe liên tỉnh, xe buýt thành phố và taxi nằm ở sảnh nội địa tầng 1. Với KTX và phà, hãy đi AREX hoặc tuyến số 5 đến ga Seoul trước rồi dùng cẩm nang bên dưới.",
+          "metro": "Ga Sân bay Gimpo (tuyến 5 · tuyến 9 · AREX) có trên sơ đồ tàu điện ngầm Seoul bên dưới. Thẻ T-money, thẻ đi lại và đồ cần thiết đều giống nhau ở mọi sân bay."
+        }
+      },
+      "cju": {
+        "kicker": "Sân bay Quốc tế Jeju · CJU",
+        "h1": "Sân bay Jeju (CJU)",
+        "h1b": "Năm cửa, năm lối ra.",
+        "lead": "Cửa bạn ra quyết định xe buýt, taxi, limousine hay xe đưa đón thuê xe của bạn. Nhìn một cái là đủ.",
+        "soon": "Thông tin chính trước — chi tiết sẽ được bổ sung dần",
+        "gateWord": "Cửa",
+        "gatesTitle": "Từng cửa (tầng 1)",
+        "gates": [
+          {
+            "gate": "2",
+            "title": "Xe buýt thành phố & liên tỉnh",
+            "rows": [
+              "Bến xe buýt thành phố và liên tỉnh ngay ngoài cửa.",
+              "Xe buýt đêm 3001 · 3003 · 3004 cũng dừng ở Cửa 2 & 5 (3003 chỉ chạy ngày thường).",
+              "Xe buýt tham quan thành phố 1111 từ Cửa 2 — vé ngày ₩12,000 · lượt ₩5,000 · nghỉ thứ Hai."
+            ]
+          },
+          {
+            "gate": "3",
+            "title": "Taxi & xe đưa đón thuê xe",
+            "rows": [
+              "Qua vạch sang đường phía trước → trạm taxi.",
+              "Xe đưa đón thuê xe: ra Cửa 3 hoặc 5 → vạch sang đường → theo biển “Way to Rental Car House” → xem số bến của hãng thuê xe bạn."
+            ]
+          },
+          {
+            "gate": "4",
+            "title": "Xe buýt tốc hành 800 · 800-1 · 801",
+            "rows": [
+              "Bến ⑤ (Pyeonghwa-ro) trước Cửa 4 → Bến xe Seogwipo v.v.",
+              "Giá vé ₩1,300–5,000 · tuyến 800 chạy 06:50–20:15, mỗi 40–80 phút."
+            ]
+          },
+          {
+            "gate": "5",
+            "title": "Limousine 600 · 601 & xe đưa đón thuê xe",
+            "rows": [
+              "Rẽ phải 10 m từ cửa → bến limousine.",
+              "600 → Khách sạn Seogwipo KAL · mỗi 50 phút — giá ₩1,300–5,500.",
+              "601 → ICC Jeju · mỗi 20–60 phút — giá ₩1,300–5,500.",
+              "Xe đưa đón thuê xe cũng khởi hành từ Cửa 3 hoặc 5."
+            ]
+          }
+        ],
+        "goodTitle": "Nên biết",
+        "good": [
+          "Hầu hết xe buýt Jeju không nhận tiền mặt từ tháng 7/2024 — mang theo thẻ đi lại (T-money hoặc thẻ trả trước dùng toàn quốc).",
+          "Gửi hành lý: quốc tế tầng 1 06:00–22:00 · quốc tế tầng 3 06:00–21:20 (theo danh mục tiện ích sân bay). Nhà vận hành Jimcari ghi tầng 1 Cửa 5, 06:00–21:30 — kiểm tra tại chỗ.",
+          "Xe buýt đêm 3001 · 3003 · 3004 dừng ở Cửa 2 & 5 — 3003 chỉ chạy ngày thường."
+        ],
+        "verifyTitle": "Đang kiểm chứng — xem trong ngày",
+        "verifyList": [
+          "Bến xe đưa đón thuê xe theo từng hãng (hỏi hãng thuê xe)",
+          "Mua và nạp thẻ đi lại ở CJU tại đâu",
+          "Giá gửi hành lý",
+          "Giờ đầu và cuối limousine 600 · 601",
+          "Đường đi bộ giữa sảnh đến tầng 1 quốc tế và nội địa"
+        ],
+        "soonTitle": "Nội dung sẽ bổ sung thêm",
+        "soonList": [
+          "Danh sách kiểm 5 phút cho Jeju",
+          "Giá & địa điểm gửi hành lý",
+          "Thời gian biểu limousine 600 · 601",
+          "Bến xe đưa đón thuê xe theo hãng",
+          "Nạp thẻ đi lại tại CJU"
+        ]
+      },
+      "footer": {
+        "verified": "Đã đối chiếu với trang chính thức của sân bay, AREX và Seoul Metro — tháng 12/2026. Giờ, giá vé và điểm dừng có thể thay đổi; hãy xem biển báo trong ngày.",
+        "sourcesTitle": "Nguồn chính thức",
+        "disclosure": "Trang này có liên kết tiếp thị. Nếu bạn đặt qua các liên kết đó, chúng tôi có thể nhận một khoản hoa hồng nhỏ mà bạn không phải trả thêm.",
+        "preview": "Bản xem trước · 12/2026 · K-Trip Guide"
+      },
+      "videos": {
+        "title": "Video theo quốc tịch — chọn một, đọc từng bước",
+        "sub": "Chọn ngôn ngữ rồi chạm vào video. Cẩm nang từng mục sẽ mở bên dưới, và mỗi bước sẽ nhảy đến cảnh đó trong video.",
+        "catLabel": "Quốc tịch / ngôn ngữ",
+        "soonBadge": "Sắp có",
+        "videoTitle": "Đến Sân bay Incheon — danh sách kiểm 5 phút (bản sơ đồ)",
+        "videoMeta": "Incheon (ICN) · T1 & T2 · 10 cảnh",
+        "pickHint": "Chạm để mở cẩm nang",
+        "selectedTag": "Đã chọn",
+        "stepsTitle": "Từng mục",
+        "stepsSub": "Chạm vào nhãn thời gian — video nhảy đến cảnh đó và phát.",
+        "seekAria": "Phát video từ {t}",
+        "nowPlaying": "Đang phát",
+        "guideLocked": "Chạm vào thẻ video ở trên để mở cẩm nang từng mục.",
+        "inProductionTitle": "Video tiếng {name} là mục tiếp theo",
+        "inProductionBody": "Hiện chỉ có video tiếng Anh và tiếng Nhật. Phần hướng dẫn từng bước bằng tiếng {name} ở ngay bên dưới.",
+        "upcomingTitle": "{name} — mục tiếp theo",
+        "upcomingBody": "Video và hướng dẫn đang được thực hiện. Hiện đã xem được video tiếng Anh và tiếng Nhật.",
+        "upcomingCta": "Xem video tiếng Anh",
+        "nextTitle": "Cập nhật tiếp theo",
+        "nextList": [
+          "Video sân bay Gimpo (GMP) và Jeju (CJU), theo quốc tịch",
+          "Phiên bản tiếng Đức · Ý · Nga",
+          "Các khu mới ở Seoul, thêm từng khu khi đã kiểm chứng"
+        ],
+        "playerNote": "Bản trình chiếu của clip ngắn — 10 cảnh cùng lời thuyết minh gốc. Chạm nhãn thời gian để nhảy đến cảnh đó.",
+        "playAria": "Phát lời thuyết minh",
+        "pauseAria": "Tạm dừng lời thuyết minh",
+        "sceneOf": "Cảnh {n}/{total}"
+      },
+      "hubs": {
+        "title": "Đi đến các quận & điểm tham quan Seoul — Myeongdong · Itaewon · Jongno · Ga Seoul · Suseo · Gyeongbokgung · Tòa nhà 63 · Lotte World Tower · Lotte World · Tháp Namsan · Công viên Hangang",
+        "sub": "Từ Sân bay Incheon (ICN). Chỉ liệt kê tuyến và chi tiết vận hành đã kiểm chứng trên các trang chính thức hoặc công khai; mục còn đang kiểm tra sẽ được đánh dấu.",
+        "tabLabel": "Các quận Seoul",
+        "fromLabel": "Từ ICN",
+        "soonTitle": "Đang kiểm chứng · sẽ có trong bản cập nhật",
+        "sourceNote": "Tuyến, giá vé và thời gian đối chiếu với airport.kr, AREX, Seoul Metro và các nhà xe buýt; chi tiết điểm tham quan đối chiếu với Cục Di sản Văn hóa, Pompidou Center Hanwha, 63 SkyPicnic, Lotte World, N Seoul Tower và Trụ sở Hangang Tương lai Seoul, tháng 12/2026. Hãy xem lại biển báo tại chỗ trong ngày.",
+        "navLabel": "Các quận & điểm tham quan Seoul",
+        "groupLabels": {
+          "districts": "Các quận Seoul",
+          "attractions": "Điểm tham quan Seoul"
+        },
+        "explore": {
+          "title": "Xem ảnh & video từ địa điểm",
+          "maps": "Ảnh & đánh giá của du khách (Google Maps)",
+          "youtube": "Video tại chỗ (YouTube)",
+          "instagram": "Ảnh du khách trực tiếp (Instagram)"
+        },
+        "aff": {
+          "seoulsky": "Xem vé Seoul Sky",
+          "lotteworld": "Xem vé Lotte World",
+          "seoul": "Đặt AREX Express",
+          "note": "Liên kết tiếp thị Klook — chúng tôi có thể nhận một khoản hoa hồng nhỏ mà bạn không phải trả thêm."
+        },
+        "photoCaptions": {
+          "myeongdong": [
+            "Phố mua sắm Myeongdong",
+            "Quầy ăn đêm chợ đêm Myeongdong"
+          ],
+          "itaewon": [
+            "Phố và cửa hàng Itaewon",
+            "Phố Itaewon-ro"
+          ],
+          "jongno": [
+            "Ngõ làng hanok Bukchon",
+            "Ngõ hanok Ikseon-dong"
+          ],
+          "seoul": [
+            "Quảng trường Ga Seoul",
+            "Quầy đường sắt AREX tại Ga Seoul"
+          ],
+          "suseo": [
+            "Lối vào ga SRT Suseo"
+          ],
+          "gyeongbokgung": [
+            "Điện Geunjeongjeon, Gyeongbokgung",
+            "Lễ đổi gác thị vệ hoàng gia tại Gyeongbokgung"
+          ],
+          "b63": [
+            "Tòa nhà 63",
+            "Tòa nhà 63 ban đêm từ Công viên Hangang"
+          ],
+          "seoulsky": [
+            "Lotte World Tower",
+            "Hồ Seokchon nhìn từ Seoul Sky"
+          ],
+          "lotteworld": [
+            "Lotte World Adventure trong nhà",
+            "Lâu đài Magic Island và Hồ Seokchon"
+          ],
+          "namsan": [
+            "N Seoul Tower lúc hoàng hôn",
+            "Cáp treo Namsan"
+          ],
+          "hangang": [
+            "Công viên Hangang Yeouido và Tòa nhà 63",
+            "Cầu Banpo, Đài phun nước Cầu vồng Ánh trăng"
+          ]
+        },
+        "items": {
+          "myeongdong": {
+            "name": "Myeongdong",
+            "tag": "Limousine 6015 · AREX + Tuyến 4",
+            "lead": "Limousine 6015 kết thúc ở Ga Myeongdong. Đi tàu: bắt AREX đến Ga Seoul rồi đổi sang Tuyến 4.",
+            "routes": [
+              {
+                "label": "Limousine sân bay 6015",
+                "time": "Tùy giao thông — kiểm tra tuyến của bạn",
+                "fare": "₩17,000",
+                "where": "T1: tầng 1 bến 5 (5B-2) · T2: tầng B1 bến 28",
+                "note": "Bến cuối Ga Myeongdong · qua Chungjeongno, Gongdeok, Mapo · mua vé ở quầy hoặc máy (đừng chỉ chạm T-money)."
+              },
+              {
+                "label": "AREX + Tuyến 4",
+                "time": "AREX đến Ga Seoul → Tuyến 4 đến Myeongdong",
+                "fare": "Tàu thường T1 ₩4,750 · T2 ₩5,350 · Express ₩13,000",
+                "where": "AREX: Trung tâm giao thông B1 → Ga Seoul",
+                "note": "Xuống ở Ga Seoul rồi chuyển sang Tuyến 4 hướng Myeongdong."
+              }
+            ],
+            "pending": [
+              "Giờ chuyến đầu / cuối và vị trí bến của tuyến 6015 — đang kiểm tra"
+            ]
+          },
+          "itaewon": {
+            "name": "Itaewon",
+            "tag": "AREX + Tuyến 6 · Limousine 6702",
+            "lead": "Xe limousine trực tiếp đến Itaewon (6030) tạm ngừng. Hãy bắt AREX tàu thường đến Gongdeok rồi đổi sang Tuyến 6 — hoặc Limousine 6702 đến bến Itaewon 2-dong.",
+            "notice": "Limousine 6030 (Hannam-dong · Itaewon · Yongsan) tạm ngừng — nhà vận hành gia hạn đến 3/3/2027 (thông báo ngày 27/8/2026). Đừng chờ.",
+            "routes": [
+              {
+                "label": "AREX tàu thường + Tuyến 6",
+                "time": "AREX đến Gongdeok → Tuyến 6 đến Itaewon",
+                "fare": "T1 ₩4,750 · T2 ₩5,350 với T-money",
+                "where": "Trung tâm giao thông B1 — cổng tàu thường",
+                "note": "Chỉ tàu thường: tàu Express chạy thẳng đến Ga Seoul. Ga Gongdeok nối Tuyến 5 & 6 — chuyển sang Tuyến 6 hướng Itaewon."
+              },
+              {
+                "label": "Limousine sân bay 6702 (Namsan / Dongdaemun)",
+                "time": "Từ sân bay: T1 06:05–23:05 · T2 05:45–22:45 · mỗi 35–45 phút",
+                "fare": "₩18,000 (trẻ em ₩12,000)",
+                "where": "T1: tầng 1 bến 3B · T2: tầng B1 bến 18",
+                "note": "Korea Airport Limousine. Điểm dừng gồm 'Trung tâm dịch vụ cộng đồng Itaewon 2-dong' và 'Namsan (Khách sạn Grand Hyatt Seoul)' — đi lên dốc từ Ga Itaewon. Số bến theo dữ liệu xe buýt airport.kr, tháng 12/2026 — xem biển trong ngày."
+              }
+            ],
+            "pending": [
+              "Đường đi bộ từ bến 6702 đến Ga Itaewon — đang bổ sung"
+            ]
+          },
+          "jongno": {
+            "name": "Jongno",
+            "tag": "Limousine 6002 · AREX + Tuyến 1",
+            "lead": "Limousine 6002 chạy qua Jongno đến Ga Cheongnyangni. Đi tàu: bắt AREX đến Ga Seoul rồi đổi sang Tuyến 1.",
+            "routes": [
+              {
+                "label": "Limousine sân bay 6002",
+                "time": "",
+                "fare": "₩17,000",
+                "where": "T1: tầng 1 bến 6 · T2: tầng B1 bến 30",
+                "note": "Đến Ga Cheongnyangni · qua Dongdaemun, Jongno, Sinchon, Hapjeong · mua vé ở quầy hoặc máy. Số bến và giá vé theo trang tuyến airport.kr (12/2026) — kiểm tra lại trong ngày."
+              },
+              {
+                "label": "AREX + Tuyến 1",
+                "time": "AREX đến Ga Seoul → Tuyến 1 hướng Jonggak / Jongno 3-ga",
+                "fare": "Tàu thường T1 ₩4,750 · T2 ₩5,350 · Express ₩13,000",
+                "where": "AREX: Trung tâm giao thông B1 → Ga Seoul",
+                "note": "Xuống ở Ga Seoul rồi chuyển sang Tuyến 1."
+              }
+            ],
+            "pending": [
+              "Tên bến chính xác của tuyến 6002 ở khu Jongno — đang bổ sung"
+            ]
+          },
+          "seoul": {
+            "name": "Ga Seoul",
+            "tag": "Bến cuối AREX · Tuyến 1 & 4 · KTX",
+            "lead": "Đường sắt sân bay kết thúc ở Ga Seoul — cách vào trung tâm Seoul nhanh nhất và dễ đoán thời gian nhất. Tuyến 1 & 4 và KTX tiếp nối từ đây.",
+            "routes": [
+              {
+                "label": "AREX Express",
+                "time": "T1 43 phút · T2 51 phút",
+                "fare": "₩13,000 (trẻ em ₩9,500)",
+                "where": "Trung tâm giao thông B1 — quầy AREX Express",
+                "note": "Ghế đặt trước · vé riêng (không nhận T-money) · từ sân bay chuyến đầu T2 05:16 / T1 05:24, chuyến cuối T2 22:40 / T1 22:48 · 56 chuyến/ngày, trung bình khoảng 35 phút/chuyến 11:00–18:00."
+              },
+              {
+                "label": "AREX tàu thường",
+                "time": "T1 59 phút · T2 66 phút (một số chuyến +2–6 phút)",
+                "fare": "T1 ₩4,750 · T2 ₩5,350 với T-money",
+                "where": "Trung tâm giao thông B1 — cổng tàu thường",
+                "note": "Rẻ nhất · dừng ở Sân bay Gimpo, Magongnaru, DMC, Hongdae, Gongdeok, Ga Seoul · vé một chiều +₩100, tiền đặt cọc ₩500 hoàn tại ga đến."
+              },
+              {
+                "label": "Chuyển tuyến tại Ga Seoul",
+                "time": "",
+                "fare": "",
+                "where": "Tuyến 1 · Tuyến 4 · KTX · Tuyến Gyeongui",
+                "note": "Đi City Hall, Myeongdong và Dongdaemun thì chuyển sang Tuyến 1 hoặc Tuyến 4 tại đây."
+              }
+            ],
+            "pending": [
+              "Taxi và phương án đi khuya sau chuyến tàu cuối — đang bổ sung"
+            ]
+          },
+          "suseo": {
+            "name": "Ga Suseo",
+            "tag": "SRT · Tuyến 3 · Tuyến Suin–Bundang",
+            "lead": "Suseo là ga cuối tàu cao tốc SRT ở Gangnam. Limousine 6300 chạy từ Sân bay Incheon; đi tàu thì bắt AREX rồi tiếp tục bằng tàu điện ngầm.",
+            "routes": [
+              {
+                "label": "Limousine sân bay 6300",
+                "time": "Từ sân bay: chuyến đầu 05:50 · cuối 23:07 · 42 chuyến/ngày, mỗi 15–60 phút",
+                "fare": "₩17,000 (trẻ em ₩11,000)",
+                "where": "T1: tầng 1 bến 4A–4B · T2: tầng B1 bến 14–16",
+                "note": "Seoul Airport Limousine (đi Gangil Riverpark 10-danji / Misagangbyeon) · dừng ở Ga Suseo (Hyundai Venture-Ville) · mua vé ở quầy hoặc máy."
+              },
+              {
+                "label": "AREX + Tuyến 3",
+                "time": "AREX đến Ga Seoul → Tuyến 4 đến Chungmuro → Tuyến 3 đến Suseo",
+                "fare": "Tàu thường T1 ₩4,750 · T2 ₩5,350 với T-money",
+                "where": "AREX: Trung tâm giao thông B1 → Ga Seoul",
+                "note": "SRT, Tuyến 3 và Tuyến Suin–Bundang gặp nhau ở Ga Suseo (nguồn chính thức SRT). Thời gian và giá vé tàu điện ngầm — đang kiểm tra."
+              }
+            ],
+            "pending": [
+              "Đường đi bộ giữa bến 6300 và lối vào SRT / tàu điện ngầm — đang bổ sung",
+              "Thời gian và giá vé nếu chỉ đi tàu điện ngầm từ Incheon — đang kiểm tra"
+            ]
+          },
+          "gyeongbokgung": {
+            "name": "Cung Gyeongbokgung",
+            "tag": "Tuyến 3 Ga Gyeongbokgung lối ra 5 · Limousine 6011 · nghỉ thứ Ba",
+            "lead": "Cung điện hoàng gia chính của triều đại Joseon. Lối ra 5 Ga Gyeongbokgung (Tuyến 3) đi bộ 2 phút. Mùa đông (tháng 11–2) mở 09:00–17:00, vào cửa cuối 16:00, và nghỉ mỗi thứ Ba.",
+            "notice": "Nghỉ mỗi thứ Ba (nếu thứ Ba đó là ngày lễ, cung mở ngày đó và nghỉ vào ngày làm việc kế tiếp thay thế).",
+            "routes": [
+              {
+                "label": "Limousine sân bay 6011",
+                "time": "Từ sân bay T1 05:44–23:14 · T2 05:24–22:54 · mỗi 20–30 phút · từ sân bay khoảng 65–80 phút",
+                "fare": "Người lớn ₩17,000 · Trẻ em ₩12,000",
+                "where": "T1: tầng 1 bến 5B-3 · T2: tầng B1 bến 31",
+                "note": "Airport Limousine. Xuống ở 'Ga Gyeongbokgung' (phía lối ra 7) → đi bộ khoảng 10 phút (620 m) đến quầy vé Hyeopsaengmun."
+              },
+              {
+                "label": "AREX + Tuyến 3",
+                "time": "AREX đến Ga Seoul → Tuyến 4 đến Chungmuro → Tuyến 3 đến Gyeongbokgung",
+                "fare": "Với T-money T1 ₩4,750 · T2 ₩5,350 (AREX tàu thường)",
+                "where": "AREX: Trung tâm giao thông B1 → Ga Seoul",
+                "note": "Lối ra 5 Ga Gyeongbokgung đưa bạn ra trước Bảo tàng Cung điện Quốc gia — đi bộ 2 phút. Bạn cũng có thể đi Tuyến 1 từ Ga Seoul đến Jongno 3-ga rồi chuyển Tuyến 3."
+              },
+              {
+                "label": "Thông tin du khách",
+                "time": "Mùa đông (tháng 11–2) 09:00–17:00 · vào cửa cuối 16:00 · nghỉ mỗi thứ Ba",
+                "fare": "Người lớn ₩3,000 · Khách nước ngoài 7–18 tuổi ₩1,500 · Miễn phí: người mặc hanbok, dưới 6 tuổi, 65+",
+                "where": "Quầy vé: cạnh Hyeopsaengmun (161 Sajik-ro, Jongno-gu) · Tuyến 3 Ga Gyeongbokgung lối ra 5 (2 phút) / Tuyến 5 Ga Gwanghwamun lối ra 2 (6 phút)",
+                "note": "Miễn phí mọi lứa tuổi vào thứ Tư cuối cùng mỗi tháng ('Ngày Văn hóa'). Người lớn nước ngoài (19–64) ₩3,000. Hanbok phải mặc đủ cả trên và dưới, không quá hở hang."
+              },
+              {
+                "label": "Đổi gác thị vệ · Gwanghwamun",
+                "time": "Đổi gác 10:00 & 14:00 (khoảng 20 phút) · Lễ thị vệ cổng Gwanghwamun 11:00 & 13:00 (khoảng 10 phút) · Luyện tập mở 09:35 & 13:35 (khoảng 15 phút)",
+                "fare": "Miễn phí (vé vào cung riêng)",
+                "where": "Khu cổng Heungnyemun · Gwanghwamun · trước Hyeopsaengmun",
+                "note": "Không diễn vào thứ Ba hoặc ngày cung nghỉ. Giờ có thể thay đổi theo thời tiết hoặc điều kiện nhà tổ chức. Không cần đặt chỗ — cứ đứng xem."
+              }
+            ],
+            "pending": [
+              "Lịch mở cửa ban đêm 2027 (mùa xuân/thu) — đang kiểm tra"
+            ]
+          },
+          "b63": {
+            "name": "Tòa nhà 63 (63 Square)",
+            "tag": "Tuyến 5 Ga Yeouinaru · 63 SkyPicnic · Pompidou Center Hanwha",
+            "lead": "Tòa nhà 63 trên Yeouido mở lại tháng 6/2026 thành khu phức hợp văn hóa. Đài quan sát mới '63 SkyPicnic' (tầng 60 & 63) và bảo tàng nghệ thuật 'Pompidou Center Hanwha' đã mở, ngay sau khu nhà hàng là Công viên Hangang Yeouido. Đài quan sát '63 Art' và thủy cung 'Aqua Planet 63' cũ đóng ngày 30/6/2024.",
+            "notice": "Đài quan sát '63 Art' và thủy cung 'Aqua Planet 63' cũ đóng ngày 30/6/2024. Tính đến tháng 12/2026, các điểm tham quan hoạt động trong Tòa nhà 63 là 63 SkyPicnic (tầng 60 & 63) và Pompidou Center Hanwha (nhà bảo tàng phụ); phần còn lại của tòa nhà là nhà hàng, quán cà phê và cửa hàng phong cách sống.",
+            "routes": [
+              {
+                "label": "Limousine sân bay 6007",
+                "time": "Từ sân bay T1 06:59–22:54 · T2 06:39–22:34 · mỗi 20–30 phút (27 chuyến/ngày)",
+                "fare": "Người lớn ₩17,000 · Trẻ em ₩12,000",
+                "where": "T1: tầng 1 bến 6B · T2: tầng B1 bến 27",
+                "note": "Airport Limousine. Xuống ở 'Ga Yeouinaru' (lối ra 2) hoặc 'Kensington Hotel' → đi bộ khoảng 20 phút (1,1 km) đến Tòa nhà 63, hoặc xe buýt 261, 5633, 5634 hay Yeongdeungpo 11 đến tòa nhà. Qua Ga Yeongdeungpo và Ga Dangsan."
+              },
+              {
+                "label": "AREX tàu thường + Tuyến 5",
+                "time": "AREX đến Gongdeok → Tuyến 5 đến Yeouinaru (2 bến qua Mapo)",
+                "fare": "Với T-money T1 ₩4,750 · T2 ₩5,350 (AREX tàu thường)",
+                "where": "AREX: Trung tâm giao thông B1 — cổng tàu thường",
+                "note": "Đổi ở Ga Gongdeok sang Tuyến 5 (hướng Yeouinaru) rồi ra lối ra 1 Ga Yeouinaru. Từ đó đi xe buýt 261, 5633, 5634 hoặc Yeongdeungpo 11, hay đi bộ khoảng 20 phút (1,1 km)."
+              },
+              {
+                "label": "63 SkyPicnic (đài quan sát tầng 60 & 63)",
+                "time": "Hằng ngày 10:00–22:00 · bán vé 09:50–21:30 · không có ngày nghỉ định kỳ (trừ ngày sự kiện riêng)",
+                "fare": "Người lớn (13–64) ₩27,000 · Trẻ em (36 tháng–12 tuổi) & người cao tuổi (65+) ₩23,000 · dưới 36 tháng miễn phí",
+                "where": "Quầy vé tầng 1 Tòa nhà 63 → đài quan sát tầng 60 · sân thượng tầng 63",
+                "note": "Đài quan sát mới mở ngày 4/6/2026. Tầng 60 có Sky Infinity, nhà hát immersive và Starbucks; tầng 63 là sân thượng sân đáp trực thăng (đóng khi mưa, gió mạnh hoặc sét). Giảm 30% cho người có vé Pompidou Center Hanwha cùng ngày (một người)."
+              },
+              {
+                "label": "Pompidou Center Hanwha (bảo tàng phụ)",
+                "time": "Thứ 2/3/5/6/CN 10:00–18:00 (vào cửa cuối 17:30) · Thứ 4/7 10:00–21:00 (vào cửa cuối 20:30) · nghỉ thứ Hai tuần thứ 2 và thứ 4 mỗi tháng",
+                "fare": "Người lớn ₩25,000 (Chagall) / ₩20,000 (Refik Anadol) / gộp ₩35,000 · Trẻ em (4–12) ₩15,000 / ₩12,000 / ₩21,000",
+                "where": "50 63-ro, Yeongdeungpo-gu, nhà phụ của Tòa nhà 63 · xe buýt hoặc đi bộ 20 phút từ lối ra 1 Ga Yeouinaru",
+                "note": "Bảo tàng nghệ thuật đương đại mở ngày 4/6/2026. Tháng 12/2026 trưng bày 'Chagall, A Journey Beyond' (Gallery 1) và 'Refik Anadol, Machine Memory: Space' (Gallery 2) — cả hai đến 28/3/2027. Vé online tháng sau mở ngày 15 lúc 10:00; có vé tại chỗ. Không vào lại."
+              },
+              {
+                "label": "Nhà hàng · Công viên Hangang Yeouido",
+                "time": "Nhà hàng và quán cà phê trong tòa nhà mở quanh năm (giờ tùy quán) · Công viên Hangang Yeouido mở 24 giờ",
+                "fare": "Miễn phí (công viên)",
+                "where": "Nhà hàng từ tầng B1 đến tầng đường phố Tòa nhà 63 · Công viên Hangang Yeouido sau tòa nhà (phía lối ra 2 Ga Yeouinaru)",
+                "note": "25 hộ thuê gồm Pavilion có trong danh sách Michelin, Baekrihyang, Shuchiku và Walking on the Cloud, cùng quán cà phê và cửa hàng phong cách sống. Giảm 20% cho 63 SkyPicnic khi có hóa đơn nhà hàng Tòa nhà 63 cùng ngày (tối đa 4 người, đến 31/12/2026)."
+              }
+            ],
+            "pending": [
+              "Lịch mở thêm các khu vực khác của Tòa nhà 63 — đang kiểm tra"
+            ]
+          },
+          "seoulsky": {
+            "name": "Lotte World Tower · Seoul Sky",
+            "tag": "Tuyến 2·8 Ga Jamsil · Limousine 6705A · đài quan sát tầng 117–123",
+            "lead": "Đài quan sát tầng 117–123 của Lotte World Tower cao 555 m. Kết nối với sảnh ngầm từ Ga Jamsil (Tuyến 2 & 8; Tuyến 2 lối ra 1–2 / Tuyến 8 lối ra 10–11) qua Lotte World Mall.",
+            "routes": [
+              {
+                "label": "Limousine sân bay 6705A",
+                "time": "Từ sân bay T1 05:20–23:15 · T2 05:00–22:55 · mỗi 25–45 phút (33 chuyến/ngày)",
+                "fare": "Người lớn ₩18,000 · Trẻ em ₩12,000",
+                "where": "T1: tầng 1 bến 4A · T2: tầng B1 bến 19",
+                "note": "K Airport Limousine. Xuống ở 'Jamsil Lotte World (direct)' — bến ven đường 24620 sau Lotte Hotel World (cạnh Nhà hát Charlotte). Đi bộ đến Lotte World Mall và tòa tháp."
+              },
+              {
+                "label": "AREX + Tuyến 2",
+                "time": "AREX đến Ga Seoul → Tuyến 4 đến Công viên Lịch sử & Văn hóa Dongdaemun → Tuyến 2 đến Jamsil",
+                "fare": "Với T-money T1 ₩4,750 · T2 ₩5,350 (AREX tàu thường)",
+                "where": "AREX: Trung tâm giao thông B1 → Ga Seoul",
+                "note": "Từ Ga Seoul đi Tuyến 4 bốn bến đến Công viên Lịch sử & Văn hóa Dongdaemun, rồi đổi sang Tuyến 2 (hướng Jamsil). Quầy vé và lối vào Seoul Sky ở Lotte World Mall tầng B1 phía lối ra 1–2 Ga Jamsil."
+              },
+              {
+                "label": "Thông tin du khách Seoul Sky",
+                "time": "CN–Thứ 5 10:30–22:00 · Thứ 6–7 10:30–23:00 (bán vé và vào cửa đóng trước giờ đóng 1 giờ) · 24, 25 & 31/12 mở đến 00:30",
+                "fare": "Người lớn (13+) ₩33,000 · Trẻ em (36 tháng–12 tuổi) ₩29,000 · Fast Pass ₩62,000",
+                "where": "Lotte World Tower tầng 117–123 · quầy vé: Lotte World Mall tầng B1",
+                "note": "Mở cả năm. Tầng 118 Sky Deck (sàn kính), đài quan sát và quán cà phê tầng 121–123. Sky Bridge Tour đóng mùa đông từ 30/11/2026 đến 28/2/2027."
+              },
+              {
+                "label": "Từ Ga Jamsil",
+                "time": "Ga Jamsil Tuyến 2 & 8 · nối với Lotte World Mall bằng lối đi ngầm",
+                "fare": "",
+                "where": "Tuyến 2 lối ra 1–2 / Tuyến 8 lối ra 10–11 → Lotte World Mall tầng B1",
+                "note": "Khoảng 311 m từ lối ra 2 Tuyến 2 đến tòa tháp. Lối đi ngầm của ga dẫn đến quầy vé Seoul Sky ở Lotte World Mall tầng B1."
+              }
+            ],
+            "pending": [
+              "Giờ mở kéo dài ngày 24, 25, 31/12 (đến 00:30) — theo thông báo Lotte World (18/12/2026); kiểm tra trang chính thức trong ngày"
+            ]
+          },
+          "lotteworld": {
+            "name": "Lotte World Adventure",
+            "tag": "Tuyến 2·8 Ga Jamsil lối ra 4 · Limousine 6705A · công viên trong nhà",
+            "lead": "Công viên giải trí chia làm khu trong nhà 'Adventure' và khu ngoài trời 'Magic Island' trên Hồ Seokchon. Nối bằng lối đi ngầm phía lối ra 4 Ga Jamsil, nên trò chơi trong nhà vẫn chơi được khi mưa hay tuyết.",
+            "routes": [
+              {
+                "label": "Limousine sân bay 6705A",
+                "time": "Từ sân bay T1 05:20–23:15 · T2 05:00–22:55 · mỗi 25–45 phút (33 chuyến/ngày)",
+                "fare": "Người lớn ₩18,000 · Trẻ em ₩12,000",
+                "where": "T1: tầng 1 bến 4A · T2: tầng B1 bến 19",
+                "note": "K Airport Limousine. Xuống ở 'Jamsil Lotte World (direct)' — bến ven đường 24620 sau Lotte Hotel World (cạnh Nhà hát Charlotte)."
+              },
+              {
+                "label": "AREX + Tuyến 2",
+                "time": "AREX đến Ga Seoul → Tuyến 4 đến Công viên Lịch sử & Văn hóa Dongdaemun → Tuyến 2 đến Jamsil",
+                "fare": "Với T-money T1 ₩4,750 · T2 ₩5,350 (AREX tàu thường)",
+                "where": "AREX: Trung tâm giao thông B1 → Ga Seoul",
+                "note": "Từ Ga Seoul đi Tuyến 4 đến Công viên Lịch sử & Văn hóa Dongdaemun, rồi đổi sang Tuyến 2 (hướng Jamsil). Lối đi ngầm phía lối ra 4 Ga Jamsil dẫn đến cổng vào Adventure."
+              },
+              {
+                "label": "Thông tin du khách",
+                "time": "CN–Thứ 5 10:00–21:00 · Thứ 6–7 10:00–22:00 (gồm 25/12) · 31/12 10:00–23:59 · bán vé và vào cửa đóng trước giờ đóng 1 giờ",
+                "fare": "Vé trọn gói 1 ngày người lớn ₩67,000 · After4 (sau 16:00) ₩55,000 / thanh thiếu niên ₩58,000·₩47,000 / trẻ em ₩50,000·₩39,000",
+                "where": "Ga Jamsil lối ra 4 → lối đi ngầm → Lotte World Adventure",
+                "note": "Mở cả năm. Vé trọn gói gồm Bảo tàng Dân gian (vào cửa cuối 18:00); vé Park (người lớn ₩64,000 · After4 ₩52,000) không gồm. Magic Pass bán riêng chỉ trong ứng dụng Lotte World. Người lớn 19+ · thanh thiếu niên 13–18 · trẻ em 36 tháng–12 tuổi."
+              },
+              {
+                "label": "Trò chơi đóng mùa đông",
+                "time": "Trò chơi ngoài trời Magic Island có thể đóng khi lạnh, gió mạnh hoặc mưa",
+                "fare": "",
+                "where": "Adventure trong nhà · Magic Island ngoài trời",
+                "note": "Trò chơi ngoài trời có thể dừng khi dưới 0°C, gió mạnh hoặc có mưa. 14–20/12/2026 'Sinbad's Adventure' đóng để kiểm tra định kỳ — xem lịch 'mở / đóng' hằng ngày trên trang chính thức cho từng trò."
+              }
+            ],
+            "pending": [
+              "Trò chơi đóng theo ngày — xem lịch chính thức trong ngày"
+            ]
+          },
+          "namsan": {
+            "name": "N Seoul Tower (Tháp Namsan)",
+            "tag": "Tuyến 4 Ga Myeongdong · Ga Chungmuro · xe buýt 01A/01B · Cáp treo Namsan",
+            "lead": "Đài quan sát trên đỉnh Namsan. Ô tô riêng không lên được, nên chọn xe buýt vòng Namsan (01A·01B), cáp treo Namsan hay đi bộ. Xuất phát từ Ga Myeongdong (Tuyến 4) cho cáp treo, hoặc Ga Chungmuro (Tuyến 3·4) cho xe buýt vòng.",
+            "notice": "Đài quan sát N Seoul Tower sẽ đóng từ tháng 1 đến tháng 3/2027 để đại tu (thông báo YTN, 3/12/2026). Nhà hàng và quán cà phê ở Seoul Tower Plaza phía dưới vẫn mở trong thời gian thi công, và tính đến tháng 12/2026 tháp vẫn hoạt động bình thường. Chưa ấn định ngày mở lại.",
+            "routes": [
+              {
+                "label": "Limousine sân bay 6702 (Namsan)",
+                "time": "Từ sân bay T1 06:05–23:05 · T2 05:45–22:45 · mỗi 35–45 phút",
+                "fare": "Người lớn ₩18,000 · Trẻ em ₩12,000",
+                "where": "T1: tầng 1 bến 3B · T2: tầng B1 bến 18",
+                "note": "K Airport Limousine. Xuống ở 'Namsan (Grand Hyatt Seoul)' → đi bộ khoảng 10–15 phút đến ga cáp treo Namsan. Cũng có thể đổi sang xe buýt vòng 01A·01B."
+              },
+              {
+                "label": "AREX + Tuyến 4 (Myeongdong)",
+                "time": "AREX đến Ga Seoul → Tuyến 4 đến Myeongdong",
+                "fare": "Với T-money T1 ₩4,750 · T2 ₩5,350 (AREX tàu thường)",
+                "where": "AREX: Trung tâm giao thông B1 → Ga Seoul",
+                "note": "Từ lối ra 3 Ga Myeongdong, đi bộ lên dốc khoảng 10 phút theo con đường bên phải khách sạn Pacific Hotel đến ga cáp treo Namsan. Xe buýt vòng thì dùng lối ra 2 Ga Chungmuro."
+              },
+              {
+                "label": "Cáp treo Namsan",
+                "time": "Hằng ngày 10:00–23:00 · bán vé đến 22:30 (khứ hồi) / 22:45 (một chiều) · khoảng 3 phút mỗi lượt",
+                "fare": "Người lớn khứ hồi ₩15,000 · một chiều ₩12,000 / Trẻ em (36 tháng–12 tuổi) khứ hồi ₩11,500 · một chiều ₩9,000",
+                "where": "Ga: 83 Sopa-ro, Jung-gu · đi bộ khoảng 10 phút từ lối ra 3 Ga Myeongdong Tuyến 4",
+                "note": "Chỉ bán vé tại chỗ (không đặt trước). Thang máy nghiêng miễn phí Namsan Orumi (09:00–23:00; bảo trì thứ Hai 09:00–14:00) đưa lên ga. Tạm dừng khi gió mạnh, mưa lớn hoặc bảo trì."
+              },
+              {
+                "label": "Xe buýt vòng Namsan 01A · 01B",
+                "time": "Hằng ngày 06:30–23:00 · 01A mỗi ~9 phút · 01B mỗi ~14 phút",
+                "fare": "₩1.500 (chỉ thẻ đi lại · được chuyển tuyến)",
+                "where": "Ga Chungmuro (Tuyến 3·4) lối ra 2 · Ga ĐH Dongguk (Tuyến 3) lối ra 6",
+                "note": "Xuống ở 'Namsan Seoul Tower' → đi bộ khoảng 5 phút. 01A là vòng dài qua Gyeongbokgung, Anguk, Insadong, Myeongdong và Chợ Namdaemun; 01B là vòng ngắn nối Chungmuro, ĐH Dongguk và cáp treo Namsan."
+              },
+              {
+                "label": "Đài quan sát N Seoul Tower",
+                "time": "Ngày thường 10:00–22:30 · cuối tuần & ngày lễ 10:00–23:00 (vào cửa cuối trước giờ đóng 30 phút) · mở 365 ngày",
+                "fare": "Người lớn (13+) ₩29,000 · Trẻ em (3–12) & người cao tuổi (65+) ₩23,000 · dưới 36 tháng miễn phí (một bé mỗi người giám hộ)",
+                "where": "105 Namsangongwon-gil, Yongsan-gu · đài quan sát tầng 5 của tháp",
+                "note": "Không cần đặt chỗ — mua vé cùng ngày tại quầy. Nhà hàng, quán cà phê và Starbucks The Namsan Seoul Tower ở Seoul Tower Plaza là riêng. Đài quan sát đóng tháng 1–3/2027 để cải tạo."
+              }
+            ],
+            "pending": [
+              "Hoạt động cáp treo và xe buýt vòng trong đợt cải tạo tháng 1–3/2027 — đang kiểm tra"
+            ]
+          },
+          "hangang": {
+            "name": "Công viên Hangang (Banpo · Yeouido)",
+            "tag": "Đài phun nước Cầu vồng Ánh trăng Banpo · Ga Yeouinaru · mì Hangang · khu nhận hàng",
+            "lead": "Điểm picnic kinh điển của Seoul — trải chiếu, ăn gà rán và mì Hangang, đón gió sông. Công viên Hangang Banpo (Đài phun nước Cầu vồng Ánh trăng · Sebitseom) và Công viên Hangang Yeouido (Quảng trường Mulbit · Tòa nhà 63) đều miễn phí và mở 24 giờ.",
+            "notice": "Đài phun nước Cầu vồng Ánh trăng Banpo không chạy vào mùa đông. Mùa 2026 kết thúc ngày 31 tháng 10 (mùa 15/3–tháng 10) — tháng 12 hãy thưởng thức đèn đêm cầu Banpo và Sebitseom cùng buổi picnic ven sông thay cho show phun nước.",
+            "routes": [
+              {
+                "label": "Công viên Hangang Banpo · Đài phun nước Cầu vồng Ánh trăng",
+                "time": "Mùa 15/3–tháng 10 (mùa 2026 kết thúc 31/10) · show đêm 2026 lúc 19:30, 20:00, 20:30 — 3 show × 20 phút",
+                "fare": "Miễn phí",
+                "where": "Tuyến 3·7·9 Ga Bến xe buýt tốc hành lối ra 8-1·8-2 (đi bộ khoảng 15 phút) · Tuyến 9 Ga Sinbanpo lối ra 1 · Tuyến 4 Ga Dongjak lối ra 1·2",
+                "note": "Nghỉ mùa đông (tháng 11–giữa tháng 3) để bảo vệ thiết bị. Từ 1/6/2026 Seoul giảm show ban đêm để tiết kiệm năng lượng (5 → 3 show). Dừng khi dự báo mưa, gió ≥ 7 m/s hoặc độ đục ≥ 15 NTU. Dài 1.140 m dọc cầu Banpo — đài phun nước trên cầu dài nhất thế giới."
+              },
+              {
+                "label": "Picnic Banpo · mì Hangang · khu nhận hàng",
+                "time": "Công viên mở 24 giờ · cửa hàng tiện lợi, bếp mì và quán cho thuê có giờ riêng",
+                "fare": "Công viên miễn phí · mì Hangang (mì gói + tô chuyên dụng) khoảng ₩4,000–4,500 · thuê bộ chiếu riêng",
+                "where": "Hầm đi bộ Banpo (phía lối ra 8-1 Ga Bến xe buýt tốc hành) · CU Hangang Renaissance Banpo 1 · 7-Eleven Seoraenaru · GS25 Hangang Renaissance Banpo 2",
+                "note": "Mua mì gói và tô chuyên dụng ở cửa hàng tiện lợi rồi nấu ở bếp mì ngoài trời (quét mã vạch trên tô → bắt đầu; cho trứng khi còn 1 phút). Nếu giao hàng, đặt địa chỉ 'Banpo Delivery Zone 1' (Quảng trường Dalbit dưới cầu Banpo) hoặc 'Banpo Delivery Zone 2' (Bãi đỗ xe Banpo 2) — xe máy giao hàng không vào được công viên."
+              },
+              {
+                "label": "Công viên Hangang Yeouido · Quảng trường Mulbit · Tòa nhà 63",
+                "time": "Mở 24 giờ · quanh năm",
+                "fare": "Miễn phí",
+                "where": "Tuyến 5 Ga Yeouinaru lối ra 2·3 (đi bộ khoảng 3 phút) → Quảng trường Mulbit và bãi cỏ · Tuyến 9 Ga Quốc hội lối ra 1 (khoảng 12 phút)",
+                "note": "Lối ra 2 Ga Yeouinaru mở thẳng ra bãi cỏ và cửa hàng tiện lợi. Ngắm hoàng hôn và đêm từ bậc thềm ven nước Quảng trường Mulbit; ngắm Tòa nhà 63 từ bãi cỏ cuối phía nam cầu Mapo. Lối đi ven sông kéo dài đến Tòa nhà 63 (63 SkyPicnic · Pompidou Center Hanwha)."
+              },
+              {
+                "label": "Mì Hangang Yeouido · khu nhận hàng · chiếu",
+                "time": "Cửa hàng tiện lợi và quán cho thuê có giờ riêng (cuối tuần buổi tối có xếp hàng)",
+                "fare": "Mì Hangang khoảng ₩4,000–4,500 · bộ chiếu + bàn nhỏ khoảng ₩10.000–15.000 cho 4 giờ (tùy quán)",
+                "where": "CU Hangang Yeouido 1·3·4 · Emart24 Hangang Paradise · CU Yeouido Ferry 1·2 và khác — 8 cửa hàng · quán cho thuê cạnh lối ra 2 Ga Yeouinaru",
+                "note": "Bốn khu nhận hàng: ① hầm đi bộ Yeouido phía trước, lối ra 3 Ga Yeouinaru ② Kiosk 2 Yeouido, gần lối ra 2 ③ bậc thềm trước Kiosk 3 Yeouido cạnh Quảng trường Mulbit ④ khu tạm ở bãi đỗ xe công cộng phía nam cầu Sogang. Nhập địa chỉ 'Yeouido Delivery Zone + số' rồi ra nhận tại đó. Lều che nắng chỉ trong khu quy định tháng 3–11 (không phải tháng 12–2); trải chiếu được cả năm."
+              },
+              {
+                "label": "Limousine sân bay 6007 (Yeouido)",
+                "time": "Từ sân bay T1 06:59–22:54 · T2 06:39–22:34 · mỗi 20–30 phút (27 chuyến/ngày)",
+                "fare": "Người lớn ₩17,000 · Trẻ em ₩12,000",
+                "where": "T1: tầng 1 bến 6B · T2: tầng B1 bến 27",
+                "note": "Airport Limousine. Xuống ở 'Ga Yeouinaru' (lối ra 2) → đi bộ khoảng 3 phút đến Công viên Hangang Yeouido. Với Banpo, đi xe buýt hoặc taxi từ Ga Yeouinaru (hoặc phương án tàu điện bên dưới)."
+              },
+              {
+                "label": "AREX + tàu điện ngầm (Yeouido · Banpo)",
+                "time": "AREX đến Gongdeok (Yeouido) hoặc Ga Seoul (Banpo) → chuyển sang tàu điện ngầm",
+                "fare": "Với T-money T1 ₩4,750 · T2 ₩5,350 (AREX tàu thường)",
+                "where": "AREX: Trung tâm giao thông B1 — cổng tàu thường",
+                "note": "Yeouido: AREX tàu thường đến Gongdeok → Tuyến 5 đến Yeouinaru (qua Mapo). Banpo: từ Ga Seoul đi Tuyến 4 đến Dongjak (lối ra 1–2, đi bộ khoảng 15 phút), hoặc Tuyến 4 đến Chungmuro rồi Tuyến 3 đến Bến xe buýt tốc hành (lối ra 8-1·8-2)."
+              }
+            ],
+            "pending": [
+              "Ngày mở mùa đài phun nước 2027 và giờ show — đang kiểm tra",
+              "Quán nào giao đến từng công viên trên từng ứng dụng, và cách thanh toán — đang kiểm tra"
+            ]
+          }
+        }
+      },
+      "subway": {
+        "title": "Sơ đồ chuyển tuyến tàu điện ngầm Seoul — từ AREX đến các điểm tham quan",
+        "sub": "Một sơ đồ cho AREX từ Sân bay Incheon, các ga trung chuyển chính trên tuyến 1, 2, 3, 4, 5, 6 và 9 của tàu điện ngầm Seoul, và những ga dẫn đến từng quận và điểm tham quan.",
+        "aria": "Sơ đồ chuyển tuyến tàu điện ngầm Seoul",
+        "zoom": "Phóng to",
+        "close": "Đóng",
+        "note": "Màu tuyến theo màu chính thức của Seoul Metro và AREX. Sơ đồ chỉ thể hiện các ga trung chuyển chính một cách giản lược — tuyến thật đi qua nhiều ga hơn.",
+        "officialTitle": "Sơ đồ tàu điện ngầm chính thức",
+        "links": [
+          {
+            "label": "Visit Seoul — Hướng dẫn & sơ đồ tàu điện ngầm (tiếng Anh)",
+            "url": "https://english.visitseoul.net/getting-around-seoul"
+          },
+          {
+            "label": "Seoul Metro — Sơ đồ tàu điện ngầm vùng Seoul bằng 4 thứ tiếng (data.go.kr)",
+            "url": "https://www.data.go.kr/data/15120713/fileData.do"
+          },
+          {
+            "label": "Seoul Metro Cyber Station",
+            "url": "https://www.seoulmetro.co.kr/kr/cyberStation.do"
+          }
+        ],
+        "badges": {
+          "suin": "Suin–Bundang",
+          "KTX": "KTX",
+          "SRT": "SRT"
+        },
+        "stations": {
+          "t2": "Sân bay Incheon T2",
+          "t1": "Sân bay Incheon T1",
+          "gimpo": "Sân bay Quốc tế Gimpo",
+          "hongik": "ĐH Hongik",
+          "gongdeok": "Gongdeok",
+          "seoul": "Ga Seoul",
+          "jonggak": "Jonggak",
+          "jongno3": "Jongno 3-ga",
+          "dghcp": "Công viên Lịch sử & Văn hóa Dongdaemun",
+          "jamsil": "Jamsil",
+          "gyeongbokgung": "Gyeongbokgung",
+          "chungmuro": "Chungmuro",
+          "express": "Bến xe buýt tốc hành",
+          "suseo": "Suseo",
+          "myeongdong": "Myeongdong",
+          "yeouido": "Yeouido",
+          "yeouinaru": "Yeouinaru",
+          "gwanghwamun": "Gwanghwamun",
+          "itaewon": "Itaewon"
+        },
+        "hints": {
+          "jamsil": "Lotte Tower · Lotte World",
+          "chungmuro": "N Seoul Tower (xe buýt)",
+          "express": "Công viên Hangang Banpo",
+          "suseo": "SRT",
+          "yeouinaru": "Hangang Yeouido · Tòa nhà 63",
+          "myeongdong": "Cáp treo Namsan",
+          "yeouido": "Công viên Hangang Yeouido"
+        },
+        "lineNames": {
+          "arex": "AREX đường sắt sân bay",
+          "1": "Tuyến 1",
+          "2": "Tuyến 2",
+          "3": "Tuyến 3",
+          "4": "Tuyến 4",
+          "5": "Tuyến 5",
+          "6": "Tuyến 6",
+          "9": "Tuyến 9"
+        }
+      },
+      "brandName": "K-Trip Guide",
+      "view": {
+        "label": "Màn hình",
+        "auto": "Tự động",
+        "mobile": "📱 Điện thoại",
+        "pc": "💻 PC",
+        "aria": "Chế độ màn hình"
+      },
+      "cta": {
+        "primary": "▶ Xem cẩm nang",
+        "secondary": "🚇 Sơ đồ tàu điện ngầm"
+      },
+      "share": {
+        "button": "Chia sẻ",
+        "title": "Chia sẻ K-Trip Guide",
+        "urlLabel": "Liên kết",
+        "copy": "🔗 Sao chép liên kết",
+        "copied": "Đã sao chép liên kết!",
+        "copyFail": "Nhấn giữ liên kết bên dưới để sao chép",
+        "native": "📤 Chia sẻ…",
+        "nativeUnavailable": "Đã sao chép liên kết — dán ở bất cứ đâu",
+        "qr": "📱 Mã QR",
+        "qrTitle": "Quét để mở K-Trip Guide",
+        "qrNote": "Hướng camera điện thoại vào mã.",
+        "close": "Đóng",
+        "text": "K-Trip Guide — Sân bay Incheon đến Seoul: danh sách kiểm 5 phút, sơ đồ nhà ga và sơ đồ tàu điện ngầm."
+      },
+      "tabGroups": {
+        "seoul": "Seoul & Vùng thủ đô",
+        "jeju": "Jeju"
+      },
+      "jeju": {
+        "hero": {
+          "kicker": "Sân bay Quốc tế Jeju · CJU",
+          "h1a": "Jeju không phải điểm dừng chân.",
+          "h1b": "Đó là một chuyến đi riêng.",
+          "lead": "Seongsan và Udo ở phía đông, Hallasan ở giữa, Jungmun và Seogwipo ở phía nam, Aewol và Hyeopjae ở phía tây. Tám nơi đáng một ngày, cùng giờ mở cửa, phí năm 2026 và xe buýt hay phà chính xác từ Sân bay Jeju.",
+          "stats": [
+            {
+              "big": "₩1,150",
+              "label": "Giá xe buýt thành phố với thẻ T-money — không nhận tiền mặt"
+            },
+            {
+              "big": "101 · 111 · 181",
+              "label": "Xe buýt tốc hành từ sân bay đến bốn phía của Jeju"
+            },
+            {
+              "big": "₩11,000",
+              "label": "Phà Udo khứ hồi (người lớn, gồm phí công viên)"
+            }
+          ],
+          "verified": "Đã kiểm chứng với nguồn chính thức của Jeju · tháng 12/2026"
+        },
+        "jump": {
+          "aria": "Lối tắt cẩm nang Jeju",
+          "items": [
+            "Nơi tham quan",
+            "Đi lại từ sân bay",
+            "Lịch trình một ngày",
+            "Đồ cần thiết"
+          ]
+        },
+        "spots": {
+          "title": "Nơi tham quan ở Jeju",
+          "sub": "Tám nơi để xây một ngày — giờ mở cửa, phí năm 2026 và cách đi từ Sân bay Jeju đến từng nơi. Chạm vào một nơi để xem chi tiết.",
+          "navLabel": "Chọn một nơi ở Jeju",
+          "explore": {
+            "title": "Ảnh & video từ địa điểm",
+            "maps": "Ảnh & đánh giá của du khách (Google Maps)",
+            "youtube": "Video tại chỗ (YouTube)",
+            "instagram": "Ảnh gắn thẻ mới nhất (Instagram)"
+          },
+          "sourceNote": "Giờ, phí và lịch phà lấy từ Visit Jeju, Tỉnh tự trị đặc biệt Jeju, Vườn quốc gia Hallasan, Seogwipo E-Ticket, Hệ thống thông tin xe buýt Jeju và Tổng công ty Cảng hàng không Hàn Quốc (kiểm tra tháng 12/2026). Có thể đóng vì thời tiết hoặc đổi thời gian biểu — kiểm tra trong ngày.",
+          "items": {
+            "seongsan": {
+              "name": "Seongsan Ilchulbong",
+              "area": "Đông · Seongsan, Seogwipo",
+              "line": "Di sản Thiên nhiên Thế giới UNESCO · đỉnh mặt trời mọc",
+              "tag": "Mùa đông 06:00–18:00 · người lớn ₩5,000 · nghỉ thứ Hai đầu tháng",
+              "lead": "Nón núi lửa tuff khổng lồ nhô thẳng lên từ biển. Leo bậc thang khoảng 30–40 phút, nhìn thấy đảo Udo bên kia nước.",
+              "notice": "Tháng 11–2: 06:00–18:00, vé cuối 17:00. Nghỉ thứ Hai đầu tiên mỗi tháng (nếu là ngày lễ thì nghỉ ngày kế tiếp). Người lớn ₩5,000 · thanh thiếu niên & trẻ em ₩2,500, đỗ xe miễn phí. Không mang thức ăn ngoài.",
+              "routes": [
+                {
+                  "label": "Xe tốc hành sân bay 111",
+                  "time": "Sân bay 07:20–21:30 · mỗi 35–70 phút · khoảng 75–85 phút đến lối vào",
+                  "fare": "T-money ₩2,000–3,000 (theo quãng đường)",
+                  "where": "Sân bay Cửa 1, bến ① (Pyoseon · Seongsan · Namwon) → Lối vào Seongsan Ilchulbong",
+                  "note": "Đi bộ khoảng 10 phút từ bến đến quầy vé. Xe buýt 101 (Iljudong-ro) cũng đến Seongsan."
+                },
+                {
+                  "label": "Thuê xe · taxi",
+                  "time": "Khoảng 70 phút lái xe từ sân bay",
+                  "fare": "Người lái xe thuê cần Giấy phép lái xe quốc tế (IDP)",
+                  "where": "Xe đưa đón thuê xe ở Cửa 3 và 5",
+                  "note": "Đỗ xe miễn phí. Muốn xem mặt trời mọc hãy đến trước một giờ."
+                }
+              ],
+              "photos": [
+                "Seongsan Ilchulbong từ trên cao",
+                "Hoa tú cầu trước Seongsan Ilchulbong"
+              ]
+            },
+            "udo": {
+              "name": "Đảo Udo",
+              "area": "Đông · Udo-myeon, Thành phố Jeju",
+              "line": "Phà 10–15 phút từ Cảng Seongsan",
+              "tag": "Người lớn khứ hồi ₩11,000 · phà về cuối 17:00 (tháng 11–2) · hạn chế xe thuê ngoài",
+              "lead": "Đi phà 10–15 phút từ Cảng Seongsan đến hòn đảo có hình con bò nằm. Điểm ngắm Udo-bong, Bãi Geommeolle, Bãi Sanho và kem đậu phộng là vòng kinh điển.",
+              "notice": "Từ Cảng Seongsan 08:00–17:00 mỗi 30 phút; từ Udo 07:30–17:00 (tháng 11–2). Người lớn khứ hồi ₩11,000 (gồm phí công viên tỉnh ₩1,000). Xe thuê từ bên ngoài bị hạn chế trên Udo từ tháng 8/2026 đến tháng 7/2029 (trừ trường hợp ở lại qua đêm trên Udo…).",
+              "routes": [
+                {
+                  "label": "Xe tốc hành sân bay 111 → Cảng Seongsan",
+                  "time": "Sân bay 07:20–21:30 · khoảng 85–90 phút",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Sân bay Cửa 1, bến ① → Cảng Seongsan (Seongsan Harbor)",
+                  "note": "Đi bộ khoảng 5 phút đến nhà ga phà. Cùng hướng với Seongsan Ilchulbong, nên ghép hai nơi với nhau."
+                },
+                {
+                  "label": "Phà Udo",
+                  "time": "Seongsan 08:00–17:00 · mỗi 30 phút · qua biển 10–15 phút",
+                  "fare": "Người lớn khứ hồi ₩11,000 (₩6,000 chiều đi + ₩5,000 chiều về)",
+                  "where": "Nhà ga hành khách Cảng Seongsanpo (112-7 Seongsan-deungyong-ro, Seongsan-eup)",
+                  "note": "Cần giấy tờ tùy thân có ảnh như hộ chiếu và phiếu khai lên phà. Phà dừng khi gió mạnh hoặc sương mù — gọi phòng chờ Seongsan (064-782-5671) trong ngày."
+                },
+                {
+                  "label": "Đi lại trên Udo",
+                  "time": "Xe điện · thuê xe đạp hoặc đi bộ (vòng quanh khoảng 17 km)",
+                  "fare": "Giá địa phương",
+                  "where": "Cảng Cheonjin · Cảng Haumokdong",
+                  "note": "Xe thuê ngoài không được phép trừ trường hợp ở lại qua đêm… Xe buýt làng 921 và 922 cũng chạy."
+                }
+              ],
+              "photos": [
+                "Bờ biển đảo Udo",
+                "Bãi biển Udo và vách đèn biển"
+              ]
+            },
+            "hallasan": {
+              "name": "Hallasan",
+              "area": "Giữa · Vườn quốc gia Hallasan",
+              "line": "1.950 m · Yeongsil & Eorimok không cần đặt trước",
+              "tag": "Miễn phí vào cửa · Baengnokdam cần đặt trước · cổng mùa đông đóng 11:30–12:00",
+              "lead": "Đường Yeongsil và Eorimok lên đến Witseoreum (1.700 m) không cần đặt trước. Miệng núi lửa đỉnh Baengnokdam (Seongpanak · Gwaneumsa) cần đặt chỗ leo.",
+              "notice": "Mùa đông (tháng 10–3): bắt đầu vào từ 05:00, cổng Eorimok/Yeongsil đóng 12:00, Seongpanak/Gwaneumsa 11:30. Đặt đỉnh mở lúc 09:00 ngày làm việc đầu tiên mỗi tháng cho tháng kế tiếp (tối đa 4 người mỗi lần, mỗi tuần một lần). Kiểm tra mã QR và giấy tờ có ảnh trong ngày.",
+              "routes": [
+                {
+                  "label": "Xe tốc hành sân bay 181 → Seongpanak",
+                  "time": "Sân bay 06:05–22:30 · khoảng 50–60 phút",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Sân bay Cửa 1, bến ② (5·16-ro · Iljudong-ro) → Seongpanak",
+                  "note": "Xuống ngay đầu đường Seongpanak. Tuyến 181 là vòng qua Jungmun và Seogwipo về sân bay."
+                },
+                {
+                  "label": "Bến xe Jeju 240 → Eorimok · Yeongsil",
+                  "time": "Từ bến khoảng 35 phút đến Eorimok · 50 phút đến Yeongsil",
+                  "fare": "T-money ₩1,150",
+                  "where": "Bến xe Jeju (từ sân bay khoảng 15–20 phút bằng 315 · 332…)",
+                  "note": "Đi bộ khoảng 10 phút từ cổng Eorimok đến đường mòn; khoảng 40 phút từ quầy vé Yeongsil."
+                },
+                {
+                  "label": "Thông tin du khách",
+                  "time": "Mùa đông vào từ 05:00 · Eorimok/Yeongsil đóng 12:00 / Seongpanak/Gwaneumsa 11:30",
+                  "fare": "Miễn phí (không có phí vào vườn quốc gia)",
+                  "where": "Đường mòn Seongpanak · Gwaneumsa · Eorimok · Yeongsil",
+                  "note": "Đặt tại visithalla.jeju.go.kr. Đường mòn có thể đóng khi thời tiết xấu. Bắt đầu xuống từ Witseoreum trước 15:00 và từ đỉnh trước 13:30."
+                }
+              ],
+              "photos": [
+                "Miệng núi lửa Baengnokdam phủ tuyết",
+                "Đường Yeongsil và Hallasan"
+              ]
+            },
+            "saryeoni": {
+              "name": "Đường rừng Saryeoni",
+              "area": "Lưng chừng núi · Jocheon-eup, Thành phố Jeju",
+              "line": "Hallasan Dulle-gil · đường rừng 10 km",
+              "tag": "09:00–17:00 · miễn phí · mở quanh năm",
+              "lead": "Đoạn nổi tiếng nhất của Hallasan Dulle-gil: đường rừng tuyết tùng 10 km. Phía cổng Red Oreum bằng phẳng hơn, đi bộ dễ hơn.",
+              "notice": "09:00–17:00 (rời đi trước 17:00), vào và đỗ xe miễn phí. Cổng Bijarim-ro không có bãi đỗ xe — hãy dùng bãi cổng Red Oreum trên đường Namjo-ro. Không mang thức ăn ngoài (nước thì được). Một số đoạn có thể đóng khi mưa hoặc tuyết nặng.",
+              "routes": [
+                {
+                  "label": "Xe tốc hành sân bay 101 · 111 · 112 · 132",
+                  "time": "Khoảng 25–35 phút",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Sân bay Cửa 1, bến ① (111·112·132) hoặc ② (101) → Ngã ba Gyorae · Cổng Red Oreum",
+                  "note": "Bến Đường rừng Saryeoni trên đường Namjo-ro ở gần cổng vào."
+                },
+                {
+                  "label": "Thuê xe · taxi",
+                  "time": "Khoảng 30–40 phút từ sân bay",
+                  "fare": "Người lái xe thuê cần Giấy phép lái xe quốc tế (IDP)",
+                  "where": "Xe đưa đón thuê xe ở Cửa 3 và 5",
+                  "note": "Dùng bãi đỗ miễn phí cổng Red Oreum trên đường Namjo-ro. Dành khoảng 2–2,5 giờ khứ hồi."
+                }
+              ],
+              "photos": [
+                "Đường rừng Saryeoni",
+                "Lối đi trong rừng Saryeoni"
+              ]
+            },
+            "hyeopjae": {
+              "name": "Bãi biển Hyeopjae & Aewol",
+              "area": "Tây · Hallim-eup · Aewol-eup, Thành phố Jeju",
+              "line": "Cát trắng hướng ra đảo Biyangdo và đường ven biển",
+              "tag": "Bãi biển mở cả ngày · miễn phí · vé Công viên Hallim 09:00–16:30 (tháng 11–1)",
+              "lead": "Nước ngọc lục bảo nông với đảo Biyangdo ngoài khơi. Kết hợp với Công viên Hallim (hang Hyeopjae và Ssangyong) và đường đi bộ ven biển Aewol Handam.",
+              "notice": "Bãi biển Hyeopjae mở cả ngày và miễn phí; mùa cứu hộ là tháng 6–9. Công viên Hallim bán vé 09:00–16:30 vào tháng 11–1: người lớn ₩15,000 · thanh thiếu niên ₩10,000 · trẻ em ₩9,000. Bãi đỗ công cộng Hyeopjae miễn phí vào tháng 12.",
+              "routes": [
+                {
+                  "label": "Xe tốc hành sân bay 102",
+                  "time": "Aewol khoảng 32–37 phút · Hyeopjae khoảng 50–60 phút",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Sân bay Cửa 4, bến ④ (Daejeong · Hwasun · Iljuseo-ro) → bến chuyển Aewol hoặc Hallim",
+                  "note": "Xuống ở Aewol cho đường ven biển và lối đi Handam, ở Hallim cho Bãi biển Hyeopjae và Công viên Hallim."
+                },
+                {
+                  "label": "Thuê xe · taxi",
+                  "time": "Từ sân bay đến Hyeopjae khoảng 50 phút",
+                  "fare": "Người lái xe thuê cần Giấy phép lái xe quốc tế (IDP)",
+                  "where": "Xe đưa đón thuê xe ở Cửa 3 và 5",
+                  "note": "Lái đường ven biển Aewol–Hyeopjae. Hoàng hôn tháng 12 đến sớm — đi vào đầu buổi chiều."
+                }
+              ],
+              "photos": [
+                "Bãi biển Hyeopjae từ trên cao",
+                "Bãi biển Gwakji ở Aewol"
+              ]
+            },
+            "jungmun": {
+              "name": "Vách Jusangjeolli Jungmun · Thác Cheonjiyeon",
+              "area": "Nam · Jungmun & thành phố Seogwipo",
+              "line": "Vách đá bazan lục lăng và thác nước mở đến 22:00",
+              "tag": "Vách 09:00–17:50 · Cheonjiyeon 09:00–22:00 · ₩2,000 mỗi nơi (người lớn)",
+              "lead": "Hai điều thiết yếu của Jeju phía nam: cột bazan lục lăng ở Jungmun, hình thành nơi dung nham gặp biển, và Thác Cheonjiyeon ở trung tâm Seogwipo, mở đến tối.",
+              "notice": "Jusangjeolli 09:00–17:50 (bán vé đến 17:30) · Cheonjiyeon 09:00–22:00 (vào cửa cuối 21:20). Người lớn ₩2.000, thanh thiếu niên & trẻ em ₩1.000 mỗi nơi. Đỗ xe Jusangjeolli ₩2.000.",
+              "routes": [
+                {
+                  "label": "Limousine sân bay 600 · 601",
+                  "time": "Jungmun khoảng 50–70 phút · Khách sạn Seogwipo KAL khoảng 100–110 phút",
+                  "fare": "Jungmun ₩4.500 · Seogwipo ₩5.500 (theo quãng đường)",
+                  "where": "Sân bay Cửa 5 bến limousine",
+                  "note": "601 kết thúc ở Trung tâm Hội nghị Jungmun; 600 đi tiếp đến Khách sạn Seogwipo KAL. Jusangjeolli cách bến Trung tâm Hội nghị khoảng 15 phút đi bộ."
+                },
+                {
+                  "label": "Xe tốc hành sân bay 181 · 182",
+                  "time": "Jungmun khoảng 50–60 phút · Seogwipo khoảng 65–75 phút",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Cửa 1 bến ② (181) hoặc Cửa 4 bến ⑤ (182)",
+                  "note": "Xuống ở bến chuyển Jungmun hoặc Bến xe Seogwipo rồi đi tiếp bằng xe buýt thành phố."
+                }
+              ],
+              "photos": [
+                "Vách Daepo Jusangjeolli",
+                "Thác Cheonjiyeon ban đêm"
+              ]
+            },
+            "dongmun": {
+              "name": "Chợ Dongmun · Chợ đêm",
+              "area": "Trung tâm Thành phố Jeju · 20 Gwandeok-ro 14-gil",
+              "line": "Chợ chính của khu phố cổ và ngõ ẩm thực buổi tối",
+              "tag": "Chợ 07:00–21:00 · chợ đêm 18:00–24:00 (tháng 11–4) · miễn phí",
+              "lead": "Chợ kinh điển của Thành phố Jeju cho quýt, cá khô và quà tặng, cùng chợ đêm bên Cửa 8 và ngõ ẩm thực giữa Cửa 8 và 10.",
+              "notice": "Chợ khoảng 07:00–21:00 (mỗi quán khác nhau), mở hằng ngày kể cả ngày lễ. Chợ đêm 18:00–24:00 vào tháng 11–4 (19:00– vào tháng 5–10); quầy có thể đóng sớm khi hết hàng. Bãi đỗ công cộng miễn phí 30 phút đầu.",
+              "routes": [
+                {
+                  "label": "Xe buýt thành phố sân bay 315 · 332",
+                  "time": "Khoảng 15–20 phút (khoảng 10 bến)",
+                  "fare": "T-money ₩1.150",
+                  "where": "Sân bay Cửa 2 bến ③ hoặc Cửa 5 bến ⑥ → Jungang-ro (Chợ Dongmun)",
+                  "note": "Kiểm tra xe hướng vào trung tâm thành phố. Taxi từ sân bay mất khoảng 10–15 phút."
+                },
+                {
+                  "label": "Taxi sân bay",
+                  "time": "Khoảng 10–15 phút",
+                  "fare": "Theo đồng hồ",
+                  "where": "Sân bay Cửa 3 → qua vạch sang đường đến trạm taxi",
+                  "note": "Sau chợ đêm, kiểm tra chuyến xe buýt cuối từ Vòng xoay Dongmun."
+                }
+              ],
+              "photos": [
+                "Cổng Chợ Dongmun",
+                "Ngõ ẩm thực Chợ Dongmun"
+              ]
+            },
+            "seopjikoji": {
+              "name": "Seopjikoji · Bãi biển Gwangchigi",
+              "area": "Đông · Seongsan-eup, Seogwipo",
+              "line": "Đường đi bộ ven biển hướng ra Seongsan Ilchulbong",
+              "tag": "Miễn phí · mở cả ngày · quanh năm",
+              "lead": "Đường đi bộ ven biển với Seongsan Ilchulbong ngay trước mắt, cùng Bãi biển Gwangchigi. Dễ kết hợp với Seongsan và Udo.",
+              "notice": "Cả Seopjikoji và Bãi biển Gwangchigi đều miễn phí và mở cả ngày. Kiểm tra phí đỗ xe và hạn chế ra vào tại chỗ. Gió mùa đông mạnh — mang áo chắn gió.",
+              "routes": [
+                {
+                  "label": "Xe tốc hành sân bay 111",
+                  "time": "Khoảng 75–85 phút",
+                  "fare": "T-money ₩2,000–3,000",
+                  "where": "Sân bay Cửa 1 bến ① → Lối vào Seongsan Ilchulbong · Goseong-ri",
+                  "note": "Từ bến, đi bộ hoặc đi taxi/xe buýt một đoạn ngắn đến Seopjikoji và Bãi biển Gwangchigi."
+                },
+                {
+                  "label": "Thông tin du khách",
+                  "time": "Mở cả ngày · quanh năm",
+                  "fare": "Miễn phí",
+                  "where": "Goseong-ri, Seongsan-eup, Seogwipo",
+                  "note": "Điểm ngắm mặt trời mọc và lặn, gần quầy vé Seongsan Ilchulbong."
+                }
+              ],
+              "photos": [
+                "Bờ biển Seopjikoji",
+                "Bãi biển Gwangchigi và Seongsan Ilchulbong"
+              ]
+            }
+          }
+        },
+        "transport": {
+          "title": "Từ Sân bay Jeju đến mọi góc đảo",
+          "sub": "Cửa nào, xe nào, giá bao nhiêu — một trang để ra khỏi sân bay và đi khắp Jeju không có xe (hoặc có xe thuê).",
+          "gatesTitle": "Bến xe buýt tầng 1 theo cửa",
+          "gatesSub": "Chọn bến trước khi bước ra: xe tốc hành từ Cửa 1 và 4, limousine từ Cửa 5.",
+          "gates": [
+            {
+              "gate": "1",
+              "title": "Xe tốc hành · xe buýt thành phố (phố cổ)",
+              "rows": [
+                "① Tốc hành (Pyoseon · Seongsan · Namwon): 111 · 112 · 121 · 122 · 131 · 132",
+                "② Tốc hành (5·16-ro · Iljudong-ro): 101 · 181",
+                "Xe buýt thành phố (phố cổ Jeju): dòng 90 · 100 · 500",
+                "Tốc hành người lớn T-money ₩2,000–3,000 · xe buýt thành phố ₩1,150"
+              ]
+            },
+            {
+              "gate": "2",
+              "title": "Xe buýt thành phố & đêm · xe buýt thành phố (phố mới)",
+              "rows": [
+                "③ Thành phố/đêm (Yongdam · Tòa thị chính): 315 · 325 · 331 · 343 · 365 v.v., đêm 3003 · 3004",
+                "Xe buýt thành phố (phố mới Jeju): dòng 200 · 36 · 37",
+                "Đi Chợ Dongmun và Tòa thị chính, thử 315 · 332"
+              ]
+            },
+            {
+              "gate": "3",
+              "title": "Taxi · xe đưa đón thuê xe",
+              "rows": [
+                "Qua vạch sang đường ngoài cửa đến trạm taxi",
+                "Xe đưa đón thuê xe: Cửa 3 hoặc 5 → vạch sang đường → theo biển 'Rental Car House' → tìm bến của hãng bạn"
+              ]
+            },
+            {
+              "gate": "4",
+              "title": "Xe tốc hành (Daejeong · Hwasun · Pyeonghwa-ro)",
+              "rows": [
+                "④ Tốc hành (Daejeong · Hwasun · Iljuseo-ro): 102 · 151 · 152",
+                "⑤ Tốc hành (Pyeonghwa-ro): 182 · 800 · 800-1 — dòng 800 đến Bến xe Seogwipo và Innovation City"
+              ]
+            },
+            {
+              "gate": "5",
+              "title": "Limousine 600 · 601 · xe buýt thành phố/đêm",
+              "rows": [
+                "10 m bên phải ngoài cửa → bến limousine",
+                "600 → Jungmun → Khách sạn Seogwipo KAL (06:30–22:20, ₩1,300–5,500)",
+                "601 → Trung tâm Hội nghị Jungmun (06:00–21:02, ₩1,300–4,500)",
+                "⑥ Thành phố/đêm (Nohyeong · Yeondong): 315 · 325 · 453 · 454 v.v., đêm 3001"
+              ]
+            }
+          ],
+          "areasTitle": "Chọn hướng của bạn",
+          "areasSub": "Thời gian và giá vé là giá người lớn dùng T-money hoặc giá đã công bố; lịch khuya và ngày lễ có thể khác.",
+          "areas": [
+            {
+              "dest": "Seongsan · Udo",
+              "mode": "Cửa 1 ① Tốc hành 111 · 112",
+              "time": "Khoảng 80–90 phút",
+              "fare": "₩2,000–3,000",
+              "where": "Xuống ở Lối vào Seongsan Ilchulbong hoặc Cảng Seongsan → phà đi Udo"
+            },
+            {
+              "dest": "Jungmun · Seogwipo",
+              "mode": "Cửa 5 limousine 600 · 601 / tốc hành 181 · 182 · 800",
+              "time": "Jungmun 50–70 phút · Seogwipo 65–110 phút",
+              "fare": "Limousine ₩4,500–5,500 · tốc hành ₩2,000–3,000",
+              "where": "Vách Jusangjeolli · Thác Cheonjiyeon · khách sạn Jungmun · Seogwipo"
+            },
+            {
+              "dest": "Hallasan · Saryeoni",
+              "mode": "① 111·112·132 → Gyorae / ② 181 → Seongpanak / bến 240 → Eorimok·Yeongsil",
+              "time": "Gyorae 25–35 phút · Seongpanak 50–60 phút",
+              "fare": "Tốc hành ₩2,000–3,000 · 240 ₩1,150",
+              "where": "Đường rừng Saryeoni · Seongpanak · Eorimok · Yeongsil"
+            },
+            {
+              "dest": "Aewol · Hyeopjae",
+              "mode": "Cửa 4 ④ Tốc hành 102",
+              "time": "Aewol 32–37 phút · Hyeopjae 50–60 phút",
+              "fare": "₩2,000–3,000",
+              "where": "Bến chuyển Aewol · bến chuyển Hallim"
+            },
+            {
+              "dest": "Thành phố Jeju · Chợ Dongmun",
+              "mode": "Cửa 2 ③ / Cửa 5 ⑥ xe buýt thành phố 315 · 332 v.v.",
+              "time": "Khoảng 15–20 phút",
+              "fare": "T-money ₩1,150",
+              "where": "Jungang-ro (Chợ Dongmun) · Vòng xoay Dongmun"
+            }
+          ],
+          "notesTitle": "Quy tắc đi lại cần biết",
+          "notes": [
+            {
+              "title": "Thẻ đi lại · giá vé · chuyển tuyến",
+              "rows": [
+                "Từ 1/10/2024 xe buýt tuyến Jeju không nhận tiền mặt. Dùng thẻ trả trước T-money hoặc Cashbee toàn quốc (thẻ T-money Seoul dùng được ở đây) hoặc thẻ tín dụng/ghi nợ Hàn Quốc có thanh toán giao thông trả sau.",
+                "Xe buýt thành phố, làng và vòng tham quan: người lớn ₩1,150 khi dùng thẻ. Tốc hành: ₩2,000 cho 20 km đầu, tối đa ₩3,000 khi quá 40 km — chạm thẻ khi xuống để tính giá theo quãng đường.",
+                "Chạm thẻ khi xuống, rồi chuyển tuyến trong 40 phút được tối đa 2 lần chuyển miễn phí/giảm giá. Cùng số tuyến (cả hai chiều) không tính là chuyển tuyến.",
+                "Không có thẻ? Quét mã QR trong xe để trả bằng Alipay hoặc WeChat Pay. Thẻ Visa không tiếp xúc nước ngoài dùng được trên một số xe buýt thành phố, nhưng không phải xe nào cũng có đầu đọc — giữ T-money làm dự phòng.",
+                "Climate Card (Gihudonghaeng) chỉ dùng cho Seoul không dùng được ở Jeju."
+              ]
+            },
+            {
+              "title": "Thuê xe · Giấy phép lái xe quốc tế (IDP)",
+              "rows": [
+                "Người lái nước ngoài cần bằng lái nước mình + Giấy phép lái xe quốc tế (IDP) + hộ chiếu. Chỉ nhận IDP do cơ quan có thẩm quyền cấp theo Công ước Geneva 1949 hoặc Vienna 1968 (hoặc nước có thừa nhận lẫn nhau), có hiệu lực một năm kể từ ngày nhập cảnh.",
+                "Giấy tờ trông giống nhưng ghi 'INTERNATIONAL DRIVING LICENSE' hoặc bản dịch không được nhận và có thể bị coi là lái xe không bằng.",
+                "Công ty có thể yêu cầu từ 21 tuổi (một số từ 26), có bằng lái từ 1 năm trở lên, số điện thoại liên hệ được và bảo hiểm toàn diện — kiểm tra trước khi đặt.",
+                "Xe thuê từ bên ngoài bị hạn chế trên Udo từ tháng 8/2026 đến tháng 7/2029 (trừ trường hợp ở lại qua đêm trên Udo…)."
+              ]
+            },
+            {
+              "title": "Xe buýt đêm · taxi · hành lý",
+              "rows": [
+                "Xe buýt đêm 3001 · 3003 · 3004 dừng ở Cửa 2 và 5 (3003 chỉ ngày thường).",
+                "Trạm taxi: qua vạch sang đường từ Cửa 3. Xe đưa đón thuê xe: Cửa 3 và 5.",
+                "Gửi hành lý: quốc tế tầng 1 06:00–22:00 · quốc tế tầng 3 06:00–21:20 (thông tin tiện ích sân bay). Thông báo nhà vận hành khác — xác nhận tại chỗ.",
+                "Phà Udo cần giấy tờ có ảnh (hộ chiếu) và phiếu khai lên phà, và dừng khi gió mạnh hoặc sương mù."
+              ]
+            }
+          ],
+          "sourceNote": "Nguồn: Sân bay Quốc tế Jeju (airport.co.kr), Hệ thống thông tin xe buýt Jeju (bus.jeju.go.kr), dữ liệu xe buýt Tổng công ty Cảng hàng không Hàn Quốc, thông báo Công viên biển tỉnh Udo Jeju (kiểm tra tháng 12/2026). Chuyến đầu/cuối và giá vé có thể thay đổi — xem thông tin thời gian thực trước khi đi."
+        },
+        "courses": {
+          "title": "Gợi ý lịch trình một ngày ở Jeju",
+          "sub": "Bốn vòng từ sân bay, mỗi vòng làm được trong một ngày bằng xe buýt hoặc xe thuê.",
+          "items": [
+            {
+              "title": "Đông — Seongsan Ilchulbong & Udo",
+              "meta": "1 ngày · từ sân bay khoảng 80 phút",
+              "body": "Sân bay Jeju → tốc hành 111 → Seongsan Ilchulbong → Cảng Seongsan → Udo → Chợ Dongmun",
+              "tip": "Chuyến đầu tuyến 111 lúc 07:20 nên xuất phát sớm. Phà cuối của Udo là 17:00 vào tháng 11–2."
+            },
+            {
+              "title": "Nam — Jungmun & Seogwipo",
+              "meta": "1 ngày · từ sân bay 50–70 phút",
+              "body": "Sân bay Jeju → limousine 600 · 601 → Vách Jusangjeolli Jungmun → Thác Cheonjiyeon → Seogwipo",
+              "tip": "Thác Cheonjiyeon mở đến 22:00 — hợp để ghé buổi tối."
+            },
+            {
+              "title": "Tây — Aewol & Hyeopjae",
+              "meta": "1 ngày · từ sân bay 30–60 phút",
+              "body": "Sân bay Jeju → tốc hành 102 → đường ven biển Aewol Handam → Bãi biển Hyeopjae → Công viên Hallim",
+              "tip": "Quầy vé Công viên Hallim đóng 16:30 từ tháng 11 đến tháng 1."
+            },
+            {
+              "title": "Lưng chừng núi — Hallasan & đường rừng Saryeoni",
+              "meta": "1 ngày · cổng mùa đông đóng 11:30–12:00",
+              "body": "Sân bay Jeju → 181 → Seongpanak (hoặc bến 240 đi Eorimok/Yeongsil) → Đường rừng Saryeoni → Chợ Dongmun",
+              "tip": "Baengnokdam cần đặt trước; Yeongsil và Eorimok thì không. Hãy đi sớm."
+            }
+          ]
+        },
+        "essentials": {
+          "title": "Đồ cần thiết",
+          "sub": "eSIM Hàn Quốc dùng khắp Jeju cũng được.",
+          "badge": "Liên kết đối tác Klook",
+          "tag": "Toàn Hàn Quốc",
+          "itemTitle": "eSIM Hàn Quốc · kích hoạt QR tức thì",
+          "itemText": "eSIM 4G/5G kích hoạt bằng mã QR ngay khi bạn hạ cánh. Dùng được khắp Jeju và là phương án dự phòng tiện tay cho thanh toán QR trên xe buýt trước khi mua thẻ T-money.",
+          "cta": "Xem eSIM Hàn Quốc",
+          "disclosure": "Liên kết đối tác Klook — đặt không tốn thêm cho bạn và chúng tôi có thể nhận một khoản hoa hồng nhỏ."
+        }
+      },
+      "airportPhotoCaptions": {
+        "icn": [
+          "Sảnh đi Sân bay Incheon T1",
+          "Check-in Sân bay Incheon T2"
+        ],
+        "gmp": [
+          "Sân bay Gimpo nhìn từ trên cao",
+          "Sảnh quốc tế Sân bay Gimpo"
+        ],
+        "cju": [
+          "Nhà ga hành khách Sân bay Jeju",
+          "Sảnh đi Sân bay Jeju"
+        ]
+      },
+      "photoCredits": {
+        "title": "Nguồn ảnh",
+        "note": "Ảnh sân bay và điểm tham quan lấy từ Wikimedia Commons theo giấy phép tự do (CC, phạm vi công cộng, KOGL), cùng một ảnh do AI tạo. Mỗi mục có liên kết đến trang tệp gốc và giấy phép."
+      },
+      "rail": {
+        "title": "Ga tàu · Xe buýt tốc hành (Tàu & Xe buýt)",
+        "sub": "Thời gian biểu và giá vé KTX tuyến Gyeongbu và Honam cả hai chiều, cẩm nang Ga Seoul và Ga Busan, và tìm kiếm xe buýt tốc hành theo vùng và khung giờ.",
+        "verified": "Kiểm tra ngày 21/12/2026 · Thời gian biểu và bảng giá Korail KTX (hiệu lực 1/9/2026) và dữ liệu xe buýt tốc hành của Bộ Đất đai, Cơ sở hạ tầng và Giao thông. Xác nhận giờ và chỗ trống trực tiếp trên trang đặt vé.",
+        "lineTabLabel": "Chọn tuyến",
+        "lineNames": {
+          "gyeongbu": "Tuyến Gyeongbu (KTX)",
+          "honam": "Tuyến Honam (KTX)"
+        },
+        "lineTags": {
+          "gyeongbu": "Ga Seoul ↔ Ga Busan",
+          "honam": "Yongsan ↔ Mokpo · GwangjuSongjeong"
+        },
+        "dirLabel": "Chiều",
+        "dir": {
+          "gyeongbu": {
+            "down": "Chiều nam · Seoul → Busan",
+            "up": "Chiều bắc · Busan → Seoul"
+          },
+          "honam": {
+            "down": "Chiều nam · Yongsan → Mokpo",
+            "up": "Chiều bắc · Mokpo → Yongsan"
+          }
+        },
+        "stopsTitle": "Điểm dừng chính · Thời gian đi · Giá vé",
+        "stopsNote": "Thời gian đi tính từ ga khởi hành của chiều đã chọn đến từng điểm dừng (nhanh nhất–thông thường). Giá vé là hạng phổ thông người lớn, một chiều (Seoul/Yongsan ↔ ga đó, như nhau cả hai chiều).",
+        "stopCols": {
+          "station": "Ga",
+          "time": "Từ ga khởi hành",
+          "fare": "Phổ thông người lớn, một chiều"
+        },
+        "originWord": "Khởi hành",
+        "first": "Chuyến đầu",
+        "last": "Chuyến cuối",
+        "fastest": "Nhanh nhất",
+        "nextDay": "+1 ngày",
+        "dailyCount": "{n} chuyến/ngày · gồm {m} chuyến theo ngày trong tuần",
+        "firstLastNote": "Giờ đầu và cuối là của tàu mỗi ngày. Xem màn hình đặt chỗ cho ngày chính xác của bạn để biết thêm chuyến cuối tuần và thứ Hai.",
+        "extraLast": "Thứ 6–CN chuyến cuối thêm {t}",
+        "extraFirst": "Thứ Hai chuyến đầu thêm {t}",
+        "honamExtraLast": "Chuyến cuối đến GwangjuSongjeong {t} → {a}",
+        "honamExtraUp": "GwangjuSongjeong 22:25 (KTX đi Suseo) → Suseo 00:54",
+        "slotsTitle": "Chuyến theo khung giờ · Giãn cách (tàu mỗi ngày)",
+        "slotNames": {
+          "dawn": "Rạng sáng 05–08",
+          "morning": "Sáng 08–12",
+          "afternoon": "Chiều 12–17",
+          "evening": "Tối 17–21",
+          "night": "Khuya 21+"
+        },
+        "slotLine": "{n} chuyến · {gap} · vd. {sample}",
+        "gapMin": "khoảng mỗi {n} phút",
+        "gapRange": "khoảng mỗi {a}–{b} phút",
+        "gapOne": "{n} mỗi ngày",
+        "srtTitle": "Từ Ga Suseo (SRT cũ · KTX-Sancheon)",
+        "srtSub": "Từ khi KTX–SRT hợp nhất ngày 1/9/2026, các chuyến từ Suseo cũng chạy dưới dạng KTX (KTX-Sancheon) và được đặt trên Korail+ cùng với mọi chuyến khác.",
+        "srtLine": "{from} → {to} · {first}–{last} · {n} mỗi ngày · nhanh nhất {fast} · phổ thông người lớn ₩{fare}",
+        "bookingTitle": "Đặt vé tàu ở đâu",
+        "bookingLinks": {
+          "korail": "Korail đặt vé toàn cầu (tiếng Anh)",
+          "pass": "Đặt KORAIL PASS",
+          "klook": "KORAIL PASS trên Klook (tiếp thị)",
+          "klookRail": "Giờ tàu & vé Klook (tiếp thị)"
+        },
+        "tipsTitle": "Mẹo đặt vé & lên tàu",
+        "tips": [
+          "Mua vé KTX trên ứng dụng Korail+ hoặc trang tiếng Anh của Korail (korail.com/global/eng) bằng email và mật khẩu (nhận thẻ nước ngoài), hoặc tại quầy và máy bán vé ở ga. Máy bán vé ngừng bán trước giờ khởi hành 10 phút.",
+          "Chỗ ngồi mở bán lúc 07:00 một tháng trước ngày đi. Tàu Seoul–Busan, Gyeongju và Jeonju hết chỗ sớm vào cuối tuần và ngày lễ — hãy đặt trước.",
+          "Từ 1/9/2026 KTX và SRT là một dịch vụ: tàu từ Seoul, Yongsan và Suseo đều được tìm và đặt trên Korail+. Chuyến từ Suseo đôi khi rẻ hơn Ga Seoul một chút.",
+          "KORAIL PASS chỉ dành cho khách nước ngoài (chọn 2/3/4/5 ngày trong vòng 10 ngày; người lớn ₩131,000 / ₩186,000 / ₩234,000 / ₩275,000) cho đi không giới hạn trên tàu KTX, ITX và Mugunghwa. Đặt chỗ miễn phí tối đa 2 lần mỗi ngày; không gồm tàu điện ngầm và AREX.",
+          "Sân ga (đường ray lên tàu) thường được thông báo 15–20 phút trước khởi hành. Xem bảng ở ga và ứng dụng, và có mặt ở sân ga sớm 10 phút.",
+          "Vali lớn vừa giá để hành lý cuối toa hoặc kệ trên đầu. KTX hạng nhất giá khoảng 1,4 lần giá phổ thông."
+        ],
+        "stationCardsTitle": "Ga Seoul & Ga Busan trong một cái nhìn",
+        "durH": "{h} giờ",
+        "durHM": "{h} giờ {m} phút",
+        "durMin": "{m} phút",
+        "stopNames": {
+          "seoul": "Seoul",
+          "cheonan": "Cheonan-Asan",
+          "osong": "Osong",
+          "daejeon": "Daejeon",
+          "gimcheon": "Gimcheon-Gumi",
+          "dongdaegu": "Dongdaegu",
+          "gyeongju": "Gyeongju",
+          "ulsan": "Ulsan",
+          "busan": "Busan",
+          "yongsan": "Yongsan",
+          "gongju": "Gongju",
+          "iksan": "Iksan",
+          "jeongeup": "Jeongeup",
+          "gwangju": "GwangjuSongjeong",
+          "naju": "Naju",
+          "mokpo": "Mokpo",
+          "suseo": "Suseo"
+        },
+        "stationNames": {
+          "seoul": "Seoul",
+          "cheonan": "Cheonan-Asan",
+          "osong": "Osong",
+          "daejeon": "Daejeon",
+          "gimcheon": "Gimcheon-Gumi",
+          "dongdaegu": "Dongdaegu",
+          "gyeongju": "Gyeongju",
+          "ulsan": "Ulsan",
+          "busan": "Busan",
+          "yongsan": "Yongsan",
+          "gongju": "Gongju",
+          "iksan": "Iksan",
+          "jeongeup": "Jeongeup",
+          "gwangju": "GwangjuSongjeong",
+          "naju": "Naju",
+          "mokpo": "Mokpo",
+          "suseo": "Suseo"
+        },
+        "stations": {
+          "seoul": {
+            "name": "Ga Seoul",
+            "tag": "KTX tuyến Gyeongbu · AREX đường sắt sân bay · Tuyến 1 & 4 · GTX-A",
+            "lead": "Cửa ngõ chính của Seoul. Hầu hết tàu KTX tuyến Gyeongbu khởi hành tại đây, và đường sắt sân bay AREX nối trực tiếp Sân bay Incheon T1 và T2.",
+            "photoCaptions": [
+              "Mặt ngoài Ga Seoul (phía Seoullo 7017)"
+            ],
+            "diagramTitle": "Sơ đồ Ga Seoul (hình vẽ)",
+            "diagramAria": "Sơ đồ Ga Seoul",
+            "linesTitle": "Kết nối chính",
+            "lines": [
+              "KTX tuyến Gyeongbu — Busan, Dongdaegu, Daejeon (sân ga tầng B2–B3)",
+              "AREX đường sắt sân bay, Express & tàu thường — Sân bay Incheon T1/T2 (B2)",
+              "Tàu điện ngầm Tuyến 1 & Tuyến 4 · GTX-A — trung tâm Seoul, Myeongdong, Dongdaemun",
+              "Seoullo 7017 · Lotte Outlets · Trung tâm trung chuyển xe buýt Ga Seoul"
+            ],
+            "tipsTitle": "Mẹo chuyển tuyến, hành lý & vé",
+            "tips": [
+              "Vé KTX: ứng dụng Korail+, trang tiếng Anh của Korail, quầy ở ga hoặc máy bán vé. Máy bán vé đóng trước khởi hành 10 phút.",
+              "Từ AREX sang KTX, đi từ B2 xuống sân ga B3. Vé AREX Express là riêng so với vé KTX của bạn.",
+              "Hành lý: tủ khóa trả phí ở B1–B2 và trong sảnh. Đặt vali lớn trên giá giữa các toa KTX hoặc kệ trên đầu.",
+              "Đường ray lên tàu thường cố định 15–20 phút trước khởi hành và hiện trên bảng. Đến sớm 10 phút là thoải mái.",
+              "Sảnh tầng trệt có cửa hàng tiện lợi, quán cà phê và nhà hàng; đường đi bộ Seoullo 7017 bắt đầu từ tầng 2.",
+              "Tàu Busan, Gyeongju và Jeonju hết chỗ vào cuối tuần và ngày lễ; chỗ mở bán lúc 07:00 một tháng trước."
+            ],
+            "maps": "Mở Ga Seoul trên Google Maps",
+            "diagram": [
+              "KTX Gyeongbu (B3)",
+              "AREX đường sắt sân bay (B2)",
+              "Sảnh 1F · vé và cửa hàng",
+              "Seoullo 7017 · Tuyến 1 & 4"
+            ]
+          },
+          "busan": {
+            "name": "Ga Busan",
+            "tag": "Ga cuối KTX tuyến Gyeongbu · Tàu điện ngầm Tuyến 1 · gần Cảng hành khách quốc tế Busan",
+            "lead": "Nơi chuyến đi Busan bắt đầu. Tàu KTX Gyeongbu và tàu từ Suseo đến đây, cùng Tàu điện ngầm Tuyến 1 và Cảng hành khách quốc tế Busan ở gần.",
+            "photoCaptions": [
+              "Sảnh Ga Busan"
+            ],
+            "diagramTitle": "Sơ đồ Ga Busan (hình vẽ)",
+            "diagramAria": "Sơ đồ Ga Busan",
+            "linesTitle": "Kết nối chính",
+            "lines": [
+              "Tất cả tàu KTX — Seoul, Daejeon, Dongdaegu, Suseo (xác nhận đường ray trước khi đến 15–20 phút)",
+              "Tàu điện ngầm Tuyến 1 Ga Busan — Nampo, Jagalchi, Seomyeon, Dongnae (lối nối ngầm)",
+              "Cảng hành khách quốc tế Busan — khoảng 10–15 phút bằng taxi hoặc xe buýt (du thuyền quốc tế)",
+              "Trung tâm trung chuyển xe buýt Ga Busan — xe buýt thành phố đi Haeundae, Gwangalli, Taejongdae"
+            ],
+            "tipsTitle": "Mẹo chuyển tuyến, hành lý & vé",
+            "tips": [
+              "Vé KTX về Seoul: quầy sảnh, máy bán vé hoặc ứng dụng Korail+. Máy bán vé đóng trước khởi hành 10 phút.",
+              "Tủ khóa trả phí ở sảnh và tầng hầm — tiện để gửi vali vào ngày cuối đi dạo.",
+              "Chuyến KTX đầu tiên đi Seoul lúc 05:09 (thêm 04:38 thứ Hai), cuối cùng 22:10. Nếu đến muộn, kiểm tra giờ xe buýt và tàu điện cuối.",
+              "Đi Haeundae hoặc Gwangalli, bắt Tuyến 1 đến Seomyeon rồi đổi Tuyến 2.",
+              "Sân ga Tuyến 1 ở dưới đất; sân ga KTX ở trên mặt đất. Dùng thang máy hoặc thang cuốn.",
+              "Xe buýt ra cảng hành khách quốc tế khởi hành từ bến trước Ga Busan; đi taxi vào ngày có du thuyền."
+            ],
+            "maps": "Mở Ga Busan trên Google Maps",
+            "diagram": [
+              "Sân ga KTX (mặt đất)",
+              "Sảnh 1F · vé và tủ khóa",
+              "Tuyến 1 Ga Busan (B1)",
+              "Cảng hành khách quốc tế Busan"
+            ]
+          }
+        },
+        "bus": {
+          "title": "Xe buýt tốc hành — tìm theo vùng & khung giờ",
+          "sub": "Tìm chuyến khởi hành, giá vé và thời gian đi từ Bến xe buýt tốc hành Seoul (tuyến Gyeongbu·Yeongdong) và Bến Central City (tuyến Honam) đến các thành phố lớn khắp Hàn Quốc.",
+          "searchLabel": "Tìm điểm đến xe buýt tốc hành",
+          "searchPlaceholder": "Tìm vùng hoặc thành phố (vd. Busan, Gangneung, Jeonju)",
+          "regionLabel": "Vùng",
+          "regionAll": "Tất cả",
+          "slotLabel": "Khung giờ khởi hành",
+          "slotAll": "Mọi khung giờ",
+          "resultsCount": "{n} tuyến",
+          "noResults": "Không có tuyến khớp. Thử tên vùng khác hoặc đặt lại bộ lọc.",
+          "clear": "Đặt lại bộ lọc",
+          "dest": {
+            "busan": "Busan",
+            "daegu": "Daegu (Dongdaegu)",
+            "daejeon": "Daejeon",
+            "gwangju": "Gwangju",
+            "jeonju": "Jeonju",
+            "gangneung": "Gangneung",
+            "sokcho": "Sokcho",
+            "gyeongju": "Gyeongju",
+            "mokpo": "Mokpo"
+          },
+          "terminals": {
+            "gyeongbu": "Bến xe buýt tốc hành Seoul (Gyeongbu·Yeongdong)",
+            "central": "Bến Central City (tuyến Honam)"
+          },
+          "terminalShort": {
+            "gyeongbu": "Bến Gyeongbu·Yeongdong",
+            "central": "Central City (tuyến Honam)"
+          },
+          "grades": {
+            "std": "Phổ thông",
+            "ex": "Excellent",
+            "pr": "Premium",
+            "nightEx": "Night Excellent",
+            "nightPr": "Night Premium"
+          },
+          "fareLabel": "Giá vé",
+          "firstLastLabel": "Chuyến đầu / cuối",
+          "durLabel": "Hành trình",
+          "dailyLabel": "{n} mỗi ngày",
+          "nightExtra": "Đêm/rạng sáng {t}",
+          "slotHeading": "Chuyến theo khung giờ",
+          "slotNames": {
+            "dawn": "Rạng sáng 05–08",
+            "morning": "Sáng 08–12",
+            "afternoon": "Chiều 12–17",
+            "evening": "Tối 17–21",
+            "night": "Khuya 21+"
+          },
+          "slotLine": "{n} xe · {gap} · khởi hành {sample}",
+          "gapMin": "khoảng mỗi {n} phút",
+          "gapRange": "khoảng mỗi {a}–{b} phút",
+          "gapOne": "{n} mỗi ngày",
+          "note": "Thời gian biểu xe buýt tốc hành của Bộ Đất đai, Cơ sở hạ tầng và Giao thông (TAGO) ngày 21/12/2026. Chuyến đầu/cuối tính từ Seoul; giá vé là người lớn một chiều bằng won. Xe khởi hành 22:00–04:00 tính giá đêm. Giờ và giá khác vào cuối tuần, ngày lễ và theo giá nhiên liệu.",
+          "bookTitle": "Cách đặt xe buýt tốc hành",
+          "bookRows": [
+            "KOBUS (đặt vé xe buýt tốc hành tích hợp) — tại kobus.co.kr, đổi ngôn ngữ góc trên bên phải sang tiếng Anh, rồi chọn điểm đi (Seoul Gyeongbu / Seoul Honam…), điểm đến và ngày. Đặt không cần thành viên và thẻ nước ngoài đều được, vé điện thoại cho lên xe trực tiếp.",
+            "Quầy và máy ở bến — quầy và máy bán vé có hướng dẫn tiếng Anh. Quầy bến nhận thẻ nước ngoài trong ngày đi.",
+            "Chạm thẻ đi lại — nếu còn chỗ, chạm T-money hoặc thẻ tín dụng trên xe như xe buýt thành phố (không chọn được ghế; nên đặt trước vào cuối tuần và mùa cao điểm).",
+            "Bến nào — tuyến Gyeongbu·Yeongdong (Busan, Daegu, Daejeon, Gangneung, Sokcho, Gyeongju) đi từ Bến xe buýt tốc hành Seoul; tuyến Honam (Gwangju, Jeonju, Mokpo) từ Bến Central City. Cả hai nối với ga tàu điện ngầm Express Bus Terminal (Tuyến 3·7·9) qua hành lang ngầm Goto Mall.",
+            "Đi đến — bắt Tàu điện ngầm Tuyến 3, 7 hoặc 9 đến ga Express Bus Terminal, rồi theo biển đến lối ra 1·8 (Gyeongbu) hoặc Honam (Central City). Cả hai bến đi bộ 5–8 phút."
+          ]
+        }
+      },
+      "ferry": {
+        "title": "Phà — Jeju · Ulleungdo · Dokdo",
+        "sub": "Phà chở ô tô đi Jeju từ Busan, Mokpo, Wando và Yeosu; tàu khách đi Ulleungdo từ Pohang, Mukho, Gangneung và Hupo; và tuyến Ulleungdo–Dokdo, cùng tình trạng vận hành tính đến 21/12/2026.",
+        "verified": "Thông tin vận hành tính đến 21/12/2026 (Cảng vụ Busan, thông báo nhà vận hành, dữ liệu tình trạng KOMSA). Biển đông mùa đông hay hủy chuyến — xác nhận với nhà vận hành trước khi đi.",
+        "jejuTitle": "Phà đi Jeju",
+        "busanAlertTitle": "Phà trực tiếp Busan ↔ Jeju hiện tạm ngừng",
+        "busanAlert": "Thông báo Cảng vụ Busan (tháng 12/2026): phà khách ven biển Busan–Jeju tạm ngừng vì lý do nhà vận hành và chưa ấn định ngày chạy lại. Đừng đến Cảng Busan theo lịch Newsstar cũ. Hãy dùng phà từ Mokpo, Wando, Yeosu, Nokdong, Samcheonpo hoặc Jindo thay thế.",
+        "altsTitle": "Tuyến thay thế đi Jeju (Mokpo · Wando · Yeosu · Nokdong · Samcheonpo · Jindo)",
+        "altLink": "Trang đặt vé chính thức",
+        "altCards": {
+          "mokpo": {
+            "name": "Bến hành khách Quốc tế Mokpo → Cảng Jeju",
+            "tag": "Phà chở ô tô cỡ lớn · được chở xe",
+            "lead": "Seaworld Queen Jenuvia, Queen Jenuvia 2 và Queen Mary, khởi hành từ Bến hành khách Quốc tế Mokpo (14 Haean-ro 148beon-gil).",
+            "shipsNote": "Queen Jenuvia 01:00 (Thứ 3–Thứ 7) · Queen Jenuvia 2 08:30 (nghỉ Thứ 2 tuần 1·3·5) · Queen Mary 14:00",
+            "backNote": "Jeju → Mokpo 13:40 · 16:45",
+            "fareNote": "Phổ thông người lớn một chiều ₩35,400 (Thứ 2–Thứ 6) · ₩38,800 (Thứ 7–CN), phụ phí nhiên liệu riêng. Ô tô từ ₩108,740 (xe nhỏ).",
+            "tip": "Phà chở ô tô lớn nhất trong các lựa chọn — tốt nếu bạn mang xe theo. Bắt xe buýt thành phố hoặc taxi từ Cảng Jeju.",
+            "link": "https://www.jejudoferry.co.kr/"
+          },
+          "wando": {
+            "name": "Cảng Wando → Cảng Jeju",
+            "tag": "Phà chở ô tô nhanh · khoảng 2 giờ 40 phút",
+            "lead": "Silver Cloud và Hanil Gold Stella — chuyến qua biển ngắn nhất đến Jeju.",
+            "shipsNote": "Wando khởi hành 02:30 · 09:20 · 15:00",
+            "backNote": "Jeju → Wando 08:40 · 16:00 · 19:30",
+            "fareNote": "Xem giá vé và tải xe trên màn hình đặt vé của nhà vận hành.",
+            "tip": "Wando cách Busan khoảng 3 giờ đường bộ; hợp khi bạn muốn thời gian trên biển ngắn nhất.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "yeosu": {
+            "name": "Cảng Yeosu Expo → Cảng Jeju",
+            "tag": "Phà chở ô tô · khoảng 5 giờ 50 phút",
+            "lead": "Gold Stella, khởi hành từ bến hành khách Yeosu Expo; nghỉ Chủ nhật.",
+            "shipsNote": "Yeosu khởi hành 01:20",
+            "backNote": "Jeju → Yeosu qua đêm",
+            "fareNote": "Xem giá vé trên màn hình đặt vé của nhà vận hành.",
+            "tip": "Ga KTX Yeosu Expo ở gần bến.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "nokdong": {
+            "name": "Cảng Nokdong (Goheung) → Cảng Jeju",
+            "tag": "Phà chở ô tô · khoảng 3 giờ 30 phút–4 giờ",
+            "lead": "Arion Jeju, khởi hành từ Cảng Nokdong mỗi sáng.",
+            "shipsNote": "Nokdong khởi hành 09:00",
+            "backNote": "Jeju → Nokdong buổi chiều",
+            "fareNote": "Khoang chung hạng 3, người lớn ₩33,200 (tháng 10/2026).",
+            "tip": "Tuyến hữu ích khi so các lựa chọn mang xe theo.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "samcheonpo": {
+            "name": "Cảng Samcheonpo (Sacheon) → Cảng Jeju",
+            "tag": "Phà chở ô tô qua đêm · khoảng 6 giờ 30 phút · cảng Jeju gần Busan nhất",
+            "lead": "Ocean Vista Jeju khởi hành từ Samcheonpo lúc 23:30 và đến Jeju lúc 06:00. Chạy CN–Thứ 6 (nghỉ Thứ 7).",
+            "shipsNote": "Samcheonpo 23:30 → Jeju 06:00",
+            "backNote": "Jeju → Samcheonpo 14:30",
+            "fareNote": "Phổ thông người lớn ₩48,000 (phí bến và phụ phí nhiên liệu riêng). Xe nhỏ từ ₩130,000.",
+            "tip": "Cách Busan khoảng 2 giờ đường bộ — tổng thời gian đi ít nhất nếu bạn đi cùng ô tô.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "jindo": {
+            "name": "Cảng Jindo → Cảng Jeju",
+            "tag": "Phà nhanh · khoảng 1 giờ 30 phút–2 giờ · ngừng cuối tháng",
+            "lead": "Santa Monica (Seaworld) — chuyến qua biển ngắn nhất, nhưng Seaworld đã báo ngừng hoạt động vào 31/12/2026.",
+            "shipsNote": "Jindo khởi hành 08:00 · 13:30",
+            "backNote": "Jeju → Jindo 15:00",
+            "fareNote": "Xem giá vé trên màn hình đặt vé của nhà vận hành.",
+            "tip": "Đừng lên kế hoạch khởi hành từ Jindo sau 31/12/2026; hãy xem Mokpo hoặc Wando thay thế.",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "ulleungTitle": "Phà Ulleungdo · Dokdo",
+        "ulleungAlertTitle": "Tính đến 21/12/2026 — cả hai tàu lớn từ Pohang đều ngừng hoạt động",
+        "ulleungAlert": "New Sea Dao Pearl bị hư khi đâm vào cầu cảng ở Cảng Pohang Yeongilman ngày 14/12 và đang sửa (mục tiêu chạy lại 31/12); El Dorado Express bảo trì định kỳ từ 9/12. Tàu thay thế Dokdo Dream chạy một chuyến ngày 16/12, dừng ngày 17/12 vì sóng lớn, dự kiến chạy lại 22/12 (ngày 22/12 đã hết vé). Tuyến Mukho, Gangneung và Hupo cũng không chạy (xem bên dưới). Xác nhận với nhà vận hành hoặc hệ thống đặt phà KSA trước khi đi.",
+        "portsTitle": "Cảng khởi hành đi Ulleungdo (mùa đông)",
+        "portStatus": {
+          "winter-reverse": "Đang chạy (thời gian biểu mùa đông)",
+          "repair": "Tạm ngừng để sửa tàu (mục tiêu chạy lại 31/12)",
+          "winter-off": "Nghỉ mùa đông (dự kiến chạy lại mùa xuân)",
+          "stopped": "Tạm ngừng (chưa có ngày chạy lại)",
+          "closed": "Ngừng dịch vụ (đã đóng cửa)"
+        },
+        "ports": {
+          "pohang-daejeo": {
+            "name": "Cảng cũ Pohang · Bến hành khách Pohang → Ulleung Dodong (một số ngày Sadong)",
+            "tag": "Daejeo Ferry El Dorado Express · phà nhanh · không chở xe",
+            "lead": "Catamaran 3.158 tấn (970 hành khách), khoảng 2 giờ 50 phút một chiều. Mùa đông (1/12–3/1) chạy ngược: Ulleung 09:00 → Pohang 11:50, Pohang 13:30 → Ulleung 16:20.",
+            "fare": "Phổ thông ₩81,000 (phụ phí nhiên liệu ₩14,300 riêng) · Hạng thương gia ₩121,500 · Hạng nhất ₩171,500. Giảm 70% mùa đông cho khách ở lại ít nhất một đêm (gồm người nước ngoài) đến 28/2/2027 — đặt qua điện thoại 1899-8114.",
+            "phone": "Daejeo Ferry 1899-8114",
+            "link": "https://daezer.com/main/main.html"
+          },
+          "pohang-cruise": {
+            "name": "Cảng Pohang Yeongilman → Cảng Ulleung Sadong",
+            "tag": "Ulleung Cruise New Sea Dao Pearl · phà chở ô tô 19.988 tấn · được chở xe",
+            "lead": "1.170 hành khách. Khởi hành 23:00 và đến Cảng Sadong khoảng 06:00 sáng hôm sau. Chiều về: Sadong 12:00 → Pohang 18:30. Chạy qua đêm, bạn ngủ trong cabin và thức dậy ở Ulleungdo.",
+            "fare": "Cabin 6 giường (In) ₩81,500 (phụ phí nhiên liệu ₩14,400 riêng) · 6 giường (Sea) ₩87,500 · 4 giường (In) ₩108,500 · 4 giường (Sea) ₩119,500.",
+            "phone": "Ulleung Cruise 1533-3370",
+            "link": "https://www.ulcruise.co.kr/"
+          },
+          "mukho": {
+            "name": "Cảng Mukho (Donghae) → Cảng Ulleung Dodong",
+            "tag": "Seaspovill Sea Star 1 · phà nhanh · không chở xe",
+            "lead": "442 hành khách, khoảng 2 giờ 40 phút một chiều. Mỗi mùa đông (tháng 11 đến cuối tháng 3) tuyến nghỉ và chạy lại vào mùa xuân; ngày chạy lại mùa đông 2026–27 chưa được công bố.",
+            "fare": "Khi chạy: người lớn một chiều ₩65,500 (gồm phí bến, phụ phí nhiên liệu riêng).",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "gangneung": {
+            "name": "Cảng Gangneung → Cảng Ulleung Jeodong",
+            "tag": "Seaspovill Sea Star 5 · phà nhanh · tạm ngừng",
+            "lead": "Khoảng 3 giờ một chiều. Ngừng hoạt động tháng 11/2025 vì giấy phép cơ sở cảng; tòa án phán quyết ngày 25/11/2026 rằng lệnh của Gangneung nên bị hủy, nhưng chưa có ngày chạy lại.",
+            "fare": "Khi chạy lại: phổ thông người lớn ₩66,500.",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "hupo": {
+            "name": "Cảng Hupo (Uljin) → Cảng Ulleung Sadong",
+            "tag": "H Coastal Ferry Ulleung Sunflower Cruise · đã ngừng dịch vụ",
+            "lead": "Dừng tháng 9/2025; giấy phép tàu khách ven biển của nhà vận hành chính thức đóng tháng 2/2026. Hiện không có phà thường lệ.",
+            "fare": "—",
+            "phone": "—",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "portLabels": {
+          "dep": "Khởi hành",
+          "back": "Chiều về",
+          "dur": "Hành trình",
+          "fare": "Giá vé",
+          "phone": "Đặt vé",
+          "status": "Tình trạng hiện tại"
+        },
+        "dokdoTitle": "Phà khách Ulleungdo ↔ Dokdo",
+        "dokdo": {
+          "name": "Dokdo Cruise (từ Cảng Sadong)",
+          "tag": "Ulleung Cruise Queen Star 2 · khứ hồi khoảng 4 giờ · ở Dokdo 30 phút",
+          "lead": "Chỉ đến được Dokdo qua Ulleungdo, bằng tàu khứ hồi trong ngày từ Sadong, Jeodong hoặc Dodong. Dokdo Cruise của Ulleung Cruise (Queen Star 2, 444 hành khách) rời Sadong lúc 06:40 (chuyến 1) và 14:45 (chuyến 2) — giờ thay đổi theo mùa và lịch tàu; tháng 12/2026 chạy lúc 08:00.",
+          "season": "Mùa: thường khoảng 15/3–15/11 (mỗi nhà vận hành tự quyết). Tính đến tháng 12/2026, Dokdo Cruise từ Sadong đang chạy; Sunrise (Jeodong) và Seaspovill (Dodong) chạy theo lịch mùa của họ.",
+          "fare": "Người lớn ₩63,500 (gồm phí bến, phụ phí nhiên liệu riêng) · Trẻ em ₩31,750 · Người cao tuổi ₩51,100",
+          "conditionsTitle": "Quy tắc lên bờ & lưu ý",
+          "conditions": [
+            "Không cần giấy phép lên bờ riêng: mua vé là nhà vận hành khai báo lên bờ cho bạn. Giới hạn lên bờ 470 người mỗi lần.",
+            "Khách chỉ được đi quanh khu cầu cảng Dongdo (20–30 phút); Seodo và cầu thang hải đăng bị cấm.",
+            "Khi sóng lớn, tàu có thể không cập bến và chuyến đi chuyển thành vòng quanh đảo không lên bờ.",
+            "Cần giấy tờ tùy thân có ảnh bản gốc — hộ chiếu với khách nước ngoài — để lên tàu. Không có giấy tờ, không lên tàu. Không mang thú nuôi.",
+            "Nếu hay say sóng, mang thuốc và chọn chuyến sáng khi biển thường êm hơn.",
+            "Đặt chuyến sáng vào ngày đầu ở Ulleungdo để có thêm cơ hội nếu tàu không cập bến được.",
+            "Khách nước ngoài đặt với tên, ngày sinh và số hộ chiếu đúng như trong hộ chiếu. Hệ thống đặt phà KSA (island.theksa.co.kr) chủ yếu bằng tiếng Hàn — gọi nhà vận hành (1533-3370) hoặc dùng cả đặt vé kết hợp KTX."
+          ],
+          "phone": "Ulleung Cruise 1533-3370",
+          "link": "https://www.ulcruise.co.kr/www/ulleungdo/tourism/dokdo"
+        },
+        "bookTitle": "Đặt phà & lưu ý",
+        "bookLinks": {
+          "ksa": "Đặt phà KSA (trước là 'Gasigo Sip-eun Seom')",
+          "jejudoferry": "Phà Jeju (Mokpo · Jindo)",
+          "seaferry": "Seaworld High-speed Ferry",
+          "ulcruise": "Ulleung Cruise",
+          "daejeo": "Daejeo Ferry",
+          "seaspovill": "Seaspovill",
+          "busanport": "Thông tin chạy tàu Cảng vụ Busan",
+          "komsa": "Tình trạng chạy tàu trực tiếp KOMSA"
+        },
+        "bookRows": [
+          "Đặt phà KSA — island.theksa.co.kr (trước là 'Gasigo Sip-eun Seom'; island.haewoon.co.kr cũ nay gộp về đây) hoặc ứng dụng KSA Passenger Ferry Booking. Tìm và đặt khoảng 100 tuyến đảo. Đặt không cần thành viên cần xác minh điện thoại và giao diện tiếng Anh có thể chưa đầy đủ, nên dùng kèm đường dây điện thoại của nhà vận hành hoặc quầy ở bến.",
+          "Jeju (Mokpo·Wando·Jindo) — đặt với Seaworld High-speed Ferry (seaferry.co.kr; phà Jeju ở jejudoferry.co.kr). Tuyến Wando·Yeosu·Nokdong·Samcheonpo qua KSA hoặc nhà vận hành.",
+          "Ulleungdo·Dokdo — trang Daejeo Ferry (daezer.com), Ulleung Cruise (ulcruise.co.kr) và Seaspovill (seaspovill.co.kr), qua điện thoại hoặc quầy ở bến. Có đặt vé kết hợp KTX từ Ga Pohang.",
+          "Mang giấy tờ tùy thân có ảnh bản gốc (hộ chiếu với người nước ngoài) cùng vé. Có mặt ở bến trước giờ khởi hành 30–60 phút để nhận vé.",
+          "Bờ đông (Ulleungdo·Dokdo) hay hủy vì thời tiết vào mùa đông. Kiểm tra tình trạng trực tiếp của nhà vận hành và KOMSA (komsa.or.kr) ngày hôm trước và sáng ngày đi, và để dự phòng một ngày sau ngày về.",
+          "Muốn mang ô tô đi Jeju, đặt chở xe riêng với vé hành khách. Giờ chốt xe khác nhau theo tàu — đến trước khởi hành 1–1,5 giờ."
+        ]
+      },
+      "search": {
+        "button": "Tìm kiếm",
+        "title": "Tìm trên toàn trang",
+        "placeholder": "Tìm sân bay, điểm tham quan, ga, xe buýt, phà (vd. Hongdae, Ga Busan, Gyeongbokgung)",
+        "hint": "Tìm sân bay, các quận & điểm tham quan Seoul, ga tàu điện ngầm, ga & tuyến KTX, xe buýt tốc hành, phà và danh sách kiểm khi đến tại một chỗ.",
+        "results": "Kết quả: {n}",
+        "noResults": "Không có gì khớp với \"{q}\". Thử từ khóa khác.",
+        "prompt": "Gõ từ khóa và kết quả hiện ngay.",
+        "close": "Đóng",
+        "openAria": "Mở tìm kiếm toàn trang",
+        "types": {
+          "airport": "Sân bay",
+          "section": "Cẩm nang",
+          "hub": "Quận · điểm tham quan Seoul",
+          "subway": "Ga tàu điện ngầm",
+          "rail": "Tàu hỏa",
+          "bus": "Xe buýt tốc hành",
+          "ferry": "Phà",
+          "jeju": "Jeju",
+          "checklist": "Danh sách kiểm",
+          "place": "Sơ đồ nhà ga",
+          "transit": "Thẻ đi lại",
+          "essential": "Đồ cần thiết",
+          "gmp": "Sân bay Gimpo",
+          "flow": "Tiện ích trên bản đồ 3D"
+        }
+      },
+      "sisters": {
+        "kicker": "Series K-Trip",
+        "aria": "Cẩm nang Series K-Trip",
+        "title": "Series K-Trip",
+        "sub": "Thêm cẩm nang trong gia đình K-Trip — mỗi cái mở trong tab mới.",
+        "newWin": "Mở trong tab mới",
+        "visit": "Xem",
+        "items": {
+          "kculture": {
+            "emoji": "🎬",
+            "no": "K-Culture",
+            "name": "Cẩm nang điểm đến K-POP & K-Drama",
+            "short": "K-POP & Drama",
+            "desc": "16 địa điểm hành hương cho fan K-POP và K-Drama — trụ sở công ty, đài truyền hình và phim trường, kèm địa chỉ thật, ga gần nhất, giờ mở cửa và chỉ đường.",
+            "cta": "Mở cẩm nang K-culture"
+          },
+          "camping": {
+            "emoji": "🏕️",
+            "no": "Ngoài trời",
+            "name": "Bản đồ cắm trại · xe van · câu cá Hàn Quốc",
+            "short": "Cắm trại & câu cá",
+            "desc": "45 điểm cắm trại, xe van, cắm trại hoang dã và câu cá khắp Hàn Quốc, bản đồ theo vùng kèm ảnh thật — cẩm nang tiếng Hàn cho chuyến đi nội địa.",
+            "cta": "Mở bản đồ cắm trại"
+          }
+        }
+      },
+      "maintabs": {
+        "aria": "Các mục cẩm nang",
+        "items": {
+          "arrival": {
+            "emoji": "✈️",
+            "label": "Đến sân bay",
+            "sub": "Video · danh sách kiểm · sơ đồ"
+          },
+          "seoul": {
+            "emoji": "🏙️",
+            "label": "Seoul · Jeju",
+            "sub": "Địa điểm · khu · đường đi"
+          },
+          "transit": {
+            "emoji": "🚄",
+            "label": "KTX · Xe buýt · Phà",
+            "sub": "Tàu · xe buýt tốc hành · phà"
+          },
+          "metro": {
+            "emoji": "🚇",
+            "label": "Tàu điện ngầm & mẹo",
+            "sub": "Sơ đồ · thẻ đi lại · đồ cần thiết"
+          },
+          "sister": {
+            "emoji": "🌐",
+            "label": "Thêm cẩm nang K",
+            "sub": "Series K-Trip"
+          }
+        },
+        "emptyTitle": "Mục này chưa có cho Sân bay Gimpo",
+        "emptyBody": "Bạn có thể xem trong cẩm nang Incheon (ICN) đầy đủ.",
+        "emptyCta": "Mở cẩm nang Incheon"
+      },
+      "flow": {
+        "badge": "Hướng dẫn 3D",
+        "airport": {
+          "title": "Từ máy bay đến tàu trong 4 bước",
+          "intro": "Từ sảnh đến đến đường sắt sân bay và xe buýt — bốn bước đơn giản.",
+          "alt": "Hướng dẫn 3D sân bay — sảnh đến tầng 1, đổi tiền, thẻ SIM, cửa hàng tiện lợi, nhà vệ sinh, thang cuốn, đường sắt sân bay và bến xe buýt tầng B1",
+          "steps": [
+            {
+              "t": "Bước ra sảnh đến tầng 1",
+              "d": "Sau khi qua nhập cảnh và nhận hành lý, bạn ở sảnh đến (Cửa đến tầng 1)."
+            },
+            {
+              "t": "Tiền mặt, SIM, cửa hàng tiện lợi, nhà vệ sinh",
+              "d": "Dọc sảnh là quầy đổi tiền, quầy thẻ SIM, cửa hàng tiện lợi và nhà vệ sinh nằm cạnh nhau."
+            },
+            {
+              "t": "Đi thang cuốn xuống tầng B1",
+              "d": "Thang cuốn giữa sảnh dẫn xuống tầng đường sắt sân bay và xe buýt. Mua vé và thẻ đi lại ở máy bán hàng tầng B1."
+            },
+            {
+              "t": "Đường sắt sân bay (AREX) hoặc xe buýt",
+              "d": "Qua cổng để lên tàu AREX, hoặc đi bộ ra bến xe buýt cho limousine và xe buýt thành phố."
+            }
+          ],
+          "note": "Sân bay Gimpo cũng đi y như vậy — từ sảnh đến tầng 1, thang cuốn xuống tuyến 5, tuyến 9 và AREX ga Sân bay Gimpo."
+        },
+        "seoul": {
+          "title": "Ga Seoul 3D — sảnh tầng 2 → KTX tầng 1 → tàu điện ngầm B1",
+          "alt": "Hướng dẫn 3D Ga Seoul — sảnh chính tầng 2 với quầy vé, cửa hàng tiện lợi và nhà vệ sinh, sân ga KTX tầng 1, tàu điện ngầm tuyến 1 và 4 cùng AREX tầng B1",
+          "steps": [
+            {
+              "t": "Bắt đầu ở sảnh chính tầng 2",
+              "d": "Khi đến Ga Seoul, sảnh chính tầng 2 (Main Concourse 2F) là mốc của bạn."
+            },
+            {
+              "t": "Vé, cửa hàng tiện lợi, nhà vệ sinh ở tầng 2",
+              "d": "Mua vé KTX ở quầy vé, ghé cửa hàng tiện lợi hoặc nhà vệ sinh, rồi đi thang cuốn xuống."
+            },
+            {
+              "t": "Đi thang cuốn xuống sân ga KTX tầng 1",
+              "d": "Ở tầng 1, kiểm tra tàu và số toa trên sân ga rồi lên tàu."
+            },
+            {
+              "t": "Chuyển tuyến: xuống tầng B1 (tuyến 1·4, AREX)",
+              "d": "Đi thang cuốn xuống tầng tàu điện ngầm B1, qua cổng rồi chuyển sang tuyến 1, tuyến 4 hoặc đường sắt sân bay (AREX)."
+            }
+          ],
+          "note": "Thang cuốn nối tầng 2, tầng 1 và B1 trực tiếp — đổi tầng không cần vé."
+        },
+        "busan": {
+          "title": "Ga Busan 3D — sân ga KTX → sảnh tầng 2 → tàu điện tuyến 1 & xe buýt thành phố",
+          "alt": "Hướng dẫn 3D Ga Busan — sân ga KTX, sảnh chính tầng 2 với quầy vé, cửa hàng tiện lợi và nhà vệ sinh, tàu điện ngầm tuyến 1 và bến xe buýt thành phố tầng 1",
+          "steps": [
+            {
+              "t": "Xuống KTX ở sân ga",
+              "d": "Bước ra khỏi KTX tại Ga Busan, thang cuốn ở ngay trước mặt."
+            },
+            {
+              "t": "Đi thang cuốn lên sảnh chính tầng 2",
+              "d": "Ở tầng 2 (Main Hall 2F) có quầy vé, cửa hàng tiện lợi, nhà vệ sinh và chỗ ngồi."
+            },
+            {
+              "t": "Làm việc ở tầng 2 rồi xuống lại",
+              "d": "Đổi vé hoặc ghé cửa hàng tiện lợi và nhà vệ sinh, rồi đi thang cuốn xuống tầng 1."
+            },
+            {
+              "t": "Tầng 1: tàu điện ngầm tuyến 1 hoặc xe buýt thành phố",
+              "d": "Đi theo biển tàu điện ngầm tuyến 1 xuống dưới, hoặc ra bến xe buýt thành phố trước ga."
+            }
+          ],
+          "note": "Ở Ga Busan, sân ga KTX nằm ở tầng 1 và sảnh chính ở tầng 2 — ngược với Ga Seoul."
+        },
+        "ui": {
+          "play": "Phát",
+          "pause": "Tạm dừng",
+          "restart": "Đi lại từ đầu",
+          "here": "Đây rồi!",
+          "walking": "Đang đi…",
+          "tap": "Chạm vào một tiện ích hoặc tìm kiếm — nhân vật sẽ đi đến đó",
+          "stepAria": "Xem bước {n} — {t}",
+          "spotAria": "Đi đến {name}",
+          "start": "Điểm xuất phát"
+        },
+        "spots": {
+          "airport": {
+            "arrival": "Sảnh đến tầng 1",
+            "exchange": "Đổi tiền",
+            "sim": "Thẻ SIM",
+            "store": "Cửa hàng tiện lợi",
+            "restroom": "Nhà vệ sinh",
+            "pharmacy": "Nhà thuốc",
+            "escalator": "Thang cuốn",
+            "arex": "Tàu AREX",
+            "bus": "Bến xe buýt"
+          },
+          "seoul": {
+            "concourse": "Sảnh chính tầng 2",
+            "ticket": "Quầy vé",
+            "store": "Cửa hàng tiện lợi",
+            "restroom": "Nhà vệ sinh",
+            "escalator": "Thang cuốn",
+            "ktx": "Sân ga KTX",
+            "subway": "Tàu điện ngầm tầng hầm"
+          },
+          "busan": {
+            "platform": "Sân ga KTX",
+            "ticket": "Quầy vé",
+            "store": "Cửa hàng tiện lợi",
+            "restroom": "Nhà vệ sinh",
+            "hall": "Sảnh chính tầng 2",
+            "escalator": "Thang cuốn",
+            "subway": "Tuyến tàu điện số 1",
+            "bus": "Bến xe buýt thành phố"
+          }
+        }
+      },
+      "totop": "Lên đầu trang",
+      "series": {
+        "aria": "Cẩm nang Series K-Trip",
+        "kicker": "Series K-Trip",
+        "home": {
+          "emoji": "✈️",
+          "name": "Sân bay & Giao thông"
         }
       }
     }
@@ -13447,24 +18973,6 @@ window.KAG = {
         "flag": "🇫🇷",
         "name": "Français",
         "ready": true
-      },
-      {
-        "code": "de",
-        "flag": "🇩🇪",
-        "name": "Deutsch",
-        "ready": false
-      },
-      {
-        "code": "it",
-        "flag": "🇮🇹",
-        "name": "Italiano",
-        "ready": false
-      },
-      {
-        "code": "ru",
-        "flag": "🇷🇺",
-        "name": "Русский",
-        "ready": false
       }
     ],
     "items": [
@@ -14137,35 +19645,45 @@ window.KAG = {
       "en": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/104972/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/104972/?aid=149129",
-      "fr": "https://www.klook.com/fr/activity/104972-xplori-4g-5g-esim-korea/?aid=149129"
+      "fr": "https://www.klook.com/fr/activity/104972-xplori-4g-5g-esim-korea/?aid=149129",
+      "th": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129",
+      "vi": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129"
     },
     "arex": {
       "ko": "https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129&aff_adid=1685025",
       "en": "https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/1163/?aid=149129",
-      "fr": "https://www.klook.com/fr/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129"
+      "fr": "https://www.klook.com/fr/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
+      "th": "https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
+      "vi": "https://www.klook.com/vi/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129"
     },
     "lotteworld": {
       "ko": "https://www.klook.com/ko/activity/45338-lotte-world-ticket-seoul/?aid=149129&aff_adid=1685033",
       "en": "https://www.klook.com/en-US/activity/251-lotte-world-seoul/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/251-lotte-world-seoul/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/251-lotte-world-seoul/?aid=149129",
-      "fr": "https://www.klook.com/fr/activity/251-lotte-world-seoul/?aid=149129"
+      "fr": "https://www.klook.com/fr/activity/251-lotte-world-seoul/?aid=149129",
+      "th": "https://www.klook.com/en-US/activity/251-lotte-world-seoul/?aid=149129",
+      "vi": "https://www.klook.com/vi/activity/251-lotte-world-seoul/?aid=149129"
     },
     "seoulsky": {
       "ko": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129&aff_adid=1685034",
       "en": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/17678-lotte-world-sky-admission/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/17678-lotte-world-sky-admission/?aid=149129",
-      "fr": "https://www.klook.com/fr/activity/17678-lotte-world-sky-admission/?aid=149129"
+      "fr": "https://www.klook.com/fr/activity/17678-lotte-world-sky-admission/?aid=149129",
+      "th": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129",
+      "vi": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129"
     },
     "korailpass": {
       "ko": "https://www.klook.com/ko/activity/2847-korea-rail-pass-seoul/?aid=149129",
       "en": "https://www.klook.com/en-US/activity/2847-korea-rail-pass-seoul/?aid=149129",
       "ja": "https://www.klook.com/ja/activity/2847-korea-rail-pass-seoul/?aid=149129",
       "zh": "https://www.klook.com/zh-CN/activity/2847-korea-rail-pass-seoul/?aid=149129",
-      "fr": "https://www.klook.com/fr/activity/2847-korea-rail-pass-seoul/?aid=149129"
+      "fr": "https://www.klook.com/fr/activity/2847-korea-rail-pass-seoul/?aid=149129",
+      "th": "https://www.klook.com/en-US/activity/2847-korea-rail-pass-seoul/?aid=149129",
+      "vi": "https://www.klook.com/vi/activity/2847-korea-rail-pass-seoul/?aid=149129"
     }
   },
   "jeju": {
@@ -16317,6 +21835,558 @@ window.KAG = {
     {
       "id": "camping",
       "url": "https://korea-camping-guide.vercel.app/"
+    },
+    {
+      "id": "kfood",
+      "url": "https://korea-food-guide-two.vercel.app/",
+      "hidden": true
+    },
+    {
+      "id": "worldtrip",
+      "url": "https://world-trip-guide.vercel.app/",
+      "hidden": true
     }
-  ]
+  ],
+  "flowMap": {
+    "airport": {
+      "start": "arrival",
+      "steps": {
+        "1": "arrival",
+        "2": "exchange",
+        "3": "escalator",
+        "4": "arex"
+      },
+      "stepGroup": {
+        "2": [
+          "exchange",
+          "sim",
+          "store",
+          "restroom"
+        ],
+        "4": [
+          "arex",
+          "bus"
+        ]
+      },
+      "spots": [
+        {
+          "id": "arrival",
+          "x": 41.5,
+          "y": 37,
+          "kw": "입국장 arrival arrivals arrival hall 입국 arrival gate 到着 到达 入境 到着ロビー arrivée arrivées llegada 도착 สนามบิน ขาเข้า nhập cảnh đến sân bay",
+          "via": []
+        },
+        {
+          "id": "exchange",
+          "x": 52,
+          "y": 28.5,
+          "kw": "환전 currency exchange 両替 换钱 兑换 change bureau de change แลกเงิน đổi tiền money",
+          "via": [
+            [
+              45,
+              39
+            ],
+            [
+              51,
+              34.5
+            ]
+          ]
+        },
+        {
+          "id": "sim",
+          "x": 59,
+          "y": 30.5,
+          "kw": "유심 sim card usim sim卡 simカード carte sim ซิม การ์ด thẻ sim",
+          "via": [
+            [
+              45,
+              39
+            ],
+            [
+              52,
+              35
+            ],
+            [
+              56,
+              32.5
+            ]
+          ]
+        },
+        {
+          "id": "store",
+          "x": 66.5,
+          "y": 37.5,
+          "kw": "편의점 convenience store コンビニ 便利店 supérette épicerie ร้านสะดวกซื้อ cửa hàng tiện lợi",
+          "via": [
+            [
+              46,
+              40
+            ],
+            [
+              56,
+              39.5
+            ],
+            [
+              62,
+              38.5
+            ]
+          ]
+        },
+        {
+          "id": "restroom",
+          "x": 73,
+          "y": 40.5,
+          "kw": "화장실 restroom restrooms toilet toilette トイレ 洗手间 toilettes wc ห้องน้ำ nhà vệ sinh",
+          "via": [
+            [
+              46,
+              40
+            ],
+            [
+              56,
+              40
+            ],
+            [
+              64,
+              39
+            ],
+            [
+              69,
+              39
+            ]
+          ]
+        },
+        {
+          "id": "pharmacy",
+          "x": 78.5,
+          "y": 36.5,
+          "kw": "약국 pharmacy drugstore 薬局 药房 pharmacie ร้านขายยา nhà thuốc quầy thuốc",
+          "via": [
+            [
+              46,
+              39
+            ],
+            [
+              56,
+              37
+            ],
+            [
+              63,
+              35
+            ]
+          ]
+        },
+        {
+          "id": "escalator",
+          "x": 57,
+          "y": 63,
+          "kw": "에스컬레이터 escalator エスカレーター 扶梯 escalier mécanique บันไดเลื่อน thang cuốn",
+          "via": [
+            [
+              47,
+              41
+            ],
+            [
+              52,
+              52
+            ]
+          ]
+        },
+        {
+          "id": "arex",
+          "x": 31,
+          "y": 64,
+          "kw": "arex 공항철도 airport railroad airport railway 空港鉄道 机场铁路 空港列車 รถไฟ AREX tàu AREX 공항 철도 train 기차",
+          "via": [
+            [
+              47,
+              42
+            ],
+            [
+              55,
+              57
+            ],
+            [
+              47,
+              65
+            ],
+            [
+              39,
+              65
+            ]
+          ]
+        },
+        {
+          "id": "bus",
+          "x": 69,
+          "y": 70,
+          "kw": "버스 bus バス 巴士 autobus รถบัส xe buýt limousine 리무진",
+          "via": [
+            [
+              47,
+              42
+            ],
+            [
+              55,
+              60
+            ],
+            [
+              61,
+              68
+            ],
+            [
+              65,
+              70
+            ]
+          ]
+        }
+      ]
+    },
+    "seoul": {
+      "start": "concourse",
+      "steps": {
+        "1": "concourse",
+        "2": "ticket",
+        "3": "ktx",
+        "4": "subway"
+      },
+      "stepGroup": {
+        "2": [
+          "ticket",
+          "store",
+          "restroom"
+        ],
+        "3": [
+          "escalator",
+          "ktx"
+        ],
+        "4": [
+          "escalator",
+          "subway"
+        ]
+      },
+      "spots": [
+        {
+          "id": "concourse",
+          "x": 31,
+          "y": 52,
+          "kw": "대합실 concourse main concourse main hall コンコース 待合ホール 大厅 hall salle des pas perdus โถงผู้โดยสาร sảnh chính sảnh chờ",
+          "via": []
+        },
+        {
+          "id": "ticket",
+          "x": 59,
+          "y": 39,
+          "kw": "매표 ticket office tickets きっぷうりば 售票处 guichet billetterie ตู้ขายตั๋ว vé quầy vé",
+          "via": [
+            [
+              37,
+              48
+            ],
+            [
+              50,
+              45
+            ]
+          ]
+        },
+        {
+          "id": "store",
+          "x": 70,
+          "y": 43,
+          "kw": "편의점 convenience store コンビニ 便利店 supérette épicerie ร้านสะดวกซื้อ cửa hàng tiện lợi",
+          "via": [
+            [
+              37,
+              48
+            ],
+            [
+              52,
+              46
+            ],
+            [
+              63,
+              43.5
+            ]
+          ]
+        },
+        {
+          "id": "restroom",
+          "x": 80.5,
+          "y": 47,
+          "kw": "화장실 restroom restrooms toilet トイレ 洗手间 toilettes wc ห้องน้ำ nhà vệ sinh",
+          "via": [
+            [
+              37,
+              48
+            ],
+            [
+              54,
+              46
+            ],
+            [
+              67,
+              45
+            ],
+            [
+              75,
+              46
+            ]
+          ]
+        },
+        {
+          "id": "escalator",
+          "x": 60,
+          "y": 51,
+          "kw": "에스컬레이터 escalator エスカレーター 扶梯 escalier mécanique บันไดเลื่อน thang cuốn",
+          "via": [
+            [
+              37,
+              48
+            ],
+            [
+              50,
+              49
+            ]
+          ]
+        },
+        {
+          "id": "ktx",
+          "x": 42,
+          "y": 66,
+          "kw": "ktx 승강장 platform ktx train ホーム 站台 月台 quai ชานชาลา sân ga",
+          "via": [
+            [
+              37,
+              48
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              59,
+              55
+            ],
+            [
+              52,
+              62
+            ]
+          ]
+        },
+        {
+          "id": "subway",
+          "x": 67,
+          "y": 84,
+          "kw": "지하철 subway metro 地下鉄 地铁 métro รถไฟใต้ดิน tàu điện ngầm",
+          "via": [
+            [
+              37,
+              48
+            ],
+            [
+              52,
+              52
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              61,
+              78
+            ]
+          ]
+        }
+      ]
+    },
+    "busan": {
+      "start": "platform",
+      "steps": {
+        "1": "platform",
+        "2": "hall",
+        "3": "store",
+        "4": "subway"
+      },
+      "stepGroup": {
+        "2": [
+          "escalator",
+          "hall",
+          "ticket"
+        ],
+        "3": [
+          "store",
+          "restroom"
+        ],
+        "4": [
+          "subway",
+          "bus"
+        ]
+      },
+      "spots": [
+        {
+          "id": "platform",
+          "x": 22,
+          "y": 56,
+          "kw": "ktx 승강장 platform ktx platform ktx train ホーム 站台 月台 quai ชานชาลา sân ga",
+          "via": []
+        },
+        {
+          "id": "ticket",
+          "x": 52,
+          "y": 32,
+          "kw": "매표 ticket counter ticket office tickets きっぷうりば 售票处 guichet billetterie ตู้ขายตั๋ว vé quầy vé",
+          "via": [
+            [
+              27,
+              54
+            ],
+            [
+              36,
+              51
+            ],
+            [
+              45,
+              43
+            ]
+          ]
+        },
+        {
+          "id": "store",
+          "x": 60,
+          "y": 36,
+          "kw": "편의점 convenience store コンビニ 便利店 supérette épicerie ร้านสะดวกซื้อ cửa hàng tiện lợi",
+          "via": [
+            [
+              27,
+              54
+            ],
+            [
+              36,
+              51
+            ],
+            [
+              48,
+              42
+            ],
+            [
+              55,
+              38
+            ]
+          ]
+        },
+        {
+          "id": "restroom",
+          "x": 69,
+          "y": 39,
+          "kw": "화장실 restroom restrooms toilet トイレ 洗手间 toilettes wc ห้องน้ำ nhà vệ sinh",
+          "via": [
+            [
+              27,
+              54
+            ],
+            [
+              36,
+              51
+            ],
+            [
+              48,
+              42
+            ],
+            [
+              60,
+              40
+            ]
+          ]
+        },
+        {
+          "id": "hall",
+          "x": 46,
+          "y": 46,
+          "kw": "대합실 main hall concourse 待合ホール コンコース 大厅 hall salle d'attente โถงรอ sảnh chính",
+          "via": [
+            [
+              27,
+              54
+            ],
+            [
+              36,
+              51
+            ]
+          ]
+        },
+        {
+          "id": "escalator",
+          "x": 36,
+          "y": 51,
+          "kw": "에스컬레이터 escalator エスカレーター 扶梯 escalier mécanique บันไดเลื่อน thang cuốn",
+          "via": [
+            [
+              27,
+              54
+            ]
+          ]
+        },
+        {
+          "id": "subway",
+          "x": 74,
+          "y": 62,
+          "kw": "지하철 subway metro line 1 地下鉄 地铁 métro รถไฟใต้ดิน tàu điện ngầm",
+          "via": [
+            [
+              27,
+              54
+            ],
+            [
+              36,
+              51
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              60,
+              55
+            ],
+            [
+              67,
+              60
+            ]
+          ]
+        },
+        {
+          "id": "bus",
+          "x": 52,
+          "y": 77,
+          "kw": "버스 city bus bus 市内バス バス 市内巴士 公交 bus urbain รถเมล์ xe buýt",
+          "via": [
+            [
+              27,
+              54
+            ],
+            [
+              36,
+              51
+            ],
+            [
+              48,
+              50
+            ],
+            [
+              55,
+              60
+            ],
+            [
+              53,
+              70
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "affiliateNote": {
+    "th": "th-TH product pages were not confirmed by web search on 2026-12-22, so th uses the English (en-US) product page with aid=149129. Replace with a confirmed klook.com/th/activity/... link when available.",
+    "vi": "klook.com/vi/activity/1163, /251 and /2847 were confirmed by web search; /104972 and /17678 were not, so those two use the English (en-US) product page with aid=149129."
+  }
 };

@@ -21,6 +21,10 @@
   };
   var VIEWS = ['auto', 'mobile', 'pc'];
   var TABS = ['arrival', 'seoul', 'transit', 'metro', 'sister'];
+  var CAR_MS = 4500;        /* airport carousel: auto-advance interval */
+  var CAR_PAUSE_MS = 8000;  /* pause auto-advance this long after a touch */
+  var LANG_FLAG = { en: '🇺🇸', ja: '🇯🇵', zh: '🇨🇳', ko: '🇰🇷', fr: '🇫🇷', th: '🇹🇭', vi: '🇻🇳' };
+  var WALKER_SVG = '<svg viewBox="0 0 36 44" aria-hidden="true" focusable="false"><ellipse cx="18" cy="41.5" rx="9" ry="2.2" fill="rgba(12,26,51,.22)"/><path d="M8.5 27h19l3.5 13H5z" fill="#F0629A"/><path d="M13 27h10l1 13H12z" fill="#FFD34E"/><rect x="12" y="20" width="12" height="9" rx="4" fill="#FFE3C2"/><path d="M9 21c1-5 6-6.5 9-6.5s8 1.5 9 6.5c-2-1.6-5-2.3-9-2.3s-7 .7-9 2.3z" fill="#FFF"/><circle cx="18" cy="12" r="7.5" fill="#FFE3C2"/><path d="M10.5 12A7.5 7.5 0 0118 4.5 7.5 7.5 0 0125.5 12c0-5-3.4-8.5-7.5-8.5S10.5 7 10.5 12z" fill="#2B2B3A"/><circle cx="15.4" cy="12.6" r="1.1" fill="#2B2B3A"/><circle cx="20.6" cy="12.6" r="1.1" fill="#2B2B3A"/><path d="M15.8 15.2c1.4 1.2 3 1.2 4.4 0" fill="none" stroke="#C9617F" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="9.5" r="2.2" fill="#2B2B3A"/><circle cx="24" cy="9.5" r="2.2" fill="#2B2B3A"/></svg>';
   var PC_MIN = 960;      /* auto mode: viewports at least this wide get the PC layout */
   var PC_CANVAS = 1040;  /* forced PC mode on a narrow screen is fitted to this canvas width */
   var SITE_URL = 'https://sonjinwook.github.io/KOREA/';
@@ -73,6 +77,8 @@
     if (nav.indexOf('ja') === 0) return 'ja';
     if (nav.indexOf('zh') === 0) return 'zh';
     if (nav.indexOf('fr') === 0) return 'fr';
+    if (nav.indexOf('th') === 0) return 'th';
+    if (nav.indexOf('vi') === 0) return 'vi';
     return 'en';
   }
 
@@ -122,8 +128,17 @@
     flashSel: null,
     view: safeSession(SESSION.view, VIEWS) || 'auto',
     tab: safeSession(SESSION.tab, TABS) || 'arrival',
-    sel: null
+    sel: null,
+    carDir: 'next',
+    langOpen: false,
+    flowTarget: {},
+    flowPaused: false
   };
+  var carNextAt = Date.now() + CAR_MS;
+  var carSwipedAt = 0;
+  var carLastScroll = 0;
+  var carDrag = null;
+  var flowAnim = null;
 
   function c() { return D.copy[state.lang]; }
   function affUrl(key) {
@@ -286,10 +301,19 @@
     }
     var nav = document.getElementById('langs');
     nav.setAttribute('aria-label', tx.langAria);
-    nav.innerHTML = D.langs.map(function (l) {
-      return '<button type="button" data-lang="' + l.code + '" lang="' + l.htmlLang + '" aria-pressed="' +
-        (l.code === state.lang) + '">' + esc(l.label) + '</button>';
-    }).join('');
+    state.langOpen = false;
+    nav.innerHTML = '<button type="button" class="lang-globe" id="langBtn" data-act="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="' + esc(tx.langAria) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.7 2.6 4.1 5.6 4.1 9s-1.4 6.4-4.1 9c-2.7-2.6-4.1-5.6-4.1-9S9.3 5.6 12 3z"/></svg>' +
+        '<span class="lang-cur">' + esc(lm.short || lm.code.toUpperCase()) + '</span></button>' +
+      '<div class="lang-menu" id="langMenu" role="menu" aria-label="' + esc(tx.langAria) + '" hidden>' +
+        D.langs.map(function (l) {
+          var on = l.code === state.lang;
+          return '<button type="button" class="lang-item" role="menuitemradio" aria-checked="' + on + '" data-lang="' + l.code + '" lang="' + l.htmlLang + '">' +
+            '<span class="lang-flag" aria-hidden="true">' + esc(LANG_FLAG[l.code] || '🌐') + '</span>' +
+            '<span class="lang-name">' + esc(l.label) + '</span>' +
+            (on ? '<span class="lang-check" aria-hidden="true">✓</span>' : '') + '</button>';
+        }).join('') +
+      '</div>';
     var vb = document.getElementById('viewbar');
     if (vb) {
       var vw = tx.view || {}, sh = tx.share || {};
@@ -309,7 +333,7 @@
     var tx = c().sisters || {}, items = tx.items || {}, out = [];
     for (var i = 0; i < SISTERS.length; i++) {
       var s = SISTERS[i], it = s && items[s.id];
-      if (!s || !it || !s.url) continue;
+      if (!s || s.hidden || !it || !s.url) continue;
       out.push({ id: s.id, url: s.url, emoji: it.emoji || '', no: it.no || '', name: it.name || '', short: it.short || it.name || '', desc: it.desc || '', cta: it.cta || tx.visit || '' });
     }
     return out;
@@ -364,21 +388,70 @@
       }).join('') + '</ul></nav>';
   }
 
-  function tabBtn(code, tx) {
-    var t = tx.tabs[code], on = state.airport === code;
-    return '<button type="button" class="tab" data-airport="' + code + '" aria-pressed="' + on +
-      '" aria-label="' + esc(code.toUpperCase() + ' — ' + t.full) + '">' +
-      '<span class="tab-city">' + esc(t.chip || t.city) + '</span></button>';
+  function isReduced() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
+  function carTouch() { carNextAt = Date.now() + CAR_PAUSE_MS; }
+  function syncCarPause() { carNextAt = Date.now() + 400; }
 
-  /* Airport selector — compact secondary chips, moved below the hero (above the 5 main tabs) */
+  /* Airport selector — an auto-advancing horizontal carousel (Incheon / Gimpo / Jeju) below the hero.
+     Auto-advance only while the carousel is on screen and the ✈️ arrival tab is active, so
+     nothing changes under a reader; a tap or swipe pauses it for 8 seconds. */
   function renderTabs() {
     var tx = c();
-    return '<nav class="tabs" id="airportTabs" aria-label="' + esc(tx.airportLabel) + '">' +
-      '<span class="tabs-lbl">' + esc(tx.airportLabel) + '</span>' +
-      '<div class="tab-row three" role="group" aria-label="' + esc(tx.airportLabel) + '">' +
-        tabBtn('icn', tx) + tabBtn('gmp', tx) + tabBtn('cju', tx) +
-      '</div></nav>';
+    var idx = Math.max(0, AIRPORTS.indexOf(state.airport));
+    var dir = state.carDir === 'prev' ? 'prev' : 'next';
+    var slides = AIRPORTS.map(function (code, i) {
+      var t = tx.tabs[code], on = i === idx;
+      return '<button type="button" class="car-slide' + (on ? ' is-on is-in-' + dir : '') + '" data-airport="' + code + '" aria-pressed="' + on +
+        '" aria-label="' + esc(t.chip + ' — ' + t.full) + '" tabindex="' + (on ? '0' : '-1') + '">' +
+        '<span class="car-emoji" aria-hidden="true">' + (code === 'cju' ? '🏝️' : '✈️') + '</span>' +
+        '<span class="car-txt"><span class="car-name">' + esc(t.chip || t.city) + '</span>' +
+        '<span class="car-sub">' + esc(t.full) + '</span></span></button>';
+    }).join('');
+    var dots = AIRPORTS.map(function (code, i) {
+      var t = tx.tabs[code];
+      return '<button type="button" class="car-dot' + (i === idx ? ' is-on' : '') + '" data-cardot="' + i + '" aria-label="' + esc(t.chip) +
+        ' (' + (i + 1) + '/' + AIRPORTS.length + ')"' + (i === idx ? ' aria-current="true"' : '') + '></button>';
+    }).join('');
+    return '<nav class="tabs car" id="airportTabs" aria-label="' + esc(tx.airportLabel) + '">' +
+      '<div class="car-view" data-carview>' +
+        '<div class="car-track" style="transform:translateX(-' + (idx * 100) + '%)">' + slides + '</div>' +
+      '</div>' +
+      '<div class="car-bar"><span class="tabs-lbl">' + esc(tx.airportLabel) + '</span>' +
+        '<div class="car-dots" role="group" aria-label="' + esc(tx.airportLabel) + '">' + dots + '</div>' +
+        '<span class="car-count" aria-hidden="true">' + (idx + 1) + ' / ' + AIRPORTS.length + '</span></div>' +
+      '</nav>';
+  }
+
+  function switchAirport(code, auto) {
+    if (code === state.airport || AIRPORTS.indexOf(code) < 0) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var from = AIRPORTS.indexOf(state.airport), to = AIRPORTS.indexOf(code);
+    state.carDir = (to === (from + 1) % AIRPORTS.length) ? 'next' : 'prev';
+    state.airport = code; ssSet(SESSION.airport, code);
+    state.sel = null; state.cat = 'all'; ssSet(SESSION.cat, 'all');
+    if (code === 'cju' && !(c().jeju.spots.items[state.spot])) state.spot = JEJU_ORDER[0];
+    render();
+    if (auto) window.scrollTo(0, y);
+  }
+  function carouselCanRun() {
+    if (isReduced() || document.hidden || state.langOpen) return false;
+    if (Date.now() - carLastScroll < 450) return false; /* never switch while the page is scrolling */
+    if (modal && !modal.hidden) return false;
+    if (state.tab !== 'arrival') return false;
+    var el = document.getElementById('airportTabs');
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    return r.bottom > 0 && r.top < vh;
+  }
+  function carouselTick() {
+    if (Date.now() < carNextAt) return;
+    if (!carouselCanRun()) { carNextAt = Date.now() + 500; return; }
+    var cur = AIRPORTS.indexOf(state.airport);
+    carNextAt = Date.now() + CAR_MS;
+    switchAirport(AIRPORTS[(cur + 1) % AIRPORTS.length], true);
   }
 
   function renderHubNav() {
@@ -550,9 +623,7 @@
       body = '<div class="card vcard"' + vlangAttr + '><div class="vsoonpanel" role="note">' +
         '<h3>' + esc(fmt(ui.inProductionTitle, { name: nat.name })) + '</h3>' +
         '<p>' + esc(fmt(ui.inProductionBody, { name: nat.name })) + '</p>' +
-        '<div class="vsooncard"><span class="vplay" aria-hidden="true">▶</span><span class="vtxt">' +
-        '<span class="vtitle">' + esc(vtx.videoTitle) + '</span><span class="vmeta">' + esc(vtx.videoMeta) + '</span></span>' +
-        '<span class="vsoon">' + esc(ui.soonBadge) + '</span></div></div>' +
+        '<button type="button" class="btn key" data-vlang="en">' + esc(ui.upcomingCta) + '</button></div>' +
         renderVideoSteps(vlang, null) + '</div>';
     } else {
       body = '<div class="card vcard"><div class="vsoonpanel" role="note">' +
@@ -1141,6 +1212,17 @@
     (tx.cards.items || []).forEach(function (it) {
       add('essential', it.title, it.tag, [it.title, it.tag, it.text, it.cta].join(' '), { airport: 'icn', scroll: '#sec-essentials' });
     });
+    ['airport', 'seoul', 'busan'].forEach(function (fk) {
+      var fm = (D.flowMap || {})[fk]; if (!fm) return;
+      var ftx = (tx.flow || {})[fk] || {};
+      var names = ((tx.flow || {}).spots || {})[fk] || {};
+      var placeName = fk === 'airport' ? (tx.tabs.icn.full || tx.tabs.icn.chip) : (((tx.rail || {}).stations || {})[fk] || {}).name || fk;
+      fm.spots.forEach(function (sp) {
+        var nm = names[sp.id] || sp.id;
+        add('flow', nm, placeName + ' · ' + (ftx.title || ''), [nm, sp.kw || '', sp.id, fk, ftx.title || ''].join(' '),
+          { airport: 'icn', flowKey: fk, flowSpot: sp.id, scroll: '#flowfig-' + fk, flash: '#flowfig-' + fk });
+      });
+    });
     state.searchIdx = out; state.searchIdxLang = state.lang;
     return out;
   }
@@ -1157,7 +1239,10 @@
         if (ttl.indexOf(t) === 0) score += 25; else if (ttl.indexOf(t) >= 0) score += 15;
         if ((e.sub || '').toLowerCase().indexOf(t) >= 0) score += 6;
       });
-      if (ok) hits.push({ i: i, e: e, s: score });
+      if (ok) {
+        if (e.cat === 'flow') score += (e.go && e.go.flowKey === 'airport') ? 34 : 18;
+        hits.push({ i: i, e: e, s: score });
+      }
     });
     hits.sort(function (a, b) { return b.s - a.s; });
     return hits.slice(0, 18);
@@ -1217,6 +1302,10 @@
     if (go.busRegion) { state.busRegion = go.busRegion; ssSet(SESSION.busregion, go.busRegion); }
     if (go.busSlot) { state.busSlot = go.busSlot; ssSet(SESSION.busslot, go.busSlot); }
     if (go.busQuery !== undefined) state.busQuery = go.busQuery;
+    if (go.flowKey) {
+      /* close the modal, switch to the map's tab and walk to the facility */
+      state.flowPaused = false;
+    }
     var tgTab = tabForTarget(go.scroll);
     if (go.airport === 'cju' && go.spot) tgTab = 'seoul';
     if (go.scroll === '#top') tgTab = 'arrival';
@@ -1228,6 +1317,7 @@
         if (tgt) tgt.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
       flashTarget(go.flash);
+      if (go.flowKey && go.flowSpot) setTimeout(function () { flowWalk(go.flowKey, go.flowSpot); }, 140);
     }, 40);
   }
 
@@ -1573,7 +1663,7 @@
   function paneCju(tab) {
     if (tab === 'arrival') return renderAirportPhotos('cju') + renderJejuTransport() + renderJejuExtras();
     if (tab === 'seoul') return renderJejuSpots() + renderJejuCourses();
-    if (tab === 'transit') return renderFerry();
+    if (tab === 'transit') return renderJejuAirportQuick() + renderFerry();
     if (tab === 'metro') return renderTransit() + renderEssentials();
     return '';
   }
@@ -1680,19 +1770,201 @@
     });
   }
 
-  /* ---------- 3D flow illustrations + 4-step simple directions ---------- */
+  /* ---------- 3D flow illustrations: walking character + facility spots ---------- */
   var FLOW_IMG = { airport: 'assets/flow-airport.jpg', seoul: 'assets/flow-seoul-station.jpg', busan: 'assets/flow-busan-station.jpg' };
+  var FLOW_ASPECT = { airport: 675 / 1200, seoul: 750 / 1000, busan: 750 / 1000 };
+  var FLOW_IC = { arrival: '🛬', exchange: '💱', sim: '📱', store: '🏪', restroom: '🚻', pharmacy: '💊', escalator: '↕️', arex: '🚆', bus: '🚌',
+                  concourse: '🏛️', ticket: '🎫', ktx: '🚄', subway: '🚇', platform: '🚄', hall: '🏛️' };
+  function flowData(key) { return (D.flowMap || {})[key] || null; }
+  function flowUi() { return (c().flow || {}).ui || {}; }
+  function flowSpotName(key, id) { return (((c().flow || {}).spots || {})[key] || {})[id] || id; }
+  function flowSpot(key, id) {
+    var fm = flowData(key); if (!fm) return null;
+    for (var i = 0; i < fm.spots.length; i++) if (fm.spots[i].id === id) return fm.spots[i];
+    return null;
+  }
+  function flowPath(key, spotId) {
+    var fm = flowData(key); if (!fm) return [[0, 0]];
+    var sp = flowSpot(key, spotId), st = flowSpot(key, fm.start) || fm.spots[0];
+    if (!sp) return [[st.x, st.y]];
+    return [[st.x, st.y]].concat(sp.via || []).concat([[sp.x, sp.y]]);
+  }
+  function flowStepOf(key, spotId) {
+    var fm = flowData(key); if (!fm) return null;
+    var n;
+    for (n in fm.steps) if (fm.steps[n] === spotId) return n;
+    for (n in (fm.stepGroup || {})) if ((fm.stepGroup[n] || []).indexOf(spotId) >= 0) return n;
+    return null;
+  }
+
   function flowHtml(key) {
     var fx = (c().flow || {})[key];
-    if (!fx || !FLOW_IMG[key]) return '';
-    return '<div class="flow3d">' +
-      '<figure class="flow3d-fig"><img src="' + esc(FLOW_IMG[key]) + '" alt="' + esc(fx.alt || '') + '" loading="lazy" decoding="async"></figure>' +
-      '<ol class="flowsteps">' + (fx.steps || []).map(function (st, i) {
-        return '<li class="flowstep"><span class="flowstep-no" aria-hidden="true">' + (i + 1) + '</span>' +
-          '<div class="flowstep-body"><b class="flowstep-t">' + esc(st.t) + '</b><p class="flowstep-d">' + esc(st.d) + '</p></div></li>';
-      }).join('') + '</ol>' +
+    var fm = flowData(key);
+    if (!fx || !FLOW_IMG[key] || !fm) return '';
+    var ui = flowUi();
+    var target = state.flowTarget[key] || fm.start;
+    var tsp = flowSpot(key, target) || fm.spots[0];
+    var step = flowStepOf(key, target);
+    var group = (fm.stepGroup && fm.stepGroup[step]) || [target];
+    var spotsHtml = fm.spots.map(function (sp) {
+      var nm = flowSpotName(key, sp.id);
+      var cls = 'flow-spot' + (sp.id === target ? ' is-on' : '') + (group.indexOf(sp.id) >= 0 ? ' is-hi' : '');
+      return '<button type="button" class="' + cls + '" data-flowspot="' + esc(sp.id) + '" data-flowkey="' + key + '" style="left:' + sp.x + '%;top:' + sp.y + '%" aria-label="' +
+        esc(fmt(ui.spotAria || '{name}', { name: nm })) + '">' +
+        '<span class="fs-dot" aria-hidden="true">' + (FLOW_IC[sp.id] || '📍') + '</span><span class="fs-lbl">' + esc(nm) + '</span></button>';
+    }).join('');
+    var stepsHtml = (fx.steps || []).map(function (st, i) {
+      var n = String(i + 1), on = step === n;
+      return '<li class="flowstep' + (on ? ' is-on' : '') + '" data-step="' + n + '">' +
+        '<button type="button" class="flowstep-btn" data-flowstep="' + n + '" data-flowkey="' + key + '" aria-pressed="' + on + '"' + (on ? ' aria-current="true"' : '') +
+        ' aria-label="' + esc(fmt(ui.stepAria || '{n} — {t}', { n: n, t: st.t })) + '">' +
+        '<span class="flowstep-no" aria-hidden="true">' + n + '</span>' +
+        '<span class="flowstep-body"><b class="flowstep-t">' + esc(st.t) + '</b><span class="flowstep-d">' + esc(st.d) + '</span></span></button></li>';
+    }).join('');
+    var chipsHtml = fm.spots.map(function (sp) {
+      var nm = flowSpotName(key, sp.id);
+      var cls = 'flow-chip' + (sp.id === target ? ' is-on' : '') + (group.indexOf(sp.id) >= 0 ? ' is-hi' : '');
+      return '<button type="button" class="' + cls + '" data-flowspot="' + esc(sp.id) + '" data-flowkey="' + key + '" aria-pressed="' + (sp.id === target) + '" aria-label="' +
+        esc(fmt(ui.spotAria || '{name}', { name: nm })) + '"><span class="fc-ic" aria-hidden="true">' + (FLOW_IC[sp.id] || '📍') + '</span>' + esc(nm) + '</button>';
+    }).join('');
+    return '<div class="flow3d flow-map' + (state.flowPaused ? ' is-paused' : '') + '" data-flowkey="' + key + '" id="flowfig-' + key + '">' +
+      '<figure class="flow3d-fig flow-stage">' +
+        '<img src="' + esc(FLOW_IMG[key]) + '" alt="' + esc(fx.alt || '') + '" loading="lazy" decoding="async">' +
+        '<div class="flow-spots" role="group" aria-label="' + esc(ui.tap || '') + '">' + spotsHtml + '</div>' +
+        '<div class="flow-walker' + (state.flowTarget[key] ? ' has-target' : '') + '" data-flowwalker style="left:' + tsp.x + '%;top:' + tsp.y + '%" aria-hidden="true">' +
+          '<span class="fw-bob"><span class="fw-avatar">' + WALKER_SVG + '</span></span></div>' +
+        '<div class="flow-bubble" data-flowbubble role="status" style="left:' + tsp.x + '%;top:' + tsp.y + '%"' + (state.flowTarget[key] ? '' : ' hidden') + '><b>' + esc(ui.here || '') + '</b> <span>' + esc(flowSpotName(key, tsp.id)) + '</span></div>' +
+      '</figure>' +
+      '<div class="flow-chips" role="group" aria-label="' + esc(ui.tap || '') + '">' + chipsHtml + '</div>' +
+      '<div class="flow-ctrl">' +
+        '<button type="button" class="flow-btn" data-flowact="toggle" aria-pressed="' + state.flowPaused + '">' + esc(state.flowPaused ? (ui.play || 'Play') : (ui.pause || 'Pause')) + '</button>' +
+        '<button type="button" class="flow-btn" data-flowact="restart" data-flowkey="' + key + '">' + esc(ui.restart || 'Restart') + '</button>' +
+        '<span class="flow-hint">' + esc(ui.tap || '') + '</span>' +
+      '</div>' +
+      '<ol class="flowsteps">' + stepsHtml + '</ol>' +
       (fx.note ? '<p class="flow3d-note">' + esc(fx.note) + '</p>' : '') +
       '</div>';
+  }
+
+  function flowFocus(key, targetId) {
+    var root = document.querySelector('.flow-map[data-flowkey="' + key + '"]');
+    if (!root) return;
+    var fm = flowData(key); if (!fm) return;
+    var step = flowStepOf(key, targetId);
+    var group = (fm.stepGroup && fm.stepGroup[step]) || [targetId];
+    var spots = root.querySelectorAll('.flow-spot, .flow-chip');
+    for (var i = 0; i < spots.length; i++) {
+      var sid = spots[i].getAttribute('data-flowspot');
+      spots[i].classList.toggle('is-on', sid === targetId);
+      spots[i].classList.toggle('is-hi', group.indexOf(sid) >= 0);
+      if (spots[i].classList.contains('flow-chip')) spots[i].setAttribute('aria-pressed', sid === targetId);
+    }
+    var steps = root.querySelectorAll('.flowstep');
+    for (var j = 0; j < steps.length; j++) {
+      var on = steps[j].getAttribute('data-step') === step;
+      steps[j].classList.toggle('is-on', on);
+      var b = steps[j].querySelector('.flowstep-btn');
+      if (b) { b.setAttribute('aria-pressed', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
+    }
+    var w = root.querySelector('[data-flowwalker]');
+    if (w) w.classList.toggle('has-target', !!state.flowTarget[key]);
+  }
+  function flowPlace(key, x, y) {
+    var root = document.querySelector('.flow-map[data-flowkey="' + key + '"]');
+    if (!root) return;
+    var w = root.querySelector('[data-flowwalker]');
+    if (w) { w.style.left = x + '%'; w.style.top = y + '%'; }
+  }
+  function flowBubble(key, show) {
+    var root = document.querySelector('.flow-map[data-flowkey="' + key + '"]');
+    if (!root) return;
+    var b = root.querySelector('[data-flowbubble]');
+    if (!b) return;
+    var tgt = state.flowTarget[key];
+    if (show && tgt) {
+      var nm = b.querySelector('span');
+      if (nm) nm.textContent = flowSpotName(key, tgt);
+      var sp = flowSpot(key, tgt);
+      if (sp) { b.style.left = Math.max(16, Math.min(84, sp.x)) + '%'; b.style.top = Math.max(22, sp.y) + '%'; }
+      b.hidden = false;
+      b.classList.remove('pop');
+      void b.offsetWidth;
+      b.classList.add('pop');
+    } else b.hidden = true;
+  }
+  function flowStop() {
+    if (flowAnim) { if (flowAnim.raf) cancelAnimationFrame(flowAnim.raf); flowAnim = null; }
+    var ws = document.querySelectorAll('.flow-map .flow-walker.is-walking');
+    for (var i = 0; i < ws.length; i++) ws[i].classList.remove('is-walking');
+  }
+  function flowSyncPause() {
+    var ui = flowUi();
+    var btns = document.querySelectorAll('[data-flowact="toggle"]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', state.flowPaused);
+      btns[i].textContent = state.flowPaused ? (ui.play || 'Play') : (ui.pause || 'Pause');
+    }
+    var maps = document.querySelectorAll('.flow-map');
+    for (var j = 0; j < maps.length; j++) maps[j].classList.toggle('is-paused', state.flowPaused);
+  }
+  function flowWalk(key, spotId) {
+    var fm = flowData(key), sp = flowSpot(key, spotId);
+    if (!fm || !sp) return;
+    flowStop();
+    state.flowTarget[key] = spotId;
+    flowFocus(key, spotId);
+    flowBubble(key, false);
+    var root = document.querySelector('.flow-map[data-flowkey="' + key + '"]');
+    if (!root) return;
+    var walker = root.querySelector('[data-flowwalker]');
+    if (!walker) return;
+    if (isReduced() || !window.requestAnimationFrame) {
+      flowPlace(key, sp.x, sp.y);
+      flowBubble(key, true);
+      return;
+    }
+    var pts = flowPath(key, spotId), aspect = FLOW_ASPECT[key] || 0.6;
+    var segs = [], total = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var dx = pts[i][0] - pts[i - 1][0], dy = (pts[i][1] - pts[i - 1][1]) * aspect;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      segs.push({ x0: pts[i - 1][0], y0: pts[i - 1][1], x1: pts[i][0], y1: pts[i][1], len: len });
+      total += len;
+    }
+    if (total < 0.01) { flowPlace(key, sp.x, sp.y); flowBubble(key, true); return; }
+    var speed = 24; /* % of the image width per second */
+    var dur = Math.max(900, (total / speed) * 1000);
+    flowPlace(key, pts[0][0], pts[0][1]);
+    walker.classList.add('is-walking');
+    var start = null, pausedAt = 0, elapsedBefore = 0;
+    var anim = { key: key, spot: spotId, raf: 0 };
+    flowAnim = anim;
+    function frame(now) {
+      if (flowAnim !== anim) return;
+      if (start === null) start = now;
+      if (state.flowPaused) { if (!pausedAt) pausedAt = now; anim.raf = requestAnimationFrame(frame); return; }
+      if (pausedAt) { elapsedBefore += now - pausedAt; pausedAt = 0; }
+      var p = Math.min(1, Math.max(0, (now - start - elapsedBefore) / dur));
+      var d = p * total, acc = 0, pt = pts[pts.length - 1];
+      for (var k = 0; k < segs.length; k++) {
+        var sg = segs[k];
+        if (d <= acc + sg.len || k === segs.length - 1) {
+          var f = sg.len > 0 ? Math.min(1, (d - acc) / sg.len) : 1;
+          pt = [sg.x0 + (sg.x1 - sg.x0) * f, sg.y0 + (sg.y1 - sg.y0) * f];
+          break;
+        }
+        acc += sg.len;
+      }
+      flowPlace(key, pt[0], pt[1]);
+      if (p >= 1) {
+        walker.classList.remove('is-walking');
+        flowAnim = null;
+        flowBubble(key, true);
+        return;
+      }
+      anim.raf = requestAnimationFrame(frame);
+    }
+    anim.raf = requestAnimationFrame(frame);
   }
 
   function renderAirportFlow() {
@@ -1725,11 +1997,53 @@
       '</div></section>';
   }
 
+  function gmpSectionsHtml(idxs, id) {
+    var g = c().gmp;
+    var out = '<section class="sec" id="' + id + '">';
+    idxs.forEach(function (i, k) {
+      var sc = (g.sections || [])[i]; if (!sc) return;
+      out += (k === 0 ? '<div class="sec-head"><h2>' + esc(sc.title) + '</h2></div>' : '<h3 class="sub-h">' + esc(sc.title) + '</h3>') +
+        '<div class="card"><dl class="kv">' + sc.rows.map(function (r) {
+          return '<div class="kv-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+        }).join('') + '</dl></div>';
+    });
+    return out + '</section>';
+  }
+  function paneGmp(tab) {
+    var g = c().gmp, note = (g.note || {});
+    if (tab === 'arrival') return renderOtherBody('gmp');
+    if (tab === 'seoul') {
+      return (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') +
+        renderHubNav() + renderHubs();
+    }
+    if (tab === 'transit') {
+      return (note.transit ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.transit) + '</p>' : '') +
+        gmpSectionsHtml([2, 3], 'gmpTransitInfo') + renderRail() + renderBus() + renderFerry();
+    }
+    if (tab === 'metro') {
+      return (note.metro ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.metro) + '</p>' : '') +
+        renderSubway() + renderTransit() + renderEssentials();
+    }
+    return '';
+  }
+  function renderJejuAirportQuick() {
+    var tx = c().jeju.transport, gateWord = (c().cju && c().cju.gateWord) || 'GATE';
+    var keep = ['1', '3', '4', '5'];
+    var gates = tx.gates.filter(function (g) { return keep.indexOf(g.gate) >= 0; }).map(function (g) {
+      return '<article class="card gate"><div class="gate-no"><span class="gate-word">' + esc(gateWord) + '</span>' + esc(g.gate) + '</div>' +
+        '<div class="gate-body"><h3>' + esc(g.title) + '</h3><ul>' + g.rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div></article>';
+    }).join('');
+    return '<section class="sec" id="sec-jeju-airport">' +
+      '<div class="sec-head"><h2>' + esc(tx.gatesTitle) + '</h2><p>' + esc(tx.gatesSub) + '</p></div>' +
+      '<div class="gates">' + gates + '</div>' +
+      '<p class="route-note">' + esc(tx.sourceNote) + '</p></section>';
+  }
+
   function renderPane(tab) {
     var body;
     if (tab === 'sister') body = renderSister();
     else if (state.airport === 'icn') body = paneIcn(tab);
-    else if (state.airport === 'gmp') body = tab === 'arrival' ? renderOtherBody('gmp') : renderEmptyPane();
+    else if (state.airport === 'gmp') body = paneGmp(tab);
     else body = paneCju(tab);
     return '<div class="pane" id="pane-' + tab + '">' + body + '</div>';
   }
@@ -1748,6 +2062,7 @@
     if (!id) return null;
     if (TAB_OF_ID[id]) return TAB_OF_ID[id];
     if (id.indexOf('gmpSec') === 0) return 'arrival';
+    if (id.indexOf('flowfig-') === 0) return id === 'flowfig-airport' ? 'arrival' : 'transit';
     if (id.indexOf('sec-jeju') === 0) return 'seoul';
     if (id.indexOf('ferry-') === 0 || id.indexOf('station-') === 0 || id.indexOf('busCard-') === 0 || id.indexOf('railStop-') === 0) return 'transit';
     if (id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0) return 'seoul';
@@ -1767,7 +2082,7 @@
     if (keep) { state.vt = keep.t; state.vplaying = keep.playing; }
     var tab = TABS.indexOf(state.tab) >= 0 ? state.tab : TABS[0];
     var hero = state.airport === 'icn' ? renderHero() : (state.airport === 'gmp' ? renderOtherHero('gmp') : renderJejuHero());
-    var html = renderSeriesNav() + hero + renderTabs() + renderMainTabs() + renderPane(tab);
+    var html = renderSeriesNav() + renderMainTabs() + hero + renderTabs() + renderPane(tab);
     app.innerHTML = html;
     bindPlayer();
   }
@@ -1925,7 +2240,7 @@
     }
   }
 
-  var CLICK_SEL = '[data-tab],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot]';
+  var CLICK_SEL = '[data-tab],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-flowact],[data-flowstep],[data-flowspot]';
 
   document.addEventListener('input', function (e) {
     var t = e.target;
@@ -1949,7 +2264,21 @@
     }
   });
 
+  function setLangMenu(open) {
+    var menu = document.getElementById('langMenu'), btn = document.getElementById('langBtn');
+    if (!menu || !btn) return;
+    state.langOpen = !!open;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      var cur = menu.querySelector('.lang-item[aria-checked="true"]') || menu.querySelector('.lang-item');
+      if (cur) setTimeout(function () { try { cur.focus(); } catch (err) { /* ignore */ } }, 0);
+    }
+  }
+
   document.addEventListener('click', function (e) {
+    var inLangs = e.target && e.target.closest ? e.target.closest('#langs') : null;
+    if (state.langOpen && !inLangs) setLangMenu(false);
     var el = e.target && e.target.closest ? e.target.closest(CLICK_SEL) : null;
     if (!el) return;
     var d = el.dataset || {};
@@ -1969,6 +2298,7 @@
       return;
     }
     if (d.lang) {
+      state.langOpen = false;
       if (d.lang !== state.lang) {
         state.lang = d.lang; ssSet(SESSION.lang, d.lang);
         if (!safeSession(SESSION.vlang, VLANG_CODES)) {
@@ -2041,11 +2371,10 @@
       return;
     }
     if (d.airport) {
+      if (Date.now() - carSwipedAt < 350) return; /* the click that follows a swipe */
       if (d.airport !== state.airport) {
-        state.airport = d.airport; ssSet(SESSION.airport, d.airport);
-        state.sel = null; state.cat = 'all'; ssSet(SESSION.cat, 'all');
-        if (state.airport === 'cju' && !(c().jeju.spots.items[state.spot])) state.spot = JEJU_ORDER[0];
-        render();
+        carTouch();
+        switchAirport(d.airport, false);
         window.scrollTo(0, 0);
       }
       return;
@@ -2077,6 +2406,7 @@
     if (d.act === 'unselect') { state.sel = null; render(); return; }
     if (d.act === 'modal-close') { closeModal(); return; }
     if (d.act === 'search-open') { openSearchModal(); return; }
+    if (d.act === 'lang-toggle') { setLangMenu(!state.langOpen); return; }
     if (d.act === 'search-close') { closeModal(); return; }
     if (d.act === 'bus-clear') {
       state.busRegion = 'all'; ssSet(SESSION.busregion, 'all');
@@ -2111,6 +2441,23 @@
       }
       return;
     }
+    if (d.cardot !== undefined) {
+      var ci = parseInt(d.cardot, 10);
+      if (AIRPORTS[ci]) { carTouch(); if (AIRPORTS[ci] !== state.airport) switchAirport(AIRPORTS[ci], false); }
+      return;
+    }
+    if (d.flowact === 'toggle') { state.flowPaused = !state.flowPaused; flowSyncPause(); return; }
+    if (d.flowact === 'restart') {
+      var fk = d.flowkey || 'airport', fmr = flowData(fk);
+      if (fmr) flowWalk(fk, state.flowTarget[fk] || (fmr.steps && fmr.steps['2']) || fmr.start);
+      return;
+    }
+    if (d.flowstep) {
+      var fk2 = d.flowkey || 'airport', fm2 = flowData(fk2);
+      if (fm2 && fm2.steps[d.flowstep]) flowWalk(fk2, fm2.steps[d.flowstep]);
+      return;
+    }
+    if (d.flowspot) { if (d.flowkey) flowWalk(d.flowkey, d.flowspot); return; }
     if (d.sr !== undefined) {
       var idx = buildSearchIndex();
       var hit = idx[parseInt(d.sr, 10)];
@@ -2120,6 +2467,23 @@
   });
 
   document.addEventListener('keydown', function (e) {
+    if (state.langOpen) {
+      if (e.key === 'Escape') {
+        e.preventDefault(); setLangMenu(false);
+        var lb = document.getElementById('langBtn'); if (lb) lb.focus();
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var items = Array.prototype.slice.call(document.querySelectorAll('#langMenu .lang-item'));
+        if (items.length) {
+          e.preventDefault();
+          var ai = items.indexOf(document.activeElement);
+          var ni = e.key === 'ArrowDown' ? (ai + 1) % items.length : (ai - 1 + items.length) % items.length;
+          items[ni].focus();
+        }
+        return;
+      }
+    }
     if (e.key === 'Escape' && modal && !modal.hidden) { closeModal(); return; }
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var t = e.target;
@@ -2176,6 +2540,39 @@
     tgt.scrollIntoView({ block: 'start' });
     flashTarget('#' + id);
   }
+  /* ---------- airport carousel: auto timer + pointer/touch swipe ---------- */
+  document.addEventListener('pointerdown', function (e) {
+    var v = e.target && e.target.closest ? e.target.closest('[data-carview]') : null;
+    if (!v || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    carTouch();
+    carDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, h: false };
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!carDrag || e.pointerId !== carDrag.id) return;
+    var dx = e.clientX - carDrag.x, dy = e.clientY - carDrag.y;
+    if (!carDrag.h && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) carDrag.h = true;
+    if (carDrag.h && e.cancelable) { try { e.preventDefault(); } catch (err) { /* ignore */ } }
+  });
+  document.addEventListener('pointerup', function (e) {
+    if (!carDrag || e.pointerId !== carDrag.id) return;
+    var dg = carDrag; carDrag = null;
+    carTouch();
+    var dx = e.clientX - dg.x;
+    if (Math.abs(dx) < 40) return;
+    carSwipedAt = Date.now();
+    var cur = AIRPORTS.indexOf(state.airport);
+    var next = AIRPORTS[(cur + (dx < 0 ? 1 : AIRPORTS.length - 1)) % AIRPORTS.length];
+    switchAirport(next, false);
+    var el = document.getElementById('airportTabs');
+    if (el) {
+      var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+      if (r.top < 0 || r.bottom > vh) el.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'center' });
+    }
+  });
+  document.addEventListener('pointercancel', function () { carDrag = null; });
+  window.addEventListener('scroll', function () { carLastScroll = Date.now(); }, { passive: true });
+  setInterval(carouselTick, 350);
+
   syncTabFromHash();
   applyView();
   window.addEventListener('resize', function () { applyView(); });
