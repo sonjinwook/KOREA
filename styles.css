@@ -726,6 +726,20 @@ html[data-layout="pc"] .jsub-p{font-size:14px}
 
 /* 💻 PC mode on a narrow screen: shrink the whole desktop canvas to fit */
 html[data-layout="pc"][data-fit="1"] body{zoom:var(--fit-zoom, .5)}
+@media (max-width: 480px){
+  /* five languages (EN · 日本語 · 中文 · 한국어 · Français): brand on its own row, languages in a full-width row below */
+  .head-in{flex-wrap:wrap; row-gap:4px; padding-top:6px; padding-bottom:6px; min-height:0}
+  .brand{flex:1 1 100%}
+  .langs{flex:1 1 100%; margin-left:0; justify-content:space-between}
+  .langs button{flex:1 1 auto; padding:0 6px; font-size:12px}
+  .brand-name{font-size:16px}
+  .brand-sub{max-width:270px}
+  .sec{scroll-margin-top:120px}
+  .vstep{scroll-margin-top:128px}
+  .jspot-card{scroll-margin-top:124px}
+  .viewbar-lbl{display:none}
+  .viewseg button{padding:0 9px}
+}
 @media (max-width: 420px){
   .langs{padding:2px; gap:1px}
   .langs button{padding:0 5px; font-size:12px}
