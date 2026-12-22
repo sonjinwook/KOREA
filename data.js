@@ -2996,6 +2996,12 @@ window.KAG = {
           }
         }
       },
+      "seoulArea": {
+        "aria": "Seoul / Jeju choice",
+        "seoul": "Seoul",
+        "jeju": "Jeju"
+      },
+
       "maintabs": {
         "aria": "Guide sections",
         "items": {
@@ -5635,6 +5641,12 @@ window.KAG = {
           }
         }
       },
+      "seoulArea": {
+        "aria": "ソウル・済州を選ぶ",
+        "seoul": "ソウル",
+        "jeju": "済州"
+      },
+
       "maintabs": {
         "aria": "ガイドのタブ",
         "items": {
@@ -8274,6 +8286,12 @@ window.KAG = {
           }
         }
       },
+      "seoulArea": {
+        "aria": "选择首尔或济州",
+        "seoul": "首尔",
+        "jeju": "济州"
+      },
+
       "maintabs": {
         "aria": "指南栏目",
         "items": {
@@ -10913,6 +10931,12 @@ window.KAG = {
           }
         }
       },
+      "seoulArea": {
+        "aria": "서울·제주 지역 선택",
+        "seoul": "서울",
+        "jeju": "제주"
+      },
+
       "maintabs": {
         "aria": "가이드 탭",
         "items": {
@@ -13552,6 +13576,12 @@ window.KAG = {
           }
         }
       },
+      "seoulArea": {
+        "aria": "Choisir Séoul ou Jeju",
+        "seoul": "Séoul",
+        "jeju": "Jeju"
+      },
+
       "maintabs": {
         "aria": "Sections du guide",
         "items": {
@@ -16191,6 +16221,12 @@ window.KAG = {
           }
         }
       },
+      "seoulArea": {
+        "aria": "เลือกโซลหรือเชจู",
+        "seoul": "โซล",
+        "jeju": "เชจู"
+      },
+
       "maintabs": {
         "aria": "หัวข้อคู่มือ",
         "items": {
@@ -18830,6 +18866,12 @@ window.KAG = {
           }
         }
       },
+      "seoulArea": {
+        "aria": "Chọn Seoul hoặc Jeju",
+        "seoul": "Seoul",
+        "jeju": "Jeju"
+      },
+
       "maintabs": {
         "aria": "Các mục cẩm nang",
         "items": {
@@ -21469,6 +21511,12 @@ window.KAG = {
           }
         }
       },
+      "seoulArea": {
+        "aria": "Seoul oder Jeju wählen",
+        "seoul": "Seoul",
+        "jeju": "Jeju"
+      },
+
       "maintabs": {
         "aria": "Guide-Abschnitte",
         "items": {
