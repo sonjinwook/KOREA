@@ -3110,7 +3110,14 @@ window.KAG = {
           "tap": "Tap a facility or search for one — the character walks there",
           "stepAria": "Show step {n} — {t}",
           "spotAria": "Walk to {name}",
-          "start": "Start"
+          "start": "Start",
+        "sim": "Zoom simulation",
+        "zoom": "Zoom in",
+        "whole": "Whole map",
+        "drag": "Drag to look around · tap a facility to walk there",
+        "depart": "Starting at {name}",
+        "passing": "Passing {name}",
+        "arrived": "Arrived at {name}!"
         },
         "spots": {
           "airport": {
@@ -5742,7 +5749,14 @@ window.KAG = {
           "tap": "施設を押すか検索すると、キャラクターが歩いて向かいます",
           "stepAria": "ステップ{n}を見る — {t}",
           "spotAria": "{name}へ歩く",
-          "start": "スタート"
+          "start": "スタート",
+        "sim": "拡大シミュレーション",
+        "zoom": "拡大",
+        "whole": "全体表示",
+        "drag": "ドラッグで周りを見られます · 施設を押すと歩きます",
+        "depart": "{name} 出発",
+        "passing": "{name} の横を通過中",
+        "arrived": "{name} に到着！"
         },
         "spots": {
           "airport": {
@@ -8374,7 +8388,14 @@ window.KAG = {
           "tap": "点一下设施或搜索，小人会走过去",
           "stepAria": "查看第{n}步 — {t}",
           "spotAria": "走到{name}",
-          "start": "出发点"
+          "start": "出发点",
+        "sim": "放大模拟",
+        "zoom": "放大",
+        "whole": "全图",
+        "drag": "拖动查看周围 · 点设施就走过去",
+        "depart": "从{name}出发",
+        "passing": "正经过 {name}",
+        "arrived": "到达 {name}！"
         },
         "spots": {
           "airport": {
@@ -11006,7 +11027,14 @@ window.KAG = {
           "tap": "시설을 누르거나 검색하면 캐릭터가 걸어가요",
           "stepAria": "{n}단계 보기 — {t}",
           "spotAria": "{name} 위치로 이동",
-          "start": "출발점"
+          "start": "출발점",
+        "sim": "확대 시뮬레이션",
+        "zoom": "확대",
+        "whole": "전체 보기",
+        "drag": "끌어서 둘러보기 · 시설을 누르면 걸어가요",
+        "depart": "{name} 출발",
+        "passing": "{name} 지나가는 중",
+        "arrived": "{name} 도착!"
         },
         "spots": {
           "airport": {
@@ -13638,7 +13666,14 @@ window.KAG = {
           "tap": "Touchez un équipement ou cherchez-en un — le personnage marche jusque-là",
           "stepAria": "Voir l'étape {n} — {t}",
           "spotAria": "Aller à {name}",
-          "start": "Départ"
+          "start": "Départ",
+        "sim": "Simulation agrandie",
+        "zoom": "Zoomer",
+        "whole": "Toute la carte",
+        "drag": "Glissez pour regarder autour · touchez un lieu pour marcher",
+        "depart": "Départ : {name}",
+        "passing": "Passage devant {name}",
+        "arrived": "Arrivé à {name} !"
         },
         "spots": {
           "airport": {
@@ -16270,7 +16305,14 @@ window.KAG = {
           "tap": "แตะสถานที่หรือค้นหา ตัวละครจะเดินไปที่นั่น",
           "stepAria": "ดูขั้นที่ {n} — {t}",
           "spotAria": "เดินไปที่ {name}",
-          "start": "จุดเริ่มต้น"
+          "start": "จุดเริ่มต้น",
+        "sim": "จำลองแบบซูม",
+        "zoom": "ซูมเข้า",
+        "whole": "ดูทั้งหมด",
+        "drag": "ลากเพื่อดูรอบ ๆ · แตะสถานที่เพื่อเดิน",
+        "depart": "ออกจาก {name}",
+        "passing": "กำลังผ่าน {name}",
+        "arrived": "ถึง {name} แล้ว!"
         },
         "spots": {
           "airport": {
@@ -18902,7 +18944,14 @@ window.KAG = {
           "tap": "Chạm vào một tiện ích hoặc tìm kiếm — nhân vật sẽ đi đến đó",
           "stepAria": "Xem bước {n} — {t}",
           "spotAria": "Đi đến {name}",
-          "start": "Điểm xuất phát"
+          "start": "Điểm xuất phát",
+        "sim": "Mô phỏng phóng to",
+        "zoom": "Phóng to",
+        "whole": "Toàn bộ bản đồ",
+        "drag": "Kéo để xem quanh đây · chạm vào nơi để đi",
+        "depart": "Xuất phát: {name}",
+        "passing": "Đang đi qua {name}",
+        "arrived": "Đã đến {name}!"
         },
         "spots": {
           "airport": {
@@ -21534,7 +21583,14 @@ window.KAG = {
           "tap": "Tippen Sie eine Einrichtung an oder suchen Sie eine — die Figur läuft dorthin",
           "stepAria": "Schritt {n} zeigen — {t}",
           "spotAria": "Zu {name} gehen",
-          "start": "Start"
+          "start": "Start",
+        "sim": "Zoom-Simulation",
+        "zoom": "Vergrößern",
+        "whole": "Gesamtansicht",
+        "drag": "Ziehen zum Umsehen · antippen zum Laufen",
+        "depart": "Start: {name}",
+        "passing": "Vorbei an {name}",
+        "arrived": "Angekommen: {name}!"
         },
         "spots": {
           "airport": {

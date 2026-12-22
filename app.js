@@ -140,6 +140,12 @@
   var carLastScroll = 0;
   var carDrag = null;
   var flowAnim = null;
+  var flowTouchAt = 0;
+  var flowModalKey = null;
+  var flowCam = null;
+  var flowDrag = null;
+  var flowSuppressClickUntil = 0;
+  var FLOW_HOLD_MS = 30000;
 
   function c() { return D.copy[state.lang]; }
   function affUrl(key) {
@@ -441,11 +447,16 @@
     if (Date.now() - carLastScroll < 450) return false; /* never switch while the page is scrolling */
     if (modal && !modal.hidden) return false;
     if (state.tab !== 'arrival') return false;
+    /* never switch airports while a 3D map is on screen, walked on, zoomed or just touched */
+    if (flowBusyForCarousel()) return false;
     var el = document.getElementById('airportTabs');
     if (!el) return false;
     var r = el.getBoundingClientRect();
     var vh = window.innerHeight || 800;
-    return r.bottom > 0 && r.top < vh;
+    /* only while the airport carousel itself is mostly on screen */
+    var vis = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    if (vis < 40 || vis < r.height * 0.6) return false;
+    return true;
   }
   function carouselTick() {
     if (Date.now() < carNextAt) return;
@@ -1318,7 +1329,7 @@
         if (tgt) tgt.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
       flashTarget(go.flash);
-      if (go.flowKey && go.flowSpot) setTimeout(function () { flowWalk(go.flowKey, go.flowSpot); }, 140);
+      if (go.flowKey && go.flowSpot) setTimeout(function () { flowOpenModal(go.flowKey, go.flowSpot); }, 140);
     }, 40);
   }
 
@@ -1798,10 +1809,21 @@
     return null;
   }
 
-  function flowHtml(key) {
+  /* ---------- 3D flow illustrations: walking character + facility spots ----------
+     Page (#sec-flow, station cards) is a clean preview card. Every tap opens the zoomed
+     simulation modal (#flowmodal): the character always walks from the map's start spot
+     (1F arrival hall / station concourse / platform), the camera follows it at ~2x, the
+     HUD names the place it is passing, and the airport carousel stays frozen meanwhile. */
+  function flowTouched() { flowTouchAt = Date.now(); }
+  function flowRoots(key) {
+    return document.querySelectorAll('.flow-map[data-flowkey="' + (key || '') + '"]');
+  }
+  function inFlowModal(el) { return !!(el && el.closest && el.closest('#flowmodal')); }
+
+  function flowFigureHtml(key) {
     var fx = (c().flow || {})[key];
     var fm = flowData(key);
-    if (!fx || !FLOW_IMG[key] || !fm) return '';
+    if (!fx || !fm || !FLOW_IMG[key]) return '';
     var ui = flowUi();
     var target = state.flowTarget[key] || fm.start;
     var tsp = flowSpot(key, target) || fm.spots[0];
@@ -1814,6 +1836,36 @@
         esc(fmt(ui.spotAria || '{name}', { name: nm })) + '">' +
         '<span class="fs-dot" aria-hidden="true">' + (FLOW_IC[sp.id] || '📍') + '</span><span class="fs-lbl">' + esc(nm) + '</span></button>';
     }).join('');
+    return '<figure class="flow3d-fig flow-stage" data-flowfig>' +
+      '<div class="flow-canvas" data-flowcanvas>' +
+        '<img src="' + esc(FLOW_IMG[key]) + '" alt="' + esc(fx.alt || '') + '" loading="lazy" decoding="async">' +
+        '<div class="flow-spots" role="group" aria-label="' + esc(ui.tap || '') + '">' + spotsHtml + '</div>' +
+        '<div class="flow-walker' + (state.flowTarget[key] ? ' has-target' : '') + '" data-flowwalker style="left:' + tsp.x + '%;top:' + tsp.y + '%" aria-hidden="true">' +
+          '<span class="fw-bob"><span class="fw-avatar">' + WALKER_SVG + '</span></span></div>' +
+        '<div class="flow-bubble" data-flowbubble role="status" style="left:' + tsp.x + '%;top:' + tsp.y + '%"' + (state.flowTarget[key] ? '' : ' hidden') + '><b>' + esc(ui.here || '') + '</b> <span>' + esc(flowSpotName(key, tsp.id)) + '</span></div>' +
+      '</div>' +
+    '</figure>';
+  }
+
+  function flowChipsHtml(key, target, group) {
+    var fm = flowData(key), ui = flowUi();
+    if (!fm) return '';
+    return fm.spots.map(function (sp) {
+      var nm = flowSpotName(key, sp.id);
+      var cls = 'flow-chip' + (sp.id === target ? ' is-on' : '') + (group.indexOf(sp.id) >= 0 ? ' is-hi' : '');
+      return '<button type="button" class="' + cls + '" data-flowspot="' + esc(sp.id) + '" data-flowkey="' + key + '" aria-pressed="' + (sp.id === target) + '" aria-label="' +
+        esc(fmt(ui.spotAria || '{name}', { name: nm })) + '"><span class="fc-ic" aria-hidden="true">' + (FLOW_IC[sp.id] || '📍') + '</span>' + esc(nm) + '</button>';
+    }).join('');
+  }
+
+  function flowHtml(key) {
+    var fx = (c().flow || {})[key];
+    var fm = flowData(key);
+    if (!fx || !FLOW_IMG[key] || !fm) return '';
+    var ui = flowUi();
+    var target = state.flowTarget[key] || fm.start;
+    var step = flowStepOf(key, target);
+    var group = (fm.stepGroup && fm.stepGroup[step]) || [target];
     var stepsHtml = (fx.steps || []).map(function (st, i) {
       var n = String(i + 1), on = step === n;
       return '<li class="flowstep' + (on ? ' is-on' : '') + '" data-step="' + n + '">' +
@@ -1822,24 +1874,11 @@
         '<span class="flowstep-no" aria-hidden="true">' + n + '</span>' +
         '<span class="flowstep-body"><b class="flowstep-t">' + esc(st.t) + '</b><span class="flowstep-d">' + esc(st.d) + '</span></span></button></li>';
     }).join('');
-    var chipsHtml = fm.spots.map(function (sp) {
-      var nm = flowSpotName(key, sp.id);
-      var cls = 'flow-chip' + (sp.id === target ? ' is-on' : '') + (group.indexOf(sp.id) >= 0 ? ' is-hi' : '');
-      return '<button type="button" class="' + cls + '" data-flowspot="' + esc(sp.id) + '" data-flowkey="' + key + '" aria-pressed="' + (sp.id === target) + '" aria-label="' +
-        esc(fmt(ui.spotAria || '{name}', { name: nm })) + '"><span class="fc-ic" aria-hidden="true">' + (FLOW_IC[sp.id] || '📍') + '</span>' + esc(nm) + '</button>';
-    }).join('');
     return '<div class="flow3d flow-map' + (state.flowPaused ? ' is-paused' : '') + '" data-flowkey="' + key + '" id="flowfig-' + key + '">' +
-      '<figure class="flow3d-fig flow-stage">' +
-        '<img src="' + esc(FLOW_IMG[key]) + '" alt="' + esc(fx.alt || '') + '" loading="lazy" decoding="async">' +
-        '<div class="flow-spots" role="group" aria-label="' + esc(ui.tap || '') + '">' + spotsHtml + '</div>' +
-        '<div class="flow-walker' + (state.flowTarget[key] ? ' has-target' : '') + '" data-flowwalker style="left:' + tsp.x + '%;top:' + tsp.y + '%" aria-hidden="true">' +
-          '<span class="fw-bob"><span class="fw-avatar">' + WALKER_SVG + '</span></span></div>' +
-        '<div class="flow-bubble" data-flowbubble role="status" style="left:' + tsp.x + '%;top:' + tsp.y + '%"' + (state.flowTarget[key] ? '' : ' hidden') + '><b>' + esc(ui.here || '') + '</b> <span>' + esc(flowSpotName(key, tsp.id)) + '</span></div>' +
-      '</figure>' +
-      '<div class="flow-chips" role="group" aria-label="' + esc(ui.tap || '') + '">' + chipsHtml + '</div>' +
+      flowFigureHtml(key) +
+      '<div class="flow-chips" role="group" aria-label="' + esc(ui.tap || '') + '">' + flowChipsHtml(key, target, group) + '</div>' +
       '<div class="flow-ctrl">' +
-        '<button type="button" class="flow-btn" data-flowact="toggle" aria-pressed="' + state.flowPaused + '">' + esc(state.flowPaused ? (ui.play || 'Play') : (ui.pause || 'Pause')) + '</button>' +
-        '<button type="button" class="flow-btn" data-flowact="restart" data-flowkey="' + key + '">' + esc(ui.restart || 'Restart') + '</button>' +
+        '<button type="button" class="flow-btn flow-open" data-flowact="sim" data-flowkey="' + key + '"><span aria-hidden="true">🔍</span> ' + esc(ui.sim || ui.zoom || 'Zoom') + '</button>' +
         '<span class="flow-hint">' + esc(ui.tap || '') + '</span>' +
       '</div>' +
       '<ol class="flowsteps">' + stepsHtml + '</ol>' +
@@ -1847,51 +1886,220 @@
       '</div>';
   }
 
+  function flowModalHtml(key) {
+    var fx = (c().flow || {})[key];
+    var fm = flowData(key);
+    if (!fx || !fm) return '';
+    var ui = flowUi();
+    var target = state.flowTarget[key] || fm.start;
+    var step = flowStepOf(key, target);
+    var group = (fm.stepGroup && fm.stepGroup[step]) || [target];
+    return '<div class="flowm flow-map" id="flowmodal" data-flowkey="' + key + '">' +
+      '<div class="flowm-head">' +
+        '<div class="flow-hud" data-flowhud role="status" aria-live="polite"><span class="fh-ic" aria-hidden="true">🚶</span><span class="fh-tx"></span></div>' +
+        '<button type="button" class="fm-close" data-act="modal-close" aria-label="' + esc((c().map && c().map.close) || 'Close') + '">✕</button>' +
+      '</div>' +
+      '<div class="flowm-wrap">' +
+        flowFigureHtml(key).replace('class="flow3d-fig flow-stage"', 'class="flow3d-fig flow-stage flowm-stage"') +
+        '<button type="button" class="flow-btn flow-zoom-btn" data-flowact="zoom" aria-pressed="false"><span aria-hidden="true">🔍</span> <span class="fz-lbl">' + esc(ui.zoom || '') + '</span></button>' +
+      '</div>' +
+      '<div class="flowm-ctrl">' +
+        '<button type="button" class="flow-btn" data-flowact="toggle" aria-pressed="' + state.flowPaused + '">' + esc(state.flowPaused ? (ui.play || 'Play') : (ui.pause || 'Pause')) + '</button>' +
+        '<button type="button" class="flow-btn" data-flowact="restart" data-flowkey="' + key + '">' + esc(ui.restart || 'Restart') + '</button>' +
+      '</div>' +
+      '<div class="flow-chips flowm-chips" role="group" aria-label="' + esc(ui.tap || '') + '">' + flowChipsHtml(key, target, group) + '</div>' +
+      '<p class="flowm-hint">' + esc(ui.drag || '') + '</p>' +
+      '</div>';
+  }
+
+  /* ---------- zoomed follow-cam simulation modal ---------- */
+  function flowZoomScale() { return (flowCam && flowCam.W < 520) ? 2.2 : 1.9; }
+
+  function flowApplyCam() {
+    var C = flowCam; if (!C || !C.canvas) return;
+    var s = C.s;
+    var ax = C.W0 ? 50 * C.W / (s * C.W0) : 50, ay = C.H0 ? 50 * C.H / (s * C.H0) : 50;
+    var cx = ax < 50 ? Math.max(ax, Math.min(100 - ax, C.cx)) : 50;
+    var cy = ay < 50 ? Math.max(ay, Math.min(100 - ay, C.cy)) : 50;
+    var tx = C.W / 2 - s * (cx / 100 * C.W0);
+    var ty = C.H / 2 - s * (cy / 100 * C.H0);
+    C.canvas.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+    var zoomed = s > 1.001;
+    C.stage.classList.toggle('is-zoomed', zoomed);
+    var root = document.getElementById('flowmodal');
+    if (root) root.classList.toggle('is-zoomed', zoomed);
+  }
+
+  function flowCamAim(x, y) {
+    var C = flowCam; if (!C) return;
+    var ts = C.ts || 1;
+    var ax = C.W0 ? 50 * C.W / (ts * C.W0) : 50, ay = C.H0 ? 50 * C.H / (ts * C.H0) : 50;
+    C.tcx = ax < 50 ? Math.max(ax, Math.min(100 - ax, x)) : 50;
+    C.tcy = ay < 50 ? Math.max(ay, Math.min(100 - ay, y)) : 50;
+  }
+
+  function flowCamFrame(now) {
+    var C = flowCam; if (!C) return;
+    C.raf = 0;
+    var dt = C.last ? Math.min(64, now - C.last) : 16;
+    C.last = now;
+    var k = 1 - Math.exp(-dt / 130);
+    C.s += (C.ts - C.s) * k;
+    if (Math.abs(C.ts - C.s) < 0.004) C.s = C.ts;
+    C.cx += (C.tcx - C.cx) * k;
+    C.cy += (C.tcy - C.cy) * k;
+    if (Math.abs(C.tcx - C.cx) < 0.03) C.cx = C.tcx;
+    if (Math.abs(C.tcy - C.cy) < 0.03) C.cy = C.tcy;
+    flowApplyCam();
+    var more = Math.abs(C.ts - C.s) > 0.002 || Math.abs(C.tcx - C.cx) > 0.02 || Math.abs(C.tcy - C.cy) > 0.02;
+    if (more && flowCam === C) C.raf = requestAnimationFrame(flowCamFrame);
+    else C.last = 0;
+  }
+  function flowCamKick() {
+    var C = flowCam; if (!C) return;
+    if (!C.raf) { C.last = 0; C.raf = requestAnimationFrame(flowCamFrame); }
+  }
+
+  function flowCamRelayout() {
+    var C = flowCam; if (!C) return;
+    var root = document.getElementById('flowmodal'); if (!root) return;
+    var stage = root.querySelector('.flowm-stage'); if (!stage) return;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    var aspect = FLOW_ASPECT[C.key] || 0.6;
+    var W0 = Math.min(W, H / aspect), H0 = W0 * aspect;
+    C.W = W; C.H = H; C.W0 = W0; C.H0 = H0;
+    C.canvas.style.width = W0.toFixed(2) + 'px';
+    C.canvas.style.height = H0.toFixed(2) + 'px';
+    flowApplyCam();
+  }
+
+  function flowCamInit(key) {
+    var root = document.getElementById('flowmodal');
+    var stage = root ? root.querySelector('.flowm-stage') : null;
+    var canvas = root ? root.querySelector('[data-flowcanvas]') : null;
+    if (!stage || !canvas) { flowCam = null; return; }
+    flowCam = { key: key, stage: stage, canvas: canvas, W: 0, H: 0, W0: 0, H0: 0,
+                s: 1, cx: 50, cy: 50, ts: 1, tcx: 50, tcy: 50,
+                zoomed: false, raf: 0, last: 0, dragging: false, dragMoved: false };
+    flowCamRelayout();
+  }
+
+  function flowZoomBtnSync() {
+    var root = document.getElementById('flowmodal'); if (!root) return;
+    var btn = root.querySelector('[data-flowact="zoom"]'); if (!btn) return;
+    var ui = flowUi(), on = !!(flowCam && flowCam.zoomed);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var lbl = btn.querySelector('.fz-lbl');
+    if (lbl) lbl.textContent = on ? (ui.whole || 'Whole map') : (ui.zoom || 'Zoom');
+  }
+
+  function flowSetZoom(on) {
+    var C = flowCam; if (!C) return;
+    C.zoomed = !!on;
+    if (on) {
+      C.ts = flowZoomScale();
+      var w = document.querySelector('#flowmodal [data-flowwalker]');
+      var x = w ? parseFloat(w.style.left) : 50, y = w ? parseFloat(w.style.top) : 50;
+      if (isNaN(x) || isNaN(y)) { x = 50; y = 50; }
+      flowCamAim(x, y);
+      if (isReduced()) { C.s = C.ts; C.cx = C.tcx; C.cy = C.tcy; flowApplyCam(); }
+      else flowCamKick();
+    } else {
+      C.ts = 1; C.tcx = 50; C.tcy = 50;
+      if (isReduced()) { C.s = 1; C.cx = 50; C.cy = 50; flowApplyCam(); }
+      else flowCamKick();
+    }
+    flowZoomBtnSync();
+    flowTouched();
+  }
+  function flowToggleZoom() { if (flowCam) flowSetZoom(!flowCam.zoomed); }
+
+  function flowHudSet(ic, text) {
+    var root = document.getElementById('flowmodal'); if (!root) return;
+    var hud = root.querySelector('[data-flowhud]'); if (!hud) return;
+    var icEl = hud.querySelector('.fh-ic'), tx = hud.querySelector('.fh-tx');
+    if (icEl && icEl.textContent !== ic) icEl.textContent = ic;
+    if (tx && tx.textContent !== text) tx.textContent = text;
+    hud.hidden = false;
+  }
+  function flowHudFor(key, destId, p, pt) {
+    var ui = flowUi(), fm = flowData(key);
+    if (!fm) return;
+    if (p >= 1) { flowHudSet('✅', fmt(ui.arrived || '{name}', { name: flowSpotName(key, destId) })); return; }
+    var startId = fm.start || (fm.spots[0] || {}).id;
+    if (p < 0.08) { flowHudSet('🚶', fmt(ui.depart || '{name}', { name: flowSpotName(key, startId) })); return; }
+    var aspect = FLOW_ASPECT[key] || 0.6, near = [];
+    for (var i = 0; i < fm.spots.length; i++) {
+      var sp = fm.spots[i];
+      if (sp.id === destId || sp.id === startId) continue;
+      var dx = sp.x - pt[0], dy = (sp.y - pt[1]) * aspect;
+      var d2 = dx * dx + dy * dy;
+      if (Math.sqrt(d2) <= 9.5) near.push({ id: sp.id, d: d2 });
+    }
+    near.sort(function (a, b) { return a.d - b.d; });
+    if (near.length) {
+      var names = near.slice(0, 2).map(function (o) { return flowSpotName(key, o.id); }).join(' · ');
+      flowHudSet('🚶', fmt(ui.passing || '{name}', { name: names }));
+      return;
+    }
+    var step = flowStepOf(key, destId);
+    var fx = (c().flow || {})[key] || {};
+    var st = step && fx.steps ? fx.steps[parseInt(step, 10) - 1] : null;
+    flowHudSet('🚶', st ? st.t : (ui.walking || ''));
+  }
+
+  function flowFace(key, dir) {
+    var ws = document.querySelectorAll('.flow-map[data-flowkey="' + key + '"] [data-flowwalker]');
+    for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('face-left', dir < 0);
+  }
+
   function flowFocus(key, targetId) {
-    var root = document.querySelector('.flow-map[data-flowkey="' + key + '"]');
-    if (!root) return;
     var fm = flowData(key); if (!fm) return;
     var step = flowStepOf(key, targetId);
     var group = (fm.stepGroup && fm.stepGroup[step]) || [targetId];
-    var spots = root.querySelectorAll('.flow-spot, .flow-chip');
-    for (var i = 0; i < spots.length; i++) {
-      var sid = spots[i].getAttribute('data-flowspot');
-      spots[i].classList.toggle('is-on', sid === targetId);
-      spots[i].classList.toggle('is-hi', group.indexOf(sid) >= 0);
-      if (spots[i].classList.contains('flow-chip')) spots[i].setAttribute('aria-pressed', sid === targetId);
+    var roots = flowRoots(key);
+    for (var r = 0; r < roots.length; r++) {
+      var root = roots[r];
+      var spots = root.querySelectorAll('.flow-spot, .flow-chip');
+      for (var i = 0; i < spots.length; i++) {
+        var sid = spots[i].getAttribute('data-flowspot');
+        spots[i].classList.toggle('is-on', sid === targetId);
+        spots[i].classList.toggle('is-hi', group.indexOf(sid) >= 0);
+        if (spots[i].classList.contains('flow-chip')) spots[i].setAttribute('aria-pressed', sid === targetId);
+      }
+      var steps = root.querySelectorAll('.flowstep');
+      for (var j = 0; j < steps.length; j++) {
+        var on = steps[j].getAttribute('data-step') === step;
+        steps[j].classList.toggle('is-on', on);
+        var b = steps[j].querySelector('.flowstep-btn');
+        if (b) { b.setAttribute('aria-pressed', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
+      }
+      var w = root.querySelector('[data-flowwalker]');
+      if (w) w.classList.toggle('has-target', !!state.flowTarget[key]);
     }
-    var steps = root.querySelectorAll('.flowstep');
-    for (var j = 0; j < steps.length; j++) {
-      var on = steps[j].getAttribute('data-step') === step;
-      steps[j].classList.toggle('is-on', on);
-      var b = steps[j].querySelector('.flowstep-btn');
-      if (b) { b.setAttribute('aria-pressed', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
-    }
-    var w = root.querySelector('[data-flowwalker]');
-    if (w) w.classList.toggle('has-target', !!state.flowTarget[key]);
   }
   function flowPlace(key, x, y) {
-    var root = document.querySelector('.flow-map[data-flowkey="' + key + '"]');
-    if (!root) return;
-    var w = root.querySelector('[data-flowwalker]');
-    if (w) { w.style.left = x + '%'; w.style.top = y + '%'; }
+    var ws = document.querySelectorAll('.flow-map[data-flowkey="' + key + '"] [data-flowwalker]');
+    for (var i = 0; i < ws.length; i++) { ws[i].style.left = x + '%'; ws[i].style.top = y + '%'; }
   }
   function flowBubble(key, show) {
-    var root = document.querySelector('.flow-map[data-flowkey="' + key + '"]');
-    if (!root) return;
-    var b = root.querySelector('[data-flowbubble]');
-    if (!b) return;
+    var roots = flowRoots(key);
     var tgt = state.flowTarget[key];
-    if (show && tgt) {
-      var nm = b.querySelector('span');
-      if (nm) nm.textContent = flowSpotName(key, tgt);
-      var sp = flowSpot(key, tgt);
-      if (sp) { b.style.left = Math.max(16, Math.min(84, sp.x)) + '%'; b.style.top = Math.max(22, sp.y) + '%'; }
-      b.hidden = false;
-      b.classList.remove('pop');
-      void b.offsetWidth;
-      b.classList.add('pop');
-    } else b.hidden = true;
+    for (var r = 0; r < roots.length; r++) {
+      var b = roots[r].querySelector('[data-flowbubble]');
+      if (!b) continue;
+      if (show && tgt) {
+        var nm = b.querySelector('span');
+        if (nm) nm.textContent = flowSpotName(key, tgt);
+        var sp = flowSpot(key, tgt);
+        if (sp) { b.style.left = Math.max(16, Math.min(84, sp.x)) + '%'; b.style.top = Math.max(22, sp.y) + '%'; }
+        b.hidden = false;
+        b.classList.remove('pop');
+        void b.offsetWidth;
+        b.classList.add('pop');
+      } else b.hidden = true;
+    }
   }
   function flowStop() {
     if (flowAnim) { if (flowAnim.raf) cancelAnimationFrame(flowAnim.raf); flowAnim = null; }
@@ -1908,22 +2116,18 @@
     var maps = document.querySelectorAll('.flow-map');
     for (var j = 0; j < maps.length; j++) maps[j].classList.toggle('is-paused', state.flowPaused);
   }
+
   function flowWalk(key, spotId) {
     var fm = flowData(key), sp = flowSpot(key, spotId);
     if (!fm || !sp) return;
+    if (!document.getElementById('flowmodal') || flowModalKey !== key) { flowOpenModal(key, spotId); return; }
+    flowTouched();
     flowStop();
     state.flowTarget[key] = spotId;
+    if (state.flowPaused) { state.flowPaused = false; flowSyncPause(); }
     flowFocus(key, spotId);
     flowBubble(key, false);
-    var root = document.querySelector('.flow-map[data-flowkey="' + key + '"]');
-    if (!root) return;
-    var walker = root.querySelector('[data-flowwalker]');
-    if (!walker) return;
-    if (isReduced() || !window.requestAnimationFrame) {
-      flowPlace(key, sp.x, sp.y);
-      flowBubble(key, true);
-      return;
-    }
+    var C = flowCam;
     var pts = flowPath(key, spotId), aspect = FLOW_ASPECT[key] || 0.6;
     var segs = [], total = 0;
     for (var i = 1; i < pts.length; i++) {
@@ -1932,16 +2136,37 @@
       segs.push({ x0: pts[i - 1][0], y0: pts[i - 1][1], x1: pts[i][0], y1: pts[i][1], len: len });
       total += len;
     }
-    if (total < 0.01) { flowPlace(key, sp.x, sp.y); flowBubble(key, true); return; }
-    var speed = 24; /* % of the image width per second */
-    var dur = Math.max(900, (total / speed) * 1000);
+    var walkers = document.querySelectorAll('.flow-map[data-flowkey="' + key + '"] [data-flowwalker]');
     flowPlace(key, pts[0][0], pts[0][1]);
-    walker.classList.add('is-walking');
-    var start = null, pausedAt = 0, elapsedBefore = 0;
+    flowFace(key, 1);
+    if (isReduced() || !window.requestAnimationFrame || total < 0.01) {
+      flowPlace(key, sp.x, sp.y);
+      flowBubble(key, true);
+      if (C) {
+        C.zoomed = true; C.ts = flowZoomScale();
+        flowCamAim(sp.x, sp.y);
+        C.s = C.ts; C.cx = C.tcx; C.cy = C.tcy;
+        flowApplyCam(); flowZoomBtnSync();
+      }
+      flowHudFor(key, spotId, 1, [sp.x, sp.y]);
+      return;
+    }
+    /* every walk starts from the map's start spot: zoom in and follow the character */
+    if (C) {
+      C.zoomed = true; C.ts = flowZoomScale();
+      flowCamAim(pts[0][0], pts[0][1]);
+      flowCamKick(); flowZoomBtnSync();
+    }
+    flowHudFor(key, spotId, 0, pts[0]);
+    for (var w = 0; w < walkers.length; w++) walkers[w].classList.add('is-walking');
+    var speed = 15; /* % of the image width per second */
+    var dur = Math.max(1100, (total / speed) * 1000);
+    var start = null, pausedAt = 0, elapsedBefore = 0, prevX = pts[0][0];
     var anim = { key: key, spot: spotId, raf: 0 };
     flowAnim = anim;
     function frame(now) {
       if (flowAnim !== anim) return;
+      if (C && flowCam !== C) return;
       if (start === null) start = now;
       if (state.flowPaused) { if (!pausedAt) pausedAt = now; anim.raf = requestAnimationFrame(frame); return; }
       if (pausedAt) { elapsedBefore += now - pausedAt; pausedAt = 0; }
@@ -1957,16 +2182,126 @@
         acc += sg.len;
       }
       flowPlace(key, pt[0], pt[1]);
+      if (pt[0] < prevX - 0.03) flowFace(key, -1);
+      else if (pt[0] > prevX + 0.03) flowFace(key, 1);
+      prevX = pt[0];
+      if (C && C.zoomed && !C.dragging) { flowCamAim(pt[0], pt[1]); flowCamKick(); }
+      flowHudFor(key, spotId, p, pt);
       if (p >= 1) {
-        walker.classList.remove('is-walking');
+        for (var w2 = 0; w2 < walkers.length; w2++) walkers[w2].classList.remove('is-walking');
         flowAnim = null;
         flowBubble(key, true);
+        if (C && !C.dragging) { flowCamAim(sp.x, sp.y); flowCamKick(); }
+        flowHudFor(key, spotId, 1, pt);
         return;
       }
       anim.raf = requestAnimationFrame(frame);
     }
     anim.raf = requestAnimationFrame(frame);
   }
+
+  function flowOpenModal(key, spotId) {
+    var fm = flowData(key);
+    if (!fm || !FLOW_IMG[key]) return;
+    flowTouched();
+    if (flowModalKey === key && modal && !modal.hidden && document.getElementById('flowmodal')) {
+      flowWalk(key, spotId || state.flowTarget[key] || ((fm.steps && fm.steps['2']) || fm.start));
+      return;
+    }
+    if (modal && !modal.hidden) closeModal();
+    flowModalKey = key;
+    state.flowPaused = false;
+    openModal(flowModalHtml(key));
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) panel.classList.add('panel-flow');
+    modal.classList.add('modal-flow');
+    modal.setAttribute('data-flowkey', key);
+    flowCamInit(key);
+    flowZoomBtnSync();
+    var dest = spotId || state.flowTarget[key] || ((fm.steps && fm.steps['2']) || fm.start);
+    flowWalk(key, dest);
+  }
+
+  function flowCloseCleanup() {
+    if (flowAnim && flowAnim.raf) cancelAnimationFrame(flowAnim.raf);
+    flowAnim = null;
+    if (flowCam && flowCam.raf) cancelAnimationFrame(flowCam.raf);
+    flowCam = null; flowDrag = null; flowModalKey = null;
+    if (modal) modal.classList.remove('modal-flow');
+    var ws = document.querySelectorAll('.flow-map .flow-walker.is-walking');
+    for (var i = 0; i < ws.length; i++) ws[i].classList.remove('is-walking');
+  }
+
+  /* True while any 3D map is being looked at, walked on, zoomed or was just touched.
+     The airport carousel must never auto-advance then. */
+  function flowBusyForCarousel() {
+    if (Date.now() - flowTouchAt < FLOW_HOLD_MS) return true;
+    if (modal && !modal.hidden) return true;
+    if (flowModalKey) return true;
+    if (flowCam && (flowCam.zoomed || flowCam.raf)) return true;
+    if (document.querySelector('.flow-map .flow-walker.is-walking')) return true;
+    var vh = window.innerHeight || 800;
+    var figs = document.querySelectorAll('#app .flow3d-fig');
+    for (var i = 0; i < figs.length; i++) {
+      var fr = figs[i].getBoundingClientRect();
+      if (fr.width > 0 && fr.height > 0 && fr.bottom > 0 && fr.top < vh) return true;
+    }
+    var sec = document.getElementById('sec-flow');
+    if (sec) {
+      var sr = sec.getBoundingClientRect();
+      var vis = Math.min(sr.bottom, vh) - Math.max(sr.top, 0);
+      if (vis > 0 && (vis >= 120 || vis >= sr.height * 0.2)) return true;
+    }
+    return false;
+  }
+
+  /* pointer drag: look around while the modal map is zoomed in */
+  document.addEventListener('pointerdown', function (e) {
+    if (!flowCam || !flowCam.zoomed) return;
+    var fig = e.target && e.target.closest ? e.target.closest('.flowm-stage') : null;
+    if (!fig) return;
+    flowCam.dragging = true; flowCam.dragMoved = false;
+    flowDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: flowCam.cx, cy: flowCam.cy,
+                 s: flowCam.s, W: flowCam.W, H: flowCam.H, W0: flowCam.W0, H0: flowCam.H0, fig: fig, captured: false };
+    /* pointer capture starts only once a drag really begins, so a tap on a facility pin still clicks it */
+    flowTouched();
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!flowDrag || e.pointerId !== flowDrag.id || !flowCam) return;
+    var dx = e.clientX - flowDrag.x, dy = e.clientY - flowDrag.y;
+    if (!flowCam.dragMoved && Math.abs(dx) + Math.abs(dy) > 8) {
+      flowCam.dragMoved = true;
+      if (!flowDrag.captured && flowDrag.fig) {
+        try { flowDrag.fig.setPointerCapture(e.pointerId); flowDrag.captured = true; flowDrag.fig.classList.add('is-dragging'); } catch (err) { /* ignore */ }
+      }
+    }
+    if (!flowCam.dragMoved) return;
+    var s = flowDrag.s || 1;
+    var ncx = flowDrag.cx - (dx / (s * flowDrag.W0)) * 100;
+    var ncy = flowDrag.cy - (dy / (s * flowDrag.H0)) * 100;
+    var ax = 50 * flowDrag.W / (s * flowDrag.W0), ay = 50 * flowDrag.H / (s * flowDrag.H0);
+    ncx = ax < 50 ? Math.max(ax, Math.min(100 - ax, ncx)) : 50;
+    ncy = ay < 50 ? Math.max(ay, Math.min(100 - ay, ncy)) : 50;
+    flowCam.cx = ncx; flowCam.cy = ncy; flowCam.tcx = ncx; flowCam.tcy = ncy;
+    flowApplyCam();
+  });
+  function flowDragEnd(e) {
+    if (!flowDrag || (e && e.pointerId !== undefined && e.pointerId !== flowDrag.id)) return;
+    var moved = flowCam && flowCam.dragMoved;
+    flowDrag = null;
+    if (flowCam) flowCam.dragging = false;
+    var fig = document.querySelector('.flowm-stage.is-dragging');
+    if (fig) fig.classList.remove('is-dragging');
+    if (moved) flowSuppressClickUntil = Date.now() + 150;
+  }
+  document.addEventListener('pointerup', flowDragEnd);
+  document.addEventListener('pointercancel', flowDragEnd);
+  document.addEventListener('click', function (e) {
+    if (flowSuppressClickUntil && Date.now() <= flowSuppressClickUntil) {
+      e.preventDefault(); e.stopPropagation();
+      flowSuppressClickUntil = 0;
+    }
+  }, true);
 
   function renderAirportFlow() {
     var fx = (c().flow || {}).airport;
@@ -2053,7 +2388,8 @@
     var el = document.getElementById('maintabs');
     if (!el) return;
     var r = el.getBoundingClientRect();
-    if (r.top < 0 || r.top > (window.innerHeight || 800) * 0.55) {
+    var vh = window.innerHeight || 800;
+    if (r.top < 0 || r.top > vh * 0.55) {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
@@ -2082,8 +2418,14 @@
     state.skipCapture = false;
     if (keep) { state.vt = keep.t; state.vplaying = keep.playing; }
     var tab = TABS.indexOf(state.tab) >= 0 ? state.tab : TABS[0];
-    var hero = state.airport === 'icn' ? renderHero() : (state.airport === 'gmp' ? renderOtherHero('gmp') : renderJejuHero());
-    var html = renderSeriesNav() + renderMainTabs() + hero + renderTabs() + renderPane(tab);
+    /* The airport hero + Incheon/Gimpo/Jeju carousel belong to the ✈️ arrival tab only.
+       On every other tab the pane must sit right under #maintabs (no airport screen left on top). */
+    var head = '';
+    if (tab === 'arrival') {
+      var hero = state.airport === 'icn' ? renderHero() : (state.airport === 'gmp' ? renderOtherHero('gmp') : renderJejuHero());
+      head = hero + renderTabs();
+    }
+    var html = renderSeriesNav() + renderMainTabs() + head + renderPane(tab);
     app.innerHTML = html;
     bindPlayer();
   }
@@ -2110,8 +2452,10 @@
     if (f) f.focus();
   }
   function closeModal() {
+    flowCloseCleanup();
     modal.hidden = true;
     modal.innerHTML = '';
+    modal.removeAttribute('data-flowkey');
     document.body.classList.remove('modal-open');
   }
   function openCardModal(src, title) {
@@ -2447,18 +2791,30 @@
       if (AIRPORTS[ci]) { carTouch(); if (AIRPORTS[ci] !== state.airport) switchAirport(AIRPORTS[ci], false); }
       return;
     }
-    if (d.flowact === 'toggle') { state.flowPaused = !state.flowPaused; flowSyncPause(); return; }
+    if (d.flowact === 'toggle') { state.flowPaused = !state.flowPaused; flowSyncPause(); flowTouched(); return; }
+    if (d.flowact === 'zoom') { flowToggleZoom(); return; }
+    if (d.flowact === 'sim') { flowOpenModal(d.flowkey || 'airport', null); return; }
     if (d.flowact === 'restart') {
       var fk = d.flowkey || 'airport', fmr = flowData(fk);
-      if (fmr) flowWalk(fk, state.flowTarget[fk] || (fmr.steps && fmr.steps['2']) || fmr.start);
+      if (fmr) {
+        var dest0 = state.flowTarget[fk] || (fmr.steps && fmr.steps['2']) || fmr.start;
+        if (inFlowModal(el) && flowModalKey === fk) flowWalk(fk, dest0); else flowOpenModal(fk, dest0);
+      }
       return;
     }
     if (d.flowstep) {
       var fk2 = d.flowkey || 'airport', fm2 = flowData(fk2);
-      if (fm2 && fm2.steps[d.flowstep]) flowWalk(fk2, fm2.steps[d.flowstep]);
+      if (fm2 && fm2.steps[d.flowstep]) {
+        if (inFlowModal(el) && flowModalKey === fk2) flowWalk(fk2, fm2.steps[d.flowstep]); else flowOpenModal(fk2, fm2.steps[d.flowstep]);
+      }
       return;
     }
-    if (d.flowspot) { if (d.flowkey) flowWalk(d.flowkey, d.flowspot); return; }
+    if (d.flowspot) {
+      if (d.flowkey) {
+        if (inFlowModal(el) && flowModalKey === d.flowkey) flowWalk(d.flowkey, d.flowspot); else flowOpenModal(d.flowkey, d.flowspot);
+      }
+      return;
+    }
     if (d.sr !== undefined) {
       var idx = buildSearchIndex();
       var hit = idx[parseInt(d.sr, 10)];
@@ -2576,7 +2932,7 @@
 
   syncTabFromHash();
   applyView();
-  window.addEventListener('resize', function () { applyView(); });
+  window.addEventListener('resize', function () { applyView(); if (flowCam) flowCamRelayout(); });
   window.addEventListener('orientationchange', function () { setTimeout(applyView, 50); });
   render();
   if (location.hash && location.hash.length > 1) {
