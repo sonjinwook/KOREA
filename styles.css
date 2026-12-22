@@ -1143,3 +1143,87 @@ html[data-layout="pc"] .flowsteps{grid-template-columns:repeat(2, minmax(0, 1fr)
 html[data-layout="pc"] .flowstep-t{font-size:16px}
 html[data-layout="pc"] .flowstep-d{font-size:14px}
 html[data-layout="pc"] .st-flow .flowsteps{grid-template-columns:repeat(2, minmax(0, 1fr))}
+
+/* ==========================================================================
+   2026-12-22 · ⭐ 외국인 인기 명소 16곳 (한국관광공사 통계) + 배편 사진 + 문의처
+   + 하나로 합친 큰 공항 히어로 스와이프 카 carousel (#heroCar)
+   ========================================================================== */
+/* ---------- big airport hero carousel: one card, swipe / arrows / named dots ---------- */
+.hero-car{margin-top:14px; min-width:0}
+.hc-view{overflow:hidden; touch-action:pan-y; cursor:grab; -webkit-user-select:none; user-select:none}
+.hc-view:active{cursor:grabbing}
+.hc-track{display:flex; transition:transform .3s ease-out; will-change:transform}
+.hc-slide{flex:0 0 100%; min-width:0; display:flex}
+.hc-slide .hero{margin-top:0; width:100%}
+.hc-bar{display:flex; align-items:center; gap:6px; margin-top:8px; padding:0 2px; min-width:0}
+.hc-arrow{flex:none; width:44px; height:44px; border-radius:999px; background:var(--card); color:var(--text); box-shadow:var(--shadow); font-size:24px; font-weight:800; line-height:1; display:grid; place-items:center; transition:transform .12s ease-out}
+.hc-arrow:active{transform:scale(.94)}
+.hc-dots{flex:1 1 auto; display:flex; justify-content:center; gap:4px; min-width:0; overflow:hidden}
+.hc-dot{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; min-width:44px; padding:0 10px; border-radius:999px; background:var(--card); box-shadow:var(--shadow); color:var(--quiet); font-size:12px; font-weight:800; white-space:nowrap; transition:background .15s ease-out, color .15s ease-out, transform .12s ease-out}
+.hc-dot:active{transform:scale(.95)}
+.hc-dot-pin{width:8px; height:8px; border-radius:999px; background:var(--fill-2); display:block; transition:background .2s ease-out, transform .2s ease-out}
+.hc-dot.is-on{background:var(--key); color:var(--on-key); box-shadow:none}
+.hc-dot.is-on .hc-dot-pin{background:var(--on-key); transform:scale(1.15)}
+.hc-count{flex:none; font-size:12px; font-weight:800; color:var(--quiet); white-space:nowrap}
+@media (prefers-reduced-motion: reduce){ .hc-track{transition:none} }
+@media (max-width: 350px){ .hc-bar{gap:4px} .hc-dot{padding:0 5px; gap:2px; font-size:10px} .hc-count{font-size:11px} }
+html[data-layout="pc"] .hero-car{margin-top:18px}
+html[data-layout="pc"] .hc-bar{margin-top:12px}
+html[data-layout="pc"] .hc-dot{padding:0 14px; font-size:13px}
+
+/* ---------- ⭐ KTO popular attractions ---------- */
+.kto-filter{display:grid; gap:8px; margin:4px 0 14px}
+.kto-filter-row{display:flex; flex-direction:column; gap:2px; min-width:0}
+.kto-filter-lbl{font-size:11.5px; font-weight:800; color:var(--quiet); letter-spacing:.01em; margin:0 2px}
+.kto-filter .chips{flex-wrap:wrap; overflow:visible; padding:2px 0 4px; gap:6px}
+.kto-filter .chip{background:var(--card); box-shadow:var(--shadow); font-weight:700; min-height:40px}
+.kto-filter .chip[aria-pressed="true"]{background:var(--key); color:var(--on-key); box-shadow:none}
+.kto-legend{font-size:12px; color:var(--quiet); line-height:1.45; margin:2px 2px 0}
+.kto-grid{display:grid; gap:12px; min-width:0}
+.kto-card{padding:0; overflow:hidden; scroll-margin-top:84px; min-width:0}
+.kto-photo{position:relative; display:block; width:100%; padding:0; border-radius:0; overflow:hidden; background:var(--fill); cursor:zoom-in}
+.kto-photo img{display:block; width:100%; aspect-ratio:16 / 10; object-fit:cover}
+.kto-photo:active img{transform:scale(1.015)}
+.kto-photo-cap{position:absolute; right:8px; bottom:8px; display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; background:rgba(12,26,51,.78); color:#fff; font-size:11.5px; font-weight:700; line-height:1.2; pointer-events:none}
+.kto-photo-fallback{display:grid; place-items:center; aspect-ratio:16 / 10; background:linear-gradient(140deg, var(--fill) 0%, var(--fill-2) 100%); font-size:64px; line-height:1; cursor:default}
+.kto-body{padding:14px 16px 16px; min-width:0}
+.kto-top{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.kto-cat{font-size:11.5px; font-weight:800; color:var(--key); background:var(--fill); border-radius:999px; padding:4px 10px; line-height:1.2}
+.kto-access{font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; line-height:1.2}
+.kto-acc-o{background:rgba(14,138,79,.16); color:var(--green)}
+.kto-acc-tri{background:rgba(154,91,8,.17); color:var(--amber)}
+.kto-acc-x{background:rgba(192,52,43,.15); color:var(--red)}
+.kto-name{font-size:20px; font-weight:800; letter-spacing:-.01em; margin-top:8px; line-height:1.25; overflow-wrap:anywhere}
+.kto-area{font-size:12.5px; font-weight:700; color:var(--quiet); margin-top:2px}
+.kto-badge{display:block; font-size:12px; font-weight:800; color:var(--text); background:var(--fill); border-radius:12px; padding:7px 10px; margin-top:9px; line-height:1.45; overflow-wrap:anywhere}
+.kto-badge-tag{display:inline-block; margin-right:5px; padding:1px 7px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:10.5px; font-weight:800; vertical-align:1px}
+.kto-why{font-size:15px; font-weight:700; line-height:1.5; margin-top:10px; letter-spacing:-.01em}
+.kto-access-note{font-size:12.5px; color:var(--quiet); line-height:1.5; margin-top:8px}
+.kto-access-note b{color:var(--text)}
+.kto-facts{margin:10px 0 0; display:grid; gap:6px; border-top:1px solid var(--fill-2); padding-top:10px}
+.kto-facts > div{display:grid; grid-template-columns:76px minmax(0, 1fr); gap:8px}
+.kto-facts dt{font-size:11.5px; font-weight:800; color:var(--quiet); line-height:1.5; padding-top:1px}
+.kto-facts dd{font-size:13px; line-height:1.5; margin:0; min-width:0; overflow-wrap:anywhere}
+.kto-addr-row{margin-top:10px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px}
+.kto-addr-lbl{font-size:11.5px; font-weight:800; color:var(--quiet)}
+.kto-addr{font-size:15px; font-weight:800; line-height:1.4; letter-spacing:-.01em; overflow-wrap:anywhere}
+.kto-map{margin-top:10px; display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:999px; font-size:13px; font-weight:800}
+.kto-empty{padding:20px; text-align:center; color:var(--quiet); font-size:14px}
+html[data-layout="pc"] .kto-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:start}
+html[data-layout="pc"] .kto-facts > div{grid-template-columns:92px minmax(0, 1fr)}
+
+/* ---------- ferry photos (#sec-ferry) — tap to zoom ---------- */
+.ferry-photos{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:2px}
+.ferry-photo{position:relative; padding:0; border-radius:16px; overflow:hidden; background:var(--card); box-shadow:var(--shadow); min-width:0; text-align:left; cursor:zoom-in}
+.ferry-photo img{display:block; width:100%; aspect-ratio:16 / 10; object-fit:cover; background:var(--fill)}
+.ferry-photo-cap{display:block; padding:8px 10px 9px; font-size:11.5px; font-weight:700; line-height:1.35; color:var(--quiet); overflow-wrap:anywhere}
+.ferry-photo:active img{transform:scale(1.015)}
+@media (max-width: 350px){ .ferry-photos{grid-template-columns:1fr} }
+
+/* ---------- footer contact (questions & corrections) ---------- */
+.foot-contact{margin-top:18px; padding:14px 16px; border-radius:16px; background:var(--card); box-shadow:var(--shadow)}
+.foot-contact-t{font-size:13.5px; font-weight:800; letter-spacing:-.01em}
+.foot-contact-n{font-size:12.5px; color:var(--quiet); line-height:1.5; margin-top:3px}
+.foot-contact-l{margin-top:7px; font-size:12.5px; line-height:1.45; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px}
+.foot-contact-l .fc-lbl{font-weight:800; color:var(--quiet); flex:none}
+.foot-contact-l a{color:var(--key); font-weight:800; overflow-wrap:anywhere}

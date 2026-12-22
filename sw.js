@@ -9,7 +9,7 @@
  *   - Bump CACHE_VERSION on every content release; old ktrip-* caches are removed on activate.
  */
 const CACHE_PREFIX = 'ktrip-';
-const CACHE_VERSION = 'v2026-12-22-tabfix2';
+const CACHE_VERSION = 'v2026-12-22-kto16';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const SHELL = [
   './',

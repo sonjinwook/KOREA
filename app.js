@@ -30,10 +30,10 @@
   var SITE_URL = 'https://sonjinwook.github.io/KOREA/';
   var QR_SRC = 'assets/ktrip-qr.svg';
   var SISTERS = D.sisters || [];
-  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', tab: 'kag.tab', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot', seoularea: 'kag.seoularea' };
+  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', tab: 'kag.tab', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot', seoularea: 'kag.seoularea', ktoregion: 'kag.ktoregion', ktocat: 'kag.ktocat' };
   var TAB_OF_ID = {
     'sec-videos': 'arrival', 'sec-checklist': 'arrival', 'sec-maps': 'arrival',
-    'sec-seoul': 'seoul', 'sec-hubs': 'seoul',
+    'sec-seoul': 'seoul', 'sec-hubs': 'seoul', 'sec-kto': 'seoul',
     'sec-rail': 'transit', 'sec-bus': 'transit', 'sec-ferry': 'transit',
     'sec-subway': 'metro', 'sec-transit': 'metro', 'sec-essentials': 'metro',
     'sec-jeju-spots': 'seoul', 'sec-jeju-course': 'seoul',
@@ -48,6 +48,8 @@
   var SLOT_KEYS = ['dawn', 'morning', 'afternoon', 'evening', 'night'];
   var BUS_REGIONS = ['all'].concat((D.bus && D.bus.routeOrder) || []);
   var BUS_SLOTS = ['all'].concat(SLOT_KEYS);
+  var KTO_REGIONS = (D.kto && D.kto.regions) || ['all'];
+  var KTO_CATS = (D.kto && D.kto.cats) || ['all'];
   /* which scenes of the 5-min checklist video cover each checklist step (scene index → start time) */
   var STEP_SCENES = {
     exchange: [{ i: 2, l: 'T1' }, { i: 5, l: 'T2' }],
@@ -130,6 +132,8 @@
     view: safeSession(SESSION.view, VIEWS) || 'auto',
     tab: safeSession(SESSION.tab, TABS) || 'arrival',
     seoulArea: safeSession(SESSION.seoularea, ['seoul', 'jeju']) || ((safeSession(SESSION.airport, AIRPORTS) || 'icn') === 'cju' ? 'jeju' : 'seoul'),
+    ktoRegion: safeSession(SESSION.ktoregion, KTO_REGIONS) || 'all',
+    ktoCat: safeSession(SESSION.ktocat, KTO_CATS) || 'all',
     sel: null,
     carDir: 'next',
     langOpen: false,
@@ -402,34 +406,35 @@
   function carTouch() { carNextAt = Date.now() + CAR_PAUSE_MS; }
   function syncCarPause() { carNextAt = Date.now() + 400; }
 
-  /* Airport selector — an auto-advancing horizontal carousel (Incheon / Gimpo / Jeju) below the hero.
-     Auto-advance only while the carousel is on screen and the ✈️ arrival tab is active, so
-     nothing changes under a reader; a tap or swipe pauses it for 8 seconds. */
-  function renderTabs() {
+  /* Airport hero — ONE big swipeable card carousel (Incheon / Gimpo / Jeju).
+     Manual only: drag/swipe the big card, or tap the ‹ › arrows or the 3 named dots.
+     There is no timer, so the airport never changes by itself while reading. */
+  function renderHeroCar() {
     var tx = c();
     var idx = Math.max(0, AIRPORTS.indexOf(state.airport));
-    var dir = state.carDir === 'prev' ? 'prev' : 'next';
     var slides = AIRPORTS.map(function (code, i) {
-      var t = tx.tabs[code], on = i === idx;
-      return '<button type="button" class="car-slide' + (on ? ' is-on is-in-' + dir : '') + '" data-airport="' + code + '" aria-pressed="' + on +
-        '" aria-label="' + esc(t.chip + ' — ' + t.full) + '" tabindex="' + (on ? '0' : '-1') + '">' +
-        '<span class="car-emoji" aria-hidden="true">' + (code === 'cju' ? '🏝️' : '✈️') + '</span>' +
-        '<span class="car-txt"><span class="car-name">' + esc(t.chip || t.city) + '</span>' +
-        '<span class="car-sub">' + esc(t.full) + '</span></span></button>';
+      var on = i === idx;
+      var t = tx.tabs[code];
+      var inner = code === 'icn' ? renderHero() : (code === 'gmp' ? renderOtherHero('gmp') : renderJejuHero());
+      return '<div class="hc-slide' + (on ? ' is-on' : '') + '" data-airport="' + code + '" role="group" aria-roledescription="slide" aria-label="' +
+        (i + 1) + ' / ' + AIRPORTS.length + ' · ' + esc(t.full) + '"' + (on ? '' : ' aria-hidden="true"') + '>' + inner + '</div>';
     }).join('');
     var dots = AIRPORTS.map(function (code, i) {
       var t = tx.tabs[code];
-      return '<button type="button" class="car-dot' + (i === idx ? ' is-on' : '') + '" data-cardot="' + i + '" aria-label="' + esc(t.chip) +
-        ' (' + (i + 1) + '/' + AIRPORTS.length + ')"' + (i === idx ? ' aria-current="true"' : '') + '></button>';
+      return '<button type="button" class="hc-dot' + (i === idx ? ' is-on' : '') + '" data-cardot="' + i + '" aria-label="' + esc(t.chip) +
+        ' (' + (i + 1) + '/' + AIRPORTS.length + ')"' + (i === idx ? ' aria-current="true"' : '') + '>' +
+        '<span class="hc-dot-pin" aria-hidden="true"></span><span class="hc-dot-lbl">' + esc(t.chip) + '</span></button>';
     }).join('');
-    return '<nav class="tabs car" id="airportTabs" aria-label="' + esc(tx.airportLabel) + '">' +
-      '<div class="car-view" data-carview>' +
-        '<div class="car-track" style="transform:translateX(-' + (idx * 100) + '%)">' + slides + '</div>' +
+    return '<section class="hero-car" id="heroCar" aria-roledescription="carousel" aria-label="' + esc(tx.airportLabel) + '">' +
+      '<div class="hc-view" data-carview>' +
+        '<div class="hc-track" style="transform:translateX(-' + (idx * 100) + '%)">' + slides + '</div>' +
       '</div>' +
-      '<div class="car-bar"><span class="tabs-lbl">' + esc(tx.airportLabel) + '</span>' +
-        '<div class="car-dots" role="group" aria-label="' + esc(tx.airportLabel) + '">' + dots + '</div>' +
-        '<span class="car-count" aria-hidden="true">' + (idx + 1) + ' / ' + AIRPORTS.length + '</span></div>' +
-      '</nav>';
+      '<div class="hc-bar">' +
+        '<button type="button" class="hc-arrow" data-carprev aria-label="' + esc(tx.carPrev || 'Previous') + '">‹</button>' +
+        '<div class="hc-dots" role="group" aria-label="' + esc(tx.airportLabel) + '">' + dots + '</div>' +
+        '<button type="button" class="hc-arrow" data-carnext aria-label="' + esc(tx.carNext || 'Next') + '">›</button>' +
+        '<span class="hc-count" aria-live="polite">' + (idx + 1) + ' / ' + AIRPORTS.length + '</span>' +
+      '</div></section>';
   }
 
   function switchAirport(code, auto) {
@@ -442,30 +447,7 @@
     state.sel = null; state.cat = 'all'; ssSet(SESSION.cat, 'all');
     if (code === 'cju' && !(c().jeju.spots.items[state.spot])) state.spot = JEJU_ORDER[0];
     render();
-    if (auto) window.scrollTo(0, y);
-  }
-  function carouselCanRun() {
-    if (isReduced() || document.hidden || state.langOpen) return false;
-    if (Date.now() - carLastScroll < 450) return false; /* never switch while the page is scrolling */
-    if (modal && !modal.hidden) return false;
-    if (state.tab !== 'arrival') return false;
-    /* never switch airports while a 3D map is on screen, walked on, zoomed or just touched */
-    if (flowBusyForCarousel()) return false;
-    var el = document.getElementById('airportTabs');
-    if (!el) return false;
-    var r = el.getBoundingClientRect();
-    var vh = window.innerHeight || 800;
-    /* only while the airport carousel itself is mostly on screen */
-    var vis = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-    if (vis < 40 || vis < r.height * 0.6) return false;
-    return true;
-  }
-  function carouselTick() {
-    if (Date.now() < carNextAt) return;
-    if (!carouselCanRun()) { carNextAt = Date.now() + 500; return; }
-    var cur = AIRPORTS.indexOf(state.airport);
-    carNextAt = Date.now() + CAR_MS;
-    switchAirport(AIRPORTS[(cur + 1) % AIRPORTS.length], true);
+    window.scrollTo(0, y);
   }
 
   function renderHubNav() {
@@ -1121,8 +1103,17 @@
       var u = D.links[k] || '#';
       return '<a class="sub-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(tx.bookLinks[k]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
     }).join('');
+    var kt = c().kto || {};
+    var fph = (D.ferryPhotos || []).map(function (p, i) {
+      var cap = (kt.ferryPhotos && kt.ferryPhotos[i]) || '';
+      return '<button type="button" class="ferry-photo" data-card="' + esc(p.src) + '" data-card-title="' + esc(cap) + '">' +
+        '<img src="' + esc(p.src) + '" alt="' + esc(cap) + '" loading="lazy" decoding="async">' +
+        '<span class="ferry-photo-cap">🔍 ' + esc(cap) + '</span></button>';
+    }).join('');
+    var ferryPhotosHtml = fph ? '<h3 class="sub-h">' + esc(kt.ferryTitle || '') + '</h3><div class="ferry-photos" id="ferryPhotos">' + fph + '</div>' : '';
     return '<section class="sec" id="sec-ferry">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      ferryPhotosHtml +
       '<h3 class="sub-h">' + esc(tx.jejuTitle) + '</h3>' +
       '<div class="banner ferry-alert" id="ferry-busan-jeju" role="note"><span class="bmark" aria-hidden="true">!</span><span><b>' + esc(tx.busanAlertTitle) + '</b><br>' + esc(tx.busanAlert) + '</span></div>' +
       '<h4 class="rail-h">' + esc(tx.altsTitle) + '</h4>' +
@@ -1192,6 +1183,16 @@
     tx.jeju.courses.items.forEach(function (it, i) {
       add('jeju', it.title, it.meta, [it.title, it.meta, it.body, it.tip].join(' '), { airport: 'cju', scroll: '#sec-jeju-course', flash: '#jejuCourse' + i });
     });
+    if (D.kto && tx.kto && tx.kto.spots) {
+      D.kto.order.forEach(function (kid) {
+        var kit = tx.kto.spots[kid], kmeta = D.kto.items[kid];
+        if (!kit || !kmeta) return;
+        var khay = [kit.name, kit.area, kit.badge, kit.why, kit.hours, kit.fee, kit.closed, kit.go, kit.course, kmeta.addr, kmeta.mapq, kid,
+          'kto foreign visitors popular attraction 한국관광공사 인기 명소',
+          allNames(function (x) { return (x.kto && x.kto.spots && x.kto.spots[kid]) ? x.kto.spots[kid].name + ' ' + x.kto.spots[kid].area : ''; })].join(' ');
+        add('kto', kit.name, kit.area, khay, { scroll: '#sec-kto', flash: '#kto-' + kid, kto: kid });
+      });
+    }
     tx.jeju.transport.areas.forEach(function (a, i) {
       add('jeju', a.dest, a.time, [a.dest, a.mode, a.time, a.where, a.fare].join(' '), { airport: 'cju', scroll: '#sec-jeju-transport', flash: '#jarea' + i });
     });
@@ -1309,6 +1310,12 @@
       state.sel = null; if (go.airport !== 'icn') { state.cat = 'all'; ssSet(SESSION.cat, 'all'); }
     }
     if (go.spot || go.scroll === '#sec-jeju-spots' || go.scroll === '#sec-jeju-course') { state.seoulArea = 'jeju'; ssSet(SESSION.seoularea, 'jeju'); }
+    else if (go.kto || go.scroll === '#sec-kto') {
+      state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul');
+      /* show the card even if a region/theme filter was active */
+      state.ktoRegion = 'all'; ssSet(SESSION.ktoregion, 'all');
+      state.ktoCat = 'all'; ssSet(SESSION.ktocat, 'all');
+    }
     else if (go.hub || go.scroll === '#sec-seoul' || go.scroll === '#sec-hubs') { state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul'); }
     if (go.terminal) { state.terminal = go.terminal; ssSet(SESSION.terminal, go.terminal); }
     if (go.cat) { state.cat = go.cat; ssSet(SESSION.cat, go.cat); }
@@ -1449,6 +1456,69 @@
     return '<div class="cmp-wrap"><table class="cmp">' + head + body + '</table></div>';
   }
 
+  /* ---------- ⭐ 외국인 인기 명소 16곳 (한국관광공사 통계) ---------- */
+  function ktoMapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
+  function renderKtoCard(id, tx) {
+    var K = D.kto, meta = K.items[id], it = tx.spots[id];
+    if (!meta || !it) return '';
+    var lb = tx.labels, photo = K.photos && K.photos[id];
+    var accCls = meta.access === 'o' ? 'kto-acc-o' : (meta.access === 'x' ? 'kto-acc-x' : 'kto-acc-tri');
+    var photoHtml = photo
+      ? '<button type="button" class="kto-photo" data-card="' + esc(photo) + '" data-card-title="' + esc(it.name) + '">' +
+          '<img src="' + esc(photo) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async">' +
+          '<span class="kto-photo-cap">🔍 ' + esc(lb.enlarge) + '</span></button>'
+      : '<div class="kto-photo kto-photo-fallback" aria-hidden="true"><span>' + esc(meta.emoji) + '</span></div>';
+    return '<article class="card kto-card" id="kto-' + esc(id) + '" data-region="' + esc(meta.region) + '" data-cat="' + esc(meta.cat) + '">' +
+      photoHtml +
+      '<div class="kto-body">' +
+        '<div class="kto-top"><span class="kto-cat">' + esc(tx.cats[meta.cat]) + '</span>' +
+          '<span class="kto-access ' + accCls + '">' + esc(tx.access[meta.access]) + '</span></div>' +
+        '<h3 class="kto-name">' + esc(meta.emoji) + ' ' + esc(it.name) + '</h3>' +
+        '<p class="kto-area">' + esc(it.area) + '</p>' +
+        '<p class="kto-badge"><span class="kto-badge-tag">' + esc(lb.stats) + '</span>' + esc(it.badge) + '</p>' +
+        '<p class="kto-why">' + esc(it.why) + '</p>' +
+        '<p class="kto-access-note"><b>' + esc(tx.accessLabel) + '</b> ' + esc(it.accessNote) + '</p>' +
+        '<dl class="kto-facts">' +
+          '<div><dt>' + esc(lb.hours) + '</dt><dd>' + esc(it.hours) + '</dd></div>' +
+          '<div><dt>' + esc(lb.fee) + '</dt><dd>' + esc(it.fee) + '</dd></div>' +
+          '<div><dt>' + esc(lb.closed) + '</dt><dd>' + esc(it.closed) + '</dd></div>' +
+          '<div><dt>' + esc(lb.go) + '</dt><dd>' + esc(it.go) + '</dd></div>' +
+          '<div><dt>' + esc(lb.course) + '</dt><dd>' + esc(it.course) + '</dd></div>' +
+        '</dl>' +
+        '<div class="kto-addr-row"><span class="kto-addr-lbl">' + esc(lb.addr) + '</span>' +
+          '<b class="kto-addr">' + esc(it.addr || meta.addr) + '</b></div>' +
+        '<a class="btn key kto-map" href="' + esc(ktoMapUrl(meta.mapq)) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.map) + '</a>' +
+      '</div></article>';
+  }
+  function renderKto() {
+    var K = D.kto, tx = c().kto;
+    if (!K || !tx) return '';
+    var reg = K.regions.indexOf(state.ktoRegion) >= 0 ? state.ktoRegion : 'all';
+    var cat = K.cats.indexOf(state.ktoCat) >= 0 ? state.ktoCat : 'all';
+    var shown = K.order.filter(function (id) {
+      var it = K.items[id];
+      return (reg === 'all' || it.region === reg) && (cat === 'all' || it.cat === cat);
+    });
+    var regChips = K.regions.map(function (r) {
+      return '<button type="button" class="chip" data-ktoregion="' + esc(r) + '" aria-pressed="' + (r === reg) + '">' + esc(tx.regions[r]) + '</button>';
+    }).join('');
+    var catChips = K.cats.map(function (k) {
+      return '<button type="button" class="chip" data-ktocat="' + esc(k) + '" aria-pressed="' + (k === cat) + '">' + esc(tx.cats[k]) + '</button>';
+    }).join('');
+    var cards = shown.map(function (id) { return renderKtoCard(id, tx); }).join('');
+    return '<section class="sec kto-sec" id="sec-kto">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<div class="kto-filter">' +
+        '<div class="kto-filter-row"><span class="kto-filter-lbl">' + esc(tx.regionLabel) + '</span>' +
+          '<div class="chips" role="group" aria-label="' + esc(tx.regionLabel) + '">' + regChips + '</div></div>' +
+        '<div class="kto-filter-row"><span class="kto-filter-lbl">' + esc(tx.catLabel) + '</span>' +
+          '<div class="chips" role="group" aria-label="' + esc(tx.catLabel) + '">' + catChips + '</div></div>' +
+        '<p class="kto-legend">' + esc(tx.accessLegend) + ' · ' + esc(fmt(tx.count, { n: shown.length })) + '</p>' +
+      '</div>' +
+      (shown.length ? '<div class="kto-grid" id="ktoGrid">' + cards + '</div>' : '<p class="card kto-empty" id="ktoGrid">' + esc(tx.empty) + '</p>') +
+      '<p class="route-note">' + esc(tx.sourceNote) + '</p></section>';
+  }
+
   function renderSeoul() {
     var tx = c().seoul;
     return '<section class="sec" id="sec-seoul">' +
@@ -1528,9 +1598,9 @@
     if (state.seoulArea === 'jeju') return sw + renderJejuSpots() + renderJejuCourses();
     if (state.airport === 'gmp') {
       var note = (c().gmp || {}).note || {};
-      return sw + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') + renderHubNav() + renderHubs();
+      return sw + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') + renderKto() + renderHubNav() + renderHubs();
     }
-    return sw + renderHubNav() + renderSeoul() + renderHubs();
+    return sw + renderKto() + renderHubNav() + renderSeoul() + renderHubs();
   }
 
   function renderOtherHero(key) {
@@ -1736,7 +1806,19 @@
       }).join('') + '</ul></details>' +
       renderPhotoCredits() +
       '<p class="foot-fine">' + esc(tx.disclosure) + '</p>' +
-      '<p class="foot-fine">' + esc(tx.preview) + '</p>';
+      '<p class="foot-fine">' + esc(tx.preview) + '</p>' +
+      (function () {
+        var ct = c().contact;
+        if (!ct) return '';
+        return '<div class="foot-contact" id="footContact">' +
+          '<p class="foot-contact-t">' + esc(ct.title) + '</p>' +
+          '<p class="foot-contact-n">' + esc(ct.note) + '</p>' +
+          '<p class="foot-contact-l"><span class="fc-lbl">' + esc(ct.phone) + '</span>' +
+            '<a href="tel:+821033336147">010-3333-6147 · +82 10-3333-6147</a></p>' +
+          '<p class="foot-contact-l"><span class="fc-lbl">' + esc(ct.mail) + '</span>' +
+            '<a href="mailto:skoinm99@gmail.com">skoinm99@gmail.com</a></p>' +
+          '</div>';
+      })();
   }
 
   /* keep the player (time, playing state) alive across a re-render of unrelated sections */
@@ -2433,6 +2515,7 @@
     if (id.indexOf('ferry-') === 0 || id.indexOf('station-') === 0 || id.indexOf('busCard-') === 0 || id.indexOf('railStop-') === 0) return 'transit';
     if (id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0) return 'seoul';
     if (id.indexOf('hubCard') === 0) return 'seoul';
+    if (id.indexOf('kto-') === 0) return 'seoul';
     if (id.indexOf('jarea') === 0) return 'arrival';
     return null;
   }
@@ -2447,13 +2530,10 @@
     state.skipCapture = false;
     if (keep) { state.vt = keep.t; state.vplaying = keep.playing; }
     var tab = TABS.indexOf(state.tab) >= 0 ? state.tab : TABS[0];
-    /* The airport hero + Incheon/Gimpo/Jeju carousel belong to the ✈️ arrival tab only.
+    /* The big swipeable airport hero carousel belongs to the ✈️ arrival tab only.
        On every other tab the pane must sit right under #maintabs (no airport screen left on top). */
     var head = '';
-    if (tab === 'arrival') {
-      var hero = state.airport === 'icn' ? renderHero() : (state.airport === 'gmp' ? renderOtherHero('gmp') : renderJejuHero());
-      head = hero + renderTabs();
-    }
+    if (tab === 'arrival') head = renderHeroCar();
     var html = renderSeriesNav() + renderMainTabs() + head + renderPane(tab);
     app.innerHTML = html;
     bindPlayer();
@@ -2614,7 +2694,7 @@
     }
   }
 
-  var CLICK_SEL = '[data-tab],[data-seoularea],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-flowact],[data-flowstep],[data-flowspot]';
+  var CLICK_SEL = '[data-tab],[data-seoularea],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-carprev],[data-carnext],[data-ktoregion],[data-ktocat],[data-flowact],[data-flowstep],[data-flowspot]';
 
   document.addEventListener('input', function (e) {
     var t = e.target;
@@ -2762,7 +2842,6 @@
     if (d.airport) {
       if (Date.now() - carSwipedAt < 350) return; /* the click that follows a swipe */
       if (d.airport !== state.airport) {
-        carTouch();
         switchAirport(d.airport, false);
         window.scrollTo(0, 0);
       }
@@ -2832,7 +2911,29 @@
     }
     if (d.cardot !== undefined) {
       var ci = parseInt(d.cardot, 10);
-      if (AIRPORTS[ci]) { carTouch(); if (AIRPORTS[ci] !== state.airport) switchAirport(AIRPORTS[ci], false); }
+      if (AIRPORTS[ci] && AIRPORTS[ci] !== state.airport) { switchAirport(AIRPORTS[ci], false); window.scrollTo(0, 0); }
+      return;
+    }
+    if (d.carprev !== undefined) {
+      var cp = AIRPORTS.indexOf(state.airport);
+      switchAirport(AIRPORTS[(cp + AIRPORTS.length - 1) % AIRPORTS.length], false);
+      return;
+    }
+    if (d.carnext !== undefined) {
+      var cn = AIRPORTS.indexOf(state.airport);
+      switchAirport(AIRPORTS[(cn + 1) % AIRPORTS.length], false);
+      return;
+    }
+    if (d.ktoregion) {
+      if (KTO_REGIONS.indexOf(d.ktoregion) >= 0 && d.ktoregion !== state.ktoRegion) {
+        state.ktoRegion = d.ktoregion; ssSet(SESSION.ktoregion, d.ktoregion); render();
+      }
+      return;
+    }
+    if (d.ktocat) {
+      if (KTO_CATS.indexOf(d.ktocat) >= 0 && d.ktocat !== state.ktoCat) {
+        state.ktoCat = d.ktocat; ssSet(SESSION.ktocat, d.ktocat); render();
+      }
       return;
     }
     if (d.flowact === 'toggle') { state.flowPaused = !state.flowPaused; flowSyncPause(); flowTouched(); return; }
@@ -2945,38 +3046,51 @@
     tgt.scrollIntoView({ block: 'start' });
     flashTarget('#' + id);
   }
-  /* ---------- airport carousel: auto timer + pointer/touch swipe ---------- */
+  /* ---------- airport hero carousel: manual pointer/touch swipe with live drag (no auto timer) ---------- */
+  function hcDragMove(dx) {
+    if (!carDrag || !carDrag.track) return;
+    var idx = Math.max(0, AIRPORTS.indexOf(state.airport));
+    carDrag.track.style.transition = 'none';
+    carDrag.track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
+  }
+  function hcDragReset() {
+    if (!carDrag || !carDrag.track) return;
+    var idx = Math.max(0, AIRPORTS.indexOf(state.airport));
+    carDrag.track.style.transition = '';
+    carDrag.track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+  }
   document.addEventListener('pointerdown', function (e) {
     var v = e.target && e.target.closest ? e.target.closest('[data-carview]') : null;
     if (!v || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    carTouch();
-    carDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, h: false };
+    carDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, h: false, track: v.querySelector('.hc-track') };
   });
   document.addEventListener('pointermove', function (e) {
     if (!carDrag || e.pointerId !== carDrag.id) return;
     var dx = e.clientX - carDrag.x, dy = e.clientY - carDrag.y;
     if (!carDrag.h && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) carDrag.h = true;
-    if (carDrag.h && e.cancelable) { try { e.preventDefault(); } catch (err) { /* ignore */ } }
+    if (carDrag.h) {
+      if (e.cancelable) { try { e.preventDefault(); } catch (err) { /* ignore */ } }
+      hcDragMove(dx);
+    }
   });
   document.addEventListener('pointerup', function (e) {
     if (!carDrag || e.pointerId !== carDrag.id) return;
-    var dg = carDrag; carDrag = null;
-    carTouch();
+    var dg = carDrag;
     var dx = e.clientX - dg.x;
-    if (Math.abs(dx) < 40) return;
+    if (Math.abs(dx) < 40) { hcDragReset(); carDrag = null; return; }
+    carDrag = null;
     carSwipedAt = Date.now();
     var cur = AIRPORTS.indexOf(state.airport);
     var next = AIRPORTS[(cur + (dx < 0 ? 1 : AIRPORTS.length - 1)) % AIRPORTS.length];
     switchAirport(next, false);
-    var el = document.getElementById('airportTabs');
+    var el = document.getElementById('heroCar');
     if (el) {
       var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
       if (r.top < 0 || r.bottom > vh) el.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'center' });
     }
   });
-  document.addEventListener('pointercancel', function () { carDrag = null; });
+  document.addEventListener('pointercancel', function () { if (carDrag) hcDragReset(); carDrag = null; });
   window.addEventListener('scroll', function () { carLastScroll = Date.now(); }, { passive: true });
-  setInterval(carouselTick, 350);
 
   syncTabFromHash();
   applyView();
