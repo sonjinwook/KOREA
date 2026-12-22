@@ -305,6 +305,12 @@
       tb.setAttribute('aria-label', tl);
       tb.setAttribute('title', tl);
     }
+    var fxb = document.getElementById('fxFab');
+    if (fxb) {
+      var fxt = FX_TEXT[state.lang] || FX_TEXT.en;
+      fxb.setAttribute('aria-label', fxt.btn);
+      fxb.setAttribute('title', fxt.btn);
+    }
     var sb = document.getElementById('searchBtn');
     if (sb) {
       var sx = tx.search || {};
@@ -2574,6 +2580,172 @@
     var panel = modal.querySelector('.modal-panel');
     if (panel) panel.classList.add('panel-card');
   }
+
+
+  /* ---------- 💱 환율계산기 (환율 숫자: data.js FX_RATES · FX_UPDATED_AT) ---------- */
+  var FX_ORDER = ['KRW', 'USD', 'JPY', 'CNY', 'TWD', 'EUR', 'THB', 'VND'];
+  var FX_FLAG = { KRW: '🇰🇷', USD: '🇺🇸', JPY: '🇯🇵', CNY: '🇨🇳', TWD: '🇹🇼', EUR: '🇪🇺', THB: '🇹🇭', VND: '🇻🇳' };
+  var FX_CHIPS = {
+    KRW: [10000, 50000, 100000, 500000],
+    USD: [10, 50, 100, 500],
+    JPY: [100, 1000, 5000, 10000],
+    CNY: [100, 500, 1000, 5000],
+    TWD: [100, 1000, 5000, 10000],
+    EUR: [10, 50, 100, 200],
+    THB: [100, 1000, 5000, 10000],
+    VND: [100000, 500000, 1000000, 5000000]
+  };
+  var FX_TEXT = {"ko": {"title": "환율 계산기", "btn": "환율 계산기 열기", "from": "보낼 금액", "to": "받을 금액", "cur": "통화 선택", "swap": "통화 바꾸기", "quick": "빠른 금액", "updated": "{at} 기준", "bank": "KB국민은행 매매기준율", "note": "실제 환전·카드 결제 시 적용 환율과 수수료가 달라질 수 있습니다.", "table": "오늘의 기준 환율 전체 보기", "close": "닫기"}, "en": {"title": "Currency Converter", "btn": "Open currency converter", "from": "Amount", "to": "Converted amount", "cur": "Currency", "swap": "Swap currencies", "quick": "Quick amount", "updated": "As of {at}", "bank": "KB Kookmin Bank mid-market rate", "note": "Actual exchange rates and card fees may differ.", "table": "All rates today", "close": "Close"}, "ja": {"title": "為替計算機", "btn": "為替計算機を開く", "from": "金額", "to": "換算額", "cur": "通貨を選択", "swap": "通貨を入れ替え", "quick": "よく使う金額", "updated": "{at} 基準", "bank": "KB国民銀行 売買基準率", "note": "実際の両替・カード決済時のレートや手数料は異なる場合があります。", "table": "本日の基準レート一覧", "close": "閉じる"}, "zh": {"title": "汇率计算器", "btn": "打开汇率计算器", "from": "金额", "to": "换算金额", "cur": "选择货币", "swap": "互换货币", "quick": "常用金额", "updated": "基准 {at}", "bank": "KB国民银行 买卖基准汇率", "note": "实际兑换或刷卡时汇率与手续费可能不同。", "table": "查看今日全部基准汇率", "close": "关闭"}, "fr": {"title": "Convertisseur de devises", "btn": "Ouvrir le convertisseur de devises", "from": "Montant", "to": "Montant converti", "cur": "Devise", "swap": "Inverser les devises", "quick": "Montants rapides", "updated": "Au {at}", "bank": "Taux de référence KB Kookmin Bank", "note": "Les taux et frais réels peuvent différer.", "table": "Tous les taux du jour", "close": "Fermer"}, "th": {"title": "เครื่องคิดเลขแลกเปลี่ยนเงิน", "btn": "เปิดเครื่องคิดเลขแลกเปลี่ยนเงิน", "from": "จำนวนเงิน", "to": "จำนวนเงินที่แปลง", "cur": "เลือกสกุลเงิน", "swap": "สลับสกุลเงิน", "quick": "จำนวนด่วน", "updated": "อัตรา ณ {at}", "bank": "อัตราอ้างอิงธนาคาร KB Kookmin", "note": "อัตราแลกเปลี่ยนและค่าธรรมเนียมจริงอาจต่างออกไป", "table": "อัตราอ้างอิงวันนี้ทั้งหมด", "close": "ปิด"}, "vi": {"title": "Máy tính tỷ giá", "btn": "Mở máy tính tỷ giá", "from": "Số tiền", "to": "Số tiền quy đổi", "cur": "Chọn tiền tệ", "swap": "Đổi chiều tiền tệ", "quick": "Số tiền nhanh", "updated": "Tỷ giá lúc {at}", "bank": "Tỷ giá tham chiếu KB Kookmin Bank", "note": "Tỷ giá và phí thực tế có thể khác.", "table": "Tất cả tỷ giá hôm nay", "close": "Đóng"}, "de": {"title": "Währungsrechner", "btn": "Währungsrechner öffnen", "from": "Betrag", "to": "Umgerechneter Betrag", "cur": "Währung", "swap": "Währungen tauschen", "quick": "Schnellbeträge", "updated": "Stand {at}", "bank": "KB Kookmin Bank Referenzkurs", "note": "Tatsächliche Kurse und Gebühren können abweichen.", "table": "Alle Kurse von heute", "close": "Schließen"}};
+  var fxState = { a: 'KRW', b: 'USD', last: 'a', aNum: 10000 };
+
+  function fxT() { return FX_TEXT[state.lang] || FX_TEXT.en; }
+  function fxEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fxPerUnit(code) {
+    if (code === 'KRW') return 1;
+    var r = (window.FX_RATES || {})[code];
+    if (!r || !r.krw) return 0;
+    return r.krw / (r.unit || 1);
+  }
+  function fxConvert(amount, from, to) {
+    var pf = fxPerUnit(from), pt = fxPerUnit(to);
+    if (!pf || !pt) return NaN;
+    return amount * pf / pt;
+  }
+  function fxParse(v) {
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.]/g, '');
+    var i = s.indexOf('.');
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function fxFmt(v, code) {
+    if (!isFinite(v)) return '';
+    var dec = (code === 'KRW' || code === 'JPY' || code === 'VND') ? 0 : (v > 0 && v < 0.01 ? 4 : 2);
+    var s = dec === 0 ? String(Math.round(v)) : v.toFixed(dec);
+    var p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return p.join('.');
+  }
+  function fxFmtRate(v) {
+    var s = Number(v).toFixed(2);
+    var p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return p.join('.');
+  }
+  function fxRateLine(a, b) {
+    if (a === b) return '1 ' + a + ' = 1 ' + b;
+    var pa = fxPerUnit(a), pb = fxPerUnit(b);
+    if (!pa || !pb) return '';
+    if (a === 'KRW' || b === 'KRW') {
+      var f = a === 'KRW' ? b : a;
+      var unit = (f === 'JPY' || f === 'VND') ? 100 : 1;
+      return unit + ' ' + f + ' = ' + fxFmtRate(fxPerUnit(f) * unit) + ' KRW';
+    }
+    return '1 ' + a + ' = ' + fxFmtRate(pa / pb) + ' ' + b;
+  }
+  function fxAllRatesHtml() {
+    return FX_ORDER.filter(function (c) { return c !== 'KRW'; }).map(function (c) {
+      var r = (window.FX_RATES || {})[c] || {};
+      var unit = r.unit || 1;
+      return '<li>' + FX_FLAG[c] + ' <b>' + unit + ' ' + c + '</b> = ' + fxFmtRate(r.krw) + ' KRW</li>';
+    }).join('');
+  }
+  function fxModalHtml(closeAttr) {
+    var T = fxT();
+    var at = String(window.FX_UPDATED_AT || '').replace(/\s*기준\s*$/, '');
+    var opts = FX_ORDER.map(function (c) {
+      return '<option value="' + c + '">' + FX_FLAG[c] + ' ' + c + '</option>';
+    }).join('');
+    return '<div class="fx-head"><h3 class="fx-title">💱 ' + fxEsc(T.title) + '</h3>' +
+        '<button type="button" class="fx-close" ' + closeAttr + ' aria-label="' + fxEsc(T.close) + '" title="' + fxEsc(T.close) + '">✕</button></div>' +
+      '<p class="fx-updated">' + fxEsc(T.updated.replace('{at}', at)) + ' · ' + fxEsc(T.bank) + '</p>' +
+      '<div class="fx-row"><label class="fx-lbl" for="fxAmtA">' + fxEsc(T.from) + '</label>' +
+        '<div class="fx-box"><input id="fxAmtA" class="fx-amt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="' + fxEsc(T.from) + '">' +
+        '<select id="fxCurA" class="fx-cur" aria-label="' + fxEsc(T.cur) + '">' + opts + '</select></div></div>' +
+      '<button type="button" class="fx-swap" id="fxSwap" aria-label="' + fxEsc(T.swap) + '" title="' + fxEsc(T.swap) + '">⇄</button>' +
+      '<div class="fx-row"><label class="fx-lbl" for="fxAmtB">' + fxEsc(T.to) + '</label>' +
+        '<div class="fx-box"><input id="fxAmtB" class="fx-amt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="' + fxEsc(T.to) + '">' +
+        '<select id="fxCurB" class="fx-cur" aria-label="' + fxEsc(T.cur) + '">' + opts + '</select></div></div>' +
+      '<p class="fx-rate" id="fxRate"></p>' +
+      '<p class="fx-qlbl">' + fxEsc(T.quick) + '</p>' +
+      '<div class="fx-chips" id="fxChips"></div>' +
+      '<details class="fx-all"><summary>' + fxEsc(T.table) + '</summary><ul class="fx-all-list" id="fxAll">' + fxAllRatesHtml() + '</ul></details>' +
+      '<p class="fx-note">' + fxEsc(T.note) + '</p>';
+  }
+  function fxWire(root, T) {
+    var aIn = root.querySelector('#fxAmtA'), bIn = root.querySelector('#fxAmtB');
+    var aSel = root.querySelector('#fxCurA'), bSel = root.querySelector('#fxCurB');
+    var sw = root.querySelector('#fxSwap'), rateEl = root.querySelector('#fxRate'), chipsEl = root.querySelector('#fxChips');
+    if (!aIn || !bIn || !aSel || !bSel || !sw || !rateEl || !chipsEl) return;
+    function recalc(from) {
+      if (from === 'b') {
+        var outA = fxConvert(fxParse(bIn.value), fxState.b, fxState.a);
+        aIn.value = fxFmt(outA, fxState.a);
+        fxState.aNum = fxParse(aIn.value);
+      } else {
+        var outB = fxConvert(fxParse(aIn.value), fxState.a, fxState.b);
+        bIn.value = fxFmt(outB, fxState.b);
+        fxState.aNum = fxParse(aIn.value);
+      }
+    }
+    function meta() {
+      rateEl.textContent = fxRateLine(fxState.a, fxState.b);
+      var list = FX_CHIPS[fxState.a] || FX_CHIPS.KRW;
+      chipsEl.innerHTML = list.map(function (n) {
+        return '<button type="button" class="fx-chip" data-fxamt="' + n + '">' + fxFmt(n, fxState.a) + ' ' + fxState.a + '</button>';
+      }).join('');
+    }
+    aSel.value = fxState.a; bSel.value = fxState.b;
+    aIn.value = fxFmt(fxState.aNum, fxState.a);
+    meta();
+    recalc('a');
+    aIn.addEventListener('input', function () { fxState.last = 'a'; recalc('a'); });
+    bIn.addEventListener('input', function () { fxState.last = 'b'; recalc('b'); });
+    aSel.addEventListener('change', function () {
+      var old = fxState.a;
+      fxState.a = aSel.value;
+      if (fxState.b === fxState.a) { fxState.b = old; bSel.value = fxState.b; }
+      meta();
+      recalc(fxState.last);
+    });
+    bSel.addEventListener('change', function () {
+      var old = fxState.b;
+      fxState.b = bSel.value;
+      if (fxState.a === fxState.b) { fxState.a = old; aSel.value = fxState.a; }
+      meta();
+      recalc(fxState.last);
+    });
+    sw.addEventListener('click', function () {
+      var ta = fxState.a; fxState.a = fxState.b; fxState.b = ta;
+      aSel.value = fxState.a; bSel.value = fxState.b;
+      var va = aIn.value, vb = bIn.value;
+      aIn.value = vb; bIn.value = va;
+      fxState.last = 'a';
+      fxState.aNum = fxParse(aIn.value);
+      meta();
+      aIn.focus();
+    });
+    chipsEl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.fx-chip') : null;
+      if (!b) return;
+      fxState.last = 'a';
+      aIn.value = b.getAttribute('data-fxamt');
+      recalc('a');
+      aIn.focus();
+    });
+  }
+
+  function openFxModal() {
+    openModal(fxModalHtml('data-act="modal-close"'));
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) panel.classList.add('fx-card');
+    fxWire(modal, FX_TEXT[state.lang] || FX_TEXT.en);
+  }
+  var fxFabBtn = document.getElementById('fxFab');
+  if (fxFabBtn) fxFabBtn.addEventListener('click', openFxModal);
 
   /* ---------- share: copy link / native share / local QR ---------- */
   var toastTimer = null;

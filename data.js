@@ -654,9 +654,8 @@ window.KAG = {
               "Jimcari — 3F near Check-in N (24h)"
             ],
             "t2": [
-              "Hanjin Express — 1F near Gate 1, west end (07:00–21:00)",
-              "Left luggage — 1F near Exit 10 (07:00–21:00)",
-              "Hanjin Express — 3F near Gate 1, west end (24h)"
+              "Hanjin Express — near Exit 1 (west end), 1F (07:00–21:00) · 3F (24h)",
+              "Left luggage — 1F near Exit 10 (07:00–21:00)"
             ]
           },
           {
@@ -666,11 +665,11 @@ window.KAG = {
             "lead": "AREX trains leave from B1 in both terminals.",
             "t1": [
               "AREX Express & All-stop — B1 Transportation Center",
-              "Airport buses — 1F bays 3–13 · ticket counters & 24h kiosks on 1F"
+              "Airport buses — 1F bus platform 3–13 · ticket counters & 24h kiosks on 1F"
             ],
             "t2": [
               "AREX Express & All-stop — B1 Transportation Center",
-              "Airport buses — B1 bus terminal, bays 6–44 · ticket counter 04:00–24:00, 24h kiosks"
+              "Airport buses — B1 bus platform 6–44 · ticket counter 04:00–24:00, 24h kiosks"
             ]
           }
         ],
@@ -701,8 +700,8 @@ window.KAG = {
         "close": "Close",
         "svgAria": "{term} arrivals map — exits and key facilities",
         "floorStrip": {
-          "t1": "B1: AREX trains · 1F curbside: airport bus bays 3–13 · 3F: check-in & luggage",
-          "t2": "B1: AREX trains · airport bus bays 6–44 · CU (center) · 3F: check-in & luggage"
+          "t1": "B1: AREX trains · 1F curbside: airport bus platform 3–13 · 3F: check-in & luggage",
+          "t2": "B1: AREX trains · airport bus platform 6–44 · CU (center) · 3F: check-in & luggage"
         },
         "places": {
           "t1": [
@@ -872,7 +871,7 @@ window.KAG = {
               "floor": "1F",
               "time": "",
               "name": "Airport buses",
-              "where": "1F bus bays 3–13 · ticket counters & 24h kiosks on 1F"
+              "where": "1F bus platform 3–13 · ticket counters & 24h kiosks on 1F"
             }
           ],
           "t2": [
@@ -1033,8 +1032,8 @@ window.KAG = {
               "cat": "transit",
               "floor": "B1",
               "time": "",
-              "name": "Airport bus terminal",
-              "where": "B1 bays 6–44 · ticket counter 04:00–24:00 · 24h kiosks"
+              "name": "Airport bus platform",
+              "where": "B1 bus platform 6–44 · ticket counter 04:00–24:00 · 24h kiosks"
             }
           ]
         }
@@ -1086,7 +1085,7 @@ window.KAG = {
           [
             "B1 Transportation Center — Express customer centre",
             "B1 Transportation Center — all-stop gates",
-            "T1: 1F bays 3–13 · T2: B1 bays 6–44"
+            "T1: 1F bus platform 3–13 · T2: B1 bus platform 6–44"
           ],
           [
             "From the airport: first T2 05:16 · T1 05:24 / last T2 22:40 · T1 22:48",
@@ -1111,15 +1110,15 @@ window.KAG = {
           "Staying in Hongdae or Gongdeok → All-stop, get off there",
           "Hotel near a limousine stop → check the routes below"
         ],
-        "routesTitle": "Airport limousine routes & bays",
+        "routesTitle": "Airport limousine routes & bus platforms",
         "routeCols": [
           "Destination",
           "Route",
-          "T1 bay",
-          "T2 bay",
+          "T1 bus platform",
+          "T2 bus platform",
           "Adult"
         ],
-        "routeNote": "T1 bay numbers are bus bays, not exit numbers. Operator and airport.kr route pages, Dec 2026 — re-check on the day at airport.kr → Bus Search.",
+        "routeNote": "T1 platform numbers are bus platform numbers, not exit numbers. Operator and airport.kr route pages, Dec 2026 — re-check on the day at airport.kr → Bus Search.",
         "routes": [
           {
             "dest": "Myeongdong",
@@ -1512,7 +1511,7 @@ window.KAG = {
                 "label": "Airport limousine 6015",
                 "time": "Depends on traffic — check your route",
                 "fare": "₩17,000",
-                "where": "T1: 1F bay 5 (5B-2) · T2: B1 bay 28",
+                "where": "T1: 1F bus platform 5 (5B-2) · T2: B1 bus platform 28",
                 "note": "Myeongdong Stn terminus · via Chungjeongno, Gongdeok, Mapo · buy a ticket at a counter or kiosk (don't just tap T-money)."
               },
               {
@@ -1544,8 +1543,8 @@ window.KAG = {
                 "label": "Airport limousine 6702 (Namsan / Dongdaemun)",
                 "time": "From the airport: T1 06:05–23:05 · T2 05:45–22:45 · every 35–45 min",
                 "fare": "₩18,000 (child ₩12,000)",
-                "where": "T1: 1F bay 3B · T2: B1 bay 18",
-                "note": "Korea Airport Limousine. Stops include 'Itaewon 2-dong Community Service Center' and 'Namsan (Grand Hyatt Seoul Hotel)' — up the hill from Itaewon Station. Bay numbers from airport.kr bus data, Dec 2026 — check the sign on the day."
+                "where": "T1: 1F bus platform 3B · T2: B1 bus platform 18",
+                "note": "Korea Airport Limousine. Stops include 'Itaewon 2-dong Community Service Center' and 'Namsan (Grand Hyatt Seoul Hotel)' — up the hill from Itaewon Station. Platform numbers from airport.kr bus data, Dec 2026 — check the sign on the day."
               }
             ],
             "pending": [
@@ -1561,8 +1560,8 @@ window.KAG = {
                 "label": "Airport limousine 6002",
                 "time": "",
                 "fare": "₩17,000",
-                "where": "T1: 1F bay 6 · T2: B1 bay 30",
-                "note": "To Cheongnyangni Stn · via Dongdaemun, Jongno, Sinchon, Hapjeong · buy a ticket at a counter or kiosk. Bay numbers and fare from airport.kr route pages (Dec 2026) — re-check on the day."
+                "where": "T1: 1F bus platform 6 · T2: B1 bus platform 30",
+                "note": "To Cheongnyangni Stn · via Dongdaemun, Jongno, Sinchon, Hapjeong · buy a ticket at a counter or kiosk. Platform numbers and fare from airport.kr route pages (Dec 2026) — re-check on the day."
               },
               {
                 "label": "AREX + Line 1",
@@ -1616,7 +1615,7 @@ window.KAG = {
                 "label": "Airport limousine 6300",
                 "time": "From the airport: first 05:50 · last 23:07 · 42 runs a day, every 15–60 min",
                 "fare": "₩17,000 (child ₩11,000)",
-                "where": "T1: 1F bays 4A–4B · T2: B1 bays 14–16",
+                "where": "T1: 1F bus platforms 4A–4B · T2: B1 bus platforms 14–16",
                 "note": "Seoul Airport Limousine (to Gangil Riverpark 10-danji / Misagangbyeon) · stops at Suseo Station (Hyundai Venture-Ville) · buy a ticket at a counter or kiosk."
               },
               {
@@ -1642,7 +1641,7 @@ window.KAG = {
                 "label": "Airport limousine 6011",
                 "time": "From airport T1 05:44–23:14 · T2 05:24–22:54 · every 20–30 min · about 65–80 min from the airport",
                 "fare": "Adult ₩17,000 · Child ₩12,000",
-                "where": "T1: 1F bay 5B-3 · T2: B1 bay 31",
+                "where": "T1: 1F bus platform 5B-3 · T2: B1 bus platform 31",
                 "note": "Airport Limousine. Get off at 'Gyeongbokgung Station' (Exit 7 side) → about a 10-minute walk (620 m) to the Hyeopsaengmun ticket office."
               },
               {
@@ -1681,7 +1680,7 @@ window.KAG = {
                 "label": "Airport limousine 6007",
                 "time": "From airport T1 06:59–22:54 · T2 06:39–22:34 · every 20–30 min (27 trips a day)",
                 "fare": "Adult ₩17,000 · Child ₩12,000",
-                "where": "T1: 1F bay 6B · T2: B1 bay 27",
+                "where": "T1: 1F bus platform 6B · T2: B1 bus platform 27",
                 "note": "Airport Limousine. Get off at 'Yeouinaru Station' (Exit 2) or 'Kensington Hotel' → about a 20-minute walk (1.1 km) to the 63 Building, or buses 261, 5633, 5634 or Yeongdeungpo 11 to the building. Via Yeongdeungpo Station and Dangsan Station."
               },
               {
@@ -1726,7 +1725,7 @@ window.KAG = {
                 "label": "Airport limousine 6705A",
                 "time": "From airport T1 05:20–23:15 · T2 05:00–22:55 · every 25–45 min (33 trips a day)",
                 "fare": "Adult ₩18,000 · Child ₩12,000",
-                "where": "T1: 1F bay 4A · T2: B1 bay 19",
+                "where": "T1: 1F bus platform 4A · T2: B1 bus platform 19",
                 "note": "K Airport Limousine. Get off at 'Jamsil Lotte World (direct)' — roadside stop 24620 behind Lotte Hotel World (beside Charlotte Theater). Walk to Lotte World Mall and the tower."
               },
               {
@@ -1764,7 +1763,7 @@ window.KAG = {
                 "label": "Airport limousine 6705A",
                 "time": "From airport T1 05:20–23:15 · T2 05:00–22:55 · every 25–45 min (33 trips a day)",
                 "fare": "Adult ₩18,000 · Child ₩12,000",
-                "where": "T1: 1F bay 4A · T2: B1 bay 19",
+                "where": "T1: 1F bus platform 4A · T2: B1 bus platform 19",
                 "note": "K Airport Limousine. Get off at 'Jamsil Lotte World (direct)' — roadside stop 24620 behind Lotte Hotel World (beside Charlotte Theater)."
               },
               {
@@ -1803,7 +1802,7 @@ window.KAG = {
                 "label": "Airport limousine 6702 (Namsan)",
                 "time": "From airport T1 06:05–23:05 · T2 05:45–22:45 · every 35–45 min",
                 "fare": "Adult ₩18,000 · Child ₩12,000",
-                "where": "T1: 1F bay 3B · T2: B1 bay 18",
+                "where": "T1: 1F bus platform 3B · T2: B1 bus platform 18",
                 "note": "K Airport Limousine. Get off at 'Namsan (Grand Hyatt Seoul)' → about a 10–15 minute walk to the Namsan Cable Car station. You can also change to circular buses 01A·01B."
               },
               {
@@ -1877,7 +1876,7 @@ window.KAG = {
                 "label": "Airport limousine 6007 (Yeouido)",
                 "time": "From airport T1 06:59–22:54 · T2 06:39–22:34 · every 20–30 min (27 trips a day)",
                 "fare": "Adult ₩17,000 · Child ₩12,000",
-                "where": "T1: 1F bay 6B · T2: B1 bay 27",
+                "where": "T1: 1F bus platform 6B · T2: B1 bus platform 27",
                 "note": "Airport Limousine. Get off at 'Yeouinaru Station' (Exit 2) → about a 3-minute walk to Yeouido Hangang Park. For Banpo, take a bus or taxi from Yeouinaru Station (or the subway option below)."
               },
               {
@@ -3299,9 +3298,8 @@ window.KAG = {
               "ジムキャリー — 3階 N チェックインカウンター付近（24時間）"
             ],
             "t2": [
-              "ハジン宅配（Hanjin Express）— 1階 1番ゲート付近・西端（07:00〜21:00）",
-              "荷物預かり — 1階 10番出口付近（07:00〜21:00）",
-              "ハジン宅配（Hanjin Express）— 3階 1番ゲート付近・西端（24時間）"
+              "ハジン宅配（Hanjin Express）— 1番出口付近（西端）、1階（07:00〜21:00）· 3階（24時間）",
+              "荷物預かり — 1階 10番出口付近（07:00〜21:00）"
             ]
           },
           {
@@ -3311,11 +3309,11 @@ window.KAG = {
             "lead": "空港鉄道は両ターミナルとも地下1階から。",
             "t1": [
               "空港鉄道 直通・一般列車 — 地下1階 交通センター",
-              "空港バス — 1階 バス乗り場 3〜13 · 1階に券売所と24時間券売機"
+              "空港バス — 1階 空港バス乗り場 3〜13 · 1階に券売所と24時間券売機"
             ],
             "t2": [
               "空港鉄道 直通・一般列車 — 地下1階 交通センター",
-              "空港バス — 地下1階 バスターミナル 6〜44番のりば · 有人窓口 04:00〜24:00、24時間券売機は地下1階"
+              "空港バス — 地下1階 空港バス乗り場 6〜44 · 有人窓口 04:00〜24:00、24時間券売機は地下1階"
             ]
           }
         ],
@@ -3517,7 +3515,7 @@ window.KAG = {
               "floor": "1F",
               "time": "",
               "name": "空港バス",
-              "where": "1階 バス乗り場 3〜13 · 1階に券売所と24時間券売機"
+              "where": "1階 空港バス乗り場 3〜13 · 1階に券売所と24時間券売機"
             }
           ],
           "t2": [
@@ -3678,8 +3676,8 @@ window.KAG = {
               "cat": "transit",
               "floor": "B1",
               "time": "",
-              "name": "空港バスターミナル",
-              "where": "地下1階 6〜44番のりば · 有人窓口 04:00〜24:00 · 24時間券売機"
+              "name": "空港バス乗り場",
+              "where": "地下1階 空港バス乗り場 6〜44 · 有人窓口 04:00〜24:00 · 24時間券売機"
             }
           ]
         }
@@ -3731,7 +3729,7 @@ window.KAG = {
           [
             "地下1階 交通センター — 直通列車案内センター",
             "地下1階 交通センター — 一般列車改札",
-            "T1：1階 バス乗り場 3〜13 · T2：地下1階 バス乗り場 6〜44"
+            "T1：1階 空港バス乗り場 3〜13 · T2：地下1階 空港バス乗り場 6〜44"
           ],
           [
             "空港発：始発 T2 05:16 · T1 05:24 ／ 終電 T2 22:40 · T1 22:48",
@@ -3756,15 +3754,15 @@ window.KAG = {
           "弘大・孔徳に泊まるなら → 一般列車でそのまま降車",
           "ホテルの近くにリムジン停留所があれば → 下の路線を見る"
         ],
-        "routesTitle": "空港リムジンの路線・乗り場",
+        "routesTitle": "空港リムジンの路線・空港バス乗り場",
         "routeCols": [
           "目的地",
           "路線",
-          "T1乗り場",
-          "T2乗り場",
+          "T1 空港バス乗り場",
+          "T2 空港バス乗り場",
           "大人"
         ],
-        "routeNote": "T1 の乗り場番号はバスのりばの番号で、出口番号ではありません。運行会社と airport.kr の路線ページ（2026年12月）に基づく情報です。当日は airport.kr → バス検索で再確認してください。",
+        "routeNote": "T1 の乗り場番号は空港バス乗り場の番号で、出口番号ではありません。運行会社と airport.kr の路線ページ（2026年12月）に基づく情報です。当日は airport.kr → バス検索で再確認してください。",
         "routes": [
           {
             "dest": "明洞",
@@ -4157,7 +4155,7 @@ window.KAG = {
                 "label": "空港リムジン6015",
                 "time": "所要時間は交通状況により変動 — 路線で確認",
                 "fare": "₩17,000",
-                "where": "T1: 1階 5番のりば（5B-2）· T2: 地下1階 28番のりば",
+                "where": "T1: 1階 空港バス乗り場 5（5B-2）· T2: 地下1階 空港バス乗り場 28",
                 "note": "明洞駅終点 · 忠正路・孔徳・麻浦経由 · 券売所か券売機で切符を購入（T-moneyタッチ不可）。"
               },
               {
@@ -4189,8 +4187,8 @@ window.KAG = {
                 "label": "空港リムジン6702（南山／東大門）",
                 "time": "空港発 T1 06:05〜23:05 · T2 05:45〜22:45 · 35〜45分間隔",
                 "fare": "₩18,000（子ども ₩12,000）",
-                "where": "T1: 1階 3B · T2: 地下1階 18番のりば",
-                "note": "K空港リムジン。空港→市内の停車地に「梨泰院2洞住民センター」「南山（グランドハイアットソウルホテル）」あり — 梨泰院駅から坂を上った場所。のりば番号は airport.kr バス情報（2026年12月）基準 — 当日は現地表示を確認。"
+                "where": "T1: 1階 空港バス乗り場 3B · T2: 地下1階 空港バス乗り場 18",
+                "note": "K空港リムジン。空港→市内の停車地に「梨泰院2洞住民センター」「南山（グランドハイアットソウルホテル）」あり — 梨泰院駅から坂を上った場所。空港バス乗り場の番号は airport.kr バス情報（2026年12月）基準 — 当日は現地表示を確認。"
               }
             ],
             "pending": [
@@ -4206,8 +4204,8 @@ window.KAG = {
                 "label": "空港リムジン6002",
                 "time": "",
                 "fare": "₩17,000",
-                "where": "T1: 1階 6番のりば · T2: 地下1階 30番のりば",
-                "note": "清凉里駅行き · 東大門・鍾路・新村・合井経由 · 券売所か券売機で切符を購入。のりば番号・運賃は airport.kr 路線ページ（2026年12月）基準 — 当日再確認。"
+                "where": "T1: 1階 空港バス乗り場 6 · T2: 地下1階 空港バス乗り場 30",
+                "note": "清凉里駅行き · 東大門・鍾路・新村・合井経由 · 券売所か券売機で切符を購入。空港バス乗り場の番号・運賃は airport.kr 路線ページ（2026年12月）基準 — 当日再確認。"
               },
               {
                 "label": "AREX＋1号線",
@@ -4261,7 +4259,7 @@ window.KAG = {
                 "label": "空港リムジン6300",
                 "time": "空港発 始発 05:50 · 終電 23:07 · 1日42本、15〜60分間隔",
                 "fare": "₩17,000（子ども ₩11,000）",
-                "where": "T1: 1階 4A〜4B · T2: 地下1階 14〜16番のりば",
+                "where": "T1: 1階 空港バス乗り場 4A〜4B · T2: 地下1階 空港バス乗り場 14〜16",
                 "note": "ソウル空港リムジン（江一リバーパーク10団地・渼沙江辺行き）· 水西駅（現代ベンチャービル）に停車 · 券売所か券売機で切符を購入。"
               },
               {
@@ -4287,7 +4285,7 @@ window.KAG = {
                 "label": "空港リムジン6011",
                 "time": "空港発 T1 05:44〜23:14 · T2 05:24〜22:54 · 20〜30分間隔 · 空港から約65〜80分",
                 "fare": "大人 ₩17,000 · 子ども ₩12,000",
-                "where": "T1: 1階 5B-3 · T2: 地下1階 31番のりば",
+                "where": "T1: 1階 空港バス乗り場 5B-3 · T2: 地下1階 空港バス乗り場 31",
                 "note": "空港リムジン。「景福宮駅」（7番出口側）停留所で下車 → 協生門の窓口まで徒歩約10分（約620m）。"
               },
               {
@@ -4326,7 +4324,7 @@ window.KAG = {
                 "label": "空港リムジン6007",
                 "time": "空港発 T1 06:59〜22:54 · T2 06:39〜22:34 · 20〜30分間隔（1日27便）",
                 "fare": "大人 ₩17,000 · 子ども ₩12,000",
-                "where": "T1: 1階 6B · T2: 地下1階 27番のりば",
+                "where": "T1: 1階 空港バス乗り場 6B · T2: 地下1階 空港バス乗り場 27",
                 "note": "空港リムジン。「汝矣ナル駅」（2番出口）・「ケンシントンホテル」停留所で下車 → 63ビルまで徒歩約20分（約1.1km）。261・5633・5634・ヨンドゥンポ11番バスで63ビル前まで。永登浦駅・堂山駅経由。"
               },
               {
@@ -4371,7 +4369,7 @@ window.KAG = {
                 "label": "空港リムジン6705A",
                 "time": "空港発 T1 05:20〜23:15 · T2 05:00〜22:55 · 25〜45分間隔（1日33便）",
                 "fare": "大人 ₩18,000 · 小人 ₩12,000",
-                "where": "T1: 1階 4A · T2: 地下1階 19番のりば",
+                "where": "T1: 1階 空港バス乗り場 4A · T2: 地下1階 空港バス乗り場 19",
                 "note": "K空港リムジン。「蚕室ロッテワールド（直通）」下車 — ロッテホテルワールド裏口（シャルロッテ劇場横）の道路上停留所（24620）。ロッテワールドモール・タワーまで徒歩。"
               },
               {
@@ -4409,7 +4407,7 @@ window.KAG = {
                 "label": "空港リムジン6705A",
                 "time": "空港発 T1 05:20〜23:15 · T2 05:00〜22:55 · 25〜45分間隔（1日33便）",
                 "fare": "大人 ₩18,000 · 小人 ₩12,000",
-                "where": "T1: 1階 4A · T2: 地下1階 19番のりば",
+                "where": "T1: 1階 空港バス乗り場 4A · T2: 地下1階 空港バス乗り場 19",
                 "note": "K空港リムジン。「蚕室ロッテワールド（直通）」下車 — ロッテホテルワールド裏口（シャルロッテ劇場横）の道路上停留所（24620）。"
               },
               {
@@ -4448,7 +4446,7 @@ window.KAG = {
                 "label": "空港リムジン6702（南山）",
                 "time": "空港発 T1 06:05〜23:05 · T2 05:45〜22:45 · 35〜45分間隔",
                 "fare": "大人 ₩18,000 · 小人 ₩12,000",
-                "where": "T1: 1階 3B · T2: 地下1階 18番のりば",
+                "where": "T1: 1階 空港バス乗り場 3B · T2: 地下1階 空港バス乗り場 18",
                 "note": "K空港リムジン。「南山（グランドハイアットソウルホテル）」下車 → 南山ケーブルカー乗り場まで徒歩約10〜15分。南山循環バス01A・01Bに乗り換えてもOK。"
               },
               {
@@ -4522,7 +4520,7 @@ window.KAG = {
                 "label": "空港リムジン6007（汝矣島）",
                 "time": "空港発 T1 06:59〜22:54 · T2 06:39〜22:34 · 20〜30分間隔（1日27便）",
                 "fare": "大人 ₩17,000 · 子ども ₩12,000",
-                "where": "T1: 1階 6B · T2: 地下1階 27番のりば",
+                "where": "T1: 1階 空港バス乗り場 6B · T2: 地下1階 空港バス乗り場 27",
                 "note": "空港リムジン。「汝矣ナル駅」（2番出口）停留所で下車 → 徒歩約3分で汝矣島漢江公園。盤浦へは汝矣ナル駅からバス・タクシー（または下記の地下鉄）。"
               },
               {
@@ -5944,9 +5942,8 @@ window.KAG = {
               "Jimcari — 3 层 N 值机柜台附近（24 小时）"
             ],
             "t2": [
-              "韩进快递（Hanjin Express）— 1 层 1 号门附近，西端（07:00–21:00）",
-              "行李寄存 — 1 层 10 号出口附近（07:00–21:00）",
-              "韩进快递（Hanjin Express）— 3 层 1 号门附近，西端（24 小时）"
+              "韩进快递（Hanjin Express）— 1 号出口附近（西端），1 层（07:00–21:00）· 3 层（24 小时）",
+              "行李寄存 — 1 层 10 号出口附近（07:00–21:00）"
             ]
           },
           {
@@ -5956,11 +5953,11 @@ window.KAG = {
             "lead": "两个航站楼的机场铁路都在地下 1 层。",
             "t1": [
               "机场铁路直通·普通列车 — 地下1层交通中心",
-              "机场巴士 — 1层 3–13 号站台 · 1层有售票柜台和 24 小时售票机"
+              "机场巴士 — 1层 机场巴士乘车处 3–13 · 1层有售票柜台和 24 小时售票机"
             ],
             "t2": [
               "机场铁路直通·普通列车 — 地下1层交通中心",
-              "机场巴士 — 地下1层巴士客运站 6–44 号站台 · 售票柜台 04:00–24:00，地下1层有 24 小时售票机"
+              "机场巴士 — 地下1层 机场巴士乘车处 6–44 · 售票柜台 04:00–24:00，地下1层有 24 小时售票机"
             ]
           }
         ],
@@ -5991,8 +5988,8 @@ window.KAG = {
         "close": "关闭",
         "svgAria": "{term} 到达大厅地图 — 出口与主要设施",
         "floorStrip": {
-          "t1": "地下1层：机场铁路 · 1层门外：机场巴士 3–13 号站台 · 3层：值机与行李寄存",
-          "t2": "地下1层：机场铁路 · 机场巴士 6–44 号站台 · CU（中央）· 3层：值机与行李寄存"
+          "t1": "地下1层：机场铁路 · 1层门外：机场巴士乘车处 3–13 · 3层：值机与行李寄存",
+          "t2": "地下1层：机场铁路 · 机场巴士乘车处 6–44 · CU（中央）· 3层：值机与行李寄存"
         },
         "places": {
           "t1": [
@@ -6162,7 +6159,7 @@ window.KAG = {
               "floor": "1F",
               "time": "",
               "name": "机场巴士",
-              "where": "1 层 3–13 号站台 · 1 层有售票柜台和 24 小时售票机"
+              "where": "1 层 机场巴士乘车处 3–13 · 1 层有售票柜台和 24 小时售票机"
             }
           ],
           "t2": [
@@ -6323,8 +6320,8 @@ window.KAG = {
               "cat": "transit",
               "floor": "B1",
               "time": "",
-              "name": "机场巴士客运站",
-              "where": "地下1层 6–44 号站台 · 售票柜台 04:00–24:00 · 24 小时售票机"
+              "name": "机场巴士乘车处",
+              "where": "地下1层 机场巴士乘车处 6–44 · 售票柜台 04:00–24:00 · 24 小时售票机"
             }
           ]
         }
@@ -6376,7 +6373,7 @@ window.KAG = {
           [
             "地下1层交通中心 — 直通车服务台",
             "地下1层交通中心 — 普通列车闸口",
-            "T1：1层 3–13 号站台 · T2：地下1层 6–44 号站台"
+            "T1：1层 机场巴士乘车处 3–13 · T2：地下1层 机场巴士乘车处 6–44"
           ],
           [
             "机场出发：首班 T2 05:16 · T1 05:24 / 末班 T2 22:40 · T1 22:48",
@@ -6401,15 +6398,15 @@ window.KAG = {
           "住弘大或孔德 → 普通列车，直接在那下车",
           "酒店附近有大巴站 → 看下方线路"
         ],
-        "routesTitle": "机场大巴线路与乘车点",
+        "routesTitle": "机场大巴线路与机场巴士乘车处",
         "routeCols": [
           "目的地",
           "线路",
-          "T1 站台",
-          "T2 站台",
+          "T1 机场巴士乘车处",
+          "T2 机场巴士乘车处",
           "成人"
         ],
-        "routeNote": "T1 的站台号是巴士站台号，不是出口号。依据运营公司与 airport.kr 线路页面（2026年12月）——当天请在 airport.kr → 巴士搜索再次确认。",
+        "routeNote": "T1 的乘车处号是机场巴士乘车处编号，不是出口号。依据运营公司与 airport.kr 线路页面（2026年12月）——当天请在 airport.kr → 巴士搜索再次确认。",
         "routes": [
           {
             "dest": "明洞",
@@ -6802,7 +6799,7 @@ window.KAG = {
                 "label": "机场大巴 6015",
                 "time": "视路况而定 — 请查你的线路",
                 "fare": "₩17,000",
-                "where": "T1：1层 5 号站台（5B-2）· T2：地下1层 28 号站台",
+                "where": "T1：1层 机场巴士乘车处 5（5B-2）· T2：地下1层 机场巴士乘车处 28",
                 "note": "明洞站终点 · 经忠正路、孔德、麻浦 · 在售票柜台或自动售票机买票（不能只刷 T-money）。"
               },
               {
@@ -6834,8 +6831,8 @@ window.KAG = {
                 "label": "机场大巴 6702（南山 / 东大门）",
                 "time": "机场出发 T1 06:05–23:05 · T2 05:45–22:45 · 每 35–45 分钟",
                 "fare": "₩18,000（儿童 ₩12,000）",
-                "where": "T1：1层 3B · T2：地下1层 18 号站台",
-                "note": "K 机场大巴。机场→市区停靠“梨泰院2洞居民中心”和“南山（首尔君悦酒店）”— 在梨泰院站上坡处。站台号依据 airport.kr 巴士信息（2026年12月）— 当天请看现场指示。"
+                "where": "T1：1层 机场巴士乘车处 3B · T2：地下1层 机场巴士乘车处 18",
+                "note": "K 机场大巴。机场→市区停靠“梨泰院2洞居民中心”和“南山（首尔君悦酒店）”— 在梨泰院站上坡处。乘车处号依据 airport.kr 巴士信息（2026年12月）— 当天请看现场指示。"
               }
             ],
             "pending": [
@@ -6851,8 +6848,8 @@ window.KAG = {
                 "label": "机场大巴 6002",
                 "time": "",
                 "fare": "₩17,000",
-                "where": "T1：1层 6 号站台 · T2：地下1层 30 号站台",
-                "note": "开往清凉里站 · 经东大门、钟路、新村、合井 · 在售票柜台或自动售票机买票。站台号与票价依据 airport.kr 线路页面（2026年12月）— 当天请再确认。"
+                "where": "T1：1层 机场巴士乘车处 6 · T2：地下1层 机场巴士乘车处 30",
+                "note": "开往清凉里站 · 经东大门、钟路、新村、合井 · 在售票柜台或自动售票机买票。乘车处号与票价依据 airport.kr 线路页面（2026年12月）— 当天请再确认。"
               },
               {
                 "label": "AREX＋1 号线",
@@ -6906,7 +6903,7 @@ window.KAG = {
                 "label": "机场大巴 6300",
                 "time": "机场出发 首班 05:50 · 末班 23:07 · 每天 42 班，15–60 分钟一班",
                 "fare": "₩17,000（儿童 ₩11,000）",
-                "where": "T1：1层 4A–4B · T2：地下1层 14–16 号站台",
+                "where": "T1：1层 机场巴士乘车处 4A–4B · T2：地下1层 机场巴士乘车处 14–16",
                 "note": "首尔机场大巴（开往江一 Riverpark 10 园区 / 渼沙江边）· 停靠水西站（现代 Venture 大厦）· 在售票柜台或自动售票机买票。"
               },
               {
@@ -6932,7 +6929,7 @@ window.KAG = {
                 "label": "机场大巴 6011",
                 "time": "机场出发 T1 05:44–23:14 · T2 05:24–22:54 · 每20–30分钟一班 · 机场至景福宫约65–80分钟",
                 "fare": "成人 ₩17,000 · 儿童 ₩12,000",
-                "where": "T1：1层 5B-3 · T2：地下1层 31号站台",
+                "where": "T1：1层 机场巴士乘车处 5B-3 · T2：地下1层 机场巴士乘车处 31",
                 "note": "机场大巴。在“景福宫站”（7号出口侧）站下车 → 步行约10分钟（约620米）至协生门售票处。"
               },
               {
@@ -6971,7 +6968,7 @@ window.KAG = {
                 "label": "机场大巴 6007",
                 "time": "机场出发 T1 06:59–22:54 · T2 06:39–22:34 · 每20–30分钟一班（每日27班）",
                 "fare": "成人 ₩17,000 · 儿童 ₩12,000",
-                "where": "T1：1层 6B · T2：地下1层 27号站台",
+                "where": "T1：1层 机场巴士乘车处 6B · T2：地下1层 机场巴士乘车处 27",
                 "note": "机场大巴。在“汝矣渡口站”（2号出口）、“肯辛顿酒店”站下车 → 步行约20分钟（约1.1公里）到63大厦，或乘261、5633、5634、永登浦11路公交到63大厦前。经永登浦站、堂山站。"
               },
               {
@@ -7016,7 +7013,7 @@ window.KAG = {
                 "label": "机场大巴 6705A",
                 "time": "机场出发 T1 05:20–23:15 · T2 05:00–22:55 · 每25–45分钟一班（每日33班）",
                 "fare": "成人 ₩18,000 · 儿童 ₩12,000",
-                "where": "T1：1层 4A · T2：地下1层 19号站台",
+                "where": "T1：1层 机场巴士乘车处 4A · T2：地下1层 机场巴士乘车处 19",
                 "note": "K机场大巴。在“蚕室乐天世界（直达）”下车 — 乐天酒店世界后门（夏洛特剧场旁）路边站点（24620）。步行至乐天世界购物中心与塔。"
               },
               {
@@ -7054,7 +7051,7 @@ window.KAG = {
                 "label": "机场大巴 6705A",
                 "time": "机场出发 T1 05:20–23:15 · T2 05:00–22:55 · 每25–45分钟一班（每日33班）",
                 "fare": "成人 ₩18,000 · 儿童 ₩12,000",
-                "where": "T1：1层 4A · T2：地下1层 19号站台",
+                "where": "T1：1层 机场巴士乘车处 4A · T2：地下1层 机场巴士乘车处 19",
                 "note": "K机场大巴。在“蚕室乐天世界（直达）”下车 — 乐天酒店世界后门（夏洛特剧场旁）路边站点（24620）。"
               },
               {
@@ -7093,7 +7090,7 @@ window.KAG = {
                 "label": "机场大巴 6702（南山）",
                 "time": "机场出发 T1 06:05–23:05 · T2 05:45–22:45 · 每35–45分钟一班",
                 "fare": "成人 ₩18,000 · 儿童 ₩12,000",
-                "where": "T1：1层 3B · T2：地下1层 18号站台",
+                "where": "T1：1层 机场巴士乘车处 3B · T2：地下1层 机场巴士乘车处 18",
                 "note": "K机场大巴。在“南山（首尔君悦酒店）”下车 → 步行约10–15分钟到南山缆车站。也可换乘南山循环巴士01A·01B。"
               },
               {
@@ -7167,7 +7164,7 @@ window.KAG = {
                 "label": "机场大巴 6007（汝矣岛）",
                 "time": "机场出发 T1 06:59–22:54 · T2 06:39–22:34 · 每20–30分钟一班（每日27班）",
                 "fare": "成人 ₩17,000 · 儿童 ₩12,000",
-                "where": "T1：1层 6B · T2：地下1层 27号站台",
+                "where": "T1：1层 机场巴士乘车处 6B · T2：地下1层 机场巴士乘车处 27",
                 "note": "机场大巴。在“汝矣渡口站”（2号出口）下车 → 步行约3分钟即到汝矣岛汉江公园。去盘浦请在汝矣渡口站换乘公交或出租车（或参考下面的地铁方案）。"
               },
               {
@@ -8589,9 +8586,8 @@ window.KAG = {
               "짐캐리 — 3층 N 체크인 카운터 부근 (24시간)"
             ],
             "t2": [
-              "한진택배 — 1층 1번 게이트 부근, 서편 끝 (07:00~21:00)",
-              "짐 보관 — 1층 10번 출입구 부근 (07:00~21:00)",
-              "한진택배 — 3층 1번 게이트 부근, 서편 끝 (24시간)"
+              "한진택배 — 1번 출입구 부근(서편 끝), 1층(07:00~21:00) · 3층(24시간)",
+              "짐 보관 — 1층 10번 출입구 부근 (07:00~21:00)"
             ]
           },
           {
@@ -8601,11 +8597,11 @@ window.KAG = {
             "lead": "공항철도는 두 터미널 모두 지하1층에서 출발합니다.",
             "t1": [
               "공항철도 직통·일반열차 — 지하1층 교통센터",
-              "공항버스 — 1층 버스 베이 3~13 · 1층 매표소와 24시간 무인발권기"
+              "공항버스 — 1층 버스 승강장 3~13 · 1층 매표소와 24시간 무인발권기"
             ],
             "t2": [
               "공항철도 직통·일반열차 — 지하1층 교통센터",
-              "공항버스 — 지하1층 버스터미널 6~44번 홈 · 유인 매표소 04:00~24:00, 24시간 무인발권기는 지하1층"
+              "공항버스 — 지하1층 버스 승강장 6~44번 홈 · 유인 매표소 04:00~24:00, 24시간 무인발권기는 지하1층"
             ]
           }
         ],
@@ -8636,8 +8632,8 @@ window.KAG = {
         "close": "닫기",
         "svgAria": "{term} 입국장 지도 — 출입구와 주요 시설",
         "floorStrip": {
-          "t1": "지하1층: 공항철도 · 1층 밖: 공항버스 3~13번 홈 · 3층: 체크인·짐 보관",
-          "t2": "지하1층: 공항철도 · 공항버스 6~44번 홈 · CU(중앙) · 3층: 체크인·짐 보관"
+          "t1": "지하1층: 공항철도 · 1층 밖: 공항버스 승강장 3~13 · 3층: 체크인·짐 보관",
+          "t2": "지하1층: 공항철도 · 공항버스 승강장 6~44 · CU(중앙) · 3층: 체크인·짐 보관"
         },
         "places": {
           "t1": [
@@ -8807,7 +8803,7 @@ window.KAG = {
               "floor": "1F",
               "time": "",
               "name": "공항버스",
-              "where": "1층 버스 베이 3~13 · 1층 매표소와 24시간 무인발권기"
+              "where": "1층 버스 승강장 3~13 · 1층 매표소와 24시간 무인발권기"
             }
           ],
           "t2": [
@@ -8968,8 +8964,8 @@ window.KAG = {
               "cat": "transit",
               "floor": "B1",
               "time": "",
-              "name": "공항버스 터미널",
-              "where": "지하1층 6~44번 홈 · 유인 매표소 04:00~24:00 · 24시간 무인발권기"
+              "name": "공항버스 승강장",
+              "where": "지하1층 버스 승강장 6~44 · 유인 매표소 04:00~24:00 · 24시간 무인발권기"
             }
           ]
         }
@@ -9021,7 +9017,7 @@ window.KAG = {
           [
             "지하1층 교통센터 — 직통열차 고객안내센터",
             "지하1층 교통센터 — 일반열차 개찰구",
-            "T1: 1층 버스 베이 3~13 · T2: 지하1층 버스 베이 6~44"
+            "T1: 1층 버스 승강장 3~13 · T2: 지하1층 버스 승강장 6~44"
           ],
           [
             "공항발: 첫차 T2 05:16 · T1 05:24 / 막차 T2 22:40 · T1 22:48",
@@ -9046,15 +9042,15 @@ window.KAG = {
           "홍대·공덕에 머문다면 → 일반열차 타고 그대로 하차",
           "호텔 근처에 리무진 정류장이 있다면 → 아래 노선 확인"
         ],
-        "routesTitle": "공항 리무진 노선·승차장",
+        "routesTitle": "공항 리무진 노선·버스 승강장",
         "routeCols": [
           "목적지",
           "노선",
-          "T1 승차장",
-          "T2 승차장",
+          "T1 버스 승강장",
+          "T2 버스 승강장",
           "성인"
         ],
-        "routeNote": "T1 승차장 번호는 버스 베이 번호로, 출입구 번호와 다릅니다. 운수사 및 airport.kr 노선 상세(2026년 12월) 기준 — 당일 airport.kr → 버스 검색에서 다시 확인하세요.",
+        "routeNote": "T1 승강장 번호는 버스 승강장 번호로, 출입구 번호와 다릅니다. 운수사 및 airport.kr 노선 상세(2026년 12월) 기준 — 당일 airport.kr → 버스 검색에서 다시 확인하세요.",
         "routes": [
           {
             "dest": "명동",
@@ -9447,7 +9443,7 @@ window.KAG = {
                 "label": "공항 리무진 6015",
                 "time": "소요 시간은 교통 상황에 따라 달라짐 — 노선에서 확인",
                 "fare": "₩17,000",
-                "where": "T1: 1층 5번 홈(5B-2) · T2: 지하1층 28번 홈",
+                "where": "T1: 1층 버스 승강장 5(5B-2) · T2: 지하1층 버스 승강장 28",
                 "note": "명동역 종점 · 충정로·공덕·마포 경유 · 매표소나 무인발권기에서 승차권 구매(티머니 태그 바로 탑승 불가)."
               },
               {
@@ -9479,8 +9475,8 @@ window.KAG = {
                 "label": "공항 리무진 6702 (남산/동대문)",
                 "time": "공항 출발 T1 06:05~23:05 · T2 05:45~22:45 · 35~45분 간격",
                 "fare": "₩18,000 (어린이 ₩12,000)",
-                "where": "T1: 1층 3B · T2: 지하1층 18번 홈",
-                "note": "K공항리무진. 공항→시내 정류소에 '이태원2동 주민센터'와 '남산(그랜드하얏트서울호텔)' — 이태원역에서 오르막 쪽에 있습니다. 홈 번호는 airport.kr 버스 정보(2026년 12월) 기준 — 당일 현장 표지판 확인."
+                "where": "T1: 1층 버스 승강장 3B · T2: 지하1층 버스 승강장 18",
+                "note": "K공항리무진. 공항→시내 정류소에 '이태원2동 주민센터'와 '남산(그랜드하얏트서울호텔)' — 이태원역에서 오르막 쪽에 있습니다. 승강장 번호는 airport.kr 버스 정보(2026년 12월) 기준 — 당일 현장 표지판 확인."
               }
             ],
             "pending": [
@@ -9496,8 +9492,8 @@ window.KAG = {
                 "label": "공항 리무진 6002",
                 "time": "",
                 "fare": "₩17,000",
-                "where": "T1: 1층 6번 홈 · T2: 지하1층 30번 홈",
-                "note": "청량리역행 · 동대문·종로·신촌·합정 경유 · 매표소나 무인발권기에서 승차권 구매. 홈 번호·요금은 airport.kr 노선 상세(2026년 12월) 기준 — 당일 재확인."
+                "where": "T1: 1층 버스 승강장 6 · T2: 지하1층 버스 승강장 30",
+                "note": "청량리역행 · 동대문·종로·신촌·합정 경유 · 매표소나 무인발권기에서 승차권 구매. 승강장 번호·요금은 airport.kr 노선 상세(2026년 12월) 기준 — 당일 재확인."
               },
               {
                 "label": "AREX＋1호선",
@@ -9551,7 +9547,7 @@ window.KAG = {
                 "label": "공항 리무진 6300",
                 "time": "공항 출발 첫차 05:50 · 막차 23:07 · 하루 42회, 15~60분 간격",
                 "fare": "₩17,000 (어린이 ₩11,000)",
-                "where": "T1: 1층 4A~4B · T2: 지하1층 14~16번 홈",
+                "where": "T1: 1층 버스 승강장 4A~4B · T2: 지하1층 버스 승강장 14~16",
                 "note": "서울공항리무진(강일리버10단지·미사강변 방면) · 수서역(현대벤쳐빌) 정차 · 매표소나 무인발권기에서 승차권 구매."
               },
               {
@@ -9577,7 +9573,7 @@ window.KAG = {
                 "label": "공항 리무진 6011",
                 "time": "공항 출발 T1 05:44~23:14 · T2 05:24~22:54 · 20~30분 간격 · 공항에서 약 65~80분",
                 "fare": "성인 ₩17,000 · 어린이 ₩12,000",
-                "where": "T1: 1층 5B-3 · T2: 지하1층 31번 홈",
+                "where": "T1: 1층 버스 승강장 5B-3 · T2: 지하1층 버스 승강장 31",
                 "note": "공항리무진. '경복궁역'(7번 출구 쪽) 정류소 하차 → 협생문 매표소까지 도보 약 10분(약 620m)."
               },
               {
@@ -9616,7 +9612,7 @@ window.KAG = {
                 "label": "공항 리무진 6007",
                 "time": "공항 출발 T1 06:59~22:54 · T2 06:39~22:34 · 20~30분 간격 (하루 27회)",
                 "fare": "성인 ₩17,000 · 어린이 ₩12,000",
-                "where": "T1: 1층 6B · T2: 지하1층 27번 홈",
+                "where": "T1: 1층 버스 승강장 6B · T2: 지하1층 버스 승강장 27",
                 "note": "공항리무진. '여의나루역'(2번 출구)·'켄싱턴호텔' 정류소에서 하차 → 63빌딩까지 도보 약 20분(약 1.1km). 261·5633·5634·영등포11번 버스로 63빌딩 앞까지. 영등포역·당산역 경유."
               },
               {
@@ -9661,7 +9657,7 @@ window.KAG = {
                 "label": "공항 리무진 6705A",
                 "time": "공항 출발 T1 05:20~23:15 · T2 05:00~22:55 · 25~45분 간격 (하루 33회)",
                 "fare": "성인 ₩18,000 · 소아 ₩12,000",
-                "where": "T1: 1층 4A · T2: 지하1층 19번 홈",
+                "where": "T1: 1층 버스 승강장 4A · T2: 지하1층 버스 승강장 19",
                 "note": "K공항리무진. '잠실 롯데월드(직통)' 하차 — 롯데호텔월드 후문(샤롯데극장 옆) 도로변 정류소(24620). 롯데월드몰·타워까지 도보."
               },
               {
@@ -9699,7 +9695,7 @@ window.KAG = {
                 "label": "공항 리무진 6705A",
                 "time": "공항 출발 T1 05:20~23:15 · T2 05:00~22:55 · 25~45분 간격 (하루 33회)",
                 "fare": "성인 ₩18,000 · 소아 ₩12,000",
-                "where": "T1: 1층 4A · T2: 지하1층 19번 홈",
+                "where": "T1: 1층 버스 승강장 4A · T2: 지하1층 버스 승강장 19",
                 "note": "K공항리무진. '잠실 롯데월드(직통)' 하차 — 롯데호텔월드 후문(샤롯데극장 옆) 도로변 정류소(24620)."
               },
               {
@@ -9738,7 +9734,7 @@ window.KAG = {
                 "label": "공항 리무진 6702 (남산)",
                 "time": "공항 출발 T1 06:05~23:05 · T2 05:45~22:45 · 35~45분 간격",
                 "fare": "성인 ₩18,000 · 소아 ₩12,000",
-                "where": "T1: 1층 3B · T2: 지하1층 18번 홈",
+                "where": "T1: 1층 버스 승강장 3B · T2: 지하1층 버스 승강장 18",
                 "note": "K공항리무진. '남산(그랜드하얏트서울호텔)' 정류소 하차 → 남산케이블카 승강장까지 도보 약 10~15분. 남산순환버스 01A·01B로 갈아타도 됩니다."
               },
               {
@@ -9812,7 +9808,7 @@ window.KAG = {
                 "label": "공항 리무진 6007 (여의도)",
                 "time": "공항 출발 T1 06:59~22:54 · T2 06:39~22:34 · 20~30분 간격 (하루 27회)",
                 "fare": "성인 ₩17,000 · 어린이 ₩12,000",
-                "where": "T1: 1층 6B · T2: 지하1층 27번 홈",
+                "where": "T1: 1층 버스 승강장 6B · T2: 지하1층 버스 승강장 27",
                 "note": "공항리무진. '여의나루역'(2번 출구) 정류소 하차 → 도보 약 3분이면 여의도한강공원. 반포로는 여의나루역에서 버스·택시(또는 아래 지하철 편)."
               },
               {
@@ -11234,9 +11230,8 @@ window.KAG = {
               "Jimcari — 3F près de l'enregistrement N (24h/24)"
             ],
             "t2": [
-              "Hanjin Express — 1F près de la porte 1, extrémité ouest (07h00–21h00)",
-              "Consigne — 1F près de la sortie 10 (07h00–21h00)",
-              "Hanjin Express — 3F près de la porte 1, extrémité ouest (24h/24)"
+              "Hanjin Express — près de la sortie 1 (extrémité ouest), 1F (07h00–21h00) · 3F (24h/24)",
+              "Consigne — 1F près de la sortie 10 (07h00–21h00)"
             ]
           },
           {
@@ -11246,11 +11241,11 @@ window.KAG = {
             "lead": "Les trains AREX partent du B1 dans les deux terminaux.",
             "t1": [
               "AREX Express et omnibus — centre de transport B1",
-              "Bus aéroport — quais 3–13 au 1F · guichets et bornes 24h/24 au 1F"
+              "Bus aéroport — quais de bus 3–13 au 1F · guichets et bornes 24h/24 au 1F"
             ],
             "t2": [
               "AREX Express et omnibus — centre de transport B1",
-              "Bus aéroport — gare routière B1, quais 6–44 · guichet 04h00–24h00, bornes 24h/24"
+              "Bus aéroport — quais de bus 6–44 au B1 · guichet 04h00–24h00, bornes 24h/24"
             ]
           }
         ],
@@ -11613,8 +11608,8 @@ window.KAG = {
               "cat": "transit",
               "floor": "B1",
               "time": "",
-              "name": "Gare routière de l'aéroport",
-              "where": "B1 quais 6–44 · guichet 04h00–24h00 · bornes 24h/24"
+              "name": "Quais de bus de l'aéroport",
+              "where": "B1 quais de bus 6–44 · guichet 04h00–24h00 · bornes 24h/24"
             }
           ]
         }
@@ -11666,7 +11661,7 @@ window.KAG = {
           [
             "Centre de transport B1 — centre clientèle Express",
             "Centre de transport B1 — portiques omnibus",
-            "T1 : quais 3–13 au 1F · T2 : quais 6–44 au B1"
+            "T1 : quais de bus 3–13 au 1F · T2 : quais de bus 6–44 au B1"
           ],
           [
             "Depuis l'aéroport : premier T2 05h16 · T1 05h24 / dernier T2 22h40 · T1 22h48",
@@ -11691,12 +11686,12 @@ window.KAG = {
           "Logement à Hongdae ou Gongdeok → omnibus, descendez-y",
           "Hôtel près d'un arrêt de limousine → voir les lignes ci-dessous"
         ],
-        "routesTitle": "Lignes de limousine et quais",
+        "routesTitle": "Lignes de limousine et quais de bus",
         "routeCols": [
           "Destination",
           "Ligne",
-          "Quai T1",
-          "Quai T2",
+          "Quai de bus T1",
+          "Quai de bus T2",
           "Adulte"
         ],
         "routeNote": "Les numéros de quai du T1 sont des quais de bus, pas des numéros de sortie. Pages des lignes de l'opérateur et d'airport.kr, déc. 2026 — à revérifier le jour même sur airport.kr → Bus Search.",
@@ -12092,7 +12087,7 @@ window.KAG = {
                 "label": "Limousine aéroport 6015",
                 "time": "Selon le trafic — vérifiez votre trajet",
                 "fare": "₩17 000",
-                "where": "T1 : quai 5 au 1F (5B-2) · T2 : quai 28 au B1",
+                "where": "T1 : quai de bus 5 au 1F (5B-2) · T2 : quai de bus 28 au B1",
                 "note": "Terminus station Myeongdong · via Chungjeongno, Gongdeok, Mapo · achetez un billet au guichet ou à la borne (ne validez pas simplement une T-money)."
               },
               {
@@ -12124,8 +12119,8 @@ window.KAG = {
                 "label": "Limousine aéroport 6702 (Namsan / Dongdaemun)",
                 "time": "Depuis l'aéroport : T1 06h05–23h05 · T2 05h45–22h45 · toutes les 35–45 min",
                 "fare": "₩18 000 (enfant ₩12 000)",
-                "where": "T1 : quai 3B au 1F · T2 : quai 18 au B1",
-                "note": "Korea Airport Limousine. Arrêts notamment « Itaewon 2-dong Community Service Center » et « Namsan (Grand Hyatt Seoul Hotel) » — en haut de la côte depuis la station Itaewon. Numéros de quai issus des données de bus d'airport.kr, déc. 2026 — vérifiez le panneau le jour même."
+                "where": "T1 : quai de bus 3B au 1F · T2 : quai de bus 18 au B1",
+                "note": "Korea Airport Limousine. Arrêts notamment « Itaewon 2-dong Community Service Center » et « Namsan (Grand Hyatt Seoul Hotel) » — en haut de la côte depuis la station Itaewon. Numéros de quais de bus issus des données de bus d'airport.kr, déc. 2026 — vérifiez le panneau le jour même."
               }
             ],
             "pending": [
@@ -12141,8 +12136,8 @@ window.KAG = {
                 "label": "Limousine aéroport 6002",
                 "time": "",
                 "fare": "₩17 000",
-                "where": "T1 : quai 6 au 1F · T2 : quai 30 au B1",
-                "note": "Vers la station Cheongnyangni · via Dongdaemun, Jongno, Sinchon, Hapjeong · achetez un billet au guichet ou à la borne. Numéros de quai et tarif issus des pages de lignes d'airport.kr (déc. 2026) — à revérifier le jour même."
+                "where": "T1 : quai de bus 6 au 1F · T2 : quai de bus 30 au B1",
+                "note": "Vers la station Cheongnyangni · via Dongdaemun, Jongno, Sinchon, Hapjeong · achetez un billet au guichet ou à la borne. Numéros de quais de bus et tarif issus des pages de lignes d'airport.kr (déc. 2026) — à revérifier le jour même."
               },
               {
                 "label": "AREX + ligne 1",
@@ -12196,7 +12191,7 @@ window.KAG = {
                 "label": "Limousine aéroport 6300",
                 "time": "Depuis l'aéroport : premier 05h50 · dernier 23h07 · 42 trajets par jour, toutes les 15–60 min",
                 "fare": "₩17 000 (enfant ₩11 000)",
-                "where": "T1 : quais 4A–4B au 1F · T2 : quais 14–16 au B1",
+                "where": "T1 : quais de bus 4A–4B au 1F · T2 : quais de bus 14–16 au B1",
                 "note": "Seoul Airport Limousine (vers Gangil Riverpark 10-danji / Misagangbyeon) · arrêt à la station Suseo (Hyundai Venture-Ville) · achetez un billet au guichet ou à la borne."
               },
               {
@@ -12222,7 +12217,7 @@ window.KAG = {
                 "label": "Limousine aéroport 6011",
                 "time": "Depuis l'aéroport T1 05h44–23h14 · T2 05h24–22h54 · toutes les 20–30 min · environ 65–80 min depuis l'aéroport",
                 "fare": "Adulte ₩17 000 · Enfant ₩12 000",
-                "where": "T1 : quai 5B-3 au 1F · T2 : quai 31 au B1",
+                "where": "T1 : quai de bus 5B-3 au 1F · T2 : quai de bus 31 au B1",
                 "note": "Airport Limousine. Descendez à « Gyeongbokgung Station » (côté sortie 7) → environ 10 minutes à pied (620 m) jusqu'au guichet Hyeopsaengmun."
               },
               {
@@ -12261,7 +12256,7 @@ window.KAG = {
                 "label": "Limousine aéroport 6007",
                 "time": "Depuis l'aéroport T1 06h59–22h54 · T2 06h39–22h34 · toutes les 20–30 min (27 trajets par jour)",
                 "fare": "Adulte ₩17 000 · Enfant ₩12 000",
-                "where": "T1 : quai 6B au 1F · T2 : quai 27 au B1",
+                "where": "T1 : quai de bus 6B au 1F · T2 : quai de bus 27 au B1",
                 "note": "Airport Limousine. Descendez à « Yeouinaru Station » (sortie 2) ou « Kensington Hotel » → environ 20 minutes à pied (1,1 km) jusqu'au 63 Building, ou bus 261, 5633, 5634 ou Yeongdeungpo 11 jusqu'au bâtiment. Via la gare de Yeongdeungpo et la station Dangsan."
               },
               {
@@ -12306,7 +12301,7 @@ window.KAG = {
                 "label": "Limousine aéroport 6705A",
                 "time": "Depuis l'aéroport T1 05h20–23h15 · T2 05h00–22h55 · toutes les 25–45 min (33 trajets par jour)",
                 "fare": "Adulte ₩18 000 · Enfant ₩12 000",
-                "where": "T1 : quai 4A au 1F · T2 : quai 19 au B1",
+                "where": "T1 : quai de bus 4A au 1F · T2 : quai de bus 19 au B1",
                 "note": "K Airport Limousine. Descendez à « Jamsil Lotte World (direct) » — arrêt en bord de route 24620 derrière le Lotte Hotel World (à côté du Charlotte Theater). Rejoignez le Lotte World Mall et la tour à pied."
               },
               {
@@ -12344,7 +12339,7 @@ window.KAG = {
                 "label": "Limousine aéroport 6705A",
                 "time": "Depuis l'aéroport T1 05h20–23h15 · T2 05h00–22h55 · toutes les 25–45 min (33 trajets par jour)",
                 "fare": "Adulte ₩18 000 · Enfant ₩12 000",
-                "where": "T1 : quai 4A au 1F · T2 : quai 19 au B1",
+                "where": "T1 : quai de bus 4A au 1F · T2 : quai de bus 19 au B1",
                 "note": "K Airport Limousine. Descendez à « Jamsil Lotte World (direct) » — arrêt en bord de route 24620 derrière le Lotte Hotel World (à côté du Charlotte Theater)."
               },
               {
@@ -12383,7 +12378,7 @@ window.KAG = {
                 "label": "Limousine aéroport 6702 (Namsan)",
                 "time": "Depuis l'aéroport T1 06h05–23h05 · T2 05h45–22h45 · toutes les 35–45 min",
                 "fare": "Adulte ₩18 000 · Enfant ₩12 000",
-                "where": "T1 : quai 3B au 1F · T2 : quai 18 au B1",
+                "where": "T1 : quai de bus 3B au 1F · T2 : quai de bus 18 au B1",
                 "note": "K Airport Limousine. Descendez à « Namsan (Grand Hyatt Seoul) » → environ 10–15 minutes à pied jusqu'à la station du téléphérique Namsan. Vous pouvez aussi prendre les bus circulaires 01A·01B."
               },
               {
@@ -12457,7 +12452,7 @@ window.KAG = {
                 "label": "Limousine aéroport 6007 (Yeouido)",
                 "time": "Depuis l'aéroport T1 06h59–22h54 · T2 06h39–22h34 · toutes les 20–30 min (27 trajets par jour)",
                 "fare": "Adulte ₩17 000 · Enfant ₩12 000",
-                "where": "T1 : quai 6B au 1F · T2 : quai 27 au B1",
+                "where": "T1 : quai de bus 6B au 1F · T2 : quai de bus 27 au B1",
                 "note": "Airport Limousine. Descendez à « Yeouinaru Station » (sortie 2) → environ 3 minutes à pied jusqu'au parc Hangang de Yeouido. Pour Banpo, prenez un bus ou un taxi depuis la station Yeouinaru (ou l'option métro ci-dessous)."
               },
               {
@@ -13879,9 +13874,8 @@ window.KAG = {
               "Jimcari — ชั้น 3F ใกล้เช็กอิน N (24 ชม.)"
             ],
             "t2": [
-              "Hanjin Express — ชั้น 1F ใกล้ประตู 1 ฝั่งตะวันตก (07:00–21:00)",
-              "ฝากสัมภาระ — ชั้น 1F ใกล้ทางออก 10 (07:00–21:00)",
-              "Hanjin Express — ชั้น 3F ใกล้ประตู 1 ฝั่งตะวันตก (24 ชม.)"
+              "Hanjin Express — ใกล้ทางออก 1 (ฝั่งตะวันตก) ชั้น 1F (07:00–21:00) · ชั้น 3F (24 ชม.)",
+              "ฝากสัมภาระ — ชั้น 1F ใกล้ทางออก 10 (07:00–21:00)"
             ]
           },
           {
@@ -13891,11 +13885,11 @@ window.KAG = {
             "lead": "รถ AREX ออกจากชั้น B1 ทั้งสองอาคารผู้โดยสาร",
             "t1": [
               "AREX ด่วนพิเศษและรถธรรมดา — ศูนย์คมนาคม B1",
-              "รถบัสสนามบิน — ชั้น 1F ช่อง 3–13 · เคาน์เตอร์ขายตั๋วและตู้ขายตั๋ว 24 ชม. อยู่ชั้น 1F"
+              "รถบัสสนามบิน — ชั้น 1F ท่าขึ้นรถบัสสนามบิน 3–13 · เคาน์เตอร์ขายตั๋วและตู้ขายตั๋ว 24 ชม. อยู่ชั้น 1F"
             ],
             "t2": [
               "AREX ด่วนพิเศษและรถธรรมดา — ศูนย์คมนาคม B1",
-              "รถบัสสนามบิน — สถานีรถบัส B1 ช่อง 6–44 · เคาน์เตอร์ขายตั๋ว 04:00–24:00, ตู้ขายตั๋ว 24 ชม."
+              "รถบัสสนามบิน — ชั้น B1 ท่าขึ้นรถบัสสนามบิน 6–44 · เคาน์เตอร์ขายตั๋ว 04:00–24:00, ตู้ขายตั๋ว 24 ชม."
             ]
           }
         ],
@@ -13926,8 +13920,8 @@ window.KAG = {
         "close": "ปิด",
         "svgAria": "แผนที่ขาเข้า {term} — ทางออกและสิ่งอำนวยความสะดวกสำคัญ",
         "floorStrip": {
-          "t1": "B1: รถไฟ AREX · 1F ริมถนน: ช่องรถบัสสนามบิน 3–13 · 3F: เช็กอินและฝากกระเป๋า",
-          "t2": "B1: รถไฟ AREX · ช่องรถบัสสนามบิน 6–44 · CU (กลาง) · 3F: เช็กอินและฝากกระเป๋า"
+          "t1": "B1: รถไฟ AREX · 1F ริมถนน: ท่าขึ้นรถบัสสนามบิน 3–13 · 3F: เช็กอินและฝากกระเป๋า",
+          "t2": "B1: รถไฟ AREX · ท่าขึ้นรถบัสสนามบิน 6–44 · CU (กลาง) · 3F: เช็กอินและฝากกระเป๋า"
         },
         "places": {
           "t1": [
@@ -14097,7 +14091,7 @@ window.KAG = {
               "floor": "1F",
               "time": "",
               "name": "รถบัสสนามบิน",
-              "where": "ชั้น 1F ช่อง 3–13 · เคาน์เตอร์ขายตั๋วและตู้ขายตั๋ว 24 ชม. อยู่ชั้น 1F"
+              "where": "ชั้น 1F ท่าขึ้นรถบัสสนามบิน 3–13 · เคาน์เตอร์ขายตั๋วและตู้ขายตั๋ว 24 ชม. อยู่ชั้น 1F"
             }
           ],
           "t2": [
@@ -14258,8 +14252,8 @@ window.KAG = {
               "cat": "transit",
               "floor": "B1",
               "time": "",
-              "name": "สถานีรถบัสสนามบิน",
-              "where": "ชั้น B1 ช่อง 6–44 · เคาน์เตอร์ขายตั๋ว 04:00–24:00 · ตู้ขายตั๋ว 24 ชม."
+              "name": "ท่าขึ้นรถบัสสนามบิน",
+              "where": "ชั้น B1 ท่าขึ้นรถบัสสนามบิน 6–44 · เคาน์เตอร์ขายตั๋ว 04:00–24:00 · ตู้ขายตั๋ว 24 ชม."
             }
           ]
         }
@@ -14311,7 +14305,7 @@ window.KAG = {
           [
             "ศูนย์คมนาคม B1 — เคาน์เตอร์ AREX Express",
             "ศูนย์คมนาคม B1 — ประตูรถธรรมดา",
-            "T1: ชั้น 1F ช่อง 3–13 · T2: ชั้น B1 ช่อง 6–44"
+            "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 3–13 · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 6–44"
           ],
           [
             "จากสนามบิน: เที่ยวแรก T2 05:16 · T1 05:24 / เที่ยวสุดท้าย T2 22:40 · T1 22:48",
@@ -14336,15 +14330,15 @@ window.KAG = {
           "พักที่ฮงแดหรือคงด็อก → รถธรรมดา ลงที่นั่น",
           "โรงแรมใกล้จุดจอดลีมูซีน → ดูเส้นทางด้านล่าง"
         ],
-        "routesTitle": "เส้นทางและช่องรถลีมูซีนสนามบิน",
+        "routesTitle": "เส้นทางและท่าขึ้นรถบัสสนามบิน (ลีมูซีน)",
         "routeCols": [
           "ปลายทาง",
           "สาย",
-          "ช่อง T1",
-          "ช่อง T2",
+          "ท่าขึ้นรถบัสสนามบิน T1",
+          "ท่าขึ้นรถบัสสนามบิน T2",
           "ผู้ใหญ่"
         ],
-        "routeNote": "เลขช่อง T1 คือช่องจอดรถบัส ไม่ใช่เลขทางออก ข้อมูลจากผู้ให้บริการและหน้าเส้นทางของ airport.kr ธ.ค. 2026 — ตรวจสอบอีกครั้งในวันเดินทางที่ airport.kr → Bus Search",
+        "routeNote": "เลขท่า T1 คือท่าขึ้นรถบัสสนามบิน ไม่ใช่เลขทางออก ข้อมูลจากผู้ให้บริการและหน้าเส้นทางของ airport.kr ธ.ค. 2026 — ตรวจสอบอีกครั้งในวันเดินทางที่ airport.kr → Bus Search",
         "routes": [
           {
             "dest": "เมียงดง",
@@ -14799,7 +14793,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6015",
                 "time": "ขึ้นกับการจราจร — ตรวจสอบเส้นทางของคุณ",
                 "fare": "₩17,000",
-                "where": "T1: ชั้น 1F ช่อง 5 (5B-2) · T2: ชั้น B1 ช่อง 28",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 5 (5B-2) · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 28",
                 "note": "ปลายทางสถานีเมียงดง · ผ่านชองจองโน, คงด็อก, มาพอ · ซื้อตั๋วที่เคาน์เตอร์หรือตู้ (อย่าแค่แตะ T-money)"
               },
               {
@@ -14831,8 +14825,8 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6702 (นัมซาน / ดงแดมุน)",
                 "time": "จากสนามบิน: T1 06:05–23:05 · T2 05:45–22:45 · ทุก 35–45 นาที",
                 "fare": "₩18,000 (เด็ก ₩12,000)",
-                "where": "T1: ชั้น 1F ช่อง 3B · T2: ชั้น B1 ช่อง 18",
-                "note": "Korea Airport Limousine จุดจอดรวม 'ศูนย์บริการชุมชนอีแทวอน 2-dong' และ 'นัมซาน (โรงแรม Grand Hyatt Seoul)' — ขึ้นเนินจากสถานีอีแทวอน เลขช่องจากข้อมูลรถบัส airport.kr ธ.ค. 2026 — ดูป้ายในวันเดินทาง"
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 3B · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 18",
+                "note": "Korea Airport Limousine จุดจอดรวม 'ศูนย์บริการชุมชนอีแทวอน 2-dong' และ 'นัมซาน (โรงแรม Grand Hyatt Seoul)' — ขึ้นเนินจากสถานีอีแทวอน เลขท่าขึ้นรถบัสสนามบินจากข้อมูลรถบัส airport.kr ธ.ค. 2026 — ดูป้ายในวันเดินทาง"
               }
             ],
             "pending": [
@@ -14848,7 +14842,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6002",
                 "time": "",
                 "fare": "₩17,000",
-                "where": "T1: ชั้น 1F ช่อง 6 · T2: ชั้น B1 ช่อง 30",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 6 · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 30",
                 "note": "ไปสถานีชองยังนี · ผ่านดงแดมุน, จงโน, ชินชอน, ฮับจอง · ซื้อตั๋วที่เคาน์เตอร์หรือตู้ เลขช่องและค่าโดยสารจากหน้าเส้นทาง airport.kr (ธ.ค. 2026) — ตรวจสอบอีกครั้งในวันเดินทาง"
               },
               {
@@ -14903,7 +14897,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6300",
                 "time": "จากสนามบิน: เที่ยวแรก 05:50 · สุดท้าย 23:07 · 42 เที่ยวต่อวัน ทุก 15–60 นาที",
                 "fare": "₩17,000 (เด็ก ₩11,000)",
-                "where": "T1: ชั้น 1F ช่อง 4A–4B · T2: ชั้น B1 ช่อง 14–16",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 4A–4B · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 14–16",
                 "note": "Seoul Airport Limousine (ไป Gangil Riverpark 10-danji / Misagangbyeon) · จอดที่สถานีซูซอ (Hyundai Venture-Ville) · ซื้อตั๋วที่เคาน์เตอร์หรือตู้"
               },
               {
@@ -14929,7 +14923,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6011",
                 "time": "จากสนามบิน T1 05:44–23:14 · T2 05:24–22:54 · ทุก 20–30 นาที · จากสนามบินประมาณ 65–80 นาที",
                 "fare": "ผู้ใหญ่ ₩17,000 · เด็ก ₩12,000",
-                "where": "T1: ชั้น 1F ช่อง 5B-3 · T2: ชั้น B1 ช่อง 31",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 5B-3 · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 31",
                 "note": "Airport Limousine ลงที่ป้าย 'สถานีคยองบกกุง' (ฝั่งทางออก 7) → เดินประมาณ 10 นาที (620 ม.) ถึงที่ขายตั๋ว Hyeopsaengmun"
               },
               {
@@ -14968,7 +14962,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6007",
                 "time": "จากสนามบิน T1 06:59–22:54 · T2 06:39–22:34 · ทุก 20–30 นาที (27 เที่ยวต่อวัน)",
                 "fare": "ผู้ใหญ่ ₩17,000 · เด็ก ₩12,000",
-                "where": "T1: ชั้น 1F ช่อง 6B · T2: ชั้น B1 ช่อง 27",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 6B · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 27",
                 "note": "Airport Limousine ลงที่ 'สถานียออีนารู' (ทางออก 2) หรือ 'Kensington Hotel' → เดินประมาณ 20 นาที (1.1 กม.) ถึงตึก 63 หรือนั่งรถบัส 261, 5633, 5634 หรือยองดึงโพ 11 มาที่ตึก ผ่านสถานียองดึงโพและสถานีดังซาน"
               },
               {
@@ -15013,7 +15007,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6705A",
                 "time": "จากสนามบิน T1 05:20–23:15 · T2 05:00–22:55 · ทุก 25–45 นาที (33 เที่ยวต่อวัน)",
                 "fare": "ผู้ใหญ่ ₩18,000 · เด็ก ₩12,000",
-                "where": "T1: ชั้น 1F ช่อง 4A · T2: ชั้น B1 ช่อง 19",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 4A · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 19",
                 "note": "K Airport Limousine ลงที่ 'Jamsil Lotte World (direct)' — ป้ายริมถนน 24620 หลัง Lotte Hotel World (ข้างโรงละคร Charlotte) เดินไป Lotte World Mall และตึก"
               },
               {
@@ -15051,7 +15045,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6705A",
                 "time": "จากสนามบิน T1 05:20–23:15 · T2 05:00–22:55 · ทุก 25–45 นาที (33 เที่ยวต่อวัน)",
                 "fare": "ผู้ใหญ่ ₩18,000 · เด็ก ₩12,000",
-                "where": "T1: ชั้น 1F ช่อง 4A · T2: ชั้น B1 ช่อง 19",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 4A · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 19",
                 "note": "K Airport Limousine ลงที่ 'Jamsil Lotte World (direct)' — ป้ายริมถนน 24620 หลัง Lotte Hotel World (ข้างโรงละคร Charlotte)"
               },
               {
@@ -15090,7 +15084,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6702 (นัมซาน)",
                 "time": "จากสนามบิน T1 06:05–23:05 · T2 05:45–22:45 · ทุก 35–45 นาที",
                 "fare": "ผู้ใหญ่ ₩18,000 · เด็ก ₩12,000",
-                "where": "T1: ชั้น 1F ช่อง 3B · T2: ชั้น B1 ช่อง 18",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 3B · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 18",
                 "note": "K Airport Limousine ลงที่ 'Namsan (Grand Hyatt Seoul)' → เดินประมาณ 10–15 นาทีถึงสถานีกระเช้านัมซาน หรือเปลี่ยนไปรถบัสวน 01A·01B"
               },
               {
@@ -15164,7 +15158,7 @@ window.KAG = {
                 "label": "รถลีมูซีนสนามบิน 6007 (ยออีโด)",
                 "time": "จากสนามบิน T1 06:59–22:54 · T2 06:39–22:34 · ทุก 20–30 นาที (27 เที่ยวต่อวัน)",
                 "fare": "ผู้ใหญ่ ₩17,000 · เด็ก ₩12,000",
-                "where": "T1: ชั้น 1F ช่อง 6B · T2: ชั้น B1 ช่อง 27",
+                "where": "T1: ชั้น 1F ท่าขึ้นรถบัสสนามบิน 6B · T2: ชั้น B1 ท่าขึ้นรถบัสสนามบิน 27",
                 "note": "Airport Limousine ลงที่ 'สถานียออีนารู' (ทางออก 2) → เดินประมาณ 3 นาทีถึงสวนฮันกังยออีโด สำหรับบันโพ ให้นั่งรถบัสหรือแท็กซี่จากสถานียออีนารู (หรือใช้รถไฟใต้ดินด้านล่าง)"
               },
               {
@@ -16524,9 +16518,8 @@ window.KAG = {
               "Jimcari — 3F gần Check-in N (24h)"
             ],
             "t2": [
-              "Hanjin Express — 1F gần Cửa 1, phía tây (07:00–21:00)",
-              "Gửi hành lý — 1F gần lối ra 10 (07:00–21:00)",
-              "Hanjin Express — 3F gần Cửa 1, phía tây (24h)"
+              "Hanjin Express — gần Cửa 1 (phía tây), 1F (07:00–21:00) · 3F (24h)",
+              "Gửi hành lý — 1F gần lối ra 10 (07:00–21:00)"
             ]
           },
           {
@@ -16536,11 +16529,11 @@ window.KAG = {
             "lead": "Tàu AREX khởi hành từ tầng B1 ở cả hai nhà ga.",
             "t1": [
               "AREX Express & tàu thường — Trung tâm giao thông B1",
-              "Xe buýt sân bay — tầng 1 bến 3–13 · quầy bán vé & máy bán vé 24h ở tầng 1"
+              "Xe buýt sân bay — tầng 1 bến xe buýt sân bay 3–13 · quầy bán vé & máy bán vé 24h ở tầng 1"
             ],
             "t2": [
               "AREX Express & tàu thường — Trung tâm giao thông B1",
-              "Xe buýt sân bay — bến xe tầng B1, bến 6–44 · quầy vé 04:00–24:00, máy bán vé 24h"
+              "Xe buýt sân bay — tầng B1 bến xe buýt sân bay 6–44 · quầy vé 04:00–24:00, máy bán vé 24h"
             ]
           }
         ],
@@ -16742,7 +16735,7 @@ window.KAG = {
               "floor": "1F",
               "time": "",
               "name": "Xe buýt sân bay",
-              "where": "tầng 1 bến 3–13 · quầy bán vé & máy bán vé 24h ở tầng 1"
+              "where": "tầng 1 bến xe buýt sân bay 3–13 · quầy bán vé & máy bán vé 24h ở tầng 1"
             }
           ],
           "t2": [
@@ -16904,7 +16897,7 @@ window.KAG = {
               "floor": "B1",
               "time": "",
               "name": "Bến xe buýt sân bay",
-              "where": "tầng B1 bến 6–44 · quầy vé 04:00–24:00 · máy bán vé 24h"
+              "where": "tầng B1 bến xe buýt sân bay 6–44 · quầy vé 04:00–24:00 · máy bán vé 24h"
             }
           ]
         }
@@ -16956,7 +16949,7 @@ window.KAG = {
           [
             "Trung tâm giao thông B1 — quầy AREX Express",
             "Trung tâm giao thông B1 — cổng tàu thường",
-            "T1: tầng 1 bến 3–13 · T2: tầng B1 bến 6–44"
+            "T1: tầng 1 bến xe buýt sân bay 3–13 · T2: tầng B1 bến xe buýt sân bay 6–44"
           ],
           [
             "Từ sân bay: chuyến đầu T2 05:16 · T1 05:24 / chuyến cuối T2 22:40 · T1 22:48",
@@ -16981,15 +16974,15 @@ window.KAG = {
           "Ở Hongdae hoặc Gongdeok → tàu thường, xuống ở đó",
           "Khách sạn gần điểm dừng limousine → xem tuyến bên dưới"
         ],
-        "routesTitle": "Tuyến & bến xe limousine sân bay",
+        "routesTitle": "Tuyến & bến xe buýt sân bay (limousine)",
         "routeCols": [
           "Điểm đến",
           "Tuyến",
-          "Bến T1",
-          "Bến T2",
+          "Bến xe buýt sân bay T1",
+          "Bến xe buýt sân bay T2",
           "Người lớn"
         ],
-        "routeNote": "Số bến T1 là bến xe buýt, không phải số lối ra. Theo trang của nhà vận hành và airport.kr, tháng 12/2026 — kiểm tra lại trong ngày tại airport.kr → Bus Search.",
+        "routeNote": "Số bến T1 là bến xe buýt sân bay, không phải số lối ra. Theo trang của nhà vận hành và airport.kr, tháng 12/2026 — kiểm tra lại trong ngày tại airport.kr → Bus Search.",
         "routes": [
           {
             "dest": "Myeongdong",
@@ -17444,7 +17437,7 @@ window.KAG = {
                 "label": "Limousine sân bay 6015",
                 "time": "Tùy giao thông — kiểm tra tuyến của bạn",
                 "fare": "₩17,000",
-                "where": "T1: tầng 1 bến 5 (5B-2) · T2: tầng B1 bến 28",
+                "where": "T1: tầng 1 bến xe buýt sân bay 5 (5B-2) · T2: tầng B1 bến xe buýt sân bay 28",
                 "note": "Bến cuối Ga Myeongdong · qua Chungjeongno, Gongdeok, Mapo · mua vé ở quầy hoặc máy (đừng chỉ chạm T-money)."
               },
               {
@@ -17476,8 +17469,8 @@ window.KAG = {
                 "label": "Limousine sân bay 6702 (Namsan / Dongdaemun)",
                 "time": "Từ sân bay: T1 06:05–23:05 · T2 05:45–22:45 · mỗi 35–45 phút",
                 "fare": "₩18,000 (trẻ em ₩12,000)",
-                "where": "T1: tầng 1 bến 3B · T2: tầng B1 bến 18",
-                "note": "Korea Airport Limousine. Điểm dừng gồm 'Trung tâm dịch vụ cộng đồng Itaewon 2-dong' và 'Namsan (Khách sạn Grand Hyatt Seoul)' — đi lên dốc từ Ga Itaewon. Số bến theo dữ liệu xe buýt airport.kr, tháng 12/2026 — xem biển trong ngày."
+                "where": "T1: tầng 1 bến xe buýt sân bay 3B · T2: tầng B1 bến xe buýt sân bay 18",
+                "note": "Korea Airport Limousine. Điểm dừng gồm 'Trung tâm dịch vụ cộng đồng Itaewon 2-dong' và 'Namsan (Khách sạn Grand Hyatt Seoul)' — đi lên dốc từ Ga Itaewon. Số bến xe buýt sân bay theo dữ liệu xe buýt airport.kr, tháng 12/2026 — xem biển trong ngày."
               }
             ],
             "pending": [
@@ -17493,8 +17486,8 @@ window.KAG = {
                 "label": "Limousine sân bay 6002",
                 "time": "",
                 "fare": "₩17,000",
-                "where": "T1: tầng 1 bến 6 · T2: tầng B1 bến 30",
-                "note": "Đến Ga Cheongnyangni · qua Dongdaemun, Jongno, Sinchon, Hapjeong · mua vé ở quầy hoặc máy. Số bến và giá vé theo trang tuyến airport.kr (12/2026) — kiểm tra lại trong ngày."
+                "where": "T1: tầng 1 bến xe buýt sân bay 6 · T2: tầng B1 bến xe buýt sân bay 30",
+                "note": "Đến Ga Cheongnyangni · qua Dongdaemun, Jongno, Sinchon, Hapjeong · mua vé ở quầy hoặc máy. Số bến xe buýt sân bay và giá vé theo trang tuyến airport.kr (12/2026) — kiểm tra lại trong ngày."
               },
               {
                 "label": "AREX + Tuyến 1",
@@ -17548,7 +17541,7 @@ window.KAG = {
                 "label": "Limousine sân bay 6300",
                 "time": "Từ sân bay: chuyến đầu 05:50 · cuối 23:07 · 42 chuyến/ngày, mỗi 15–60 phút",
                 "fare": "₩17,000 (trẻ em ₩11,000)",
-                "where": "T1: tầng 1 bến 4A–4B · T2: tầng B1 bến 14–16",
+                "where": "T1: tầng 1 bến xe buýt sân bay 4A–4B · T2: tầng B1 bến xe buýt sân bay 14–16",
                 "note": "Seoul Airport Limousine (đi Gangil Riverpark 10-danji / Misagangbyeon) · dừng ở Ga Suseo (Hyundai Venture-Ville) · mua vé ở quầy hoặc máy."
               },
               {
@@ -17574,7 +17567,7 @@ window.KAG = {
                 "label": "Limousine sân bay 6011",
                 "time": "Từ sân bay T1 05:44–23:14 · T2 05:24–22:54 · mỗi 20–30 phút · từ sân bay khoảng 65–80 phút",
                 "fare": "Người lớn ₩17,000 · Trẻ em ₩12,000",
-                "where": "T1: tầng 1 bến 5B-3 · T2: tầng B1 bến 31",
+                "where": "T1: tầng 1 bến xe buýt sân bay 5B-3 · T2: tầng B1 bến xe buýt sân bay 31",
                 "note": "Airport Limousine. Xuống ở 'Ga Gyeongbokgung' (phía lối ra 7) → đi bộ khoảng 10 phút (620 m) đến quầy vé Hyeopsaengmun."
               },
               {
@@ -17613,7 +17606,7 @@ window.KAG = {
                 "label": "Limousine sân bay 6007",
                 "time": "Từ sân bay T1 06:59–22:54 · T2 06:39–22:34 · mỗi 20–30 phút (27 chuyến/ngày)",
                 "fare": "Người lớn ₩17,000 · Trẻ em ₩12,000",
-                "where": "T1: tầng 1 bến 6B · T2: tầng B1 bến 27",
+                "where": "T1: tầng 1 bến xe buýt sân bay 6B · T2: tầng B1 bến xe buýt sân bay 27",
                 "note": "Airport Limousine. Xuống ở 'Ga Yeouinaru' (lối ra 2) hoặc 'Kensington Hotel' → đi bộ khoảng 20 phút (1,1 km) đến Tòa nhà 63, hoặc xe buýt 261, 5633, 5634 hay Yeongdeungpo 11 đến tòa nhà. Qua Ga Yeongdeungpo và Ga Dangsan."
               },
               {
@@ -17658,7 +17651,7 @@ window.KAG = {
                 "label": "Limousine sân bay 6705A",
                 "time": "Từ sân bay T1 05:20–23:15 · T2 05:00–22:55 · mỗi 25–45 phút (33 chuyến/ngày)",
                 "fare": "Người lớn ₩18,000 · Trẻ em ₩12,000",
-                "where": "T1: tầng 1 bến 4A · T2: tầng B1 bến 19",
+                "where": "T1: tầng 1 bến xe buýt sân bay 4A · T2: tầng B1 bến xe buýt sân bay 19",
                 "note": "K Airport Limousine. Xuống ở 'Jamsil Lotte World (direct)' — bến ven đường 24620 sau Lotte Hotel World (cạnh Nhà hát Charlotte). Đi bộ đến Lotte World Mall và tòa tháp."
               },
               {
@@ -17696,7 +17689,7 @@ window.KAG = {
                 "label": "Limousine sân bay 6705A",
                 "time": "Từ sân bay T1 05:20–23:15 · T2 05:00–22:55 · mỗi 25–45 phút (33 chuyến/ngày)",
                 "fare": "Người lớn ₩18,000 · Trẻ em ₩12,000",
-                "where": "T1: tầng 1 bến 4A · T2: tầng B1 bến 19",
+                "where": "T1: tầng 1 bến xe buýt sân bay 4A · T2: tầng B1 bến xe buýt sân bay 19",
                 "note": "K Airport Limousine. Xuống ở 'Jamsil Lotte World (direct)' — bến ven đường 24620 sau Lotte Hotel World (cạnh Nhà hát Charlotte)."
               },
               {
@@ -17735,7 +17728,7 @@ window.KAG = {
                 "label": "Limousine sân bay 6702 (Namsan)",
                 "time": "Từ sân bay T1 06:05–23:05 · T2 05:45–22:45 · mỗi 35–45 phút",
                 "fare": "Người lớn ₩18,000 · Trẻ em ₩12,000",
-                "where": "T1: tầng 1 bến 3B · T2: tầng B1 bến 18",
+                "where": "T1: tầng 1 bến xe buýt sân bay 3B · T2: tầng B1 bến xe buýt sân bay 18",
                 "note": "K Airport Limousine. Xuống ở 'Namsan (Grand Hyatt Seoul)' → đi bộ khoảng 10–15 phút đến ga cáp treo Namsan. Cũng có thể đổi sang xe buýt vòng 01A·01B."
               },
               {
@@ -17809,7 +17802,7 @@ window.KAG = {
                 "label": "Limousine sân bay 6007 (Yeouido)",
                 "time": "Từ sân bay T1 06:59–22:54 · T2 06:39–22:34 · mỗi 20–30 phút (27 chuyến/ngày)",
                 "fare": "Người lớn ₩17,000 · Trẻ em ₩12,000",
-                "where": "T1: tầng 1 bến 6B · T2: tầng B1 bến 27",
+                "where": "T1: tầng 1 bến xe buýt sân bay 6B · T2: tầng B1 bến xe buýt sân bay 27",
                 "note": "Airport Limousine. Xuống ở 'Ga Yeouinaru' (lối ra 2) → đi bộ khoảng 3 phút đến Công viên Hangang Yeouido. Với Banpo, đi xe buýt hoặc taxi từ Ga Yeouinaru (hoặc phương án tàu điện bên dưới)."
               },
               {
@@ -19169,9 +19162,8 @@ window.KAG = {
               "Jimcari — 3F bei Check-in N (24 h)"
             ],
             "t2": [
-              "Hanjin Express — 1F bei Gate 1, Westseite (07:00–21:00)",
-              "Gepäckaufbewahrung — 1F bei Ausgang 10 (07:00–21:00)",
-              "Hanjin Express — 3F bei Gate 1, Westseite (24 h)"
+              "Hanjin Express — bei Ausgang 1 (Westseite), 1F (07:00–21:00) · 3F (24 h)",
+              "Gepäckaufbewahrung — 1F bei Ausgang 10 (07:00–21:00)"
             ]
           },
           {
@@ -19181,11 +19173,11 @@ window.KAG = {
             "lead": "Die AREX-Züge fahren in beiden Terminals vom B1 ab.",
             "t1": [
               "AREX Express & Bummelzug — B1 Verkehrszentrum",
-              "Flughafenbusse — 1F Bucht 3–13 · Ticketschalter & 24-h-Automaten im 1F"
+              "Flughafenbusse — 1F Bussteig 3–13 · Ticketschalter & 24-h-Automaten im 1F"
             ],
             "t2": [
               "AREX Express & Bummelzug — B1 Verkehrszentrum",
-              "Flughafenbusse — B1 Busterminal, Bucht 6–44 · Ticketschalter 04:00–24:00, 24-h-Automaten"
+              "Flughafenbusse — B1 Bussteig 6–44 · Ticketschalter 04:00–24:00, 24-h-Automaten"
             ]
           }
         ],
@@ -19216,8 +19208,8 @@ window.KAG = {
         "close": "Schließen",
         "svgAria": "Ankunftskarte {term} — Ausgänge und wichtige Einrichtungen",
         "floorStrip": {
-          "t1": "B1: AREX-Züge · 1F Fahrspur: Flughafenbus-Buchten 3–13 · 3F: Check-in & Gepäck",
-          "t2": "B1: AREX-Züge · Flughafenbus-Buchten 6–44 · CU (Mitte) · 3F: Check-in & Gepäck"
+          "t1": "B1: AREX-Züge · 1F Fahrspur: Flughafenbus-Bussteig 3–13 · 3F: Check-in & Gepäck",
+          "t2": "B1: AREX-Züge · Flughafenbus-Bussteig 6–44 · CU (Mitte) · 3F: Check-in & Gepäck"
         },
         "places": {
           "t1": [
@@ -19387,7 +19379,7 @@ window.KAG = {
               "floor": "1F",
               "time": "",
               "name": "Flughafenbusse",
-              "where": "1F Busbuchten 3–13 · Ticketschalter & 24-h-Automaten im 1F"
+              "where": "1F Bussteig 3–13 · Ticketschalter & 24-h-Automaten im 1F"
             }
           ],
           "t2": [
@@ -19548,8 +19540,8 @@ window.KAG = {
               "cat": "transit",
               "floor": "B1",
               "time": "",
-              "name": "Flughafen-Busterminal",
-              "where": "B1 Buchten 6–44 · Ticketschalter 04:00–24:00 · 24-h-Automaten"
+              "name": "Flughafenbus-Bussteig",
+              "where": "B1 Bussteig 6–44 · Ticketschalter 04:00–24:00 · 24-h-Automaten"
             }
           ]
         }
@@ -19601,7 +19593,7 @@ window.KAG = {
           [
             "B1 Verkehrszentrum — Express-Kundenzentrum",
             "B1 Verkehrszentrum — Zugang Bummelzug",
-            "T1: 1F Buchten 3–13 · T2: B1 Buchten 6–44"
+            "T1: 1F Bussteig 3–13 · T2: B1 Bussteig 6–44"
           ],
           [
             "Ab Flughafen: erster T2 05:16 · T1 05:24 / letzter T2 22:40 · T1 22:48",
@@ -19626,15 +19618,15 @@ window.KAG = {
           "Übernachtung in Hongdae oder Gongdeok → Bummelzug, dort aussteigen",
           "Hotel nahe einer Limousinenhaltestelle → Routen unten prüfen"
         ],
-        "routesTitle": "Flughafen-Limousinen-Routen & Buchten",
+        "routesTitle": "Flughafen-Limousinen-Routen & Bussteige",
         "routeCols": [
           "Ziel",
           "Route",
-          "T1 Bucht",
-          "T2 Bucht",
+          "T1 Bussteig",
+          "T2 Bussteig",
           "Erwachsene"
         ],
-        "routeNote": "Die T1-Buchtnummern sind Busbuchten, keine Ausgangsnummern. Betreiber- und airport.kr-Routenseiten, Dez. 2026 — am Tag selbst unter airport.kr → Bus-Suche prüfen.",
+        "routeNote": "Die T1-Bussteignummern sind Bussteige, keine Ausgangsnummern. Betreiber- und airport.kr-Routenseiten, Dez. 2026 — am Tag selbst unter airport.kr → Bus-Suche prüfen.",
         "routes": [
           {
             "dest": "Myeongdong",
@@ -20027,7 +20019,7 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6015",
                 "time": "Je nach Verkehr — Route prüfen",
                 "fare": "₩17.000",
-                "where": "T1: 1F Bucht 5 (5B-2) · T2: B1 Bucht 28",
+                "where": "T1: 1F Bussteig 5 (5B-2) · T2: B1 Bussteig 28",
                 "note": "Endstelle Myeongdong Stn · über Chungjeongno, Gongdeok, Mapo · Ticket am Schalter oder Automaten kaufen (nicht einfach T-money tippen)."
               },
               {
@@ -20059,8 +20051,8 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6702 (Namsan / Dongdaemun)",
                 "time": "Ab Flughafen: T1 06:05–23:05 · T2 05:45–22:45 · alle 35–45 Min.",
                 "fare": "₩18.000 (Kind ₩12.000)",
-                "where": "T1: 1F Bucht 3B · T2: B1 Bucht 18",
-                "note": "Korea Airport Limousine. Halte u. a. „Itaewon 2-dong Community Service Center“ und „Namsan (Grand Hyatt Seoul Hotel)“ — den Hügel hinauf von Itaewon Station. Buchtnummern aus airport.kr-Busdaten, Dez. 2026 — am Tag selbst prüfen."
+                "where": "T1: 1F Bussteig 3B · T2: B1 Bussteig 18",
+                "note": "Korea Airport Limousine. Halte u. a. „Itaewon 2-dong Community Service Center“ und „Namsan (Grand Hyatt Seoul Hotel)“ — den Hügel hinauf von Itaewon Station. Bussteignummern aus airport.kr-Busdaten, Dez. 2026 — am Tag selbst prüfen."
               }
             ],
             "pending": [
@@ -20076,8 +20068,8 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6002",
                 "time": "",
                 "fare": "₩17.000",
-                "where": "T1: 1F Bucht 6 · T2: B1 Bucht 30",
-                "note": "Nach Cheongnyangni Stn · über Dongdaemun, Jongno, Sinchon, Hapjeong · Ticket am Schalter oder Automaten kaufen. Buchtnummern und Preis aus den airport.kr-Routenseiten (Dez. 2026) — am Tag selbst prüfen."
+                "where": "T1: 1F Bussteig 6 · T2: B1 Bussteig 30",
+                "note": "Nach Cheongnyangni Stn · über Dongdaemun, Jongno, Sinchon, Hapjeong · Ticket am Schalter oder Automaten kaufen. Bussteignummern und Preis aus den airport.kr-Routenseiten (Dez. 2026) — am Tag selbst prüfen."
               },
               {
                 "label": "AREX + Linie 1",
@@ -20131,7 +20123,7 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6300",
                 "time": "Ab Flughafen: erster 05:50 · letzter 23:07 · 42 Fahrten am Tag, alle 15–60 Min.",
                 "fare": "₩17.000 (Kind ₩11.000)",
-                "where": "T1: 1F Buchten 4A–4B · T2: B1 Buchten 14–16",
+                "where": "T1: 1F Bussteige 4A–4B · T2: B1 Bussteige 14–16",
                 "note": "Seoul Airport Limousine (nach Gangil Riverpark 10-danji / Misagangbyeon) · hält an der Suseo Station (Hyundai Venture-Ville) · Ticket am Schalter oder Automaten kaufen."
               },
               {
@@ -20157,7 +20149,7 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6011",
                 "time": "Ab Flughafen T1 05:44–23:14 · T2 05:24–22:54 · alle 20–30 Min. · ca. 65–80 Min. ab Flughafen",
                 "fare": "Erwachsene ₩17.000 · Kinder ₩12.000",
-                "where": "T1: 1F Bucht 5B-3 · T2: B1 Bucht 31",
+                "where": "T1: 1F Bussteig 5B-3 · T2: B1 Bussteig 31",
                 "note": "Airport Limousine. An der Haltestelle „Gyeongbokgung Station“ (Seite Ausgang 7) aussteigen → ca. 10 Min. zu Fuß (620 m) zum Ticketschalter am Hyeopsaengmun."
               },
               {
@@ -20196,7 +20188,7 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6007",
                 "time": "Ab Flughafen T1 06:59–22:54 · T2 06:39–22:34 · alle 20–30 Min. (27 Fahrten am Tag)",
                 "fare": "Erwachsene ₩17.000 · Kinder ₩12.000",
-                "where": "T1: 1F Bucht 6B · T2: B1 Bucht 27",
+                "where": "T1: 1F Bussteig 6B · T2: B1 Bussteig 27",
                 "note": "Airport Limousine. An „Yeouinaru Station“ (Ausgang 2) oder „Kensington Hotel“ aussteigen → ca. 20 Min. zu Fuß (1,1 km) zum 63 Building, oder Bus 261, 5633, 5634 bzw. Yeongdeungpo 11 bis zum Gebäude. Über Yeongdeungpo Station und Dangsan Station."
               },
               {
@@ -20241,7 +20233,7 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6705A",
                 "time": "Ab Flughafen T1 05:20–23:15 · T2 05:00–22:55 · alle 25–45 Min. (33 Fahrten am Tag)",
                 "fare": "Erwachsene ₩18.000 · Kinder ₩12.000",
-                "where": "T1: 1F Bucht 4A · T2: B1 Bucht 19",
+                "where": "T1: 1F Bussteig 4A · T2: B1 Bussteig 19",
                 "note": "K Airport Limousine. An „Jamsil Lotte World (direct)“ aussteigen — Straßenhaltestelle 24620 hinter dem Lotte Hotel World (neben dem Charlotte Theater). Zu Fuß zum Lotte World Mall und zum Tower."
               },
               {
@@ -20279,7 +20271,7 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6705A",
                 "time": "Ab Flughafen T1 05:20–23:15 · T2 05:00–22:55 · alle 25–45 Min. (33 Fahrten am Tag)",
                 "fare": "Erwachsene ₩18.000 · Kinder ₩12.000",
-                "where": "T1: 1F Bucht 4A · T2: B1 Bucht 19",
+                "where": "T1: 1F Bussteig 4A · T2: B1 Bussteig 19",
                 "note": "K Airport Limousine. An „Jamsil Lotte World (direct)“ aussteigen — Straßenhaltestelle 24620 hinter dem Lotte Hotel World (neben dem Charlotte Theater)."
               },
               {
@@ -20318,7 +20310,7 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6702 (Namsan)",
                 "time": "Ab Flughafen T1 06:05–23:05 · T2 05:45–22:45 · alle 35–45 Min.",
                 "fare": "Erwachsene ₩18.000 · Kinder ₩12.000",
-                "where": "T1: 1F Bucht 3B · T2: B1 Bucht 18",
+                "where": "T1: 1F Bussteig 3B · T2: B1 Bussteig 18",
                 "note": "K Airport Limousine. An „Namsan (Grand Hyatt Seoul)“ aussteigen → ca. 10–15 Minuten zu Fuß zur Talstation der Namsan-Seilbahn. Sie können auch in die Rundbusse 01A·01B umsteigen."
               },
               {
@@ -20392,7 +20384,7 @@ window.KAG = {
                 "label": "Flughafen-Limousine 6007 (Yeouido)",
                 "time": "Ab Flughafen T1 06:59–22:54 · T2 06:39–22:34 · alle 20–30 Min. (27 Fahrten am Tag)",
                 "fare": "Erwachsene ₩17.000 · Kinder ₩12.000",
-                "where": "T1: 1F Bucht 6B · T2: B1 Bucht 27",
+                "where": "T1: 1F Bussteig 6B · T2: B1 Bussteig 27",
                 "note": "Airport Limousine. An „Yeouinaru Station“ (Ausgang 2) aussteigen → ca. 3 Minuten zu Fuß zum Yeouido Hangang Park. Für Banpo mit Bus oder Taxi ab Yeouinaru Station (oder der U-Bahn-Option unten)."
               },
               {
@@ -25156,3 +25148,26 @@ window.KAG = {
   });
 })();
 /* ===== KTO-16-end ===== */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   FX_RATES · FX_UPDATED_AT — 💱 환율계산기 데이터 (2026-12-22 매매기준율)
+   · 매일 아침 7시 예약 작업("💱 매일 아침 7시 환율 업데이트")은
+     FX-RATES-START ~ FX-RATES-END 사이의 날짜와 숫자만 바꾸면 됩니다.
+   · krw = unit개 화폐의 원화 환산액(매매기준율, 원)
+     예) JPY: {krw: 828.85, unit: 100} → 100엔 = 828.85원
+         VND: {krw: 5.13,   unit: 100} → 100동 = 5.13원
+         USD: {krw: 1339.5, unit: 1}   → 1달러 = 1,339.50원
+   · 출처: KB국민은행 고시 매매기준율 (2026-12-22 13:40 기준)
+   ═══════════════════════════════════════════════════════════════════════ */
+/* FX-RATES-START */
+var FX_UPDATED_AT = "2026-12-22 13:40 기준";
+var FX_RATES = {
+  USD: { krw: 1339.5,  unit: 1 },
+  JPY: { krw: 828.85,  unit: 100 },
+  CNY: { krw: 199.57,  unit: 1 },
+  TWD: { krw: 40.49,   unit: 1 },
+  EUR: { krw: 1431.66, unit: 1 },
+  THB: { krw: 39.19,   unit: 1 },
+  VND: { krw: 5.13,    unit: 100 }
+};
+/* FX-RATES-END */
