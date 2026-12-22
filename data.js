@@ -2992,6 +2992,22 @@ window.KAG = {
             "short": "Camping & Fishing",
             "desc": "45 camping, van-life, wild-camping and fishing spots across Korea, mapped by region with real photos — a Korean-language guide for domestic trips.",
             "cta": "Open the camping map"
+          },
+          "kfood": {
+            "emoji": "🍜",
+            "no": "Food",
+            "name": "Korea Regional TV-Verified Food Map",
+            "short": "Food Map",
+            "desc": "96 restaurants featured on Korean TV shows and YouTube, narrowed by 9 provinces and 65 cities and districts — with the show that featured each spot, opening hours, address and map directions (Korean-language guide).",
+            "cta": "Open the food map"
+          },
+          "worldtrip": {
+            "emoji": "🌏",
+            "no": "World Travel",
+            "name": "Japan · Taiwan · USA · China Travel Guide",
+            "short": "World Travel",
+            "desc": "62 places in 10 cities across 4 countries — Tokyo, Osaka, Fukuoka, Taipei, Kaohsiung, New York, LA, Hawaii, Shanghai and Beijing — with airport transfers, sights, hotels, food and embassies in 5 languages, plus Klook booking links.",
+            "cta": "Open the travel guide"
           }
         }
       },
@@ -5636,6 +5652,22 @@ window.KAG = {
             "short": "キャンプ・釣り",
             "desc": "韓国全国45か所のキャンプ場・車中泊・野営・釣り・潮干狩り・日の出スポットを地域地図と現地写真で探せる国内旅行マップ（韓国語）。",
             "cta": "キャンプマップを見る"
+          },
+          "kfood": {
+            "emoji": "🍜",
+            "no": "グルメ",
+            "name": "韓国 地域別 テレビ紹介グルメマップ",
+            "short": "グルメマップ",
+            "desc": "テレビ番組（生生情報・白飯紀行など）やYouTubeで紹介された韓国全国96店を、9の市・道と65の市・郡・区から探せる韓国語グルメマップ。番組の出典・営業時間・住所・地図ルート付き。",
+            "cta": "グルメマップを見る"
+          },
+          "worldtrip": {
+            "emoji": "🌏",
+            "no": "海外旅行",
+            "name": "日本・台湾・アメリカ・中国 海外旅行ガイド",
+            "short": "海外旅行",
+            "desc": "東京・大阪・福岡・台北・高雄・ニューヨーク・LA・ハワイ・上海・北京など4か国10都市62か所の空港からのアクセス・見どころ・ホテル・グルメ・大使館情報を5言語で紹介。Klook予約リンク付き。",
+            "cta": "海外旅行ガイドを見る"
           }
         }
       },
@@ -8280,6 +8312,22 @@ window.KAG = {
             "short": "露营·钓鱼",
             "desc": "用韩国分区地图和实景照片查找全国45处露营、车宿、野营、钓鱼、赶海和日出胜地（韩语国内旅行指南）。",
             "cta": "查看露营地图"
+          },
+          "kfood": {
+            "emoji": "🍜",
+            "no": "美食",
+            "name": "韩国各地区 电视节目推荐美食地图",
+            "short": "美食地图",
+            "desc": "收录电视节目（生生情报、白饭纪行等）和YouTube介绍过的韩国全国96家餐厅，可按9个市·道与65个市·郡·区筛选，附节目出处、营业时间、地址与地图导航（韩语指南）。",
+            "cta": "查看美食地图"
+          },
+          "worldtrip": {
+            "emoji": "🌏",
+            "no": "海外旅行",
+            "name": "日本·台湾·美国·中国 海外旅行指南",
+            "short": "海外旅行",
+            "desc": "涵盖东京、大阪、福冈、台北、高雄、纽约、洛杉矶、夏威夷、上海、北京等4国10城62处，含机场交通、景点、酒店、美食与使馆信息，5种语言，附Klook预订链接。",
+            "cta": "查看海外旅行指南"
           }
         }
       },
@@ -10924,6 +10972,22 @@ window.KAG = {
             "short": "캠핑·낚시",
             "desc": "전국 45곳 캠핑·차박·노지·낚시·해루질·일출 명소를 남한 권역 지도와 실제 사진으로 찾아보는 국내 여행 지도.",
             "cta": "캠핑 지도 보기"
+          },
+          "kfood": {
+            "emoji": "🍜",
+            "no": "미식",
+            "name": "전국 지역별 검증 맛집 지도",
+            "short": "맛집 지도",
+            "desc": "방송(생생정보·백반기행 등)과 유튜브에 소개된 전국 96곳 맛집을 9개 시·도와 65개 시·군·구로 세분화해 찾아보는 한국어 맛집 지도. 방송 출처·영업시간·주소·지도 길찾기 포함.",
+            "cta": "맛집 지도 보기"
+          },
+          "worldtrip": {
+            "emoji": "🌏",
+            "no": "해외여행",
+            "name": "일본·대만·미국·중국 해외여행 가이드",
+            "short": "해외여행",
+            "desc": "도쿄·오사카·후쿠오카·타이베이·가오슝·뉴욕·LA·하와이·상하이·베이징 등 4개국 10개 도시 62곳의 공항 이동·명소·숙소·맛집·대사관 정보를 5개 언어로 담았습니다. 클룩 예약 링크 포함.",
+            "cta": "해외여행 가이드 보기"
           }
         }
       },
@@ -13568,6 +13632,22 @@ window.KAG = {
             "short": "Camping & Pêche",
             "desc": "45 spots de camping, de van life, de bivouac, de pêche et de lever de soleil, classés par région avec de vraies photos — guide en coréen pour les voyages en Corée.",
             "cta": "Voir la carte camping"
+          },
+          "kfood": {
+            "emoji": "🍜",
+            "no": "Gastronomie",
+            "name": "Carte des restaurants de Corée (vérifiés à la TV)",
+            "short": "Restaurants",
+            "desc": "96 restaurants présentés à la télévision et sur YouTube à travers la Corée, filtrés par 9 provinces et 65 villes et districts — avec l'émission qui les a présentés, horaires, adresse et itinéraire (guide en coréen).",
+            "cta": "Voir la carte des restaurants"
+          },
+          "worldtrip": {
+            "emoji": "🌏",
+            "no": "Voyages",
+            "name": "Guide de voyage : Japon · Taïwan · États-Unis · Chine",
+            "short": "Voyages",
+            "desc": "62 lieux dans 10 villes de 4 pays — Tokyo, Osaka, Fukuoka, Taipei, Kaohsiung, New York, Los Angeles, Hawaï, Shanghai et Pékin — transports depuis l'aéroport, sites, hôtels, gastronomie et ambassades en 5 langues, avec liens de réservation Klook.",
+            "cta": "Voir le guide de voyage"
           }
         }
       },
@@ -16212,6 +16292,22 @@ window.KAG = {
             "short": "แคมป์ปิ้ง & ตกปลา",
             "desc": "45 จุดแคมป์ปิ้ง รถตู้ camping และตกปลาทั่วเกาหลี แผนที่ตามภูมิภาคพร้อมภาพจริง — คู่มือภาษาเกาหลีสำหรับเที่ยวในประเทศ",
             "cta": "เปิดแผนที่แคมป์ปิ้ง"
+          },
+          "kfood": {
+            "emoji": "🍜",
+            "no": "อาหาร",
+            "name": "แผนที่ร้านอาหารเกาหลีที่คัดสรรตามภูมิภาค",
+            "short": "แผนที่อาหาร",
+            "desc": "96 ร้านอาหารที่ออกในรายการโทรทัศน์และ YouTube ทั่วเกาหลี กรองได้ตาม 9 จังหวัดและ 65 เมือง/เขต พร้อมที่มาของรายการ เวลาเปิด ที่อยู่ และเส้นทางแผนที่ (คู่มือภาษาเกาหลี)",
+            "cta": "เปิดแผนที่ร้านอาหาร"
+          },
+          "worldtrip": {
+            "emoji": "🌏",
+            "no": "ต่างประเทศ",
+            "name": "คู่มือเที่ยวญี่ปุ่น · ไต้หวัน · สหรัฐฯ · จีน",
+            "short": "เที่ยวต่างประเทศ",
+            "desc": "62 สถานที่ใน 10 เมือง 4 ประเทศ — โตเกียว โอซาก้า ฟุกุโอกะ ไทเป เกาสง นิวยอร์ก LA ฮาวาย เซี่ยงไฮ้ และปักกิ่ง — การเดินทางจากสนามบิน สถานที่เที่ยว โรงแรม อาหาร และสถานทูต ใน 5 ภาษา พร้อมลิงก์จอง Klook",
+            "cta": "เปิดคู่มือเที่ยวต่างประเทศ"
           }
         }
       },
@@ -18856,6 +18952,22 @@ window.KAG = {
             "short": "Cắm trại & câu cá",
             "desc": "45 điểm cắm trại, xe van, cắm trại hoang dã và câu cá khắp Hàn Quốc, bản đồ theo vùng kèm ảnh thật — cẩm nang tiếng Hàn cho chuyến đi nội địa.",
             "cta": "Mở bản đồ cắm trại"
+          },
+          "kfood": {
+            "emoji": "🍜",
+            "no": "Ẩm thực",
+            "name": "Bản đồ quán ăn ngon Hàn Quốc theo vùng",
+            "short": "Ẩm thực",
+            "desc": "96 quán ăn từng lên truyền hình và YouTube trên toàn Hàn Quốc, lọc theo 9 tỉnh và 65 thành phố, quận — kèm chương trình giới thiệu, giờ mở cửa, địa chỉ và chỉ đường (cẩm nang tiếng Hàn).",
+            "cta": "Mở bản đồ quán ăn"
+          },
+          "worldtrip": {
+            "emoji": "🌏",
+            "no": "Quốc tế",
+            "name": "Cẩm nang du lịch Nhật · Đài Loan · Mỹ · Trung Quốc",
+            "short": "Du lịch quốc tế",
+            "desc": "62 điểm đến tại 10 thành phố thuộc 4 quốc gia — Tokyo, Osaka, Fukuoka, Đài Bắc, Cao Hùng, New York, LA, Hawaii, Thượng Hải và Bắc Kinh — gồm di chuyển từ sân bay, điểm tham quan, khách sạn, ẩm thực và đại sứ quán bằng 5 ngôn ngữ, kèm link đặt Klook.",
+            "cta": "Mở cẩm nang du lịch"
           }
         }
       },
@@ -21500,6 +21612,22 @@ window.KAG = {
             "short": "Camping & Angeln",
             "desc": "45 Camping-, Van-Life-, Wildcamping- und Angelplätze in ganz Korea, nach Region auf einer Karte mit echten Fotos — ein koreanischsprachiger Guide für Inlandsreisen.",
             "cta": "Camping-Karte öffnen"
+          },
+          "kfood": {
+            "emoji": "🍜",
+            "no": "Kulinarik",
+            "name": "Koreas regionale TV-geprüfte Food-Karte",
+            "short": "Food-Karte",
+            "desc": "96 in TV-Shows und auf YouTube vorgestellte Restaurants in ganz Korea, filterbar nach 9 Provinzen und 65 Städten und Bezirken — mit der Sendung, Öffnungszeiten, Adresse und Kartenroute (koreanischsprachiger Guide).",
+            "cta": "Food-Karte öffnen"
+          },
+          "worldtrip": {
+            "emoji": "🌏",
+            "no": "Weltreise",
+            "name": "Reiseführer Japan · Taiwan · USA · China",
+            "short": "Weltreise",
+            "desc": "62 Orte in 10 Städten in 4 Ländern — Tokio, Osaka, Fukuoka, Taipeh, Kaohsiung, New York, LA, Hawaii, Shanghai und Peking — mit Flughafentransfer, Sehenswürdigkeiten, Hotels, Essen und Botschaften in 5 Sprachen, inklusive Klook-Buchungslinks.",
+            "cta": "Reiseführer öffnen"
           }
         }
       },
@@ -24577,13 +24705,11 @@ window.KAG = {
     },
     {
       "id": "kfood",
-      "url": "https://korea-food-guide-two.vercel.app/",
-      "hidden": true
+      "url": "https://korea-food-guide-two.vercel.app/"
     },
     {
       "id": "worldtrip",
-      "url": "https://world-trip-guide.vercel.app/",
-      "hidden": true
+      "url": "https://world-trip-guide.vercel.app/"
     }
   ],
   "flowMap": {

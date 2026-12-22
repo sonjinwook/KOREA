@@ -959,7 +959,9 @@ html[data-layout="pc"] .station-card{margin-top:12px}
 .series-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px}
 .series-kicker{font-size:12px; font-weight:800; color:var(--key); letter-spacing:.01em}
 .series-tip{font-size:11px; color:var(--faint); white-space:nowrap}
-.series-cards{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:8px}
+.series-cards{display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; margin-top:8px}
+.series-card{grid-column:span 2}
+.series-card:nth-child(n+4){grid-column:span 3}
 .series-card{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-height:88px; min-width:0; padding:12px 11px 11px; border-radius:18px; background:var(--card); color:var(--text); box-shadow:var(--shadow); text-decoration:none; transition:transform .12s ease-out, background .15s ease-out}
 .series-card:active{transform:scale(.97)}
 .series-card:hover{background:var(--fill)}
@@ -989,7 +991,8 @@ html[data-layout="pc"] .station-card{margin-top:12px}
 html[data-layout="pc"] .series-nav{margin-top:18px}
 html[data-layout="pc"] .series-kicker{font-size:13px}
 html[data-layout="pc"] .series-tip{font-size:12px}
-html[data-layout="pc"] .series-cards{gap:12px; margin-top:10px}
+html[data-layout="pc"] .series-cards{grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; margin-top:10px}
+html[data-layout="pc"] .series-card, html[data-layout="pc"] .series-card:nth-child(n+4){grid-column:auto}
 html[data-layout="pc"] .series-card{flex-direction:row; align-items:center; gap:14px; min-height:80px; padding:16px 22px; border-radius:20px}
 html[data-layout="pc"] .series-emoji{font-size:28px}
 html[data-layout="pc"] .series-text{width:auto; flex:1 1 auto}
