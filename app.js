@@ -23,7 +23,7 @@
   var TABS = ['arrival', 'seoul', 'transit', 'metro', 'sister'];
   var CAR_MS = 4500;        /* airport carousel: auto-advance interval */
   var CAR_PAUSE_MS = 8000;  /* pause auto-advance this long after a touch */
-  var LANG_FLAG = { en: '🇺🇸', ja: '🇯🇵', zh: '🇨🇳', ko: '🇰🇷', fr: '🇫🇷', th: '🇹🇭', vi: '🇻🇳' };
+  var LANG_FLAG = { en: '🇺🇸', ja: '🇯🇵', zh: '🇨🇳', ko: '🇰🇷', fr: '🇫🇷', th: '🇹🇭', vi: '🇻🇳', de: '🇩🇪' };
   var WALKER_SVG = '<svg viewBox="0 0 36 44" aria-hidden="true" focusable="false"><ellipse cx="18" cy="41.5" rx="9" ry="2.2" fill="rgba(12,26,51,.22)"/><path d="M8.5 27h19l3.5 13H5z" fill="#F0629A"/><path d="M13 27h10l1 13H12z" fill="#FFD34E"/><rect x="12" y="20" width="12" height="9" rx="4" fill="#FFE3C2"/><path d="M9 21c1-5 6-6.5 9-6.5s8 1.5 9 6.5c-2-1.6-5-2.3-9-2.3s-7 .7-9 2.3z" fill="#FFF"/><circle cx="18" cy="12" r="7.5" fill="#FFE3C2"/><path d="M10.5 12A7.5 7.5 0 0118 4.5 7.5 7.5 0 0125.5 12c0-5-3.4-8.5-7.5-8.5S10.5 7 10.5 12z" fill="#2B2B3A"/><circle cx="15.4" cy="12.6" r="1.1" fill="#2B2B3A"/><circle cx="20.6" cy="12.6" r="1.1" fill="#2B2B3A"/><path d="M15.8 15.2c1.4 1.2 3 1.2 4.4 0" fill="none" stroke="#C9617F" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="9.5" r="2.2" fill="#2B2B3A"/><circle cx="24" cy="9.5" r="2.2" fill="#2B2B3A"/></svg>';
   var PC_MIN = 960;      /* auto mode: viewports at least this wide get the PC layout */
   var PC_CANVAS = 1040;  /* forced PC mode on a narrow screen is fitted to this canvas width */
@@ -79,6 +79,7 @@
     if (nav.indexOf('fr') === 0) return 'fr';
     if (nav.indexOf('th') === 0) return 'th';
     if (nav.indexOf('vi') === 0) return 'vi';
+    if (nav.indexOf('de') === 0) return 'de';
     return 'en';
   }
 

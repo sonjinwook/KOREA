@@ -45,6 +45,12 @@ window.KAG = {
       "label": "Tiếng Việt",
       "htmlLang": "vi",
       "short": "VI"
+    },
+    {
+      "code": "de",
+      "label": "Deutsch",
+      "htmlLang": "de",
+      "short": "DE"
     }
   ],
   "geo": {
@@ -1481,7 +1487,7 @@ window.KAG = {
         "nextTitle": "Next updates",
         "nextList": [
           "Gimpo (GMP) and Jeju (CJU) airport videos, by nationality",
-          "German · Italian · Russian versions",
+          "Italian · Russian versions",
           "New Seoul districts, added one by one as they are verified"
         ],
         "playerNote": "Slide edition of the short — 10 scenes with the original narration. Tap a time chip to jump to that scene.",
@@ -4113,7 +4119,7 @@ window.KAG = {
         "nextTitle": "次のアップデート",
         "nextList": [
           "国籍別の金浦（GMP）・済州（CJU）空港動画",
-          "ドイツ語・イタリア語・ロシア語版",
+          "イタリア語・ロシア語版",
           "新しいソウル主要エリアを、確認でき次第追加"
         ],
         "playerNote": "ショート動画のスライド版 — 全10シーン＋元のナレーション。時間チップでその場面へ飛べます。",
@@ -6745,7 +6751,7 @@ window.KAG = {
         "nextTitle": "后续更新",
         "nextList": [
           "按国籍的金浦（GMP）· 济州（CJU）机场视频",
-          "德语 · 意大利语 · 俄语版本",
+          "意大利语 · 俄语版本",
           "新的首尔主要地区，核实一个补充一个"
         ],
         "playerNote": "短视频的图文版 — 10 个画面 + 原声旁白。点时间标记即可跳到对应画面。",
@@ -9377,7 +9383,7 @@ window.KAG = {
         "nextTitle": "다음 업데이트",
         "nextList": [
           "국적별 김포(GMP)·제주(CJU) 공항 영상",
-          "독일어·이탈리아어·러시아어 버전",
+          "이탈리아어·러시아어 버전",
           "새로운 서울 주요 거점을 확인하는 대로 순차 추가"
         ],
         "playerNote": "쇼츠의 슬라이드 판 — 10개 장면 + 원본 나레이션. 시간 표시를 탭하면 그 장면으로 이동합니다.",
@@ -12009,7 +12015,7 @@ window.KAG = {
         "nextTitle": "Prochaines mises à jour",
         "nextList": [
           "Vidéos des aéroports de Gimpo (GMP) et Jeju (CJU), par nationalité",
-          "Versions allemande · italienne · russe",
+          "Versions italienne · russe",
           "Nouveaux quartiers de Séoul, ajoutés un par un au fil des vérifications"
         ],
         "playerNote": "Édition diaporama du short — 10 scènes avec la narration d'origine. Touchez une pastille de temps pour sauter à cette scène.",
@@ -14641,7 +14647,7 @@ window.KAG = {
         "nextTitle": "อัปเดตถัดไป",
         "nextList": [
           "วิดีโอสนามบินกิมโพ (GMP) และเชจู (CJU) ตามสัญชาติ",
-          "เวอร์ชันเยอรมัน · อิตาลี · รัสเซีย",
+          "เวอร์ชันอิตาลี · รัสเซีย",
           "ย่านใหม่ ๆ ในโซล เพิ่มทีละแห่งเมื่อตรวจสอบแล้ว"
         ],
         "playerNote": "ฉบับสไลด์ของคลิปสั้น — 10 ฉากพร้อมเสียงบรรยายต้นฉบับ แตะป้ายเวลาเพื่อไปฉากนั้น",
@@ -17273,7 +17279,7 @@ window.KAG = {
         "nextTitle": "Cập nhật tiếp theo",
         "nextList": [
           "Video sân bay Gimpo (GMP) và Jeju (CJU), theo quốc tịch",
-          "Phiên bản tiếng Đức · Ý · Nga",
+          "Phiên bản tiếng Ý · Nga",
           "Các khu mới ở Seoul, thêm từng khu khi đã kiểm chứng"
         ],
         "playerNote": "Bản trình chiếu của clip ngắn — 10 cảnh cùng lời thuyết minh gốc. Chạm nhãn thời gian để nhảy đến cảnh đó.",
@@ -18940,6 +18946,2638 @@ window.KAG = {
           "name": "Sân bay & Giao thông"
         }
       }
+    },
+    "de": {
+      "meta": {
+        "title": "K-Trip Guide — Korea Flughafen- & Seoul-Reiseführer"
+      },
+      "brandSub": "Korea Flughafen- & Seoul-Guide",
+      "langAria": "Sprache",
+      "airportLabel": "Flughafen",
+      "tabs": {
+        "icn": {
+          "city": "Incheon",
+          "full": "Internationaler Flughafen Incheon",
+          "chip": "Incheon"
+        },
+        "gmp": {
+          "city": "Gimpo",
+          "full": "Internationaler Flughafen Gimpo",
+          "chip": "Gimpo"
+        },
+        "cju": {
+          "city": "Jeju",
+          "full": "Internationaler Flughafen Jeju",
+          "chip": "Jeju"
+        }
+      },
+      "jump": {
+        "aria": "Auf dieser Seite",
+        "items": [
+          "Videos",
+          "Checkliste",
+          "Terminalpläne",
+          "Nach Seoul",
+          "Seoul-Bezirke",
+          "U-Bahn-Plan",
+          "Zug & Bus",
+          "Fähren",
+          "Verkehrskarten",
+          "Praktisches",
+          "K-Trip-Serie"
+        ]
+      },
+      "verifiedChip": "Geprüft anhand offizieller Flughafen- und Bahnseiten · Dez. 2026",
+      "hero": {
+        "kicker": "Internationaler Flughafen Incheon · ICN",
+        "h1a": "Gerade in Incheon gelandet?",
+        "h1b": "Ihre ersten 5 Minuten — alles geklärt.",
+        "lead": "Bargeld, SIM-Karte, T-money-Karte und der Zug nach Seoul — wo Sie in Terminal 1 und Terminal 2 hingehen, auf einen Blick.",
+        "stats": [
+          {
+            "big": "43 / 51 Min.",
+            "label": "AREX Express zum Seoul Station — T1 / T2"
+          },
+          {
+            "big": "₩13.000",
+            "label": "Express-Ticket für Erwachsene"
+          },
+          {
+            "big": "5 Schritte",
+            "label": "vom Gate zum Zug"
+          }
+        ],
+        "t1line": "T1 · Hallen A–F · Ausgänge 1–14",
+        "t2line": "T2 · Hallen A–B · Ausgänge 1–10"
+      },
+      "chk": {
+        "title": "Ihre 5-Minuten-Ankunfts-Checkliste",
+        "sub": "Tippen Sie einen Schritt ab, sobald erledigt — Ihre Häkchen werden auf diesem Gerät gespeichert.",
+        "progress": "{n} von 5 erledigt",
+        "reset": "Zurücksetzen",
+        "terminal": "Terminal",
+        "t1": "Terminal 1",
+        "t2": "Terminal 2",
+        "footnote": "Toiletten: Ankunftsebene 1F und B1 Verkehrszentrum — folgen Sie den Schildern.",
+        "tipLabel": "Tipp",
+        "warnLabel": "Achtung",
+        "items": [
+          {
+            "id": "exchange",
+            "no": "1",
+            "title": "Won besorgen — Geldwechsel & Geldautomat",
+            "lead": "Zuerst die 24-Stunden-Optionen; Schalter am Tag haben 06:00–22:00 geöffnet.",
+            "t1": [
+              "Woori Bank — 24 h, bei Ausgang 6 und 11",
+              "24-h-Geldautomaten — bei Ausgang 4, 6, 9, 11; auch B1 neben den AREX-Ticketautomaten",
+              "Tagsüber (06:00–22:00): Hana bei Ausgang 4 · KB bei Ausgang 9"
+            ],
+            "t2": [
+              "Woori Bank — 24 h, bei Ausgang 7",
+              "24-h-Geldautomaten — bei Ausgang 3 und 7; auch B1 Ost, innerhalb der Woori Bank",
+              "Tagsüber (06:00–22:00): KB zwischen Ausgang 1–2 · Hana bei Ausgang 4 · Hana bei Ausgang 10"
+            ]
+          },
+          {
+            "id": "sim",
+            "no": "2",
+            "title": "Online gehen — SIM & eSIM",
+            "lead": "Die Mobilfunkschalter sind im 1F. Halten Sie Ihren Reisepass bereit.",
+            "t1": [
+              "Bei Halle A — KT · SKT · LG U+ (06:00–22:00)",
+              "Bei Halle F — KT · SKT · LG U+ (24 h)"
+            ],
+            "t2": [
+              "Bei Ausgang 4 — KT (24 h) · LG U+ (24 h)",
+              "Bei Ausgang 7 — SKT (24 h) · LG U+ (06:00–22:00)"
+            ],
+            "aff": "esim"
+          },
+          {
+            "id": "tmoney",
+            "no": "3",
+            "title": "T-money-Karte holen — 24-h-Convenience-Stores",
+            "lead": "Die Karte kostet etwa ₩3.000–5.000 und wird separat aufgeladen (meist mit Bargeld).",
+            "t1": [
+              "CU — bei Halle B & E sowie bei Ausgang 2 & 13 (alle 24 h)"
+            ],
+            "t2": [
+              "GS25 — bei Halle A (24 h)",
+              "CU — bei Ausgang 10, 1F Mitte und B1 Verkehrszentrum (alle 24 h)"
+            ],
+            "tip": "Kein Bargeld? Die Automaten im B1 an der AREX-Station verkaufen eine vorgeladene T-money-Karte für ₩15.000 (₩5.000 Karte + ₩10.000 Guthaben) — bar oder mit Kreditkarte bezahlbar.",
+            "warn": "Die Climate Card (Kurzzeit) wird am Flughafen Incheon NICHT verkauft oder aufgeladen — starten Sie mit T-money."
+          },
+          {
+            "id": "luggage",
+            "no": "4",
+            "title": "Gepäck aufbewahren",
+            "lead": "Die Gepäckaufbewahrungsschalter befinden sich auf der Abflugebene (3F) oder am Gate 1.",
+            "t1": [
+              "Jimcari — 3F bei Check-in B (07:00–21:00)",
+              "Jimcari — 3F bei Check-in N (24 h)"
+            ],
+            "t2": [
+              "Hanjin Express — 1F bei Gate 1, Westseite (07:00–21:00)",
+              "Gepäckaufbewahrung — 1F bei Ausgang 10 (07:00–21:00)",
+              "Hanjin Express — 3F bei Gate 1, Westseite (24 h)"
+            ]
+          },
+          {
+            "id": "transit",
+            "no": "5",
+            "title": "Zum Zug oder Bus — B1 Verkehrszentrum",
+            "lead": "Die AREX-Züge fahren in beiden Terminals vom B1 ab.",
+            "t1": [
+              "AREX Express & Bummelzug — B1 Verkehrszentrum",
+              "Flughafenbusse — 1F Bucht 3–13 · Ticketschalter & 24-h-Automaten im 1F"
+            ],
+            "t2": [
+              "AREX Express & Bummelzug — B1 Verkehrszentrum",
+              "Flughafenbusse — B1 Busterminal, Bucht 6–44 · Ticketschalter 04:00–24:00, 24-h-Automaten"
+            ]
+          }
+        ],
+        "affLabel": "Korea eSIM auf Klook ansehen"
+      },
+      "map": {
+        "title": "Terminalpläne",
+        "sub": "Ankunft im 1F auf einen Blick. Wählen Sie eine Kategorie oder einen Ort — sein Pin leuchtet auf der Karte auf.",
+        "cats": {
+          "all": "Alle",
+          "exchange": "Geldwechsel",
+          "atm": "Geldautomat",
+          "sim": "SIM & eSIM",
+          "convenience": "24-h-Laden",
+          "luggage": "Gepäck",
+          "restroom": "Toiletten",
+          "info": "Info",
+          "transit": "Zug & Bus"
+        },
+        "floorNote": "Die Karte zeigt die Ankunft im 1F (öffentlicher Bereich). Orte im B1 und 3F stehen in der Liste unten.",
+        "selectedLabel": "Ausgewählt",
+        "listTitle": "Orte auf dieser Karte",
+        "cardTitle": "Karte im Großformat",
+        "cardSub": "Derselbe Terminalplan als teilbare Karte — Englisch und Japanisch.",
+        "cardEn": "English",
+        "cardJa": "日本語",
+        "open": "In voller Größe öffnen",
+        "close": "Schließen",
+        "svgAria": "Ankunftskarte {term} — Ausgänge und wichtige Einrichtungen",
+        "floorStrip": {
+          "t1": "B1: AREX-Züge · 1F Fahrspur: Flughafenbus-Buchten 3–13 · 3F: Check-in & Gepäck",
+          "t2": "B1: AREX-Züge · Flughafenbus-Buchten 6–44 · CU (Mitte) · 3F: Check-in & Gepäck"
+        },
+        "places": {
+          "t1": [
+            {
+              "id": "t1-ex-woori",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Woori Bank",
+              "where": "bei Ausgang 6 und 11"
+            },
+            {
+              "id": "t1-ex-hana",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "bei Ausgang 4 · auch im Gepäckausgabebereich von Halle E"
+            },
+            {
+              "id": "t1-ex-kb",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KB Kookmin Bank",
+              "where": "bei Ausgang 9"
+            },
+            {
+              "id": "t1-ex-kb-duty",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24h",
+              "name": "KB Kookmin Bank (Duty-free)",
+              "where": "Duty-free-Bereich bei Halle B"
+            },
+            {
+              "id": "t1-atm-public",
+              "cat": "atm",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Öffentliche Geldautomaten",
+              "where": "bei Ausgang 4, 6, 9, 11"
+            },
+            {
+              "id": "t1-atm-b1",
+              "cat": "atm",
+              "floor": "B1",
+              "time": "24h",
+              "name": "Öffentlicher Geldautomat",
+              "where": "bei den Ticketautomaten des AREX-Bummelzugs"
+            },
+            {
+              "id": "t1-sim-a",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KT · SKT · LG U+",
+              "where": "bei Halle A"
+            },
+            {
+              "id": "t1-sim-f",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24h",
+              "name": "KT · SKT · LG U+",
+              "where": "bei Halle F"
+            },
+            {
+              "id": "t1-cv-b",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "bei Halle B"
+            },
+            {
+              "id": "t1-cv-e",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "bei Halle E"
+            },
+            {
+              "id": "t1-cv-2",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "bei Ausgang 2"
+            },
+            {
+              "id": "t1-cv-13",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "bei Ausgang 13"
+            },
+            {
+              "id": "t1-lug-b",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "07:00–21:00",
+              "name": "Gepäckaufbewahrung Jimcari",
+              "where": "bei Check-in B"
+            },
+            {
+              "id": "t1-lug-n",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "24h",
+              "name": "Gepäckaufbewahrung Jimcari",
+              "where": "bei Check-in N"
+            },
+            {
+              "id": "t1-wc-1f",
+              "cat": "restroom",
+              "floor": "1F",
+              "time": "",
+              "name": "Toiletten",
+              "where": "bei jeder Ankunftshalle (A–F)"
+            },
+            {
+              "id": "t1-wc-b1",
+              "cat": "restroom",
+              "floor": "B1",
+              "time": "",
+              "name": "Toiletten",
+              "where": "B1 Verkehrszentrum"
+            },
+            {
+              "id": "t1-info-5",
+              "cat": "info",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Informationsschalter",
+              "where": "bei Ausgang 5"
+            },
+            {
+              "id": "t1-info-10",
+              "cat": "info",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Informationsschalter",
+              "where": "bei Ausgang 10"
+            },
+            {
+              "id": "t1-businfo",
+              "cat": "info",
+              "floor": "1F",
+              "time": "06:00–22:00 · 24h",
+              "name": "Flughafenbus-Information",
+              "where": "Ausgang 11 (06:00–22:00) · Ausgang 9 (24 h)"
+            },
+            {
+              "id": "t1-arex",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "AREX — Express & Bummelzug",
+              "where": "B1 Verkehrszentrum"
+            },
+            {
+              "id": "t1-bus",
+              "cat": "transit",
+              "floor": "1F",
+              "time": "",
+              "name": "Flughafenbusse",
+              "where": "1F Busbuchten 3–13 · Ticketschalter & 24-h-Automaten im 1F"
+            }
+          ],
+          "t2": [
+            {
+              "id": "t2-ex-woori",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Woori Bank",
+              "where": "bei Ausgang 7"
+            },
+            {
+              "id": "t2-ex-kb",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "KB Kookmin Bank",
+              "where": "zwischen Ausgang 1 und 2"
+            },
+            {
+              "id": "t2-ex-hana4",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "bei Ausgang 4"
+            },
+            {
+              "id": "t2-ex-hana10",
+              "cat": "exchange",
+              "floor": "1F",
+              "time": "06:00–22:00",
+              "name": "Hana Bank",
+              "where": "bei Ausgang 10"
+            },
+            {
+              "id": "t2-atm-37",
+              "cat": "atm",
+              "floor": "1F",
+              "time": "24h",
+              "name": "Öffentliche Geldautomaten",
+              "where": "bei Ausgang 3 und 7"
+            },
+            {
+              "id": "t2-atm-b1",
+              "cat": "atm",
+              "floor": "B1",
+              "time": "24h",
+              "name": "Öffentlicher Geldautomat",
+              "where": "B1 Ost, in der Woori-Bank-Filiale"
+            },
+            {
+              "id": "t2-sim-4",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24h",
+              "name": "KT · LG U+",
+              "where": "bei Ausgang 4"
+            },
+            {
+              "id": "t2-sim-7",
+              "cat": "sim",
+              "floor": "1F",
+              "time": "24h · LG U+ 06:00–22:00",
+              "name": "SKT · LG U+",
+              "where": "bei Ausgang 7"
+            },
+            {
+              "id": "t2-cv-a",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "GS25",
+              "where": "bei Halle A"
+            },
+            {
+              "id": "t2-cv-10",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "bei Ausgang 10"
+            },
+            {
+              "id": "t2-cv-center",
+              "cat": "convenience",
+              "floor": "1F",
+              "time": "24h",
+              "name": "CU",
+              "where": "1F Mitte"
+            },
+            {
+              "id": "t2-cv-b1",
+              "cat": "convenience",
+              "floor": "B1",
+              "time": "24h",
+              "name": "CU",
+              "where": "B1 Verkehrszentrum (Mitte)"
+            },
+            {
+              "id": "t2-lug-g1-1f",
+              "cat": "luggage",
+              "floor": "1F",
+              "time": "07:00–21:00",
+              "name": "Gepäckaufbewahrung Hanjin Express",
+              "where": "bei Gate 1 (Westseite)"
+            },
+            {
+              "id": "t2-lug-10",
+              "cat": "luggage",
+              "floor": "1F",
+              "time": "07:00–21:00",
+              "name": "Gepäckaufbewahrung",
+              "where": "bei Ausgang 10"
+            },
+            {
+              "id": "t2-lug-g1-3f",
+              "cat": "luggage",
+              "floor": "3F",
+              "time": "24h",
+              "name": "Gepäckaufbewahrung Hanjin Express",
+              "where": "bei Gate 1 (Westseite)"
+            },
+            {
+              "id": "t2-wc-1f",
+              "cat": "restroom",
+              "floor": "1F",
+              "time": "",
+              "name": "Toiletten",
+              "where": "Ankunftsbereich 1F"
+            },
+            {
+              "id": "t2-wc-b1",
+              "cat": "restroom",
+              "floor": "B1",
+              "time": "24h",
+              "name": "Toiletten",
+              "where": "B1 Verkehrszentrum"
+            },
+            {
+              "id": "t2-info",
+              "cat": "info",
+              "floor": "1F",
+              "time": "",
+              "name": "Informationsschalter (2)",
+              "where": "Ankunftshalle 1F"
+            },
+            {
+              "id": "t2-arex",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "AREX — Express & Bummelzug",
+              "where": "B1 Verkehrszentrum"
+            },
+            {
+              "id": "t2-bus",
+              "cat": "transit",
+              "floor": "B1",
+              "time": "",
+              "name": "Flughafen-Busterminal",
+              "where": "B1 Buchten 6–44 · Ticketschalter 04:00–24:00 · 24-h-Automaten"
+            }
+          ]
+        }
+      },
+      "seoul": {
+        "title": "Nach Seoul — AREX vs. Limousine",
+        "sub": "Drei Wege aus Incheon. Wählen Sie je nach Unterkunft und Gepäck.",
+        "cols": [
+          "AREX Express",
+          "AREX Bummelzug",
+          "Flughafen-Limousine"
+        ],
+        "colTags": [
+          "Am schnellsten",
+          "Am günstigsten",
+          "Nahe am Hotel"
+        ],
+        "rowLabels": [
+          "Zum Seoul Station",
+          "Preis Erwachsene",
+          "Sitz & Ticket",
+          "Halte",
+          "Einstieg",
+          "Erster / letzter Zug",
+          "Takt",
+          "Am besten für"
+        ],
+        "rows": [
+          [
+            "T1 43 Min. · T2 51 Min.",
+            "T1 59 Min. · T2 66 Min. (manche Züge +2–6 Min.)",
+            "Je nach Verkehr — Route prüfen"
+          ],
+          [
+            "₩13.000 (Kind ₩9.500)",
+            "T1 ₩4.750 · T2 ₩5.350 mit T-money (Einzelfahrschein +₩100; ₩500 Pfand am Ziel zurück)",
+            "₩17.000–18.000 (je nach Route)"
+          ],
+          [
+            "Reservierter Sitzplatz. Eigenes Ticket — T-money wird nicht akzeptiert.",
+            "Freie Sitzplatzwahl. T-money beim Ein- und Ausstieg tippen.",
+            "Ticket am Schalter oder Automaten kaufen — nicht einfach T-money tippen."
+          ],
+          [
+            "Ohne Halt",
+            "Flughafen Gimpo · Magongnaru · DMC · Hongdae · Gongdeok · Seoul Station",
+            "Ein Halt in Hotelnähe — siehe Routen unten"
+          ],
+          [
+            "B1 Verkehrszentrum — Express-Kundenzentrum",
+            "B1 Verkehrszentrum — Zugang Bummelzug",
+            "T1: 1F Buchten 3–13 · T2: B1 Buchten 6–44"
+          ],
+          [
+            "Ab Flughafen: erster T2 05:16 · T1 05:24 / letzter T2 22:40 · T1 22:48",
+            "Fahrplan für Ihre Station prüfen",
+            "Je nach Route — airport.kr Bus-Suche prüfen"
+          ],
+          [
+            "56 Züge pro Tag · ca. alle 35 Min. im Schnitt, 11:00–18:00",
+            "Häufiger als der Express",
+            "Je nach Route"
+          ],
+          [
+            "Am schnellsten zum Seoul Station; am einfachsten mit Gepäck",
+            "Am günstigsten; ideal für Hongdae & Gongdeok (in Hongdae aussteigen)",
+            "Wenn ein Halt nahe Ihrem Hotel liegt"
+          ]
+        ],
+        "quickTitle": "Kurz gewählt",
+        "quick": [
+          "Am günstigsten zum Seoul Station → Bummelzug (₩4.750 ab T1)",
+          "Am schnellsten mit garantiertem Sitzplatz → Express (43 Min. ab T1)",
+          "Übernachtung in Hongdae oder Gongdeok → Bummelzug, dort aussteigen",
+          "Hotel nahe einer Limousinenhaltestelle → Routen unten prüfen"
+        ],
+        "routesTitle": "Flughafen-Limousinen-Routen & Buchten",
+        "routeCols": [
+          "Ziel",
+          "Route",
+          "T1 Bucht",
+          "T2 Bucht",
+          "Erwachsene"
+        ],
+        "routeNote": "Die T1-Buchtnummern sind Busbuchten, keine Ausgangsnummern. Betreiber- und airport.kr-Routenseiten, Dez. 2026 — am Tag selbst unter airport.kr → Bus-Suche prüfen.",
+        "routes": [
+          {
+            "dest": "Myeongdong",
+            "no": "6015",
+            "t1": "5 (5B-2)",
+            "t2": "28",
+            "fare": "₩17.000",
+            "via": "Endstelle Myeongdong Stn · über Chungjeongno, Gongdeok, Mapo"
+          },
+          {
+            "dest": "Gangnam · COEX · Samsung Stn",
+            "no": "6703",
+            "t1": "3 (3B)",
+            "t2": "19",
+            "fare": "₩18.000",
+            "via": "über Sinnonhyeon, Bongeunsa, Samsung Stn, Yeoksam, Nonhyeon"
+          },
+          {
+            "dest": "Yeoksam · Gangnam Stn · Express Bus Terminal",
+            "no": "6020",
+            "t1": "4 (4A/4B)",
+            "t2": "16",
+            "fare": "₩17.000",
+            "via": "Endstelle Yeoksam Stn · über Gangnam, Gyodae, Express Bus Terminal"
+          },
+          {
+            "dest": "Jamsil Stn",
+            "no": "6200",
+            "t1": "4 (4A/4B)",
+            "t2": "14",
+            "fare": "₩17.000",
+            "via": "Endstelle Jamsil Stn · über Cheonho, Gangdong-gu Office"
+          },
+          {
+            "dest": "Samsung Stn (City Airport)",
+            "no": "6103",
+            "t1": "7",
+            "t2": "21",
+            "fare": "₩18.000",
+            "via": "direkt zur Samsung Stn · COEX (City Airport)"
+          },
+          {
+            "dest": "Wangsimni Stn",
+            "no": "6010",
+            "t1": "5",
+            "t2": "32",
+            "fare": "₩17.000",
+            "via": "über Hannam, Dongbuichon"
+          },
+          {
+            "dest": "Cheongnyangni Stn",
+            "no": "6002",
+            "t1": "6",
+            "t2": "30",
+            "fare": "₩17.000",
+            "via": "über Dongdaemun, Jongno, Sinchon, Hapjeong"
+          },
+          {
+            "dest": "Sindorim · Mokdong",
+            "no": "6018",
+            "t1": "5",
+            "t2": "32",
+            "fare": "₩17.000",
+            "via": "über Omokgyo, Mokdong"
+          }
+        ]
+      },
+      "transit": {
+        "title": "T-money vs. Climate Card",
+        "sub": "Welche Verkehrskarte Sie am Flughafen kaufen — und welche Sie hier nicht bekommen.",
+        "cols": [
+          "T-money",
+          "Climate Card · Kurzzeit"
+        ],
+        "colTags": [
+          "Am Flughafen kaufen",
+          "Nur Seoul"
+        ],
+        "rowLabels": [
+          "Was sie ist",
+          "Preis",
+          "Am Flughafen Incheon",
+          "Mit AREX ab Flughafen fahren?",
+          "Wo sie gilt",
+          "Bezahlen als Besucher",
+          "Ab wann sie gilt",
+          "Am besten für"
+        ],
+        "rows": [
+          [
+            "Guthabenkarte — pro Fahrt bezahlen",
+            "Unbegrenzt U-Bahn & Stadtbusse in Seoul für 1–7 Tage"
+          ],
+          [
+            "Karte ≈ ₩3.000–5.000 + Guthaben",
+            "Karte ₩3.000 + 1 Tag ₩5.000 · 2 Tage ₩8.000 · 3 Tage ₩10.000 · 5 Tage ₩15.000 · 7 Tage ₩20.000"
+          ],
+          [
+            "Verkauf in 24-h-CU/GS25. Vorgeladene Karte ₩15.000 (₩5.000 Karte + ₩10.000 Guthaben) an den Automaten im B1 der AREX-Station — bar oder mit Kreditkarte.",
+            "Wird am Flughafen Incheon NICHT verkauft und NICHT aufgeladen. Kaufen Sie sie an den Automaten der Seoul-Metro-Stationen Linie 1–8 oder in Convenience-Stores in Seoul."
+          ],
+          [
+            "Ja — Bummelzüge (der Express braucht ein eigenes Ticket)",
+            "Nein — Sie können am Flughafen nicht einsteigen. Nur von Seoul Richtung Flughafen fahren und an T1/T2 aussteigen. Gilt nicht im Express, in der Limousine oder in Fernbussen."
+          ],
+          [
+            "U-Bahnen, Busse, Taxis und Convenience-Stores in ganz Korea",
+            "Nur Seoul Metro + Stadt- und Quartierbusse in Seoul. Nicht Shinbundang, GTX, U-Bahn außerhalb Seouls oder Flughafen-/Überlandbusse."
+          ],
+          [
+            "Aufladen meist mit Bargeld. Die vorgeladene Flughafenkarte akzeptiert Kreditkarten.",
+            "Ausländische Visa/Mastercard werden seit März 2026 an den Automaten der Linien 1–8 akzeptiert (ca. 3,7 % Gebühr). Ab Android 12 ist die mobile Karte möglich; für iPhone braucht man die physische Karte."
+          ],
+          [
+            "Ab dem Moment des Aufladens",
+            "Der Tag des Aufladens ist Tag 1 — kein Vorausladen möglich"
+          ],
+          [
+            "1–2 Tage in Seoul oder Flughafenbus/Taxi",
+            "3+ Tage in Seoul mit 2+ Fahrten pro Tag"
+          ]
+        ],
+        "warn": "Am Flughafen Incheon können Sie keine Climate Card kaufen oder aufladen — und mit ihr nicht in den AREX einsteigen. Starten Sie mit T-money.",
+        "buyTitle": "Wo Sie T-money am Flughafen kaufen",
+        "buyRows": [
+          "24-h-CU / GS25 — T1: Hallen B & E, Ausgang 2 & 13 · T2: Halle A, Ausgang 10, 1F Mitte, B1 Mitte",
+          "Automaten im B1 der AREX-Station — vorgeladene Karte ₩15.000 (₩5.000 Karte + ₩10.000 Guthaben) · bar oder Kreditkarte"
+        ],
+        "breakTitle": "Amortisation bei ₩1.550 U-Bahn-Fahrpreis",
+        "breakRows": [
+          "1 Tag ₩5.000 ≈ 3,2 Fahrten",
+          "3 Tage ₩10.000 ≈ 6,5 Fahrten (≈ 2,2 pro Tag)",
+          "5 Tage ₩15.000 ≈ 9,7 Fahrten (≈ 1,9 pro Tag)",
+          "7 Tage ₩20.000 ≈ 12,9 Fahrten (≈ 1,8 pro Tag)"
+        ],
+        "breakNote": "Kartenpreis (₩3.000) nicht enthalten. Grundtarif der Seoul-U-Bahn etwa ₩1.550 (2026).",
+        "rule": "Faustregel: 1–2 Tage in Seoul oder Flughafenbus/Taxi → T-money. 3+ Tage mit zwei Fahrten täglich → Climate Card."
+      },
+      "cards": {
+        "title": "Reise-Essentials",
+        "sub": "Das Wenige, das sich lohnt, bevor Sie landen.",
+        "badge": "Klook-Partnerlinks",
+        "items": [
+          {
+            "tag": "eSIM",
+            "title": "Korea eSIM — online, sobald Sie landen",
+            "text": "Vor dem Abflug installieren und einschalten, sobald die Räder den Boden berühren. Keine Schlange am Mobilfunkschalter.",
+            "cta": "eSIM-Tarife ansehen",
+            "key": "esim"
+          },
+          {
+            "tag": "AREX",
+            "title": "AREX-Express-Ticket — Seoul Station in 43 Min.",
+            "text": "Reservierter Sitzplatz, ohne Halt. Braucht ein eigenes Ticket (T-money funktioniert nicht). Für die frühen Morgenzüge vorab buchen.",
+            "cta": "Express-Ticket buchen",
+            "key": "arex"
+          },
+          {
+            "tag": "Freizeitpark",
+            "title": "Lotte World Adventure Tickets — Indoor-Park Jamsil",
+            "text": "1-Day- und After4-Pässe auf Klook. Unterirdischer Gang direkt ab Jamsil Station Ausgang 4 (Linien 2 & 8).",
+            "cta": "Lotte-World-Tickets ansehen",
+            "key": "lotteworld"
+          },
+          {
+            "tag": "Aussichtsplattform",
+            "title": "Lotte World Tower Seoul Sky — Etagen 117–123",
+            "text": "360°-Blick auf Seoul aus 555 m. Eingang im Lotte World Mall B1, Jamsil Station Ausgang 1–2.",
+            "cta": "Seoul-Sky-Tickets ansehen",
+            "key": "seoulsky"
+          }
+        ],
+        "disclosure": "Diese Seite enthält Partnerlinks. Wenn Sie darüber buchen, erhalten wir möglicherweise eine kleine Provision — für Sie ohne Aufpreis."
+      },
+      "gmp": {
+        "kicker": "Internationaler Flughafen Gimpo · GMP",
+        "h1": "Flughafen Gimpo (GMP)",
+        "h1b": "Seouls Flughafen ganz in der Nähe.",
+        "lead": "Gimpo liegt am Rand von Seoul — Linie 5, Linie 9 und AREX fahren vom Inlandsterminal ab, und ein kostenloser Shuttle verbindet die beiden Terminals.",
+        "soon": "Zuerst die wichtigsten Fakten — weitere Details werden laufend ergänzt",
+        "sections": [
+          {
+            "title": "In die Stadt Seoul",
+            "rows": [
+              [
+                "U-Bahn & AREX",
+                "Mit der Rolltreppe von der Westseite des Inlandsterminals 1F zur Station Flughafen Gimpo — Linie 5 · Linie 9 · AREX (auch Gimpo Goldline & Seohae-Linie)."
+              ],
+              [
+                "AREX-Bummelzug ab Flughafen Gimpo (Erwachsene, T-money)",
+                "Seoul Station ₩1.750 · Gongdeok ₩1.750 · Hongdae ₩1.650 · DMC ₩1.650 · Magongnaru ₩1.550"
+              ],
+              [
+                "Expresszug",
+                "Der AREX Express hält nicht am Flughafen Gimpo."
+              ],
+              [
+                "Linie 5",
+                "Yeouido · Gwanghwamun · Jongno 3-ga · Dongdaemun History & Culture Park · Olympic Park"
+              ],
+              [
+                "Linie 9",
+                "Dangsan · Yeouido · Express Bus Terminal · Sinnonhyeon · Sports Complex · Olympic Park"
+              ]
+            ]
+          },
+          {
+            "title": "Zwischen den Terminals",
+            "rows": [
+              [
+                "Kostenloser Flughafenshuttle",
+                "Inlands- und internationales Terminal sind getrennte Gebäude. Shuttle für Passagiere + Gepäck 06:00–23:00 · reiner Passagiershuttle 08:00–23:00."
+              ],
+              [
+                "Takt",
+                "Nur Passagiere alle 12–15 Min. · Passagiere + Gepäck alle 15–20 Min. 07:00–20:00 (außerhalb dieser Zeit alle 25 Min.)."
+              ],
+              [
+                "Wo Sie einsteigen",
+                "International 1F: aus Gate 1 rechts → Haltestelle 5 · Inland 1F: aus Gate 4 links → Haltestelle 8"
+              ]
+            ]
+          },
+          {
+            "title": "Busse & Taxis",
+            "rows": [
+              [
+                "Intercity-Busse",
+                "11-1 · 11-2 · 11-3 · 11-4 — Inland 1F West, bei Gate 1"
+              ],
+              [
+                "Stadtbusse",
+                "Inland 1F Ost Haltestellen 2–6 (Endstationen & Richtung Seoul) · West Haltestellen 9–10 (Richtung Ilsan & Incheon)"
+              ],
+              [
+                "Limousine",
+                "Über den Fußgängerüberweg, Haltestellen 12–15"
+              ],
+              [
+                "Taxi",
+                "Inland Gate 6 & 8 → über den Fußgängerüberweg zum Taxistand"
+              ]
+            ]
+          },
+          {
+            "title": "Incheon (ICN) ↔ Gimpo (GMP)",
+            "rows": [
+              [
+                "AREX-Bummelzug",
+                "T1 → Flughafen Gimpo ₩4.350 · T2 → Flughafen Gimpo ₩4.950 (Erwachsene, T-money). Die Fahrzeit steht nicht auf der offiziellen Seite — am Tag selbst prüfen."
+              ],
+              [
+                "Expresszug",
+                "Hält nicht am Flughafen Gimpo."
+              ]
+            ]
+          }
+        ],
+        "soonTitle": "Weitere Details folgen noch",
+        "soonList": [
+          "Gimpo 5-Minuten-Checkliste",
+          "Terminalplan & Bushaltestellenplan",
+          "Limousinenrouten & Preise",
+          "Umsteige-Anleitung ICN ↔ GMP"
+        ],
+        "note": {
+          "seoul": "Der Guide zu Seouls Bezirken und Sehenswürdigkeiten gilt auch ab Gimpo — nehmen Sie Linie 5, Linie 9 oder AREX von der Westseite des Inlandsterminals 1F.",
+          "transit": "Haltestellen für Intercity- und Stadtbusse sowie Taxis befinden sich im Inlandsterminal 1F. Für KTX und Fähren fahren Sie zuerst mit AREX oder Linie 5 zum Seoul Station und nutzen dann den Guide unten.",
+          "metro": "Die Station Flughafen Gimpo (Linie 5 · Linie 9 · AREX) ist im Seoul-U-Bahn-Plan unten eingezeichnet. T-money, Verkehrskarten und Reise-Essentials funktionieren ab jedem Flughafen gleich."
+        }
+      },
+      "cju": {
+        "kicker": "Internationaler Flughafen Jeju · CJU",
+        "h1": "Flughafen Jeju (CJU)",
+        "h1b": "Fünf Gates, fünf Wege hinaus.",
+        "lead": "Welches Gate Sie verlassen, entscheidet über Bus, Taxi, Limousine oder Mietwagen-Shuttle. Ein Blick genügt.",
+        "soon": "Zuerst die wichtigsten Fakten — weitere Details werden laufend ergänzt",
+        "gateWord": "Gate",
+        "gatesTitle": "Gate für Gate (1F)",
+        "gates": [
+          {
+            "gate": "2",
+            "title": "Stadt- & Intercity-Busse",
+            "rows": [
+              "Die Haltestellen für Stadt- und Intercity-Busse liegen direkt vor der Tür.",
+              "Nachtbusse 3001 · 3003 · 3004 halten auch an Gate 2 & 5 (3003 nur Werktags).",
+              "Stadttourenbus 1111 ab Gate 2 — Tagespass ₩12.000 · einfach ₩5.000 · kein Betrieb montags."
+            ]
+          },
+          {
+            "gate": "3",
+            "title": "Taxi & Mietwagen-Shuttle",
+            "rows": [
+              "Vorn über den Fußgängerüberweg → Taxistand.",
+              "Mietwagen-Shuttle: Ausgang Gate 3 oder 5 → Fußgängerüberweg → Schildern „Way to Rental Car House“ folgen → Buchtennummer Ihrer Mietwagenfirma prüfen."
+            ]
+          },
+          {
+            "gate": "4",
+            "title": "Expressbusse 800 · 800-1 · 801",
+            "rows": [
+              "Haltestelle ⑤ (Pyeonghwa-ro) vor Gate 4 → Busbahnhof Seogwipo usw.",
+              "Preise ₩1.300–5.000 · Linie 800 fährt 06:50–20:15, alle 40–80 Min."
+            ]
+          },
+          {
+            "gate": "5",
+            "title": "Limousine 600 · 601 & Mietwagen-Shuttle",
+            "rows": [
+              "10 m rechts von der Tür → Limousinenhaltestelle.",
+              "600 → Seogwipo KAL Hotel · alle 50 Min. — Preise ₩1.300–5.500.",
+              "601 → ICC Jeju · alle 20–60 Min. — Preise ₩1.300–5.500.",
+              "Das Mietwagen-Shuttle fährt ebenfalls ab Gate 3 oder 5."
+            ]
+          }
+        ],
+        "goodTitle": "Gut zu wissen",
+        "good": [
+          "Seit Juli 2024 kein Bargeld in den meisten Bussen auf Jeju — bringen Sie eine Verkehrskarte mit (T-money oder eine andere landesweite Guthabenkarte).",
+          "Gepäckaufbewahrung: International 1F 06:00–22:00 · International 3F 06:00–21:20 (Flughafen-Anlagenliste). Der Betreiber Jimcari nennt 1F Gate 5, 06:00–21:30 — vor Ort prüfen.",
+          "Nachtbusse 3001 · 3003 · 3004 halten an Gate 2 & 5 — 3003 nur Werktags."
+        ],
+        "verifyTitle": "Wird noch geprüft — am Tag selbst nachsehen",
+        "verifyList": [
+          "Mietwagen-Shuttle-Buchten je Firma (bei der Mietwagenfirma erfragen)",
+          "Wo man am CJU eine Verkehrskarte kauft und auflädt",
+          "Preise der Gepäckaufbewahrung",
+          "Erste und letzte Zeiten der Limousinen 600 · 601",
+          "Weg zwischen International und Inland 1F Ankunft"
+        ],
+        "soonTitle": "Weitere Details folgen noch",
+        "soonList": [
+          "Jeju 5-Minuten-Checkliste",
+          "Preise & genaue Standorte der Gepäckaufbewahrung",
+          "Fahrplan Limousine 600 · 601",
+          "Mietwagen-Shuttle-Buchten je Firma",
+          "Verkehrskarte am CJU aufladen"
+        ]
+      },
+      "footer": {
+        "verified": "Geprüft anhand offizieller Flughafen-, AREX- und Seoul-Metro-Seiten — Dezember 2026. Öffnungszeiten, Preise und Halte können sich ändern; prüfen Sie am Tag selbst die Schilder.",
+        "sourcesTitle": "Offizielle Quellen",
+        "disclosure": "Diese Seite enthält Partnerlinks. Wenn Sie darüber buchen, erhalten wir möglicherweise eine kleine Provision — für Sie ohne Aufpreis.",
+        "preview": "Vorschauversion · Dez. 2026 · K-Trip Guide"
+      },
+      "videos": {
+        "title": "Videos nach Nationalität — wählen, jeden Schritt lesen",
+        "sub": "Wählen Sie Ihre Sprache und tippen Sie dann auf das Video. Die Schritt-für-Schritt-Anleitung öffnet sich darunter, und jeder Schritt springt an die passende Szene im Video.",
+        "catLabel": "Nationalität / Sprache",
+        "soonBadge": "Bald",
+        "videoTitle": "Ankunft am Flughafen Incheon — 5-Minuten-Checkliste (Kartenversion)",
+        "videoMeta": "Incheon (ICN) · T1 & T2 · 10 Szenen",
+        "pickHint": "Tippen, um die Anleitung zu öffnen",
+        "selectedTag": "Ausgewählt",
+        "stepsTitle": "Szene für Szene",
+        "stepsSub": "Tippen Sie auf einen Zeit-Chip — das Video springt zu dieser Szene und spielt ab.",
+        "seekAria": "Video ab {t} abspielen",
+        "nowPlaying": "Läuft jetzt",
+        "guideLocked": "Tippen Sie oben auf die Videokarte, um die Szenen-Anleitung zu öffnen.",
+        "inProductionTitle": "Ein Video auf {name} steht als Nächstes an",
+        "inProductionBody": "Vorerst sind nur die englischen und japanischen Videos verfügbar. Die Schritt-für-Schritt-Anleitung auf {name} steht direkt darunter.",
+        "upcomingTitle": "{name} — als Nächstes dran",
+        "upcomingBody": "Video und Schritt-Anleitung sind in Arbeit. Die englischen und japanischen Videos können Sie jetzt schon ansehen.",
+        "upcomingCta": "Englisches Video ansehen",
+        "nextTitle": "Nächste Updates",
+        "nextList": [
+          "Flughafenvideos für Gimpo (GMP) und Jeju (CJU), nach Nationalität",
+          "Italienische · Russische Version",
+          "Neue Seoul-Bezirke, ergänzt einer nach dem anderen, sobald geprüft"
+        ],
+        "playerNote": "Slide-Version des Kurzfilms — 10 Szenen mit Originalerzählung. Tippen Sie auf einen Zeit-Chip, um zu dieser Szene zu springen.",
+        "playAria": "Erzählung abspielen",
+        "pauseAria": "Erzählung pausieren",
+        "sceneOf": "Szene {n} von {total}"
+      },
+      "hubs": {
+        "title": "Zu Seouls Bezirken & Sehenswürdigkeiten — Myeongdong · Itaewon · Jongno · Seoul Station · Suseo · Gyeongbokgung · 63 Building · Lotte World Tower · Lotte World · Namsan Tower · Hangang Park",
+        "sub": "Ab dem Flughafen Incheon (ICN). Nur Routen und Betriebsangaben, die auf offiziellen oder öffentlichen Seiten geprüft wurden; noch zu prüfende Punkte sind markiert.",
+        "tabLabel": "Seoul-Bezirke",
+        "fromLabel": "Ab ICN",
+        "soonTitle": "Wird geprüft · kommt mit einem Update",
+        "sourceNote": "Routen, Preise und Zeiten geprüft anhand von airport.kr, AREX, Seoul Metro und den Busbetreibern; Attraktionsdetails anhand der Kulturerbe-Verwaltung, Pompidou Center Hanwha, 63 SkyPicnic, Lotte World, N Seoul Tower und der Seoul Future Hangang Headquarters, Dez. 2026. Prüfen Sie am Tag selbst die Hinweise vor Ort.",
+        "items": {
+          "myeongdong": {
+            "name": "Myeongdong",
+            "tag": "Limousine 6015 · AREX + Linie 4",
+            "lead": "Die Limousine 6015 endet an der Station Myeongdong. Mit der Bahn nehmen Sie den AREX zum Seoul Station und wechseln in Linie 4.",
+            "routes": [
+              {
+                "label": "Flughafen-Limousine 6015",
+                "time": "Je nach Verkehr — Route prüfen",
+                "fare": "₩17.000",
+                "where": "T1: 1F Bucht 5 (5B-2) · T2: B1 Bucht 28",
+                "note": "Endstelle Myeongdong Stn · über Chungjeongno, Gongdeok, Mapo · Ticket am Schalter oder Automaten kaufen (nicht einfach T-money tippen)."
+              },
+              {
+                "label": "AREX + Linie 4",
+                "time": "AREX zum Seoul Station → Linie 4 nach Myeongdong",
+                "fare": "Bummelzug T1 ₩4.750 · T2 ₩5.350 · Express ₩13.000",
+                "where": "AREX: B1 Verkehrszentrum → Seoul Station",
+                "note": "Am Seoul Station aussteigen und in Linie 4 Richtung Myeongdong umsteigen."
+              }
+            ],
+            "pending": [
+              "Erste / letzte Abfahrt der Linie 6015 und Haltestellenlage — wird geprüft"
+            ]
+          },
+          "itaewon": {
+            "name": "Itaewon",
+            "tag": "AREX + Linie 6 · Limousine 6702",
+            "lead": "Die direkte Itaewon-Limousine (6030) ist ausgesetzt. Nehmen Sie den AREX-Bummelzug bis Gongdeok und wechseln in Linie 6 — oder die Limousine 6702 bis zur Haltestelle Itaewon 2-dong.",
+            "notice": "Die Limousine 6030 (Hannam-dong · Itaewon · Yongsan) ist ausgesetzt — der Betreiber hat die Aussetzung bis 3. März 2027 verlängert (Mitteilung vom 27. Aug. 2026). Warten Sie nicht darauf.",
+            "routes": [
+              {
+                "label": "AREX-Bummelzug + Linie 6",
+                "time": "AREX bis Gongdeok → Linie 6 bis Itaewon",
+                "fare": "T1 ₩4.750 · T2 ₩5.350 mit T-money",
+                "where": "B1 Verkehrszentrum — Zugang Bummelzug",
+                "note": "Nur Bummelzug: Der Express fährt ohne Halt zum Seoul Station. Gongdeok Station verbindet Linie 5 & 6 — wechseln Sie in Linie 6 Richtung Itaewon."
+              },
+              {
+                "label": "Flughafen-Limousine 6702 (Namsan / Dongdaemun)",
+                "time": "Ab Flughafen: T1 06:05–23:05 · T2 05:45–22:45 · alle 35–45 Min.",
+                "fare": "₩18.000 (Kind ₩12.000)",
+                "where": "T1: 1F Bucht 3B · T2: B1 Bucht 18",
+                "note": "Korea Airport Limousine. Halte u. a. „Itaewon 2-dong Community Service Center“ und „Namsan (Grand Hyatt Seoul Hotel)“ — den Hügel hinauf von Itaewon Station. Buchtnummern aus airport.kr-Busdaten, Dez. 2026 — am Tag selbst prüfen."
+              }
+            ],
+            "pending": [
+              "Fußweg von der 6702-Haltestelle zur Itaewon Station — wird ergänzt"
+            ]
+          },
+          "jongno": {
+            "name": "Jongno",
+            "tag": "Limousine 6002 · AREX + Linie 1",
+            "lead": "Die Limousine 6002 fährt durch Jongno bis zur Station Cheongnyangni. Mit der Bahn nehmen Sie den AREX zum Seoul Station und wechseln in Linie 1.",
+            "routes": [
+              {
+                "label": "Flughafen-Limousine 6002",
+                "time": "",
+                "fare": "₩17.000",
+                "where": "T1: 1F Bucht 6 · T2: B1 Bucht 30",
+                "note": "Nach Cheongnyangni Stn · über Dongdaemun, Jongno, Sinchon, Hapjeong · Ticket am Schalter oder Automaten kaufen. Buchtnummern und Preis aus den airport.kr-Routenseiten (Dez. 2026) — am Tag selbst prüfen."
+              },
+              {
+                "label": "AREX + Linie 1",
+                "time": "AREX bis Seoul Station → Linie 1 Richtung Jonggak / Jongno 3-ga",
+                "fare": "Bummelzug T1 ₩4.750 · T2 ₩5.350 · Express ₩13.000",
+                "where": "AREX: B1 Verkehrszentrum → Seoul Station",
+                "note": "Am Seoul Station aussteigen und in Linie 1 umsteigen."
+              }
+            ],
+            "pending": [
+              "Genaue Haltestellennamen der Linie 6002 im Bereich Jongno — werden ergänzt"
+            ]
+          },
+          "seoul": {
+            "name": "Seoul Station",
+            "tag": "AREX-Endstation · Linien 1 & 4 · KTX",
+            "lead": "Die Flughafenbahn endet am Seoul Station — der schnellste und berechenbarste Weg in Seouls Zentrum. Linien 1 & 4 und der KTX gehen hier weiter.",
+            "routes": [
+              {
+                "label": "AREX Express",
+                "time": "T1 43 Min. · T2 51 Min.",
+                "fare": "₩13.000 (Kind ₩9.500)",
+                "where": "B1 Verkehrszentrum — Express-Kundenzentrum",
+                "note": "Reservierter Sitzplatz · eigenes Ticket (T-money wird nicht akzeptiert) · ab Flughafen erster T2 05:16 / T1 05:24, letzter T2 22:40 / T1 22:48 · 56 Züge pro Tag, ca. alle 35 Min. im Schnitt 11:00–18:00."
+              },
+              {
+                "label": "AREX-Bummelzug",
+                "time": "T1 59 Min. · T2 66 Min. (manche Züge +2–6 Min.)",
+                "fare": "T1 ₩4.750 · T2 ₩5.350 mit T-money",
+                "where": "B1 Verkehrszentrum — Zugang Bummelzug",
+                "note": "Am günstigsten · Halte: Flughafen Gimpo, Magongnaru, DMC, Hongdae, Gongdeok, Seoul Station · Einzelfahrschein +₩100, ₩500 Pfand am Ziel zurück."
+              },
+              {
+                "label": "Umsteigen am Seoul Station",
+                "time": "",
+                "fare": "",
+                "where": "Linie 1 · Linie 4 · KTX · Gyeongui-Linie",
+                "note": "Für City Hall, Myeongdong und Dongdaemun hier in Linie 1 oder Linie 4 umsteigen."
+              }
+            ],
+            "pending": [
+              "Taxi- und Spätabend-Optionen nach dem letzten Zug — werden ergänzt"
+            ]
+          },
+          "suseo": {
+            "name": "Suseo Station",
+            "tag": "SRT · Linie 3 · Suin–Bundang-Linie",
+            "lead": "Suseo ist der SRT-Hochgeschwindigkeitsbahnhof in Gangnam. Die Limousine 6300 fährt ab dem Flughafen Incheon; mit der Bahn nehmen Sie den AREX und fahren mit der U-Bahn weiter.",
+            "routes": [
+              {
+                "label": "Flughafen-Limousine 6300",
+                "time": "Ab Flughafen: erster 05:50 · letzter 23:07 · 42 Fahrten am Tag, alle 15–60 Min.",
+                "fare": "₩17.000 (Kind ₩11.000)",
+                "where": "T1: 1F Buchten 4A–4B · T2: B1 Buchten 14–16",
+                "note": "Seoul Airport Limousine (nach Gangil Riverpark 10-danji / Misagangbyeon) · hält an der Suseo Station (Hyundai Venture-Ville) · Ticket am Schalter oder Automaten kaufen."
+              },
+              {
+                "label": "AREX + Linie 3",
+                "time": "AREX bis Seoul Station → Linie 4 bis Chungmuro → Linie 3 bis Suseo",
+                "fare": "Bummelzug T1 ₩4.750 · T2 ₩5.350 mit T-money",
+                "where": "AREX: B1 Verkehrszentrum → Seoul Station",
+                "note": "SRT, Linie 3 und die Suin–Bundang-Linie treffen sich an der Suseo Station (laut SR). U-Bahn-Fahrzeit und Preis — werden geprüft."
+              }
+            ],
+            "pending": [
+              "Fußweg zwischen der 6300-Haltestelle und dem SRT-/U-Bahneingang — wird ergänzt",
+              "Fahrzeit und Preis nur mit der U-Bahn ab Incheon — werden geprüft"
+            ]
+          },
+          "gyeongbokgung": {
+            "name": "Gyeongbokgung-Palast",
+            "tag": "Linie 3 Gyeongbokgung Stn Ausgang 5 · Limousine 6011 · dienstags geschlossen",
+            "lead": "Der Hauptpalast der Joseon-Dynastie. Von Gyeongbokgung Station (Linie 3) Ausgang 5 sind es 2 Minuten zu Fuß. Im Winter (Nov.–Feb.) hat der Palast 09:00–17:00 geöffnet, letzter Einlass 16:00, und jeden Dienstag ist geschlossen.",
+            "notice": "Jeden Dienstag geschlossen (fällt der Dienstag auf einen Feiertag, öffnet der Palast an diesem Tag und schließt stattdessen am nächsten Nicht-Feiertag).",
+            "routes": [
+              {
+                "label": "Flughafen-Limousine 6011",
+                "time": "Ab Flughafen T1 05:44–23:14 · T2 05:24–22:54 · alle 20–30 Min. · ca. 65–80 Min. ab Flughafen",
+                "fare": "Erwachsene ₩17.000 · Kinder ₩12.000",
+                "where": "T1: 1F Bucht 5B-3 · T2: B1 Bucht 31",
+                "note": "Airport Limousine. An der Haltestelle „Gyeongbokgung Station“ (Seite Ausgang 7) aussteigen → ca. 10 Min. zu Fuß (620 m) zum Ticketschalter am Hyeopsaengmun."
+              },
+              {
+                "label": "AREX + Linie 3",
+                "time": "AREX bis Seoul Station → Linie 4 bis Chungmuro → Linie 3 bis Gyeongbokgung",
+                "fare": "Mit T-money T1 ₩4.750 · T2 ₩5.350 (AREX-Bummelzug)",
+                "where": "AREX: B1 Verkehrszentrum → Seoul Station",
+                "note": "Ausgang 5 der Gyeongbokgung Station bringt Sie direkt vor das Nationale Palastmuseum — 2 Minuten zu Fuß. Sie können auch mit Linie 1 vom Seoul Station bis Jongno 3-ga fahren und dann in Linie 3 wechseln."
+              },
+              {
+                "label": "Besucherinformation",
+                "time": "Winter (Nov.–Feb.) 09:00–17:00 · letzter Einlass 16:00 · jeden Dienstag geschlossen",
+                "fare": "Erwachsene ₩3.000 · ausländische Besucher 7–18 Jahre ₩1.500 · frei: Hanbok-Träger, unter 6, 65+",
+                "where": "Ticketschalter: neben Hyeopsaengmun (161 Sajik-ro, Jongno-gu) · Linie 3 Gyeongbokgung Stn Ausgang 5 (2 Min.) / Linie 5 Gwanghwamun Stn Ausgang 2 (6 Min.)",
+                "note": "Am letzten Mittwoch jedes Monats freier Eintritt für alle Altersgruppen („Culture Day“). Ausländische Erwachsene (19–64) ₩3.000. Ein Hanbok muss als vollständiges Ober- und Unterteil getragen werden und darf nicht zu freizügig sein."
+              },
+              {
+                "label": "Wachwechsel · Gwanghwamun",
+                "time": "Wachwechsel 10:00 & 14:00 (ca. 20 Min.) · Torwachenzeremonie Gwanghwamun 11:00 & 13:00 (ca. 10 Min.) · offenes Wachtraining 09:35 & 13:35 (ca. 15 Min.)",
+                "fare": "Kostenlos (Palasteintritt separat)",
+                "where": "Bereich Heungnyemun-Tor · Gwanghwamun · vor Hyeopsaengmun",
+                "note": "Findet nicht dienstags oder an anderen Schließtagen des Palastes statt. Zeiten können je nach Wetter oder Betreiberlage abweichen. Keine Reservierung — einfach zuschauen."
+              }
+            ],
+            "pending": [
+              "Zeitplan der Nachtöffnung 2027 (Frühjahrs-/Herbstsaison) — wird geprüft"
+            ]
+          },
+          "b63": {
+            "name": "63 Building (63 Square)",
+            "tag": "Linie 5 Yeouinaru Stn · 63 SkyPicnic · Pompidou Center Hanwha",
+            "lead": "Das 63 Building auf Yeouido hat im Juni 2026 als gemischter Kulturkomplex wiedereröffnet. Die neue Aussichtsplattform „63 SkyPicnic“ (60F & 63F) und das Kunstmuseum „Pompidou Center Hanwha“ sind offen, direkt hinter den Restaurantetagen liegt der Yeouido Hangang Park. Die frühere Aussichtsplattform 63 Art und Aqua Planet 63 schlossen am 30. Juni 2024.",
+            "notice": "Die frühere Aussichtsplattform „63 Art“ und das Aquarium „Aqua Planet 63“ schlossen am 30. Juni 2024. Stand Dezember 2026 sind die Besucherattraktionen im 63 Building: 63 SkyPicnic (60F & 63F) und Pompidou Center Hanwha (Nebenmuseum); der Rest des Gebäudes sind Restaurants, Cafés und Lifestyle-Läden.",
+            "routes": [
+              {
+                "label": "Flughafen-Limousine 6007",
+                "time": "Ab Flughafen T1 06:59–22:54 · T2 06:39–22:34 · alle 20–30 Min. (27 Fahrten am Tag)",
+                "fare": "Erwachsene ₩17.000 · Kinder ₩12.000",
+                "where": "T1: 1F Bucht 6B · T2: B1 Bucht 27",
+                "note": "Airport Limousine. An „Yeouinaru Station“ (Ausgang 2) oder „Kensington Hotel“ aussteigen → ca. 20 Min. zu Fuß (1,1 km) zum 63 Building, oder Bus 261, 5633, 5634 bzw. Yeongdeungpo 11 bis zum Gebäude. Über Yeongdeungpo Station und Dangsan Station."
+              },
+              {
+                "label": "AREX-Bummelzug + Linie 5",
+                "time": "AREX bis Gongdeok → Linie 5 bis Yeouinaru (2 Stationen über Mapo)",
+                "fare": "Mit T-money T1 ₩4.750 · T2 ₩5.350 (AREX-Bummelzug)",
+                "where": "AREX: B1 Verkehrszentrum — Zugang Bummelzug",
+                "note": "An Gongdeok Station in Linie 5 (Richtung Yeouinaru) umsteigen und die Station Yeouinaru über Ausgang 1 verlassen. Von dort mit Bus 261, 5633, 5634 oder Yeongdeungpo 11, oder ca. 20 Minuten zu Fuß (1,1 km)."
+              },
+              {
+                "label": "63 SkyPicnic (Aussichtsplattform 60F & 63F)",
+                "time": "Täglich 10:00–22:00 · Tickets 09:50–21:30 · kein regulärer Schließtag (außer bei Privatveranstaltungen)",
+                "fare": "Erwachsene (13–64) ₩27.000 · Kinder (36 Mon.–12) & Senioren (65+) ₩23.000 · unter 36 Mon. frei",
+                "where": "63 Building 1F Ticketschalter → Aussichtsplattform 60F · Dachterrasse 63F",
+                "note": "Neue Aussichtsplattform, eröffnet am 4. Juni 2026. 60F Sky Infinity, immersives Theater und Starbucks; 63F Hubschrauberdach (geschlossen bei Regen, starkem Wind oder Gewitter). 30 % Rabatt für Inhaber eines Tages-Tickets für Pompidou Center Hanwha (eine Person)."
+              },
+              {
+                "label": "Pompidou Center Hanwha (Nebenmuseum)",
+                "time": "Mo/Di/Do/Fr/So 10:00–18:00 (letzter Einlass 17:30) · Mi/Sa 10:00–21:00 (letzter Einlass 20:30) · geschlossen am 2. und 4. Montag jedes Monats",
+                "fare": "Erwachsene ₩25.000 (Chagall) / ₩20.000 (Refik Anadol) / kombiniert ₩35.000 · Kinder (4–12) ₩15.000 / ₩12.000 / ₩21.000",
+                "where": "50 63-ro, Yeongdeungpo-gu, Nebengebäude des 63 Building · Bus oder 20 Min. zu Fuß von Yeouinaru Stn Ausgang 1",
+                "note": "Museum für zeitgenössische Kunst, eröffnet am 4. Juni 2026. Im Dezember 2026 zu sehen: „Chagall, A Journey Beyond“ (Galerie 1) und „Refik Anadol, Machine Memory: Space“ (Galerie 2) — beide bis 28. März 2027. Online-Tickets für den Folgemonat öffnen am 15. um 10:00; Tickets vor Ort verfügbar. Kein Wiedereintritt."
+              },
+              {
+                "label": "Restaurants · Yeouido Hangang Park",
+                "time": "Restaurants und Cafés im Gebäude ganzjährig geöffnet (Zeiten je Laden verschieden) · Yeouido Hangang Park rund um die Uhr geöffnet",
+                "fare": "Kostenlos (Park)",
+                "where": "Restaurants vom B1 bis zur Straßenebene · Yeouido Hangang Park hinter dem Gebäude (Richtung Yeouinaru Stn Ausgang 2)",
+                "note": "25 Mieter, darunter die Michelin-gelisteten Pavilion, Baekrihyang, Shuchiku und Walking on the Cloud, dazu Cafés und Lifestyle-Läden. 20 % Rabatt auf 63 SkyPicnic mit einer Tagesquittung eines Restaurants im 63 Building (bis 4 Personen, bis 31. Dezember 2026)."
+              }
+            ],
+            "pending": [
+              "Zeitplan für weitere Bereiche des 63 Building — wird geprüft"
+            ]
+          },
+          "seoulsky": {
+            "name": "Lotte World Tower · Seoul Sky",
+            "tag": "Linie 2·8 Jamsil Stn · Limousine 6705A · Aussichtsplattform 117–123F",
+            "lead": "Die Aussichtsplattform auf den Etagen 117–123 des 555 m hohen Lotte World Tower. Über den Lotte World Mall ist sie mit der unterirdischen Passage von Jamsil Station (Linien 2 & 8; Linie 2 Ausgänge 1–2 / Linie 8 Ausgänge 10–11) verbunden.",
+            "routes": [
+              {
+                "label": "Flughafen-Limousine 6705A",
+                "time": "Ab Flughafen T1 05:20–23:15 · T2 05:00–22:55 · alle 25–45 Min. (33 Fahrten am Tag)",
+                "fare": "Erwachsene ₩18.000 · Kinder ₩12.000",
+                "where": "T1: 1F Bucht 4A · T2: B1 Bucht 19",
+                "note": "K Airport Limousine. An „Jamsil Lotte World (direct)“ aussteigen — Straßenhaltestelle 24620 hinter dem Lotte Hotel World (neben dem Charlotte Theater). Zu Fuß zum Lotte World Mall und zum Tower."
+              },
+              {
+                "label": "AREX + Linie 2",
+                "time": "AREX bis Seoul Station → Linie 4 bis Dongdaemun H&C Park → Linie 2 bis Jamsil",
+                "fare": "Mit T-money T1 ₩4.750 · T2 ₩5.350 (AREX-Bummelzug)",
+                "where": "AREX: B1 Verkehrszentrum → Seoul Station",
+                "note": "Vom Seoul Station mit Linie 4 vier Stationen bis Dongdaemun History & Culture Park, dann in Linie 2 (Richtung Jamsil) umsteigen. Ticketschalter und Eingang von Seoul Sky sind im Lotte World Mall B1 auf der Seite der Jamsil Station Ausgänge 1–2."
+              },
+              {
+                "label": "Besucherinformation Seoul Sky",
+                "time": "So–Do 10:30–22:00 · Fr–Sa 10:30–23:00 (Ticket & Einlass 1 Std. vor Schließung) · 24., 25. & 31. Dez. bis 00:30 verlängert",
+                "fare": "Erwachsene (13+) ₩33.000 · Kinder (36 Mon.–12) ₩29.000 · Fast Pass ₩62.000",
+                "where": "Lotte World Tower 117–123F · Ticketschalter: Lotte World Mall B1",
+                "note": "Ganzjährig geöffnet. 118F Sky Deck (Glasboden), Aussichtsplattform 121–123F und Cafés. Die Sky Bridge Tour ist im Winter vom 30. November 2026 bis 28. Februar 2027 geschlossen."
+              },
+              {
+                "label": "Ab Jamsil Station",
+                "time": "Linie 2 & 8 Jamsil Station · durch unterirdischen Gang mit dem Lotte World Mall verbunden",
+                "fare": "",
+                "where": "Linie 2 Ausgänge 1–2 / Linie 8 Ausgänge 10–11 → Lotte World Mall B1",
+                "note": "Etwa 311 m von Linie 2 Ausgang 2 bis zum Tower. Der unterirdische Gang der Station führt zum Ticketschalter von Seoul Sky im Lotte World Mall B1."
+              }
+            ],
+            "pending": [
+              "Verlängerte Öffnungszeiten am 24., 25., 31. Dez. (bis 00:30) — laut Ankündigung von Lotte World (18. Dez. 2026); am Tag selbst auf der offiziellen Seite prüfen"
+            ]
+          },
+          "lotteworld": {
+            "name": "Lotte World Adventure",
+            "tag": "Linie 2·8 Jamsil Stn Ausgang 4 · Limousine 6705A · Indoor-Freizeitpark",
+            "lead": "Ein Freizeitpark zwischen der überdachten „Adventure“-Halle und dem Außenbereich „Magic Island“ am Seokchon-See. Über einen unterirdischen Gang auf der Seite von Jamsil Station Ausgang 4 verbunden — die Indoor-Attraktionen funktionieren bei Regen und Schnee.",
+            "routes": [
+              {
+                "label": "Flughafen-Limousine 6705A",
+                "time": "Ab Flughafen T1 05:20–23:15 · T2 05:00–22:55 · alle 25–45 Min. (33 Fahrten am Tag)",
+                "fare": "Erwachsene ₩18.000 · Kinder ₩12.000",
+                "where": "T1: 1F Bucht 4A · T2: B1 Bucht 19",
+                "note": "K Airport Limousine. An „Jamsil Lotte World (direct)“ aussteigen — Straßenhaltestelle 24620 hinter dem Lotte Hotel World (neben dem Charlotte Theater)."
+              },
+              {
+                "label": "AREX + Linie 2",
+                "time": "AREX bis Seoul Station → Linie 4 bis Dongdaemun H&C Park → Linie 2 bis Jamsil",
+                "fare": "Mit T-money T1 ₩4.750 · T2 ₩5.350 (AREX-Bummelzug)",
+                "where": "AREX: B1 Verkehrszentrum → Seoul Station",
+                "note": "Vom Seoul Station mit Linie 4 bis Dongdaemun History & Culture Park, dann in Linie 2 (Richtung Jamsil) umsteigen. Der unterirdische Gang an Jamsil Station Ausgang 4 führt zum Eingang von Adventure."
+              },
+              {
+                "label": "Besucherinformation",
+                "time": "So–Do 10:00–21:00 · Fr–Sa 10:00–22:00 (inkl. 25. Dez.) · 31. Dez. 10:00–23:59 · Ticket & Einlass 1 Std. vor Schließung",
+                "fare": "Kombiticket 1Day Erwachsene ₩67.000 · After4 (ab 16:00) ₩55.000 / Jugendliche ₩58.000·₩47.000 / Kinder ₩50.000·₩39.000",
+                "where": "Jamsil Station Ausgang 4 → unterirdischer Gang → Lotte World Adventure",
+                "note": "Ganzjährig geöffnet. Das Kombiticket umfasst das Volkskundemuseum (letzter Einlass 18:00); das Park-Ticket (Erwachsene ₩64.000 · After4 ₩52.000) schließt es nicht ein. Der Magic Pass wird nur separat in der Lotte World App verkauft. Erwachsene 19+ · Jugendliche 13–18 · Kinder 36 Monate–12."
+              },
+              {
+                "label": "Attraktionsschließungen im Winter",
+                "time": "Außenattraktionen auf Magic Island können bei Kälte, starkem Wind oder Regen schließen",
+                "fare": "",
+                "where": "Indoor Adventure · Außenbereich Magic Island",
+                "note": "Außenattraktionen können bei Frost, starkem Wind oder Niederschlag pausieren. 14.–20. Dezember 2026 ist „Sinbad's Adventure“ wegen planmäßiger Inspektion geschlossen — prüfen Sie den täglichen Kalender „Betrieb / Schließung“ auf der offiziellen Seite für jede Attraktion."
+              }
+            ],
+            "pending": [
+              "Attraktionsschließungen nach Datum — am Tag selbst im offiziellen Kalender prüfen"
+            ]
+          },
+          "namsan": {
+            "name": "N Seoul Tower (Namsan Tower)",
+            "tag": "Linie 4 Myeongdong Stn · Chungmuro Stn · Shuttle 01A/01B · Namsan-Seilbahn",
+            "lead": "Die Aussichtsplattform auf dem Gipfel des Namsan. Privatautos können nicht hinauffahren, wählen Sie also den Namsan-Rundbus (01A·01B), die Namsan-Seilbahn oder den Fußweg. Start an Linie 4 Myeongdong Station (Seilbahn) oder Linie 3·4 Chungmuro Station (Rundbus).",
+            "notice": "Die Aussichtsplattform des N Seoul Tower schließt von Januar bis März 2027 wegen einer umfassenden Renovierung (Ankündigung von YTN, 3. Dezember 2026). Restaurants und Cafés im Seoul Tower Plaza am Fuß bleiben während der Arbeiten geöffnet; Stand Dezember 2026 läuft der Tower normal. Der Wiedereröffnungstermin steht noch nicht fest.",
+            "routes": [
+              {
+                "label": "Flughafen-Limousine 6702 (Namsan)",
+                "time": "Ab Flughafen T1 06:05–23:05 · T2 05:45–22:45 · alle 35–45 Min.",
+                "fare": "Erwachsene ₩18.000 · Kinder ₩12.000",
+                "where": "T1: 1F Bucht 3B · T2: B1 Bucht 18",
+                "note": "K Airport Limousine. An „Namsan (Grand Hyatt Seoul)“ aussteigen → ca. 10–15 Minuten zu Fuß zur Talstation der Namsan-Seilbahn. Sie können auch in die Rundbusse 01A·01B umsteigen."
+              },
+              {
+                "label": "AREX + Linie 4 (Myeongdong)",
+                "time": "AREX bis Seoul Station → Linie 4 bis Myeongdong",
+                "fare": "Mit T-money T1 ₩4.750 · T2 ₩5.350 (AREX-Bummelzug)",
+                "where": "AREX: B1 Verkehrszentrum → Seoul Station",
+                "note": "Von Myeongdong Station Ausgang 3 ca. 10 Minuten die Straße rechts vom Pacific Hotel hinauf zur Talstation der Namsan-Seilbahn. Für den Rundbus Chungmuro Station Ausgang 2 nutzen."
+              },
+              {
+                "label": "Namsan-Seilbahn",
+                "time": "Täglich 10:00–23:00 · Ticketverkauf bis 22:30 (Hin- und Rückfahrt) / 22:45 (einfach) · ca. 3 Minuten pro Strecke",
+                "fare": "Erwachsene Hin- und Rückfahrt ₩15.000 · einfach ₩12.000 / Kinder (36 Mon.–12) Hin- und Rückfahrt ₩11.500 · einfach ₩9.000",
+                "where": "Station: 83 Sopa-ro, Jung-gu · ca. 10 Min. zu Fuß von Linie 4 Myeongdong Stn Ausgang 3",
+                "note": "Tickets nur vor Ort (keine Reservierung). Ein kostenloser Schrägaufzug, Namsan Orumi (09:00–23:00; Wartung Mo 09:00–14:00), fährt zur Station. Betrieb bei starkem Wind, Starkregen oder Wartung ausgesetzt."
+              },
+              {
+                "label": "Namsan-Rundbus 01A · 01B",
+                "time": "Täglich 06:30–23:00 · 01A ca. alle 9 Min. · 01B ca. alle 14 Min.",
+                "fare": "₩1.500 (nur Verkehrskarte · Umsteigen erlaubt)",
+                "where": "Chungmuro Stn (Linien 3·4) Ausgang 2 · Dongguk Univ. Stn (Linie 3) Ausgang 6",
+                "note": "An „Namsan Seoul Tower“ aussteigen → ca. 5 Minuten zu Fuß. 01A ist die längere Runde über Gyeongbokgung, Anguk, Insadong, Myeongdong und Namdaemun Market; 01B die kürzere Runde zwischen Chungmuro, Dongguk Univ. und der Namsan-Seilbahn."
+              },
+              {
+                "label": "Aussichtsplattform N Seoul Tower",
+                "time": "Werktags 10:00–22:30 · Wochenende & Feiertage 10:00–23:00 (letzter Einlass 30 Min. vor Schließung) · 365 Tage geöffnet",
+                "fare": "Erwachsene (13+) ₩29.000 · Kinder (3–12) & Senioren (65+) ₩23.000 · unter 36 Monaten frei (eines pro Begleitperson)",
+                "where": "105 Namsangongwon-gil, Yongsan-gu · Plattform im 5F des Towers",
+                "note": "Keine Reservierung — Tageskarten am Schalter. Die Restaurants, Cafés und Starbucks The Namsan Seoul Tower im Seoul Tower Plaza sind separat. Die Plattform ist von Januar bis März 2027 wegen Renovierung geschlossen."
+              }
+            ],
+            "pending": [
+              "Betrieb von Seilbahn und Rundbus während der Renovierung Jan.–März 2027 — wird geprüft"
+            ]
+          },
+          "hangang": {
+            "name": "Hangang Park (Banpo · Yeouido)",
+            "tag": "Banpo Moonlight Rainbow Fountain · Yeouinaru Stn · Hangang-Ramen · Lieferzonen",
+            "lead": "Seouls klassischer Picknickplatz — Matte ausbreiten, Brathähnchen und Hangang-Ramen essen und die Brise am Fluss genießen. Banpo Hangang Park (Moonlight Rainbow Fountain · Sebitseom) und Yeouido Hangang Park (Mulbit Square · 63 Building) sind beide kostenlos und rund um die Uhr offen.",
+            "notice": "Der Banpo Moonlight Rainbow Fountain läuft im Winter nicht. Die Saison 2026 endete am 31. Oktober (Saison 15. März–Oktober) — im Dezember genießen Sie stattdessen die Nachtbeleuchtung von Banpo-Brücke und Sebitseom sowie ein Picknick am Fluss.",
+            "routes": [
+              {
+                "label": "Banpo Hangang Park · Moonlight Rainbow Fountain",
+                "time": "Saison 15. März–Oktober (Saison 2026 endete am 31. Okt.) · Nachtshows 2026 um 19:30, 20:00, 20:30 — 3 Shows × 20 Min.",
+                "fare": "Kostenlos",
+                "where": "Linien 3·7·9 Express Bus Terminal Stn Ausgänge 8-1·8-2 (ca. 15 Min. zu Fuß) · Linie 9 Sinbanpo Stn Ausgang 1 · Linie 4 Dongjak Stn Ausgänge 1·2",
+                "note": "Im Winter (November–Mitte März) zum Schutz der Technik aus. Ab 1. Juni 2026 hat Seoul die nächtlichen Shows aus Energiespargründen reduziert (5 → 3 Shows). Pausiert bei Regenvorhersage, Wind ≥ 7 m/s oder Trübung ≥ 15 NTU. 1.140 m entlang der Banpo-Brücke — die längste Brückenspringbrunnenanlage der Welt."
+              },
+              {
+                "label": "Picknick Banpo · Hangang-Ramen · Lieferzonen",
+                "time": "Park rund um die Uhr offen · Convenience-Stores, Ramenkocher und Verleih haben eigene Zeiten",
+                "fare": "Park kostenlos · Hangang-Ramen (Pack-Ramen + Spezialschüssel) ca. ₩4.000–4.500 · Verleih eines Matten-Sets separat",
+                "where": "Banpo-Unterführung (Seite Express Bus Terminal Stn Ausgang 8-1) · CU Hangang Renaissance Banpo 1 · 7-Eleven Seoraenaru · GS25 Hangang Renaissance Banpo 2",
+                "note": "Kaufen Sie Pack-Ramen und eine Spezialschüssel im Convenience-Store und kochen Sie am Outdoor-Ramenkocher (Barcode der Schüssel scannen → Start; das Ei 1 Minute vor Ende zugeben). Für Lieferungen als Adresse „Banpo Delivery Zone 1“ (Dalbit Square unter der Banpo-Brücke) oder „Banpo Delivery Zone 2“ (Banpo Car Park 2) angeben — Liefermotorräder dürfen nicht in den Park."
+              },
+              {
+                "label": "Yeouido Hangang Park · Mulbit Square · 63 Building",
+                "time": "Rund um die Uhr offen · ganzjährig",
+                "fare": "Kostenlos",
+                "where": "Linie 5 Yeouinaru Stn Ausgänge 2·3 (ca. 3 Min. zu Fuß) → Mulbit Square und Wiesen · Linie 9 National Assembly Stn Ausgang 1 (ca. 12 Min.)",
+                "note": "Ausgang 2 der Yeouinaru Station mündet direkt auf die Wiese und Convenience-Stores. Sonnenuntergang und Nachtblick von den Wasserstufen am Mulbit Square; der Blick auf das 63 Building von der Wiese am Südende der Mapo-Brücke. Der Uferweg führt weiter zum 63 Building (63 SkyPicnic · Pompidou Center Hanwha)."
+              },
+              {
+                "label": "Hangang-Ramen Yeouido · Lieferzonen · Matten",
+                "time": "Convenience-Stores und Verleih haben eigene Zeiten (Warteschlangen an Wochenendabenden)",
+                "fare": "Hangang-Ramen ca. ₩4.000–4.500 · Matte + Mini-Tisch-Set ca. ₩10.000–15.000 für 4 Std. (je nach Laden)",
+                "where": "CU Hangang Yeouido 1·3·4 · Emart24 Hangang Paradise · CU Yeouido Ferry 1·2 u. a. — 8 Läden · Verleih bei Yeouinaru Stn Ausgang 2",
+                "note": "Vier Lieferzonen: ① Yeouido-Unterführung vorn, Yeouinaru Stn Ausgang 3 ② Yeouido Kiosk 2, bei Ausgang 2 ③ Stufen vor Yeouido Kiosk 3 neben Mulbit Square ④ temporäre Zone im öffentlichen Parkplatz Süd der Sogang-Brücke. Als Lieferadresse „Yeouido Delivery Zone + Nummer“ eingeben und den Fahrer dort treffen. Schattenzelte nur in markierten Zonen März–November (nicht Dez.–Feb.); Matten sind ganzjährig erlaubt."
+              },
+              {
+                "label": "Flughafen-Limousine 6007 (Yeouido)",
+                "time": "Ab Flughafen T1 06:59–22:54 · T2 06:39–22:34 · alle 20–30 Min. (27 Fahrten am Tag)",
+                "fare": "Erwachsene ₩17.000 · Kinder ₩12.000",
+                "where": "T1: 1F Bucht 6B · T2: B1 Bucht 27",
+                "note": "Airport Limousine. An „Yeouinaru Station“ (Ausgang 2) aussteigen → ca. 3 Minuten zu Fuß zum Yeouido Hangang Park. Für Banpo mit Bus oder Taxi ab Yeouinaru Station (oder der U-Bahn-Option unten)."
+              },
+              {
+                "label": "AREX + U-Bahn (Yeouido · Banpo)",
+                "time": "AREX bis Gongdeok (Yeouido) oder Seoul Station (Banpo) → in die U-Bahn umsteigen",
+                "fare": "Mit T-money T1 ₩4.750 · T2 ₩5.350 (AREX-Bummelzug)",
+                "where": "AREX: B1 Verkehrszentrum — Zugang Bummelzug",
+                "note": "Yeouido: AREX-Bummelzug bis Gongdeok → Linie 5 bis Yeouinaru (über Mapo). Banpo: vom Seoul Station mit Linie 4 bis Dongjak (Ausgänge 1–2, ca. 15 Min. zu Fuß), oder Linie 4 bis Chungmuro und dann Linie 3 bis Express Bus Terminal (Ausgänge 8-1·8-2)."
+              }
+            ],
+            "pending": [
+              "Eröffnungstermin und Showzeiten der Brunnensaison 2027 — werden geprüft",
+              "Welche Restaurants in welcher App an welchen Park liefern und wie man bezahlt — wird geprüft"
+            ]
+          }
+        },
+        "navLabel": "Seoul-Bezirke & Sehenswürdigkeiten",
+        "groupLabels": {
+          "districts": "Seoul-Bezirke",
+          "attractions": "Seoul-Sehenswürdigkeiten"
+        },
+        "explore": {
+          "title": "Fotos & Videos vom Ort ansehen",
+          "maps": "Besucherfotos & Bewertungen (Google Maps)",
+          "youtube": "Vor-Ort-Videos (YouTube)",
+          "instagram": "Aktuelle Besucherfotos (Instagram)"
+        },
+        "aff": {
+          "seoulsky": "Seoul-Sky-Tickets ansehen",
+          "lotteworld": "Lotte-World-Tickets ansehen",
+          "seoul": "AREX Express buchen",
+          "note": "Klook-Partnerlink — wir erhalten möglicherweise eine kleine Provision, für Sie ohne Aufpreis."
+        },
+        "photoCaptions": {
+          "myeongdong": [
+            "Einkaufsstraße Myeongdong",
+            "Imbissstände des Nachtmarkts Myeongdong"
+          ],
+          "itaewon": [
+            "Straße und Läden in Itaewon",
+            "Straßenszene Itaewon-ro"
+          ],
+          "jongno": [
+            "Gasse im Bukchon Hanok Village",
+            "Hanok-Gasse in Ikseon-dong"
+          ],
+          "seoul": [
+            "Vorplatz des Seoul Station",
+            "AREX-Büro am Seoul Station"
+          ],
+          "suseo": [
+            "Eingang der Suseo SRT-Station"
+          ],
+          "gyeongbokgung": [
+            "Geunjeongjeon-Halle, Gyeongbokgung",
+            "Wachwechselzeremonie am Gyeongbokgung"
+          ],
+          "b63": [
+            "63 Building",
+            "63 Building bei Nacht vom Hangang Park"
+          ],
+          "seoulsky": [
+            "Lotte World Tower",
+            "Seokchon-See von Seoul Sky gesehen"
+          ],
+          "lotteworld": [
+            "Lotte World Adventure innen",
+            "Magic-Island-Schloss und Seokchon-See"
+          ],
+          "namsan": [
+            "N Seoul Tower bei Sonnenuntergang",
+            "Namsan-Seilbahn"
+          ],
+          "hangang": [
+            "Yeouido Hangang Park und 63 Building",
+            "Banpo-Brücke Moonlight Rainbow Fountain"
+          ]
+        }
+      },
+      "subway": {
+        "title": "Seoul U-Bahn-Umsteigplan — vom AREX zu den Sehenswürdigkeiten",
+        "sub": "Ein Schaubild für AREX ab dem Flughafen Incheon, die wichtigsten Umsteigestationen der Seoul-U-Bahnlinien 1, 2, 3, 4, 5, 6 und 9 sowie die Stationen zu den einzelnen Bezirken und Sehenswürdigkeiten.",
+        "aria": "Umsteigplan der Seoul-U-Bahn",
+        "zoom": "Vergrößern",
+        "close": "Schließen",
+        "note": "Die Linienfarben folgen den offiziellen Linienfarben von Seoul Metro und AREX. Die Linien zeigen nur die wichtigsten Umsteigestationen in vereinfachter Form — die echten Linien halten an mehr Stationen.",
+        "officialTitle": "Offizielle U-Bahn-Pläne",
+        "links": [
+          {
+            "label": "Visit Seoul — U-Bahn-Guide & Plan (Englisch)",
+            "url": "https://english.visitseoul.net/getting-around-seoul"
+          },
+          {
+            "label": "Seoul Metro — U-Bahnplan der Metropolregion Seoul in 4 Sprachen (data.go.kr)",
+            "url": "https://www.data.go.kr/data/15120713/fileData.do"
+          },
+          {
+            "label": "Seoul Metro Cyber Station",
+            "url": "https://www.seoulmetro.co.kr/kr/cyberStation.do"
+          }
+        ],
+        "badges": {
+          "suin": "Suin–Bundang",
+          "KTX": "KTX",
+          "SRT": "SRT"
+        },
+        "stations": {
+          "t2": "Incheon Airport T2",
+          "t1": "Incheon Airport T1",
+          "gimpo": "Flughafen Gimpo",
+          "hongik": "Hongik Univ.",
+          "gongdeok": "Gongdeok",
+          "seoul": "Seoul Station",
+          "jonggak": "Jonggak",
+          "jongno3": "Jongno 3-ga",
+          "dghcp": "Dongdaemun H&C Park",
+          "jamsil": "Jamsil",
+          "gyeongbokgung": "Gyeongbokgung",
+          "chungmuro": "Chungmuro",
+          "express": "Express Bus Terminal",
+          "suseo": "Suseo",
+          "myeongdong": "Myeongdong",
+          "yeouido": "Yeouido",
+          "yeouinaru": "Yeouinaru",
+          "gwanghwamun": "Gwanghwamun",
+          "itaewon": "Itaewon"
+        },
+        "hints": {
+          "jamsil": "Lotte Tower · Lotte World",
+          "chungmuro": "N Seoul Tower (Bus)",
+          "express": "Banpo Hangang Park",
+          "suseo": "SRT",
+          "yeouinaru": "Yeouido Hangang · 63 Bldg",
+          "myeongdong": "Namsan-Seilbahn",
+          "yeouido": "Yeouido Hangang Park"
+        },
+        "lineNames": {
+          "arex": "AREX Flughafenbahn",
+          "1": "Linie 1",
+          "2": "Linie 2",
+          "3": "Linie 3",
+          "4": "Linie 4",
+          "5": "Linie 5",
+          "6": "Linie 6",
+          "9": "Linie 9"
+        }
+      },
+      "brandName": "K-Trip Guide",
+      "view": {
+        "label": "Bildschirm",
+        "auto": "Auto",
+        "mobile": "📱 Mobil",
+        "pc": "💻 PC",
+        "aria": "Bildschirmmodus"
+      },
+      "cta": {
+        "primary": "▶ Guide ansehen",
+        "secondary": "🚇 U-Bahn-Plan"
+      },
+      "share": {
+        "button": "Teilen",
+        "title": "K-Trip Guide teilen",
+        "urlLabel": "Link",
+        "copy": "🔗 Link kopieren",
+        "copied": "Link kopiert!",
+        "copyFail": "Halten Sie den Link unten gedrückt, um ihn zu kopieren",
+        "native": "📤 Teilen…",
+        "nativeUnavailable": "Link kopiert — fügen Sie ihn beliebig ein",
+        "qr": "📱 QR-Code",
+        "qrTitle": "Scannen, um K-Trip Guide zu öffnen",
+        "qrNote": "Richten Sie die Handykamera auf den Code.",
+        "close": "Schließen",
+        "text": "K-Trip Guide — Flughafen Incheon nach Seoul: 5-Minuten-Checkliste, Terminalpläne und U-Bahn-Plan."
+      },
+      "tabGroups": {
+        "seoul": "Seoul & Hauptstadtregion",
+        "jeju": "Jeju"
+      },
+      "jeju": {
+        "hero": {
+          "kicker": "Internationaler Flughafen Jeju · CJU",
+          "h1a": "Jeju ist kein Zwischenstopp.",
+          "h1b": "Es ist eine Reise für sich.",
+          "lead": "Seongsan und Udo im Osten, Hallasan in der Mitte, Jungmun und Seogwipo im Süden, Aewol und Hyeopjae im Westen. Acht Orte, die einen Tag wert sind — mit Öffnungszeiten, Preisen 2026 und dem genauen Bus oder der Fähre ab dem Flughafen Jeju.",
+          "stats": [
+            {
+              "big": "₩1.150",
+              "label": "Stadtbus-Preis mit T-money-Karte — Bargeld wird nicht angenommen"
+            },
+            {
+              "big": "101 · 111 · 181",
+              "label": "Expressbusse vom Flughafen in Jejus vier Ecken"
+            },
+            {
+              "big": "₩11.000",
+              "label": "Udo-Fähre Hin- und Rückfahrt (Erwachsene, Parkgebühr inklusive)"
+            }
+          ],
+          "verified": "Geprüft anhand offizieller Jeju-Quellen · Dezember 2026"
+        },
+        "jump": {
+          "aria": "Abkürzungen im Jeju-Guide",
+          "items": [
+            "Orte",
+            "Flughafentransport",
+            "Tagesrouten",
+            "Praktisches"
+          ]
+        },
+        "spots": {
+          "title": "Sehenswürdigkeiten auf Jeju",
+          "sub": "Acht Orte, um einen Tag herum zu planen — Öffnungszeiten, Preise 2026 und die Anreise von jedem Ort ab dem Flughafen Jeju. Tippen Sie einen Ort für Details an.",
+          "navLabel": "Jeju-Ort wählen",
+          "explore": {
+            "title": "Fotos & Videos vom Ort",
+            "maps": "Besucherfotos & Bewertungen (Google Maps)",
+            "youtube": "Vor-Ort-Videos (YouTube)",
+            "instagram": "Aktuelle getaggte Fotos (Instagram)"
+          },
+          "sourceNote": "Öffnungszeiten, Preise und Fährzeiten stammen von Visit Jeju, der Provinz Jeju, dem Hallasan-Nationalpark, Seogwipo E-Ticket, dem Jeju-Businformationssystem und der Korea Airports Corporation (geprüft Dez. 2026). Wetterbedingte Schließungen und Fahrplanänderungen sind möglich — am Tag selbst prüfen.",
+          "items": {
+            "seongsan": {
+              "name": "Seongsan Ilchulbong",
+              "area": "Osten · Seongsan, Seogwipo",
+              "line": "UNESCO-Weltnaturerbe · Sonnenaufgangsgipfel",
+              "tag": "Winter 06:00–18:00 · Erwachsene ₩5.000 · am ersten Montag geschlossen",
+              "lead": "Ein gewaltiger vulkanischer Tuffkegel, der direkt aus dem Meer ragt. Über Treppen etwa 30–40 Minuten hinauf, mit Udo im Blick über dem Wasser.",
+              "notice": "November–Februar 06:00–18:00, letzte Tickets 17:00. Geschlossen am ersten Montag jedes Monats (am Folgetag, wenn dieser ein Feiertag ist). Erwachsene ₩5.000 · Jugendliche & Kinder ₩2.500, kostenloser Parkplatz. Keine mitgebrachten Speisen.",
+              "routes": [
+                {
+                  "label": "Flughafen-Express 111",
+                  "time": "Flughafen 07:20–21:30 · alle 35–70 Min. · ca. 75–85 Min. zum Eingang",
+                  "fare": "T-money ₩2.000–3.000 (nach Entfernung)",
+                  "where": "Flughafen Gate 1, Haltestelle ① (Pyoseon · Seongsan · Namwon) → Seongsan Ilchulbong Entrance",
+                  "note": "Von der Haltestelle ca. 10 Min. zu Fuß zum Ticketschalter. Auch Bus 101 (Iljudong-ro) fährt nach Seongsan."
+                },
+                {
+                  "label": "Mietwagen · Taxi",
+                  "time": "Mit dem Auto ca. 70 Min. ab Flughafen",
+                  "fare": "Für Mietwagen braucht man einen Internationalen Führerschein (IDP)",
+                  "where": "Mietwagen-Shuttle an Gate 3 und 5",
+                  "note": "Kostenloser Parkplatz. Für den Sonnenaufgang eine Stunde früher kommen."
+                }
+              ],
+              "photos": [
+                "Seongsan Ilchulbong aus der Luft",
+                "Hortensien vor Seongsan Ilchulbong"
+              ]
+            },
+            "udo": {
+              "name": "Udo",
+              "area": "Osten · Udo-myeon, Jeju City",
+              "line": "10–15 Min. mit der Fähre ab Seongsan Port",
+              "tag": "Erwachsene Hin- und Rückfahrt ₩11.000 · letzte Fähre 17:00 (Nov.–Feb.) · Mietwagen-Beschränkung",
+              "lead": "Eine 10–15-minütige Fährfahrt ab Seongsan Port zu einer Insel in Form einer liegenden Kuh. Aussichtspunkt Udo-bong, Geommeolle Beach, Sanho Beach und Erdnusseis sind die klassische Runde.",
+              "notice": "Ab Seongsan Port 08:00–17:00 alle 30 Min.; ab Udo 07:30–17:00 (Nov.–Feb.). Erwachsene Hin- und Rückfahrt ₩11.000 (inkl. ₩1.000 Parkgebühr der Provinz). Von außen mitgebrachte Mietwagen sind auf Udo von Aug. 2026 bis Jul. 2029 eingeschränkt (Ausnahme u. a. Übernachtung auf Udo).",
+              "routes": [
+                {
+                  "label": "Flughafen-Express 111 → Seongsan Port",
+                  "time": "Flughafen 07:20–21:30 · ca. 85–90 Min.",
+                  "fare": "T-money ₩2.000–3.000",
+                  "where": "Flughafen Gate 1, Haltestelle ① → Seongsan Port (Seongsan Harbor)",
+                  "note": "Ca. 5 Min. zu Fuß zum Fährterminal. Gleiche Richtung wie Seongsan Ilchulbong — beides gut kombinierbar."
+                },
+                {
+                  "label": "Udo-Fähre",
+                  "time": "Seongsan 08:00–17:00 · alle 30 Min. · 10–15 Min. Überfahrt",
+                  "fare": "Erwachsene Hin- und Rückfahrt ₩11.000 (₩6.000 hin + ₩5.000 zurück)",
+                  "where": "Seongsanpo Port Passenger Terminal (112-7 Seongsan-deungyong-ro, Seongsan-eup)",
+                  "note": "Lichtbildausweis wie der Reisepass und ein Einschiffungsformular sind erforderlich. Bei starkem Wind oder Nebel fahren die Fähren nicht — am Tag selbst im Wartesaal Seongsan (064-782-5671) anrufen."
+                },
+                {
+                  "label": "Unterwegs auf Udo",
+                  "time": "Elektrocart · Fahrradverleih oder zu Fuß (ca. 17 km rundherum)",
+                  "fare": "Örtliche Preise",
+                  "where": "Cheonjin Port · Haumokdong Port",
+                  "note": "Mitgebrachte Mietwagen sind hier außer bei Übernachtungen u. Ä. nicht erlaubt. Auch die Dorfbusse 921 und 922 fahren."
+                }
+              ],
+              "photos": [
+                "Küste der Insel Udo",
+                "Udo-Strand und Leuchtturmfelswand"
+              ]
+            },
+            "hallasan": {
+              "name": "Hallasan",
+              "area": "Mitte · Hallasan-Nationalpark",
+              "line": "1.950 m · Yeongsil & Eorimok ohne Reservierung",
+              "tag": "Eintritt frei · Baengnokdam mit Reservierung · Winter-Eingangsschluss 11:30–12:00",
+              "lead": "Die Wege Yeongsil und Eorimok erreichen Witseoreum (1.700 m) ohne Reservierung. Der Gipfelkrater Baengnokdam (Seongpanak · Gwaneumsa) erfordert eine Wanderreservierung.",
+              "notice": "Winter (Okt.–März): Einlass ab 05:00, Eingang Eorimok/Yeongsil schließt 12:00, Seongpanak/Gwaneumsa 11:30. Gipfelreservierungen öffnen um 09:00 am ersten Werktag jedes Monats für den Folgemonat (max. 4 Personen pro Buchung, einmal pro Woche). QR-Code und Lichtbildausweis werden am Tag geprüft.",
+              "routes": [
+                {
+                  "label": "Flughafen-Express 181 → Seongpanak",
+                  "time": "Flughafen 06:05–22:30 · ca. 50–60 Min.",
+                  "fare": "T-money ₩2.000–3.000",
+                  "where": "Flughafen Gate 1, Haltestelle ② (5·16-ro · Iljudong-ro) → Seongpanak",
+                  "note": "Direkt am Ausgang des Seongpanak-Wegs aussteigen. Die Linie 181 ist eine Rundlinie über Jungmun und Seogwipo zurück zum Flughafen."
+                },
+                {
+                  "label": "Jeju Bus Terminal 240 → Eorimok · Yeongsil",
+                  "time": "Ab Terminal ca. 35 Min. bis Eorimok · 50 Min. bis Yeongsil",
+                  "fare": "T-money ₩1.150",
+                  "where": "Jeju Bus Terminal (ca. 15–20 Min. ab Flughafen mit 315 · 332 usw.)",
+                  "note": "Vom Eorimok-Eingang ca. 10 Min. zu Fuß zum Weg; vom Yeongsil-Ticketschalter ca. 40 Min."
+                },
+                {
+                  "label": "Besucherinformation",
+                  "time": "Winter-Einlass ab 05:00 · Eorimok/Yeongsil schließt 12:00 / Seongpanak/Gwaneumsa 11:30",
+                  "fare": "Kostenlos (kein Nationalpark-Eintritt)",
+                  "where": "Wege Seongpanak · Gwaneumsa · Eorimok · Yeongsil",
+                  "note": "Buchen Sie auf visithalla.jeju.go.kr. Bei schlechtem Wetter können Wege schließen. Abstieg ab Witseoreum bis 15:00 und vom Gipfel bis 13:30 antreten."
+                }
+              ],
+              "photos": [
+                "Krater Baengnokdam im Schnee",
+                "Yeongsil-Weg und Hallasan"
+              ]
+            },
+            "saryeoni": {
+              "name": "Saryeoni-Waldweg",
+              "area": "Mittelgebirge · Jocheon-eup, Jeju City",
+              "line": "Hallasan Dulle-gil · 10 km Waldweg",
+              "tag": "09:00–17:00 · kostenlos · ganzjährig geöffnet",
+              "lead": "Der bekannteste Abschnitt des Hallasan Dulle-gil: ein 10 km langer Zedernwaldweg. Die Seite am Red Oreum-Eingang ist flacher und für einen Spaziergang leichter.",
+              "notice": "09:00–17:00 (bis 17:00 verlassen), Eintritt und Parken kostenlos. Der Eingang Bijarim-ro hat keinen Parkplatz — nutzen Sie den Parkplatz am Red Oreum-Eingang an der Namjo-ro. Keine mitgebrachten Speisen (Wasser erlaubt). Bei Regen oder starkem Schneefall können Abschnitte schließen.",
+              "routes": [
+                {
+                  "label": "Flughafen-Express 101 · 111 · 112 · 132",
+                  "time": "Ca. 25–35 Min.",
+                  "fare": "T-money ₩2.000–3.000",
+                  "where": "Flughafen Gate 1, Haltestelle ① (111·112·132) oder ② (101) → Gyorae junction · Red Oreum-Eingang",
+                  "note": "Die Haltestelle Saryeoni Forest Path an der Namjo-ro liegt nahe am Eingang."
+                },
+                {
+                  "label": "Mietwagen · Taxi",
+                  "time": "Ca. 30–40 Min. ab Flughafen",
+                  "fare": "Für Mietwagen braucht man einen Internationalen Führerschein (IDP)",
+                  "where": "Mietwagen-Shuttle an Gate 3 und 5",
+                  "note": "Nutzen Sie den kostenlosen Parkplatz am Red Oreum-Eingang an der Namjo-ro. Rechnen Sie mit etwa 2–2,5 Stunden für hin und zurück."
+                }
+              ],
+              "photos": [
+                "Saryeoni-Waldweg",
+                "Pfad am Saryeoni-Waldweg"
+              ]
+            },
+            "hyeopjae": {
+              "name": "Strände Hyeopjae & Aewol",
+              "area": "Westen · Hallim-eup · Aewol-eup, Jeju City",
+              "line": "Weißer Sand mit Blick auf Biyangdo und Küstenstraße",
+              "tag": "Strand rund um die Uhr offen · kostenlos · Hallim-Park Tickets 09:00–16:30 (Nov.–Jan.)",
+              "lead": "Flaches smaragdgrünes Wasser mit der Insel Biyangdo davor. Kombinieren Sie es mit dem Hallim-Park (Höhlen Hyeopjae und Ssangyong) und dem Küstenweg Aewol Handam.",
+              "notice": "Der Strand Hyeopjae ist rund um die Uhr offen und kostenlos; Rettungsschwimmer-Saison ist Juni–September. Der Hallim-Park verkauft Tickets Nov.–Jan. 09:00–16:30: Erwachsene ₩15.000 · Jugendliche ₩10.000 · Kinder ₩9.000. Der öffentliche Parkplatz Hyeopjae ist im Dezember kostenlos.",
+              "routes": [
+                {
+                  "label": "Flughafen-Express 102",
+                  "time": "Aewol ca. 32–37 Min. · Hyeopjae ca. 50–60 Min.",
+                  "fare": "T-money ₩2.000–3.000",
+                  "where": "Flughafen Gate 4, Haltestelle ④ (Daejeong · Hwasun · Iljuseo-ro) → Umsteigehalt Aewol oder Hallim",
+                  "note": "Für die Küstenstraße und den Handam-Weg in Aewol aussteigen, für Hyeopjae Beach und den Hallim-Park in Hallim."
+                },
+                {
+                  "label": "Mietwagen · Taxi",
+                  "time": "Ca. 50 Min. ab Flughafen bis Hyeopjae",
+                  "fare": "Für Mietwagen braucht man einen Internationalen Führerschein (IDP)",
+                  "where": "Mietwagen-Shuttle an Gate 3 und 5",
+                  "note": "Fahren Sie die Küstenstraße Aewol–Hyeopjae. Die Sonnenuntergänge im Dezember sind früh — fahren Sie am frühen Nachmittag."
+                }
+              ],
+              "photos": [
+                "Strand Hyeopjae aus der Luft",
+                "Strand Gwakji in Aewol"
+              ]
+            },
+            "jungmun": {
+              "name": "Jungmun Jusangjeolli-Felsenküste · Cheonjiyeon-Wasserfall",
+              "area": "Süden · Jungmun & Stadt Seogwipo",
+              "line": "Sechseckige Basaltsäulen und ein Wasserfall bis 22:00",
+              "tag": "Felsen 09:00–17:50 · Cheonjiyeon 09:00–22:00 · je ₩2.000 (Erwachsene)",
+              "lead": "Zwei Must-haves im Süden Jejus: die sechseckigen Basaltsäulen bei Jungmun, wo Lava aufs Meer traf, und der Cheonjiyeon-Wasserfall im Zentrum von Seogwipo, bis in den späten Abend geöffnet.",
+              "notice": "Jusangjeolli 09:00–17:50 (Tickets bis 17:30) · Cheonjiyeon 09:00–22:00 (letzter Einlass 21:20). Erwachsene ₩2.000, Jugendliche & Kinder ₩1.000 je Ort. Parkplatz Jusangjeolli ₩2.000.",
+              "routes": [
+                {
+                  "label": "Flughafen-Limousine 600 · 601",
+                  "time": "Jungmun ca. 50–70 Min. · Seogwipo KAL Hotel ca. 100–110 Min.",
+                  "fare": "Jungmun ₩4.500 · Seogwipo ₩5.500 (nach Entfernung)",
+                  "where": "Limousinenhaltestelle am Flughafen Gate 5",
+                  "note": "601 endet am Jungmun Convention Center; 600 fährt weiter zum Seogwipo KAL Hotel. Von der Haltestelle Convention Center sind es ca. 15 Min. zu Fuß zum Jusangjeolli."
+                },
+                {
+                  "label": "Flughafen-Express 181 · 182",
+                  "time": "Jungmun ca. 50–60 Min. · Seogwipo ca. 65–75 Min.",
+                  "fare": "T-money ₩2.000–3.000",
+                  "where": "Gate 1 Haltestelle ② (181) oder Gate 4 Haltestelle ⑤ (182)",
+                  "note": "Am Umsteigehalt Jungmun oder am Busbahnhof Seogwipo aussteigen und mit dem Stadtbus weiterfahren."
+                }
+              ],
+              "photos": [
+                "Felsenküste Daepo Jusangjeolli",
+                "Cheonjiyeon-Wasserfall bei Nacht"
+              ]
+            },
+            "dongmun": {
+              "name": "Dongmun Market · Nachtmarkt",
+              "area": "Zentrum Jeju City · 20 Gwandeok-ro 14-gil",
+              "line": "Hauptmarkt der Altstadt und Gasse mit Abendessen",
+              "tag": "Markt 07:00–21:00 · Nachtmarkt 18:00–24:00 (Nov.–Apr.) · kostenlos",
+              "lead": "Jeju Citys klassischer Markt für Mandarinen, Trockenfisch und Geschenke, mit Nachtmarkt an Gate 8 und der Food-Gasse zwischen Gate 8 und 10.",
+              "notice": "Markt ungefähr 07:00–21:00 (je Laden verschieden), jeden Tag auch an Feiertagen geöffnet. Nachtmarkt 18:00–24:00 von Nov.–Apr. (19:00– von Mai–Okt.); Stände schließen manchmal früher, wenn ausverkauft. Öffentlicher Parkplatz die ersten 30 Min. kostenlos.",
+              "routes": [
+                {
+                  "label": "Flughafen-Stadtbus 315 · 332",
+                  "time": "Ca. 15–20 Min. (ca. 10 Haltestellen)",
+                  "fare": "T-money ₩1.150",
+                  "where": "Flughafen Gate 2 Haltestelle ③ oder Gate 5 Haltestelle ⑥ → Jungang-ro (Dongmun Market)",
+                  "note": "Prüfen Sie, ob der Bus ins Stadtzentrum fährt. Ein Taxi ab Flughafen braucht ca. 10–15 Min."
+                },
+                {
+                  "label": "Flughafen-Taxi",
+                  "time": "Ca. 10–15 Min.",
+                  "fare": "Taxameter",
+                  "where": "Flughafen Gate 3 → über den Fußgängerüberweg zum Taxistand",
+                  "note": "Prüfen Sie nach dem Nachtmarkt die letzte Busabfahrt am Dongmun Rotary."
+                }
+              ],
+              "photos": [
+                "Eingang des Dongmun Market",
+                "Food-Gasse im Dongmun Market"
+              ]
+            },
+            "seopjikoji": {
+              "name": "Seopjikoji · Strand Gwangchigi",
+              "area": "Osten · Seongsan-eup, Seogwipo",
+              "line": "Küstenweg mit Blick auf Seongsan Ilchulbong",
+              "tag": "Kostenlos · rund um die Uhr offen · ganzjährig",
+              "lead": "Ein Küstenweg mit Seongsan Ilchulbong direkt vor Ihnen, dazu der Strand Gwangchigi. Lässt sich leicht mit Seongsan und Udo kombinieren.",
+              "notice": "Seopjikoji und der Strand Gwangchigi sind kostenlos und rund um die Uhr offen. Prüfen Sie Parkgebühren und eventuelle Zugangsbeschränkungen vor Ort. Der Winterwind ist stark — nehmen Sie eine winddichte Jacke mit.",
+              "routes": [
+                {
+                  "label": "Flughafen-Express 111",
+                  "time": "Ca. 75–85 Min.",
+                  "fare": "T-money ₩2.000–3.000",
+                  "where": "Flughafen Gate 1 Haltestelle ① → Seongsan Ilchulbong Entrance · Goseong-ri",
+                  "note": "Von der Haltestelle zu Fuß oder mit einer kurzen Taxi-/Busfahrt nach Seopjikoji und zum Strand Gwangchigi."
+                },
+                {
+                  "label": "Besucherinformation",
+                  "time": "Rund um die Uhr offen · ganzjährig",
+                  "fare": "Kostenlos",
+                  "where": "Goseong-ri, Seongsan-eup, Seogwipo",
+                  "note": "Ein Sonnenaufgangs- und Sonnenuntergangsort, nahe am Ticketschalter von Seongsan Ilchulbong."
+                }
+              ],
+              "photos": [
+                "Küste von Seopjikoji",
+                "Strand Gwangchigi und Seongsan Ilchulbong"
+              ]
+            }
+          }
+        },
+        "transport": {
+          "title": "Vom Flughafen Jeju in jede Ecke der Insel",
+          "sub": "Welches Gate, welcher Bus, welcher Preis — eine Seite, um ohne Auto (oder mit Mietwagen) vom Flughafen aus ganz Jeju zu erreichen.",
+          "gatesTitle": "Bushaltestellen am Flughafen 1F nach Gate",
+          "gatesSub": "Wählen Sie die Haltestelle, bevor Sie hinausgehen: Expressbusse fahren ab Gate 1 und 4, Limousinen ab Gate 5.",
+          "gates": [
+            {
+              "gate": "1",
+              "title": "Expressbusse · Stadtbusse (Altstadt)",
+              "rows": [
+                "① Express (Pyoseon · Seongsan · Namwon): 111 · 112 · 121 · 122 · 131 · 132",
+                "② Express (5·16-ro · Iljudong-ro): 101 · 181",
+                "Stadtbusse (Altstadt Jeju): 90 · 100 · 500er",
+                "Express Erwachsene T-money ₩2.000–3.000 · Stadtbus ₩1.150"
+              ]
+            },
+            {
+              "gate": "2",
+              "title": "Stadt- & Nachtbusse · Stadtbusse (Neustadt)",
+              "rows": [
+                "③ Stadt/Nacht (Yongdam · City Hall): 315 · 325 · 331 · 343 · 365 usw., Nacht 3003 · 3004",
+                "Stadtbusse (Neustadt Jeju): 200 · 36 · 37er",
+                "Für Dongmun Market und City Hall: 315 · 332 versuchen"
+              ]
+            },
+            {
+              "gate": "3",
+              "title": "Taxi · Mietwagen-Shuttle",
+              "rows": [
+                "Über den Fußgängerüberweg vor dem Gate zum Taxistand",
+                "Mietwagen-Shuttle: Gate 3 oder 5 → Fußgängerüberweg → Schild „Rental Car House“ folgen → Bucht Ihrer Firma suchen"
+              ]
+            },
+            {
+              "gate": "4",
+              "title": "Expressbusse (Daejeong · Hwasun · Pyeonghwa-ro)",
+              "rows": [
+                "④ Express (Daejeong · Hwasun · Iljuseo-ro): 102 · 151 · 152",
+                "⑤ Express (Pyeonghwa-ro): 182 · 800 · 800-1 — 800er zum Terminal Seogwipo und zur Innovation City"
+              ]
+            },
+            {
+              "gate": "5",
+              "title": "Limousine 600 · 601 · Stadt-/Nachtbusse",
+              "rows": [
+                "10 m rechts vor dem Gate → Limousinenhaltestelle",
+                "600 → Jungmun → Seogwipo KAL Hotel (06:30–22:20, ₩1.300–5.500)",
+                "601 → Jungmun Convention Center (06:00–21:02, ₩1.300–4.500)",
+                "⑥ Stadt/Nacht (Nohyeong · Yeondong): 315 · 325 · 453 · 454 usw., Nacht 3001"
+              ]
+            }
+          ],
+          "areasTitle": "Richtung wählen",
+          "areasSub": "Zeiten und Preise gelten für Erwachsene mit T-money bzw. als veröffentlichte Tarife; nachts und an Feiertagen kann der Fahrplan abweichen.",
+          "areas": [
+            {
+              "dest": "Seongsan · Udo",
+              "mode": "Gate 1 ① Express 111 · 112",
+              "time": "Ca. 80–90 Min.",
+              "fare": "₩2.000–3.000",
+              "where": "An Seongsan Ilchulbong Entrance oder Seongsan Port aussteigen → Fähre nach Udo"
+            },
+            {
+              "dest": "Jungmun · Seogwipo",
+              "mode": "Gate 5 Limousine 600 · 601 / Express 181 · 182 · 800",
+              "time": "Jungmun 50–70 Min. · Seogwipo 65–110 Min.",
+              "fare": "Limousine ₩4.500–5.500 · Express ₩2.000–3.000",
+              "where": "Jusangjeolli · Cheonjiyeon-Wasserfall · Hotels Jungmun · Seogwipo"
+            },
+            {
+              "dest": "Hallasan · Saryeoni",
+              "mode": "① 111·112·132 → Gyorae / ② 181 → Seongpanak / Terminal 240 → Eorimok·Yeongsil",
+              "time": "Gyorae 25–35 Min. · Seongpanak 50–60 Min.",
+              "fare": "Express ₩2.000–3.000 · 240 ₩1.150",
+              "where": "Saryeoni-Waldweg · Seongpanak · Eorimok · Yeongsil"
+            },
+            {
+              "dest": "Aewol · Hyeopjae",
+              "mode": "Gate 4 ④ Express 102",
+              "time": "Aewol 32–37 Min. · Hyeopjae 50–60 Min.",
+              "fare": "₩2.000–3.000",
+              "where": "Umsteigehalt Aewol · Umsteigehalt Hallim"
+            },
+            {
+              "dest": "Jeju City · Dongmun Market",
+              "mode": "Gate 2 ③ / Gate 5 ⑥ Stadtbus 315 · 332 usw.",
+              "time": "Ca. 15–20 Min.",
+              "fare": "T-money ₩1.150",
+              "where": "Jungang-ro (Dongmun Market) · Dongmun Rotary"
+            }
+          ],
+          "notesTitle": "Transportregeln, die Sie kennen sollten",
+          "notes": [
+            {
+              "title": "Verkehrskarten · Preise · Umsteigen",
+              "rows": [
+                "Seit 1. Oktober 2024 nehmen die Busse auf Jeju kein Bargeld. Nutzen Sie eine landesweite T-money- oder Cashbee-Guthabenkarte (eine T-money-Karte aus Seoul funktioniert hier) oder eine koreanische Kredit-/Debitkarte mit Postpaid-Verkehrsfunktion.",
+                "Stadt-, Dorf- und Touristenrundbus: Erwachsene ₩1.150 mit Karte. Express: ₩2.000 für die ersten 20 km, bis ₩3.000 über 40 km — beim Aussteigen tippen, um den Entfernungstarif abzurechnen.",
+                "Beim Aussteigen tippen, dann innerhalb von 40 Minuten bis zu 2-mal kostenlos bzw. ermäßigt umsteigen. Dieselbe Liniennummer (in beliebiger Richtung) gilt nicht als Umstieg.",
+                "Keine Karte? Scannen Sie den QR-Code im Bus, um mit Alipay oder WeChat Pay zu zahlen. Ausländische kontaktlose Visa-Karten funktionieren in einigen Stadtbussen, aber nicht jeder Bus hat ein Lesegerät — behalten Sie T-money als Reserve.",
+                "Die nur in Seoul gültige Climate Card (Gihudonghaeng) funktioniert auf Jeju nicht."
+              ]
+            },
+            {
+              "title": "Mietwagen · Internationaler Führerschein (IDP)",
+              "rows": [
+                "Ausländische Fahrer brauchen ihren heimischen Führerschein + Internationalen Führerschein (IDP) + Reisepass. Akzeptiert wird nur ein IDP, der von einer autorisierten Stelle nach dem Genfer Abkommen von 1949 oder dem Wiener Abkommen von 1968 (oder einem Land mit gegenseitiger Anerkennung) ausgestellt wurde, und er gilt ein Jahr ab Einreise.",
+                "Ähnlich aussehende Dokumente mit der Aufschrift „INTERNATIONAL DRIVING LICENSE“ oder Übersetzungen werden nicht akzeptiert und können als Fahren ohne Führerschein gelten.",
+                "Die Vermieter können ein Mindestalter von 21+ (manche 26+), einen seit 1+ Jahr gehaltenen Führerschein, eine erreichbare Telefonnummer und eine Vollversicherung verlangen — vor der Buchung prüfen.",
+                "Von außen mitgebrachte Mietwagen sind auf Udo von Aug. 2026 bis Jul. 2029 eingeschränkt (Ausnahme u. a. Übernachtung auf Udo)."
+              ]
+            },
+            {
+              "title": "Nachtbusse · Taxis · Gepäck",
+              "rows": [
+                "Nachtbusse 3001 · 3003 · 3004 halten an Gate 2 und 5 (3003 nur Werktags).",
+                "Taxistand: über den Fußgängerüberweg von Gate 3. Mietwagen-Shuttles: Gate 3 und 5.",
+                "Gepäckaufbewahrung: International 1F 06:00–22:00 · International 3F 06:00–21:20 (Flughafen-Info). Die Mitteilung des Betreibers weicht ab — vor Ort bestätigen.",
+                "Udo-Fähren verlangen einen Lichtbildausweis (Reisepass) und ein Einschiffungsformular und fahren bei starkem Wind oder Nebel nicht."
+              ]
+            }
+          ],
+          "sourceNote": "Quellen: Flughafen Jeju (airport.co.kr), Jeju-Businformationssystem (bus.jeju.go.kr), Busdaten der Korea Airports Corporation, Mitteilung des Jeju Udo Marine Provincial Park (geprüft Dez. 2026). Erste/letzte Busse und Preise können sich ändern — vor der Fahrt Echtzeit-Infos prüfen."
+        },
+        "courses": {
+          "title": "Ideen für Jeju-Tagesrouten",
+          "sub": "Vier Runden ab dem Flughafen, jede an einem Tag per Bus oder Mietwagen machbar.",
+          "items": [
+            {
+              "title": "Osten — Seongsan Ilchulbong & Udo",
+              "meta": "1 Tag · ca. 80 Min. ab Flughafen",
+              "body": "Flughafen Jeju → Express 111 → Seongsan Ilchulbong → Seongsan Port → Udo → Dongmun Market",
+              "tip": "Der erste Bus der Linie 111 fährt 07:20 — früh starten. Die letzte Fähre von Udo fährt Nov.–Feb. um 17:00."
+            },
+            {
+              "title": "Süden — Jungmun & Seogwipo",
+              "meta": "1 Tag · 50–70 Min. ab Flughafen",
+              "body": "Flughafen Jeju → Limousine 600 · 601 → Jungmun Jusangjeolli → Cheonjiyeon-Wasserfall → Seogwipo",
+              "tip": "Der Cheonjiyeon-Wasserfall ist bis 22:00 geöffnet — gut für einen Abendstopp."
+            },
+            {
+              "title": "Westen — Aewol & Hyeopjae",
+              "meta": "1 Tag · 30–60 Min. ab Flughafen",
+              "body": "Flughafen Jeju → Express 102 → Küstenweg Aewol Handam → Strand Hyeopjae → Hallim-Park",
+              "tip": "Der Ticketschalter des Hallim-Parks schließt von Nov. bis Jan. um 16:30."
+            },
+            {
+              "title": "Mittelgebirge — Hallasan & Saryeoni-Waldweg",
+              "meta": "1 Tag · Winter-Eingangsschluss 11:30–12:00",
+              "body": "Flughafen Jeju → 181 → Seongpanak (oder Terminal 240 nach Eorimok/Yeongsil) → Saryeoni-Waldweg → Dongmun Market",
+              "tip": "Baengnokdam braucht eine Reservierung, Yeongsil und Eorimok nicht. Früh losgehen."
+            }
+          ]
+        },
+        "essentials": {
+          "title": "Praktisches",
+          "sub": "Eine koreaweite eSIM funktioniert auch auf Jeju.",
+          "badge": "Klook-Partnerlink",
+          "tag": "Koreaweit",
+          "itemTitle": "Korea eSIM · QR-Aktivierung sofort",
+          "itemText": "Eine 4G/5G-eSIM, die per QR aktiviert wird, sobald Sie landen. Sie funktioniert auf ganz Jeju und ist ein praktischer Backup für die QR-Buszahlung, bevor Sie eine T-money-Karte haben.",
+          "cta": "Korea eSIM ansehen",
+          "disclosure": "Klook-Partnerlink — die Buchung kostet Sie keinen Aufpreis und wir erhalten möglicherweise eine kleine Provision."
+        }
+      },
+      "airportPhotoCaptions": {
+        "icn": [
+          "Abflughalle Terminal 1 des Flughafens Incheon",
+          "Check-in Terminal 2 des Flughafens Incheon"
+        ],
+        "gmp": [
+          "Flughafen Gimpo aus der Luft",
+          "Internationaler Bereich des Flughafens Gimpo"
+        ],
+        "cju": [
+          "Passagierterminal des Flughafens Jeju",
+          "Abflughalle des Flughafens Jeju"
+        ]
+      },
+      "photoCredits": {
+        "title": "Bildnachweise",
+        "note": "Flughafen- und Attraktionsfotos stammen von Wikimedia Commons unter freien Lizenzen (CC, Public Domain, KOGL), plus ein KI-generiertes Bild. Jeder Eintrag verlinkt die Originaldateiseite und ihre Lizenz."
+      },
+      "rail": {
+        "title": "Bahnhöfe · Fernbusse (Zug & Bus)",
+        "sub": "KTX-Fahrpläne und Preise der Gyeongbu- und Honam-Linie in beide Richtungen, Guides zu Seoul Station und Busan Station sowie Fernbussuche nach Region und Tageszeit.",
+        "verified": "Geprüft am 21. Dez. 2026 · Korail-KTX-Fahrplan und Tariftabelle (gültig ab 1. Sep. 2026) sowie Fernbusdaten des Ministeriums für Land, Infrastruktur und Verkehr. Live-Zeiten und Sitzplätze auf der Buchungsseite prüfen.",
+        "lineTabLabel": "Linie wählen",
+        "lineNames": {
+          "gyeongbu": "Gyeongbu-Linie (KTX)",
+          "honam": "Honam-Linie (KTX)"
+        },
+        "lineTags": {
+          "gyeongbu": "Seoul Station ↔ Busan Station",
+          "honam": "Yongsan ↔ Mokpo · GwangjuSongjeong"
+        },
+        "dirLabel": "Richtung",
+        "dir": {
+          "gyeongbu": {
+            "down": "Südwärts · Seoul → Busan",
+            "up": "Nordwärts · Busan → Seoul"
+          },
+          "honam": {
+            "down": "Südwärts · Yongsan → Mokpo",
+            "up": "Nordwärts · Mokpo → Yongsan"
+          }
+        },
+        "stopsTitle": "Wichtigste Halte · Fahrzeit · Preis",
+        "stopsNote": "Die Fahrzeit gilt ab dem Abfahrtsbahnhof der gewählten Richtung bis zu jedem Halt (schnellste–übliche). Preise: Erwachsene, 2. Klasse, einfach (Seoul/Yongsan ↔ Station, in beide Richtungen gleich).",
+        "stopCols": {
+          "station": "Station",
+          "time": "Ab Abfahrtsbahnhof",
+          "fare": "Erwachsene 2. Klasse, einfach"
+        },
+        "originWord": "Abfahrt",
+        "first": "Erster Zug",
+        "last": "Letzter Zug",
+        "fastest": "Schnellste",
+        "nextDay": "+1 Tag",
+        "dailyCount": "{n} täglich · {m} inkl. wochentagsspezifisch",
+        "firstLastNote": "Erster und letzter Zug gelten für tägliche Züge. Für Ihr genaues Datum die Buchungsseite auf zusätzliche Wochenend- und Montagszüge prüfen.",
+        "extraLast": "Fr–So zusätzlicher letzter Zug {t}",
+        "extraFirst": "Montag zusätzlicher erster Zug {t}",
+        "honamExtraLast": "Letzter Zug nach GwangjuSongjeong {t} → {a}",
+        "honamExtraUp": "GwangjuSongjeong 22:25 (KTX nach Suseo) → Suseo 00:54",
+        "slotsTitle": "Abfahrten nach Tageszeit · Takt (tägliche Züge)",
+        "slotNames": {
+          "dawn": "Früh 05–08",
+          "morning": "Vormittag 08–12",
+          "afternoon": "Nachmittag 12–17",
+          "evening": "Abend 17–21",
+          "night": "Spät 21+"
+        },
+        "slotLine": "{n} Züge · {gap} · z. B. {sample}",
+        "gapMin": "ca. alle {n} Min.",
+        "gapRange": "ca. alle {a}–{b} Min.",
+        "gapOne": "{n} pro Tag",
+        "srtTitle": "Ab Suseo Station (früher SRT · KTX-Sancheon)",
+        "srtSub": "Seit der Fusion von KTX und SRT am 1. Sep. 2026 fahren auch die Abfahrten ab Suseo als KTX (KTX-Sancheon) und werden auf Korail+ zusammen mit allen anderen Zügen gebucht.",
+        "srtLine": "{from} → {to} · {first}–{last} · {n} pro Tag · schnellste {fast} · Erwachsene 2. Klasse ₩{fare}",
+        "bookingTitle": "Wo Sie Züge buchen",
+        "bookingLinks": {
+          "korail": "Korail globale Buchung (Englisch)",
+          "pass": "KORAIL PASS reservieren",
+          "klook": "KORAIL PASS auf Klook (Partnerlink)",
+          "klookRail": "Klook Zugzeiten & Tickets (Partnerlink)"
+        },
+        "tipsTitle": "Buchungs- & Einsteig-Tipps",
+        "tips": [
+          "KTX-Tickets kaufen Sie in der Korail+-App oder auf Korails englischer Seite (korail.com/global/eng) mit E-Mail und Passwort (ausländische Karten werden akzeptiert) oder an Bahnhofsschaltern und Ticketautomaten. Ticketautomaten verkaufen bis 10 Minuten vor Abfahrt.",
+          "Sitzplätze werden um 07:00 einen Monat vor Abfahrt freigeschaltet. Züge Seoul–Busan, Gyeongju und Jeonju sind an Wochenenden und Feiertagen früh ausgebucht — vorab buchen.",
+          "Seit 1. Sep. 2026 sind KTX und SRT ein Angebot: Züge ab Seoul, Yongsan und Suseo werden alle auf Korail+ gesucht und gebucht. Abfahrten ab Suseo sind manchmal etwas günstiger als ab Seoul Station.",
+          "Der nur für Besucher erhältliche KORAIL PASS (2/3/4/5 Tage innerhalb von 10 Tagen wählbar; Erwachsene ₩131.000 / ₩186.000 / ₩234.000 / ₩275.000) erlaubt unbegrenzte Fahrten in KTX-, ITX- und Mugunghwa-Zügen. Sitzplatzreservierungen sind bis 2 pro Tag kostenlos; U-Bahn und AREX sind nicht enthalten.",
+          "Das Gleis (Einstiegsbahnsteig) wird meist 15–20 Minuten vor Abfahrt angesagt. Prüfen Sie die Anzeigetafel und die App und stehen Sie 10 Minuten früher am Gleis.",
+          "Große Koffer passen in die Gepäckregale am Wagenende oder in die Gepäckablagen über den Sitzen. Die KTX First Class kostet etwa das 1,4-Fache des Standardpreises."
+        ],
+        "stationCardsTitle": "Seoul Station & Busan Station auf einen Blick",
+        "stations": {
+          "seoul": {
+            "name": "Seoul Station",
+            "tag": "KTX Gyeongbu-Linie · AREX Flughafenbahn · Linien 1 & 4 · GTX-A",
+            "lead": "Seouls Haupteingangstor. Die meisten KTX-Züge der Gyeongbu-Linie starten hier, und die Flughafenbahn AREX verbindet direkt mit dem Flughafen Incheon T1 und T2.",
+            "photoCaptions": [
+              "Außenansicht des Seoul Station (Seite Seoullo 7017)"
+            ],
+            "diagramTitle": "Aufbau des Seoul Station (Schaubild)",
+            "diagramAria": "Schaubild des Aufbaus von Seoul Station",
+            "linesTitle": "Wichtige Verbindungen",
+            "lines": [
+              "KTX Gyeongbu-Linie — Busan, Dongdaegu, Daejeon (Bahnsteige auf B2–B3)",
+              "AREX Flughafenbahn, Express & Bummelzug — Flughafen Incheon T1/T2 (B2)",
+              "U-Bahn Linie 1 & Linie 4 · GTX-A — Zentrum Seoul, Myeongdong, Dongdaemun",
+              "Seoullo 7017 · Lotte Outlets · Bus-Umsteigezentrum Seoul Station"
+            ],
+            "tipsTitle": "Umsteige-, Gepäck- & Ticket-Tipps",
+            "tips": [
+              "KTX-Tickets: Korail+-App, Korails englische Seite, Bahnhofsschalter oder Ticketautomaten. Ticketautomaten schließen 10 Minuten vor Abfahrt.",
+              "Vom AREX zum KTX geht es vom B2 hinunter zu den Bahnsteigen im B3. Ein AREX-Express-Ticket ist separat von Ihrem KTX-Ticket.",
+              "Gepäck: kostenpflichtige Schließfächer im B1–B2 und in der Halle. Große Koffer auf das Regal zwischen den KTX-Wagen oder in die Gepäckablage.",
+              "Das Einstiegsgleis steht meist 15–20 Minuten vor Abfahrt fest und wird auf den Anzeigen gezeigt. 10 Minuten früher da zu sein ist entspannt.",
+              "In der Halle im Erdgeschoss gibt es Convenience-Stores, Cafés und Restaurants; der Fußweg Seoullo 7017 beginnt im 2. Stock.",
+              "Züge nach Busan, Gyeongju und Jeonju sind an Wochenenden und Feiertagen ausgebucht; Sitzplätze öffnen um 07:00 einen Monat vorher."
+            ],
+            "maps": "Seoul Station in Google Maps öffnen",
+            "diagram": [
+              "KTX Gyeongbu (B3)",
+              "AREX Flughafenbahn (B2)",
+              "1F Halle · Tickets & Läden",
+              "Seoullo 7017 · Linien 1 & 4"
+            ]
+          },
+          "busan": {
+            "name": "Busan Station",
+            "tag": "Endstation KTX Gyeongbu-Linie · U-Bahn Linie 1 · nahe dem Busan Port International Passenger Terminal",
+            "lead": "Wo eine Busan-Reise beginnt. KTX-Züge der Gyeongbu-Linie und ab Suseo kommen hier an, U-Bahn Linie 1 und das internationale Kreuzfahrtterminal von Busan Port sind in der Nähe.",
+            "photoCaptions": [
+              "Halle des Busan Station"
+            ],
+            "diagramTitle": "Aufbau des Busan Station (Schaubild)",
+            "diagramAria": "Schaubild des Aufbaus von Busan Station",
+            "linesTitle": "Wichtige Verbindungen",
+            "lines": [
+              "Alle KTX-Züge — Seoul, Daejeon, Dongdaegu, Suseo (Gleis 15–20 Min. vor Ankunft bestätigt)",
+              "U-Bahn Linie 1 Busan Station — Nampo, Jagalchi, Seomyeon, Dongnae (unterirdischer Übergang)",
+              "Busan Port International Passenger Terminal — ca. 10–15 Min. mit Taxi oder Bus (internationale Kreuzfahrten)",
+              "Bus-Umsteigezentrum Busan Station — Stadtbusse nach Haeundae, Gwangalli, Taejongdae"
+            ],
+            "tipsTitle": "Umsteige-, Gepäck- & Ticket-Tipps",
+            "tips": [
+              "Rückfahrt-KTX-Tickets nach Seoul: Schalter in der Halle, Ticketautomaten oder Korail+-App. Ticketautomaten schließen 10 Minuten vor Abfahrt.",
+              "Kostenpflichtige Schließfächer in der Halle und im Untergeschoss — praktisch, um am letzten Tag Koffer stehen zu lassen, während Sie sich umsehen.",
+              "Der erste KTX nach Seoul fährt 05:09 (montags zusätzlich 04:38), der letzte 22:10. Wenn Sie spät ankommen, prüfen Sie die letzten Bus- und U-Bahn-Zeiten.",
+              "Für Haeundae oder Gwangalli mit Linie 1 bis Seomyeon und dann in Linie 2 umsteigen.",
+              "Die Bahnsteige der Linie 1 liegen unterirdisch, die KTX-Bahnsteige oberirdisch. Nutzen Sie Aufzüge oder Rolltreppen.",
+              "Busse zum internationalen Passagierterminal fahren von Haltestellen vor dem Busan Station ab; an Kreuzfahrttagen ein Taxi nehmen."
+            ],
+            "maps": "Busan Station in Google Maps öffnen",
+            "diagram": [
+              "KTX-Bahnsteige (oberirdisch)",
+              "1F Halle · Tickets & Schließfächer",
+              "Linie 1 Busan Station (B1)",
+              "Busan Port Int'l Terminal"
+            ]
+          }
+        },
+        "bus": {
+          "title": "Fernbusse — Suche nach Region & Tageszeit",
+          "sub": "Abfahrten, Preise und Fahrzeiten ab Seoul Express Bus Terminal (Gyeongbu·Yeongdong-Linien) und Central City Terminal (Honam-Linie) in die großen Städte Koreas.",
+          "searchLabel": "Fernbusziele suchen",
+          "searchPlaceholder": "Region oder Stadt suchen (z. B. Busan, Gangneung, Jeonju)",
+          "regionLabel": "Region",
+          "regionAll": "Alle",
+          "slotLabel": "Abfahrtszeit",
+          "slotAll": "Alle Zeiten",
+          "resultsCount": "{n} Routen",
+          "noResults": "Keine Routen passen. Anderen Regionsnamen versuchen oder Filter zurücksetzen.",
+          "clear": "Filter zurücksetzen",
+          "dest": {
+            "busan": "Busan",
+            "daegu": "Daegu (Dongdaegu)",
+            "daejeon": "Daejeon",
+            "gwangju": "Gwangju",
+            "jeonju": "Jeonju",
+            "gangneung": "Gangneung",
+            "sokcho": "Sokcho",
+            "gyeongju": "Gyeongju",
+            "mokpo": "Mokpo"
+          },
+          "terminals": {
+            "gyeongbu": "Seoul Express Bus Terminal (Gyeongbu·Yeongdong)",
+            "central": "Central City Terminal (Honam-Linie)"
+          },
+          "terminalShort": {
+            "gyeongbu": "Gyeongbu·Yeongdong-Terminal",
+            "central": "Central City (Honam-Linie)"
+          },
+          "grades": {
+            "std": "Standard",
+            "ex": "Excellent",
+            "pr": "Premium",
+            "nightEx": "Night Excellent",
+            "nightPr": "Night Premium"
+          },
+          "fareLabel": "Preise",
+          "firstLastLabel": "Erster / letzter",
+          "durLabel": "Fahrzeit",
+          "dailyLabel": "{n} pro Tag",
+          "nightExtra": "Nacht/Früh {t}",
+          "slotHeading": "Abfahrten nach Tageszeit",
+          "slotNames": {
+            "dawn": "Früh 05–08",
+            "morning": "Vormittag 08–12",
+            "afternoon": "Nachmittag 12–17",
+            "evening": "Abend 17–21",
+            "night": "Spät 21+"
+          },
+          "slotLine": "{n} Busse · {gap} · Abfahrt {sample}",
+          "gapMin": "ca. alle {n} Min.",
+          "gapRange": "ca. alle {a}–{b} Min.",
+          "gapOne": "{n} pro Tag",
+          "note": "Fernbusfahrplan des Ministeriums für Land, Infrastruktur und Verkehr (TAGO) vom 21. Dez. 2026. Erster/letzter ab Seoul; Preise für Erwachsene einfach in Won. Busse, die 22:00–04:00 abfahren, verlangen einen Nachttarif. Zeiten und Preise variieren an Wochenenden, Feiertagen und mit den Kraftstoffpreisen.",
+          "bookTitle": "So buchen Sie einen Fernbus",
+          "bookRows": [
+            "KOBUS (integrierte Fernbusbuchung) — auf kobus.co.kr oben rechts die Sprache auf Englisch stellen, dann Abfahrt (Seoul Gyeongbu / Seoul Honam usw.), Ziel und Datum wählen. Buchung ohne Mitgliedschaft und ausländische Karten funktionieren; mit dem mobilen Ticket steigen Sie direkt ein.",
+            "Terminalschalter & Automat — Schalter und Ticketautomaten haben englische Hinweise. Terminal-Schalter akzeptieren ausländische Karten am Reisetag.",
+            "Verkehrskarte tippen — wenn Plätze frei sind, T-money oder Kreditkarte im Bus wie im Stadtbus tippen (keine Sitzplatzwahl; an Wochenenden und in der Hochsaison vorab buchen).",
+            "Welches Terminal — Gyeongbu·Yeongdong-Linien (Busan, Daegu, Daejeon, Gangneung, Sokcho, Gyeongju) fahren ab Seoul Express Bus Terminal; Honam-Linie (Gwangju, Jeonju, Mokpo) ab Central City Terminal. Beide sind über die unterirdische Goto Mall mit der U-Bahnstation Express Bus Terminal (Linien 3·7·9) verbunden.",
+            "Anreise — mit U-Bahn Linie 3, 7 oder 9 zur Station Express Bus Terminal fahren und dann den Schildern zu Ausgang 1·8 (Gyeongbu) oder Honam (Central City) folgen. Beide Terminals sind 5–8 Minuten zu Fuß."
+          ]
+        },
+        "durH": "{h} Std.",
+        "durHM": "{h} Std. {m} Min.",
+        "durMin": "{m} Min.",
+        "stopNames": {
+          "seoul": "Seoul",
+          "cheonan": "Cheonan-Asan",
+          "osong": "Osong",
+          "daejeon": "Daejeon",
+          "gimcheon": "Gimcheon-Gumi",
+          "dongdaegu": "Dongdaegu",
+          "gyeongju": "Gyeongju",
+          "ulsan": "Ulsan",
+          "busan": "Busan",
+          "yongsan": "Yongsan",
+          "gongju": "Gongju",
+          "iksan": "Iksan",
+          "jeongeup": "Jeongeup",
+          "gwangju": "GwangjuSongjeong",
+          "naju": "Naju",
+          "mokpo": "Mokpo",
+          "suseo": "Suseo"
+        },
+        "stationNames": {
+          "seoul": "Seoul",
+          "cheonan": "Cheonan-Asan",
+          "osong": "Osong",
+          "daejeon": "Daejeon",
+          "gimcheon": "Gimcheon-Gumi",
+          "dongdaegu": "Dongdaegu",
+          "gyeongju": "Gyeongju",
+          "ulsan": "Ulsan",
+          "busan": "Busan",
+          "yongsan": "Yongsan",
+          "gongju": "Gongju",
+          "iksan": "Iksan",
+          "jeongeup": "Jeongeup",
+          "gwangju": "GwangjuSongjeong",
+          "naju": "Naju",
+          "mokpo": "Mokpo",
+          "suseo": "Suseo"
+        }
+      },
+      "ferry": {
+        "title": "Fähren — Jeju · Ulleungdo · Dokdo",
+        "sub": "Autofähren nach Jeju ab Busan, Mokpo, Wando und Yeosu; Passagierschiffe nach Ulleungdo ab Pohang, Mukho, Gangneung und Hupo; und die Route Ulleungdo–Dokdo, mit Betriebsstand vom 21. Dez. 2026.",
+        "verified": "Betriebsinformationen Stand 21. Dez. 2026 (Busan Port Authority, Betreibermitteilungen, KOMSA-Statusdaten). Im Winter sagen die Meere an der Ostküste oft ab — vor der Abreise beim Betreiber bestätigen.",
+        "jejuTitle": "Fähren nach Jeju",
+        "busanAlertTitle": "Direktfähre Busan ↔ Jeju ist derzeit ausgesetzt",
+        "busanAlert": "Mitteilung der Busan Port Authority (Dez. 2026): Die Küstenpassagierfähre Busan–Jeju ist aus Betreibergründen vorübergehend ausgesetzt, ein Wiederaufnahmedatum steht nicht fest. Fahren Sie nicht aufgrund alter Newsstar-Fahrpläne zum Hafen Busan. Nutzen Sie stattdessen Fähren ab Mokpo, Wando, Yeosu, Nokdong, Samcheonpo oder Jindo.",
+        "altsTitle": "Alternative Routen nach Jeju (Mokpo · Wando · Yeosu · Nokdong · Samcheonpo · Jindo)",
+        "altLink": "Offizielle Buchungsseite",
+        "altCards": {
+          "mokpo": {
+            "name": "Mokpo International Passenger Terminal → Hafen Jeju",
+            "tag": "Große Autofähre · Fahrzeuge erlaubt",
+            "lead": "Seaworld Queen Jenuvia, Queen Jenuvia 2 und Queen Mary, ab Mokpo International Passenger Terminal (14 Haean-ro 148beon-gil).",
+            "shipsNote": "Queen Jenuvia 01:00 (Di–Sa) · Queen Jenuvia 2 08:30 (keine Fahrt am 1.·3.·5. Mo.) · Queen Mary 14:00",
+            "backNote": "Jeju → Mokpo 13:40 · 16:45",
+            "fareNote": "Economy Erwachsene einfach ₩35.400 (Mo–Fr) · ₩38.800 (Sa–So), Treibstoffzuschlag extra. Fahrzeug ab ₩108.740 (Kleinwagen).",
+            "tip": "Die größte Autofähre unter den Alternativen — eine gute Wahl mit Auto. Vom Hafen Jeju mit Stadtbus oder Taxi.",
+            "link": "https://www.jejudoferry.co.kr/"
+          },
+          "wando": {
+            "name": "Hafen Wando → Hafen Jeju",
+            "tag": "Schnelle Autofähre · ca. 2 Std. 40 Min.",
+            "lead": "Silver Cloud und Hanil Gold Stella — die kürzeste Überfahrt nach Jeju.",
+            "shipsNote": "Abfahrten Wando 02:30 · 09:20 · 15:00",
+            "backNote": "Jeju → Wando 08:40 · 16:00 · 19:30",
+            "fareNote": "Preise und Fahrzeugverladung auf der Buchungsseite des Betreibers prüfen.",
+            "tip": "Wando ist ca. 3 Stunden mit dem Auto von Busan entfernt; gut, wenn Sie die kürzeste Zeit auf dem Meer wollen.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "yeosu": {
+            "name": "Yeosu Expo Port → Hafen Jeju",
+            "tag": "Autofähre · ca. 5 Std. 50 Min.",
+            "lead": "Gold Stella, ab dem Passagierterminal Yeosu Expo; keine Fahrt an Sonntagen.",
+            "shipsNote": "Abfahrt Yeosu 01:20",
+            "backNote": "Jeju → Yeosu über Nacht",
+            "fareNote": "Preise auf der Buchungsseite des Betreibers prüfen.",
+            "tip": "Der KTX-Bahnhof Yeosu Expo liegt nahe am Terminal.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "nokdong": {
+            "name": "Hafen Nokdong (Goheung) → Hafen Jeju",
+            "tag": "Autofähre · ca. 3 Std. 30 Min.–4 Std.",
+            "lead": "Arion Jeju, jeden Morgen ab Hafen Nokdong.",
+            "shipsNote": "Abfahrt Nokdong 09:00",
+            "backNote": "Jeju → Nokdong nachmittags",
+            "fareNote": "3. Klasse Gemeinschaftskabine, Erwachsene ₩33.200 (Okt. 2026).",
+            "tip": "Eine nützliche Route, wenn Sie Optionen für die Automitnahme vergleichen.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "samcheonpo": {
+            "name": "Hafen Samcheonpo (Sacheon) → Hafen Jeju",
+            "tag": "Nacht-Autofähre · ca. 6 Std. 30 Min. · Jejus nächster Hafen zu Busan",
+            "lead": "Ocean Vista Jeju fährt ab Samcheonpo um 23:30 und erreicht Jeju um 06:00. Fährt Sonntag–Freitag (keine Fahrt am Samstag).",
+            "shipsNote": "Samcheonpo 23:30 → Jeju 06:00",
+            "backNote": "Jeju → Samcheonpo 14:30",
+            "fareNote": "Economy Erwachsene ₩48.000 (Hafengebühr und Treibstoffzuschlag extra). Kleinwagen ab ₩130.000.",
+            "tip": "Ca. 2 Stunden mit dem Auto von Busan — die geringste Gesamtreisezeit mit Auto.",
+            "link": "https://island.theksa.co.kr/"
+          },
+          "jindo": {
+            "name": "Hafen Jindo → Hafen Jeju",
+            "tag": "Schnellfähre · ca. 1 Std. 30 Min.–2 Std. · Betrieb endet",
+            "lead": "Santa Monica (Seaworld) — die kürzeste Überfahrt, aber Seaworld hat mitgeteilt, dass der Betrieb am 31. Dez. 2026 endet.",
+            "shipsNote": "Abfahrten Jindo 08:00 · 13:30",
+            "backNote": "Jeju → Jindo 15:00",
+            "fareNote": "Preise auf der Buchungsseite des Betreibers prüfen.",
+            "tip": "Planen Sie keine Abfahrt ab Jindo nach dem 31. Dez. 2026; prüfen Sie stattdessen Mokpo oder Wando.",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "ulleungTitle": "Fähren Ulleungdo · Dokdo",
+        "ulleungAlertTitle": "Stand 21. Dez. 2026 — beide großen Schiffe ab Pohang außer Betrieb",
+        "ulleungAlert": "Die New Sea Dao Pearl wurde bei einem Zusammenstoß mit dem Kai im Hafen Pohang Yeongilman am 14. Dez. beschädigt und wird repariert (Ziel für die Rückkehr 31. Dez.); die El Dorado Express ist seit dem 9. Dez. in planmäßiger Wartung. Das Ersatzschiff Dokdo Dream fuhr am 16. Dez. einmal, pausierte am 17. Dez. wegen hoher Wellen und soll am 22. Dez. wieder fahren (22. Dez. ist ausgebucht). Auch die Routen Mukho, Gangneung und Hupo fahren nicht (siehe unten). Vor der Reise beim Betreiber oder bei der KSA-Fährbuchung bestätigen.",
+        "portsTitle": "Abfahrtshäfen Ulleungdo (Winter)",
+        "portStatus": {
+          "winter-reverse": "In Betrieb (Winterfahrplan)",
+          "repair": "Wegen Schiffsreparatur ausgesetzt (Neustart-Ziel 31. Dez.)",
+          "winter-off": "Winterpause (Neustart im Frühjahr erwartet)",
+          "stopped": "Ausgesetzt (kein Neustartdatum)",
+          "closed": "Betrieb eingestellt (Unternehmen geschlossen)"
+        },
+        "ports": {
+          "pohang-daejeo": {
+            "name": "Pohang Old Port · Pohang Passenger Terminal → Ulleung Dodong (an manchen Tagen Sadong)",
+            "tag": "Daejeo Ferry El Dorado Express · Schnellfähre · keine Fahrzeuge",
+            "lead": "Ein 3.158-Tonnen-Katamaran (970 Passagiere), ca. 2 Std. 50 Min. einfach. Im Winter (1. Dez.–3. Jan.) verkehrt er umgekehrt: Ulleung 09:00 → Pohang 11:50, Pohang 13:30 → Ulleung 16:20.",
+            "fare": "Economy ₩81.000 (Treibstoffzuschlag ₩14.300 extra) · Business ₩121.500 · First ₩171.500. 70 % Winterrabatt für Besucher mit mindestens einer Übernachtung (auch Ausländer) bis 28. Feb. 2027 — Telefonbuchung 1899-8114.",
+            "phone": "Daejeo Ferry 1899-8114",
+            "link": "https://daezer.com/main/main.html"
+          },
+          "pohang-cruise": {
+            "name": "Pohang Yeongilman Port → Ulleung Sadong Port",
+            "tag": "Ulleung Cruise New Sea Dao Pearl · 19.988-Tonnen-Autofähre · Fahrzeuge erlaubt",
+            "lead": "1.170 Passagiere. Fährt um 23:00 ab und erreicht den Hafen Sadong gegen 06:00 am nächsten Morgen. Rückfahrt: Sadong 12:00 → Pohang 18:30. Übernachtfahrt — Sie schlafen in der Kabine und wachen auf Ulleungdo auf.",
+            "fare": "6er-Kabine (In) ₩81.500 (Treibstoffzuschlag ₩14.400 extra) · 6er (Sea) ₩87.500 · 4er (In) ₩108.500 · 4er (Sea) ₩119.500.",
+            "phone": "Ulleung Cruise 1533-3370",
+            "link": "https://www.ulcruise.co.kr/"
+          },
+          "mukho": {
+            "name": "Hafen Mukho (Donghae) → Hafen Ulleung Dodong",
+            "tag": "Seaspovill Sea Star 1 · Schnellfähre · keine Fahrzeuge",
+            "lead": "442 Passagiere, ca. 2 Std. 40 Min. einfach. Jeden Winter (November bis Ende März) ruht die Route und startet im Frühjahr wieder; das Neustartdatum für den Winter 2026–27 wurde noch nicht bekanntgegeben.",
+            "fare": "Wenn in Betrieb: Erwachsene einfach ₩65.500 (Hafengebühr inkl., Treibstoffzuschlag extra).",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "gangneung": {
+            "name": "Hafen Gangneung → Hafen Ulleung Jeodong",
+            "tag": "Seaspovill Sea Star 5 · Schnellfähre · ausgesetzt",
+            "lead": "Ca. 3 Stunden einfach. Der Betrieb stoppte im November 2025 wegen der Hafennutzungsgenehmigung; das Gericht entschied am 25. Nov. 2026, dass die Anordnung Gangneungs aufgehoben werden sollte, aber es gibt kein Neustartdatum.",
+            "fare": "Bei Wiederaufnahme: Erwachsene Standard ₩66.500.",
+            "phone": "Seaspovill 1577-8665",
+            "link": "https://seaspovill.co.kr/"
+          },
+          "hupo": {
+            "name": "Hafen Hupo (Uljin) → Hafen Ulleung Sadong",
+            "tag": "H Coastal Ferry Ulleung Sunflower Cruise · Betrieb eingestellt",
+            "lead": "Stoppte im September 2025; die Küstenpassagierlizenz des Betreibers wurde im Februar 2026 formell geschlossen. Jetzt fährt keine reguläre Fähre.",
+            "fare": "—",
+            "phone": "—",
+            "link": "https://island.theksa.co.kr/"
+          }
+        },
+        "portLabels": {
+          "dep": "Abfahrt",
+          "back": "Rückfahrt",
+          "dur": "Fahrzeit",
+          "fare": "Preis",
+          "phone": "Buchung",
+          "status": "Aktueller Status"
+        },
+        "dokdoTitle": "Passagierfähre Ulleungdo ↔ Dokdo",
+        "dokdo": {
+          "name": "Dokdo Cruise (ab Hafen Sadong)",
+          "tag": "Ulleung Cruise Queen Star 2 · ca. 4 Std. hin und zurück · 30 Min. auf Dokdo",
+          "lead": "Dokdo ist nur über Ulleungdo erreichbar, mit einem Schiff, das am selben Tag ab Sadong, Jeodong oder Dodong zurückkehrt. Die Dokdo Cruise von Ulleung Cruise (Queen Star 2, 444 Passagiere) fährt ab Sadong um 06:40 (1.) und 14:45 (2.) — die Zeiten verschieben sich mit Jahreszeit und Schiffsplan; im Dezember 2026 fährt sie um 08:00.",
+          "season": "Saison: meist etwa 15. März–15. November (jeder Betreiber entscheidet). Stand Dezember 2026 fährt die Dokdo Cruise ab Sadong; Sunrise (Jeodong) und Seaspovill (Dodong) fahren nach ihren Saisonfahrplänen.",
+          "fare": "Erwachsene ₩63.500 (Hafengebühr inkl., Treibstoffzuschlag extra) · Kinder ₩31.750 · Senioren ₩51.100",
+          "conditionsTitle": "Anlanderegeln & Hinweise",
+          "conditions": [
+            "Keine separate Anlandegenehmigung: Mit dem Ticket meldet der Betreiber die Anlandung für Sie an. Die Anlandung ist auf 470 Personen gleichzeitig begrenzt.",
+            "Besucher dürfen nur den Kaibereich von Dongdo begehen (20–30 Minuten); Seodo und die Leuchtturmtrappen sind gesperrt.",
+            "Bei hohen Wellen legt das Schiff möglicherweise nicht an, und die Tour wird zur Rundfahrt um die Insel ohne Anlandung.",
+            "Zur Einschiffung ist ein physischer Lichtbildausweis — für ausländische Besucher der Reisepass — erforderlich. Ohne Ausweis kein Einsteigen. Keine Haustiere erlaubt.",
+            "Wenn Sie leicht seekrank werden, nehmen Sie Medikamente mit und wählen Sie die Morgenfahrt, wenn das Meer meist ruhiger ist.",
+            "Buchen Sie die Morgenfahrt für Ihren ersten Tag auf Ulleungdo, damit Sie eine zweite Chance haben, falls das Schiff nicht anlegen kann.",
+            "Ausländische Besucher buchen mit Name, Geburtsdatum und Reisepassnummer genau wie im Pass. Die KSA-Fährbuchung (island.theksa.co.kr) ist überwiegend koreanisch — rufen Sie zusätzlich den Betreiber an (1533-3370) oder nutzen Sie eine KTX-Kombibuchung."
+          ],
+          "phone": "Ulleung Cruise 1533-3370",
+          "link": "https://www.ulcruise.co.kr/www/ulleungdo/tourism/dokdo"
+        },
+        "bookTitle": "Fährbuchung & Hinweise",
+        "bookLinks": {
+          "ksa": "KSA-Fährbuchung (früher „Gasigo Sip-eun Seom“)",
+          "jejudoferry": "Jeju-Fähren (Mokpo · Jindo)",
+          "seaferry": "Seaworld High-speed Ferry",
+          "ulcruise": "Ulleung Cruise",
+          "daejeo": "Daejeo Ferry",
+          "seaspovill": "Seaspovill",
+          "busanport": "Fahrplaninfo Busan Port Authority",
+          "komsa": "KOMSA Live-Fahrtstatus"
+        },
+        "bookRows": [
+          "KSA-Fährbuchung — island.theksa.co.kr (früher „Gasigo Sip-eun Seom“; das alte island.haewoon.co.kr wird hier zusammengeführt) oder die App KSA Passenger Ferry Booking. Sie sucht und bucht rund 100 Inselrouten. Buchung ohne Mitgliedschaft braucht Telefonverifizierung, und die englische Oberfläche kann unvollständig sein — nutzen Sie zusätzlich die Telefonleitung des Betreibers oder den Terminalschalter.",
+          "Jeju (Mokpo·Wando·Jindo) — buchen Sie bei Seaworld High-speed Ferry (seaferry.co.kr; Jeju-Fähren unter jejudoferry.co.kr). Routen Wando·Yeosu·Nokdong·Samcheonpo über KSA oder den Betreiber.",
+          "Ulleungdo·Dokdo — Websites von Daejeo Ferry (daezer.com), Ulleung Cruise (ulcruise.co.kr) und Seaspovill (seaspovill.co.kr), telefonisch oder an Terminalschaltern. Eine KTX-Kombibuchung ist ab Pohang Station möglich.",
+          "Führen Sie Ihren physischen Lichtbildausweis (für Ausländer den Reisepass) mit dem Ticket mit. Seien Sie 30–60 Minuten vor Abfahrt am Terminal, um das Ticket abzuholen.",
+          "Die Ostküste (Ulleungdo·Dokdo) hat im Winter häufige wetterbedingte Ausfälle. Prüfen Sie Betreiber und KOMSA-Live-Status (komsa.or.kr) am Tag vorher und am Morgen der Abfahrt und planen Sie einen Puffertag nach Ihrem Rückkehrdatum ein.",
+          "Für ein Auto nach Jeju buchen Sie die Fahrzeugverladung getrennt vom Passagierticket. Die Annahmeschlusszeiten für Fahrzeuge unterscheiden sich je Schiff — kommen Sie 1–1,5 Stunden vor Abfahrt."
+        ]
+      },
+      "search": {
+        "button": "Suche",
+        "title": "Die ganze Seite durchsuchen",
+        "placeholder": "Flughäfen, Sehenswürdigkeiten, Stationen, Busse, Fähren suchen (z. B. Hongdae, Busan Station, Gyeongbokgung)",
+        "hint": "Finden Sie Flughäfen, Seoul-Bezirke & Sehenswürdigkeiten, U-Bahnstationen, KTX-Stationen & -Linien, Fernbusse, Fähren und die Ankunfts-Checkliste an einem Ort.",
+        "results": "{n} Ergebnisse",
+        "noResults": "Nichts gefunden für „{q}“. Versuchen Sie ein anderes Stichwort.",
+        "prompt": "Geben Sie ein Stichwort ein, Ergebnisse erscheinen sofort.",
+        "close": "Schließen",
+        "openAria": "Seitensuche öffnen",
+        "types": {
+          "airport": "Flughafen",
+          "section": "Guide",
+          "hub": "Seoul-Bezirk · Sehenswürdigkeit",
+          "subway": "U-Bahnstation",
+          "rail": "Zug",
+          "bus": "Fernbus",
+          "ferry": "Fähre",
+          "jeju": "Jeju",
+          "checklist": "Checkliste",
+          "place": "Terminalplan",
+          "transit": "Verkehrskarte",
+          "essential": "Praktisches",
+          "gmp": "Flughafen Gimpo",
+          "flow": "3D-Karte Einrichtung"
+        }
+      },
+      "sisters": {
+        "kicker": "K-Trip-Serie",
+        "aria": "Guides der K-Trip-Serie",
+        "title": "K-Trip-Serie",
+        "sub": "Weitere Guides aus der K-Trip-Familie — jeder öffnet in einem neuen Tab.",
+        "newWin": "Öffnet in neuem Tab",
+        "visit": "Besuchen",
+        "items": {
+          "kculture": {
+            "emoji": "🎬",
+            "no": "K-Culture",
+            "name": "K-POP- & K-Drama-Spots-Guide",
+            "short": "K-POP & Drama",
+            "desc": "16 Pilgerorte für K-POP- und K-Drama-Fans — Agenturgebäude, TV-Sender und Drehorte, mit echten Adressen, nächsten Stationen, Öffnungszeiten und Kartenrouten.",
+            "cta": "K-Culture-Guide öffnen"
+          },
+          "camping": {
+            "emoji": "🏕️",
+            "no": "Outdoors",
+            "name": "Korea Camping · Van Life · Angeln",
+            "short": "Camping & Angeln",
+            "desc": "45 Camping-, Van-Life-, Wildcamping- und Angelplätze in ganz Korea, nach Region auf einer Karte mit echten Fotos — ein koreanischsprachiger Guide für Inlandsreisen.",
+            "cta": "Camping-Karte öffnen"
+          }
+        }
+      },
+      "maintabs": {
+        "aria": "Guide-Abschnitte",
+        "items": {
+          "arrival": {
+            "emoji": "✈️",
+            "label": "Flughafen-Ankunft",
+            "sub": "Video · Checkliste · Pläne"
+          },
+          "seoul": {
+            "emoji": "🏙️",
+            "label": "Seoul · Jeju",
+            "sub": "Orte · Gebiete · Anreise"
+          },
+          "transit": {
+            "emoji": "🚄",
+            "label": "KTX · Bus · Fähre",
+            "sub": "Züge · Fernbusse · Schiffe"
+          },
+          "metro": {
+            "emoji": "🚇",
+            "label": "U-Bahn & Tipps",
+            "sub": "Plan · Verkehrskarten · Praktisches"
+          },
+          "sister": {
+            "emoji": "🌐",
+            "label": "Weitere K-Guides",
+            "sub": "K-Trip-Serie"
+          }
+        },
+        "emptyTitle": "Dieser Abschnitt ist für Flughafen Gimpo noch nicht fertig",
+        "emptyBody": "Sie finden ihn im vollständigen Guide für Incheon (ICN).",
+        "emptyCta": "Incheon-Guide öffnen"
+      },
+      "flow": {
+        "badge": "3D-Guide",
+        "airport": {
+          "title": "Vom Flugzeug zum Zug in 4 Schritten",
+          "intro": "Von der Ankunftshalle zur Flughafenbahn und zu den Bussen — vier einfache Schritte.",
+          "alt": "3D-Flughafen-Ablauf — 1F Ankunftshalle, Geldwechsel, SIM-Karte, Convenience-Store, Toilette, Rolltreppe, B1 Flughafenbahn und Bushaltestelle",
+          "steps": [
+            {
+              "t": "In die Ankunftshalle im 1F hinaustreten",
+              "d": "Nach Einreise und Gepäckausgabe sind Sie in der Ankunftshalle (Arrival Gate 1F)."
+            },
+            {
+              "t": "Bargeld, SIM, Convenience-Store, Toilette",
+              "d": "Entlang der Halle finden Sie Geldwechsel, einen SIM-Kartenschalter, einen Convenience-Store und Toiletten direkt nebeneinander."
+            },
+            {
+              "t": "Mit der Rolltreppe hinunter zum B1",
+              "d": "Die zentrale Rolltreppe führt zur Flughafenbahn und zur Busebene. Tickets und Verkehrskarten an den Automaten im B1 kaufen."
+            },
+            {
+              "t": "Flughafenbahn (AREX) oder Bus",
+              "d": "Durch die Sperren zum AREX-Zug oder hinaus zur Bushaltestelle für Limousinen und Stadtbusse."
+            }
+          ],
+          "note": "Derselbe Ablauf am Flughafen Gimpo — von der Ankunftshalle im 1F geht die Rolltreppe hinunter zu Linie 5, Linie 9 und AREX Station Flughafen Gimpo."
+        },
+        "seoul": {
+          "title": "Seoul Station in 3D — 2F Halle → 1F KTX → B1 U-Bahn",
+          "alt": "3D-Guide von Seoul Station — Hauptbahnhofshalle im 2F mit Ticketschalter, Convenience-Store und Toilette, KTX-Bahnsteig im 1F, B1 U-Bahnlinien 1 und 4 und AREX",
+          "steps": [
+            {
+              "t": "Starten Sie in der Hauptbahnhofshalle im 2F",
+              "d": "Wenn Sie am Seoul Station ankommen, ist die Haupthalle im 2. Stock (Main Concourse 2F) Ihr Bezugspunkt."
+            },
+            {
+              "t": "Tickets, Convenience-Store, Toilette im 2F",
+              "d": "Kaufen Sie Ihr KTX-Ticket am Ticketschalter, gehen Sie kurz in den Convenience-Store oder zur Toilette und nehmen Sie dann die Rolltreppe nach unten."
+            },
+            {
+              "t": "Mit der Rolltreppe hinunter zum KTX-Bahnsteig im 1F",
+              "d": "Prüfen Sie im 1. Stock Ihren Zug und Ihre Wagenummer am Bahnsteig und steigen Sie ein."
+            },
+            {
+              "t": "Zum Umsteigen hinunter zum B1 (Linien 1·4, AREX)",
+              "d": "Mit der Rolltreppe zur U-Bahn-Ebene B1, durch die Sperren und umsteigen in Linie 1, Linie 4 oder die Flughafenbahn (AREX)."
+            }
+          ],
+          "note": "Rolltreppen verbinden 2F, 1F und B1 direkt — für den Etagenwechsel brauchen Sie kein Ticket."
+        },
+        "busan": {
+          "title": "Busan Station in 3D — KTX-Bahnsteig → 2F Halle → U-Bahn Linie 1 & Stadtbusse",
+          "alt": "3D-Guide von Busan Station — KTX-Bahnsteig, Haupthalle im 2F mit Ticketschalter, Convenience-Store und Toiletten, 1F U-Bahn Linie 1 und Stadtbushaltestelle",
+          "steps": [
+            {
+              "t": "Am Bahnsteig aus dem KTX aussteigen",
+              "d": "Steigen Sie am Busan Station aus dem KTX — die Rolltreppe ist direkt vor Ihnen."
+            },
+            {
+              "t": "Mit der Rolltreppe hinauf zur Haupthalle im 2F",
+              "d": "Im 2. Stock (Main Hall 2F) finden Sie Ticketschalter, Convenience-Store, Toiletten und Sitzplätze."
+            },
+            {
+              "t": "Erledigungen im 2F, dann wieder hinunter",
+              "d": "Tickets tauschen oder Convenience-Store und Toilette besuchen, dann mit der Rolltreppe hinunter zum 1. Stock."
+            },
+            {
+              "t": "1F: U-Bahn Linie 1 oder Stadtbus",
+              "d": "Den Schildern zur U-Bahn Linie 1 hinunter folgen oder hinaus zur Stadtbushaltestelle vor dem Bahnhof gehen."
+            }
+          ],
+          "note": "Am Busan Station liegen die KTX-Bahnsteige im 1F und die Haupthalle im 2F — umgekehrt zum Seoul Station."
+        },
+        "ui": {
+          "play": "Abspielen",
+          "pause": "Pause",
+          "restart": "Von vorn den Weg ablaufen",
+          "here": "Hier ist es!",
+          "walking": "Geht…",
+          "tap": "Tippen Sie eine Einrichtung an oder suchen Sie eine — die Figur läuft dorthin",
+          "stepAria": "Schritt {n} zeigen — {t}",
+          "spotAria": "Zu {name} gehen",
+          "start": "Start"
+        },
+        "spots": {
+          "airport": {
+            "arrival": "1F Ankunftshalle",
+            "exchange": "Geldwechsel",
+            "sim": "SIM-Karte",
+            "store": "Convenience-Store",
+            "restroom": "Toilette",
+            "pharmacy": "Apotheke",
+            "escalator": "Rolltreppe",
+            "arex": "AREX Flughafenbahn",
+            "bus": "Bushaltestelle"
+          },
+          "seoul": {
+            "concourse": "2F Haupthalle",
+            "ticket": "Ticketschalter",
+            "store": "Convenience-Store",
+            "restroom": "Toilette",
+            "escalator": "Rolltreppe",
+            "ktx": "KTX-Bahnsteig",
+            "subway": "B1 U-Bahn"
+          },
+          "busan": {
+            "platform": "KTX-Bahnsteig",
+            "ticket": "Ticketschalter",
+            "store": "Convenience-Store",
+            "restroom": "Toiletten",
+            "hall": "2F Haupthalle",
+            "escalator": "Rolltreppe",
+            "subway": "U-Bahn Linie 1",
+            "bus": "Stadtbushaltestelle"
+          }
+        }
+      },
+      "totop": "Nach oben",
+      "series": {
+        "aria": "Guides der K-Trip-Serie",
+        "kicker": "K-Trip-Serie",
+        "home": {
+          "emoji": "✈️",
+          "name": "Flughafen & Transit"
+        }
+      }
     }
   },
   "videos": {
@@ -19647,7 +22285,8 @@ window.KAG = {
       "zh": "https://www.klook.com/zh-CN/activity/104972/?aid=149129",
       "fr": "https://www.klook.com/fr/activity/104972-xplori-4g-5g-esim-korea/?aid=149129",
       "th": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129",
-      "vi": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129"
+      "vi": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129",
+      "de": "https://www.klook.com/en-US/activity/104972-xplori-4g-5g-esim-korea/?aid=149129"
     },
     "arex": {
       "ko": "https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129&aff_adid=1685025",
@@ -19656,7 +22295,8 @@ window.KAG = {
       "zh": "https://www.klook.com/zh-CN/activity/1163/?aid=149129",
       "fr": "https://www.klook.com/fr/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
       "th": "https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
-      "vi": "https://www.klook.com/vi/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129"
+      "vi": "https://www.klook.com/vi/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129",
+      "de": "https://www.klook.com/de/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=149129"
     },
     "lotteworld": {
       "ko": "https://www.klook.com/ko/activity/45338-lotte-world-ticket-seoul/?aid=149129&aff_adid=1685033",
@@ -19665,7 +22305,8 @@ window.KAG = {
       "zh": "https://www.klook.com/zh-CN/activity/251-lotte-world-seoul/?aid=149129",
       "fr": "https://www.klook.com/fr/activity/251-lotte-world-seoul/?aid=149129",
       "th": "https://www.klook.com/en-US/activity/251-lotte-world-seoul/?aid=149129",
-      "vi": "https://www.klook.com/vi/activity/251-lotte-world-seoul/?aid=149129"
+      "vi": "https://www.klook.com/vi/activity/251-lotte-world-seoul/?aid=149129",
+      "de": "https://www.klook.com/en-US/activity/251-lotte-world-seoul/?aid=149129"
     },
     "seoulsky": {
       "ko": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129&aff_adid=1685034",
@@ -19674,7 +22315,8 @@ window.KAG = {
       "zh": "https://www.klook.com/zh-CN/activity/17678-lotte-world-sky-admission/?aid=149129",
       "fr": "https://www.klook.com/fr/activity/17678-lotte-world-sky-admission/?aid=149129",
       "th": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129",
-      "vi": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129"
+      "vi": "https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=149129",
+      "de": "https://www.klook.com/de/activity/17678-lotte-world-sky-admission/?aid=149129"
     },
     "korailpass": {
       "ko": "https://www.klook.com/ko/activity/2847-korea-rail-pass-seoul/?aid=149129",
@@ -19683,7 +22325,8 @@ window.KAG = {
       "zh": "https://www.klook.com/zh-CN/activity/2847-korea-rail-pass-seoul/?aid=149129",
       "fr": "https://www.klook.com/fr/activity/2847-korea-rail-pass-seoul/?aid=149129",
       "th": "https://www.klook.com/en-US/activity/2847-korea-rail-pass-seoul/?aid=149129",
-      "vi": "https://www.klook.com/vi/activity/2847-korea-rail-pass-seoul/?aid=149129"
+      "vi": "https://www.klook.com/vi/activity/2847-korea-rail-pass-seoul/?aid=149129",
+      "de": "https://www.klook.com/de/activity/2847-korea-rail-pass-seoul/?aid=149129"
     }
   },
   "jeju": {
@@ -22387,6 +25030,7 @@ window.KAG = {
   },
   "affiliateNote": {
     "th": "th-TH product pages were not confirmed by web search on 2026-12-22, so th uses the English (en-US) product page with aid=149129. Replace with a confirmed klook.com/th/activity/... link when available.",
-    "vi": "klook.com/vi/activity/1163, /251 and /2847 were confirmed by web search; /104972 and /17678 were not, so those two use the English (en-US) product page with aid=149129."
+    "vi": "klook.com/vi/activity/1163, /251 and /2847 were confirmed by web search; /104972 and /17678 were not, so those two use the English (en-US) product page with aid=149129.",
+    "de": "klook.com/de/activity/1163, /17678 and /2847 were confirmed by web search on 2026-12-22; /104972 (eSIM) and /251 (Lotte World) were not confirmed, so those two use the English (en-US) product page with aid=149129."
   }
 };
