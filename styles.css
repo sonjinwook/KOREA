@@ -1298,6 +1298,38 @@ html[data-layout="pc"][data-fit="1"] .fx-fab{width:calc(48px / var(--fit-zoom, .
 html[data-layout="pc"] .onsen-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:start}
 html[data-layout="pc"] .onsen-facts > div{grid-template-columns:92px minmax(0, 1fr)}
 
+/* ---------- ⭐ stays (주인장 추천 숙소) ---------- */
+.stay-grid{display:grid; gap:12px; min-width:0}
+.stay-card{padding:0; overflow:hidden; scroll-margin-top:84px; min-width:0; border-top:4px solid var(--key)}
+.stay-photo{position:relative; display:block; width:100%; padding:0; border:0; border-radius:0; overflow:hidden; background:var(--fill); cursor:zoom-in}
+.stay-photo img{display:block; width:100%; aspect-ratio:16 / 10; object-fit:cover}
+.stay-photo:active img{transform:scale(1.015)}
+.stay-photo-cap{position:absolute; right:8px; bottom:8px; display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; background:rgba(12,26,51,.78); color:#fff; font-size:11.5px; font-weight:700; line-height:1.2; pointer-events:none}
+.stay-body{padding:14px 16px 16px; min-width:0}
+.stay-top{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.stay-badge{font-size:12px; font-weight:800; color:var(--on-key); background:var(--key); border-radius:999px; padding:5px 11px; line-height:1.2}
+.stay-verify{font-size:11px; font-weight:700; color:var(--quiet); background:var(--card); border:1px solid var(--fill-2); border-radius:999px; padding:3px 9px; line-height:1.2}
+.stay-name{font-size:20px; font-weight:800; letter-spacing:-.01em; margin-top:8px; line-height:1.25; overflow-wrap:anywhere}
+.stay-area{font-size:12.5px; font-weight:700; color:var(--quiet); margin-top:2px}
+.stay-why{font-size:15px; font-weight:700; line-height:1.5; margin-top:10px; letter-spacing:-.01em}
+.stay-facts{margin:10px 0 0; display:grid; gap:6px; border-top:1px solid var(--fill-2); padding-top:10px}
+.stay-facts > div{display:grid; grid-template-columns:86px minmax(0, 1fr); gap:8px}
+.stay-facts dt{font-size:11.5px; font-weight:800; color:var(--quiet); line-height:1.5; padding-top:1px}
+.stay-facts dd{font-size:13px; line-height:1.5; margin:0; min-width:0; overflow-wrap:anywhere}
+.stay-facts dd .stay-tel{color:var(--key); font-weight:800}
+.stay-tip{font-size:12.5px; color:var(--quiet); line-height:1.5; margin-top:8px; background:var(--fill); border-radius:12px; padding:8px 10px; overflow-wrap:anywhere}
+.stay-tip b{color:var(--text); margin-right:4px}
+.stay-addr-row{margin-top:10px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px}
+.stay-addr-lbl{font-size:11.5px; font-weight:800; color:var(--quiet)}
+.stay-addr{font-size:15px; font-weight:800; line-height:1.4; letter-spacing:-.01em; overflow-wrap:anywhere}
+.stay-map{margin-top:10px; display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:999px; font-size:13px; font-weight:800}
+.stay-src{margin:10px 0 0; font-size:11.5px; color:var(--quiet); line-height:1.6; display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline}
+.stay-src span{font-weight:800}
+.stay-src a{color:var(--key); font-weight:700; text-decoration:none; border-bottom:1px solid transparent; min-height:28px; display:inline-flex; align-items:center; gap:2px}
+.stay-src a:active{border-bottom-color:var(--key)}
+html[data-layout="pc"] .stay-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:start}
+html[data-layout="pc"] .stay-facts > div{grid-template-columns:104px minmax(0, 1fr)}
+
 /* ---------- 🗣️ 간단 회화 팁 (플로팅 버튼 + 모달) ---------- */
 .sp-fab{position:fixed; right:16px; bottom:calc(132px + env(safe-area-inset-bottom)); z-index:70; width:48px; height:48px; border-radius:999px; background:var(--card); color:var(--text); border:1.5px solid var(--fill-2); display:grid; place-items:center; padding:0; box-shadow:0 6px 18px rgba(12,26,51,.22); cursor:pointer; transition:transform .12s ease-out; font-size:22px; line-height:1}
 .sp-fab:active{transform:scale(.94)}

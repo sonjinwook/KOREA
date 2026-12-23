@@ -33,7 +33,7 @@
   var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', tab: 'kag.tab', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot', seoularea: 'kag.seoularea', ktoregion: 'kag.ktoregion', ktocat: 'kag.ktocat', onsreg: 'kag.onsreg' };
   var TAB_OF_ID = {
     'sec-videos': 'arrival', 'sec-checklist': 'arrival', 'sec-maps': 'arrival',
-    'sec-seoul': 'seoul', 'sec-hubs': 'seoul', 'sec-kto': 'seoul', 'sec-onsen': 'seoul',
+    'sec-seoul': 'seoul', 'sec-hubs': 'seoul', 'sec-kto': 'seoul', 'sec-onsen': 'seoul', 'sec-stays': 'seoul',
     'sec-rail': 'transit', 'sec-bus': 'transit', 'sec-ferry': 'transit',
     'sec-subway': 'metro', 'sec-transit': 'metro', 'sec-essentials': 'metro',
     'sec-jeju-spots': 'seoul', 'sec-jeju-course': 'seoul',
@@ -1218,6 +1218,16 @@
         add('onsen', oit.name, oit.area, ohay, { scroll: '#sec-onsen', flash: '#onsen-' + oid, onsen: oid });
       });
     }
+    if (D.stays && tx.stays && tx.stays.spots) {
+      D.stays.order.forEach(function (sid) {
+        var sit = tx.stays.spots[sid], smeta = D.stays.items[sid];
+        if (!sit || !smeta) return;
+        var shay = [sit.name, sit.area, sit.why, sit.hours, sit.rooms, sit.parking, sit.breakfast, sit.amenities, sit.tip, smeta.addr, smeta.mapq, sid,
+          'stay hotel accommodation lodging 숙소 호텔 宿 住宿 hébergement ที่พัก chỗ ở Unterkunft alloggio',
+          allNames(function (x) { return (x.stays && x.stays.spots && x.stays.spots[sid]) ? x.stays.spots[sid].name + ' ' + x.stays.spots[sid].area : ''; })].join(' ');
+        add('stay', sit.name, sit.area, shay, { scroll: '#sec-stays', flash: '#stay-' + sid, stay: sid });
+      });
+    }
     tx.jeju.transport.areas.forEach(function (a, i) {
       add('jeju', a.dest, a.time, [a.dest, a.mode, a.time, a.where, a.fare].join(' '), { airport: 'cju', scroll: '#sec-jeju-transport', flash: '#jarea' + i });
     });
@@ -1344,6 +1354,9 @@
     else if (go.onsen || go.scroll === '#sec-onsen') {
       state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul');
       state.onsenRegion = 'all'; ssSet(SESSION.onsreg, 'all');
+    }
+    else if (go.stay || go.scroll === '#sec-stays') {
+      state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul');
     }
     else if (go.hub || go.scroll === '#sec-seoul' || go.scroll === '#sec-hubs') { state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul'); }
     if (go.terminal) { state.terminal = go.terminal; ssSet(SESSION.terminal, go.terminal); }
@@ -1599,6 +1612,54 @@
       '<p class="route-note">' + esc(tx.sourceNote) + '</p></section>';
   }
 
+  /* ---------- ⭐ 주인장 추천 숙소 (2026-12-23) ---------- */
+  function stayMapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
+  function renderStayCard(id, tx) {
+    var S = D.stays, meta = S.items[id], it = tx.spots[id];
+    if (!meta || !it) return '';
+    var lb = tx.labels, photo = S.photos && S.photos[id];
+    var enlarge = (c().kto && c().kto.labels && c().kto.labels.enlarge) || '';
+    var photoHtml = photo
+      ? '<button type="button" class="stay-photo" data-card="' + esc(photo) + '" data-card-title="' + esc(it.name) + '">' +
+          '<img src="' + esc(photo) + '" alt="' + esc(it.name + ' — ' + it.area) + '" loading="lazy" decoding="async">' +
+          '<span class="stay-photo-cap">🔍 ' + esc(enlarge) + '</span></button>'
+      : '';
+    var src = (meta.src || []).map(function (s) {
+      var kind = (lb.src && lb.src[s.k]) || s.k;
+      return '<a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc(kind) + '<span aria-hidden="true">↗</span></a>';
+    }).join('');
+    var rows = '';
+    [['checkin', it.hours], ['rooms', it.rooms], ['parking', it.parking], ['breakfast', it.breakfast], ['amenities', it.amenities]].forEach(function (r) {
+      if (!r[1]) return;
+      rows += '<div><dt>' + esc(lb[r[0]]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    });
+    rows += '<div><dt>' + esc(lb.tel) + '</dt><dd><a class="stay-tel" href="tel:' + esc(String(meta.tel).replace(/[^0-9+]/g, '')) + '">' + esc(meta.tel) + '</a></dd></div>';
+    return '<article class="card stay-card" id="stay-' + esc(id) + '" data-region="' + esc(meta.region) + '">' +
+      photoHtml +
+      '<div class="stay-body">' +
+        '<div class="stay-top"><span class="stay-badge">' + esc(lb.badge) + '</span>' +
+          '<span class="stay-verify">' + esc(lb.verify) + '</span></div>' +
+        '<h3 class="stay-name">' + esc(it.name) + '</h3>' +
+        '<p class="stay-area">' + esc(it.area) + '</p>' +
+        '<p class="stay-why">' + esc(it.why) + '</p>' +
+        '<dl class="stay-facts">' + rows + '</dl>' +
+        (it.tip ? '<p class="stay-tip"><b>' + esc(lb.tip) + '</b> ' + esc(it.tip) + '</p>' : '') +
+        '<div class="stay-addr-row"><span class="stay-addr-lbl">' + esc(lb.addr) + '</span>' +
+          '<b class="stay-addr">' + esc(meta.addr) + '</b></div>' +
+        '<a class="btn key stay-map" href="' + esc(stayMapUrl(meta.mapq)) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.map) + '</a>' +
+        '<p class="stay-src"><span>' + esc(lb.source) + '</span> ' + src + '</p>' +
+      '</div></article>';
+  }
+  function renderStays() {
+    var S = D.stays, tx = c().stays;
+    if (!S || !tx) return '';
+    var cards = S.order.map(function (id) { return renderStayCard(id, tx); }).join('');
+    return '<section class="sec stay-sec" id="sec-stays">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<div class="stay-grid" id="stayGrid">' + cards + '</div>' +
+      '<p class="route-note">' + esc(tx.sourceNote) + '</p></section>';
+  }
+
   function renderSeoul() {
     var tx = c().seoul;
     return '<section class="sec" id="sec-seoul">' +
@@ -1678,9 +1739,9 @@
     if (state.seoulArea === 'jeju') return sw + renderJejuSpots() + renderJejuCourses();
     if (state.airport === 'gmp') {
       var note = (c().gmp || {}).note || {};
-      return sw + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') + renderKto() + renderOnsen() + renderHubNav() + renderHubs();
+      return sw + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') + renderKto() + renderOnsen() + renderStays() + renderHubNav() + renderHubs();
     }
-    return sw + renderKto() + renderOnsen() + renderHubNav() + renderSeoul() + renderHubs();
+    return sw + renderKto() + renderOnsen() + renderStays() + renderHubNav() + renderSeoul() + renderHubs();
   }
 
   function renderOtherHero(key) {
@@ -2597,6 +2658,7 @@
     if (id.indexOf('hubCard') === 0) return 'seoul';
     if (id.indexOf('kto-') === 0) return 'seoul';
     if (id.indexOf('onsen-') === 0) return 'seoul';
+    if (id.indexOf('stay-') === 0) return 'seoul';
     if (id.indexOf('jarea') === 0) return 'arrival';
     return null;
   }
