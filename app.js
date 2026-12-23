@@ -314,6 +314,12 @@
       fxb.setAttribute('aria-label', fxt.btn);
       fxb.setAttribute('title', fxt.btn);
     }
+    var spb = document.getElementById('spFab');
+    if (spb) {
+      var spt = SP_TEXT[state.lang] || SP_TEXT.en;
+      spb.setAttribute('aria-label', spt.btn);
+      spb.setAttribute('title', spt.btn);
+    }
     var sb = document.getElementById('searchBtn');
     if (sb) {
       var sx = tx.search || {};
@@ -2637,6 +2643,7 @@
   }
   function closeModal() {
     flowCloseCleanup();
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
     modal.hidden = true;
     modal.innerHTML = '';
     modal.removeAttribute('data-flowkey');
@@ -2815,6 +2822,144 @@
   }
   var fxFabBtn = document.getElementById('fxFab');
   if (fxFabBtn) fxFabBtn.addEventListener('click', openFxModal);
+
+  /* ---------- 🗣️ 간단 회화 팁 (상황별 한국어 12문장) ---------- */
+  var SP_CATS = ['shop', 'food', 'move'];
+  var SP_CAT_ICON = { all: '✨', shop: '🛍️', food: '🍽️', move: '🚕' };
+  var SP_PHRASES = [{"id": "shop1", "cat": "shop", "ko": "이거 얼마예요?", "rom": "i-geo eol-ma-ye-yo?", "kana": "イゴ オルマエヨ?", "t": {"ko": "이거 얼마예요?", "en": "How much is this?", "ja": "これはいくらですか？", "zh": "这个多少钱？", "fr": "Combien ça coûte ?", "th": "อันนี้ราคาเท่าไหร่?", "vi": "Cái này bao nhiêu tiền?", "de": "Wie viel kostet das?", "it": "Quanto costa questo?"}}, {"id": "shop2", "cat": "shop", "ko": "조금 비싸요, 깎아주세요", "rom": "jo-geum bi-ssa-yo, kka-kka-ju-se-yo", "kana": "チョグム ビッサヨ、カッカジュセヨ", "t": {"ko": "조금 비싸요, 깎아주세요", "en": "It's a bit expensive — please give me a discount.", "ja": "少し高いです。安くしてください。", "zh": "有点贵，便宜一点吧。", "fr": "C'est un peu cher, faites-moi un petit prix, s'il vous plaît.", "th": "แพงไปหน่อย ช่วยลดราคาหน่อยได้ไหม?", "vi": "Hơi đắt, bớt cho tôi một chút nhé.", "de": "Es ist etwas teuer. Geben Sie mir bitte einen Rabatt.", "it": "È un po' caro, mi può fare uno sconto?"}}, {"id": "shop3", "cat": "shop", "ko": "이걸로 주세요", "rom": "i-geol-lo ju-se-yo", "kana": "イゴルロ ジュセヨ", "t": {"ko": "이걸로 주세요", "en": "I'll take this one, please.", "ja": "これください。", "zh": "我要这个。", "fr": "Je vais prendre celui-ci, s'il vous plaît.", "th": "ขออันนี้ครับ/คะ", "vi": "Cho tôi cái này.", "de": "Ich nehme das hier, bitte.", "it": "Prendo questo, per favore."}}, {"id": "shop4", "cat": "shop", "ko": "카드 되나요?", "rom": "ka-deu doe-na-yo?", "kana": "カドゥ ドゥェナヨ?", "t": {"ko": "카드 되나요?", "en": "Do you accept cards?", "ja": "カードは使えますか？", "zh": "可以刷卡吗？", "fr": "Vous acceptez les cartes ?", "th": "จ่ายบัตรเครดิตได้ไหม?", "vi": "Có thể quẹt thẻ không?", "de": "Kann ich mit Karte zahlen?", "it": "Posso pagare con la carta?"}}, {"id": "food1", "cat": "food", "ko": "메뉴판 주세요", "rom": "me-nyu-pan ju-se-yo", "kana": "メニュパン ジュセヨ", "t": {"ko": "메뉴판 주세요", "en": "Menu, please.", "ja": "メニューをください。", "zh": "请给我菜单。", "fr": "Le menu, s'il vous plaît.", "th": "ขอเมนูหน่อยครับ/คะ", "vi": "Cho tôi xem thực đơn.", "de": "Die Speisekarte, bitte.", "it": "Il menù, per favore."}}, {"id": "food2", "cat": "food", "ko": "포장해 주세요", "rom": "po-jang-hae ju-se-yo", "kana": "ポジャンヘ ジュセヨ", "t": {"ko": "포장해 주세요", "en": "To go, please.", "ja": "お持ち帰りでお願いします。", "zh": "请打包。", "fr": "À emporter, s'il vous plaît.", "th": "ขอห่อกลับบ้านครับ/คะ", "vi": "Cho tôi mang về nhé.", "de": "Zum Mitnehmen, bitte.", "it": "Da portare via, per favore."}}, {"id": "food3", "cat": "food", "ko": "물 좀 주세요", "rom": "mul jom ju-se-yo", "kana": "ムル ジョム ジュセヨ", "t": {"ko": "물 좀 주세요", "en": "Some water, please.", "ja": "お水をください。", "zh": "请给我水。", "fr": "De l'eau, s'il vous plaît.", "th": "ขอน้ำหน่อยครับ/คะ", "vi": "Cho tôi xin nước.", "de": "Wasser, bitte.", "it": "Dell'acqua, per favore."}}, {"id": "food4", "cat": "food", "ko": "계산할게요", "rom": "gye-san-hal-ge-yo", "kana": "ケサナルケヨ", "t": {"ko": "계산할게요", "en": "I'll pay now.", "ja": "お会計お願いします。", "zh": "我要结账。", "fr": "L'addition, s'il vous plaît.", "th": "คิดเงินด้วยครับ/คะ", "vi": "Cho tôi thanh toán.", "de": "Die Rechnung, bitte.", "it": "Il conto, per favore."}}, {"id": "move1", "cat": "move", "ko": "여기(이 주소)로 가 주세요", "rom": "yeo-gi (i ju-so)-ro ga ju-se-yo", "kana": "ヨギ(イ ジュソ)ロ ガ ジュセヨ", "t": {"ko": "여기(이 주소)로 가 주세요", "en": "Please take me to this address.", "ja": "ここ（この住所）まで行ってください。", "zh": "请去这里（这个地址）。", "fr": "Emmenez-moi à cette adresse, s'il vous plaît.", "th": "ไปที่อยู่นี้หน่อยครับ/คะ", "vi": "Làm ơn đưa tôi đến địa chỉ này.", "de": "Bitte bringen Sie mich zu dieser Adresse.", "it": "Mi porti a questo indirizzo, per favore."}}, {"id": "move2", "cat": "move", "ko": "화장실이 어디예요?", "rom": "hwa-jang-sil-i eo-di-ye-yo?", "kana": "ファジャンシリ オディエヨ?", "t": {"ko": "화장실이 어디예요?", "en": "Where is the restroom?", "ja": "トイレはどこですか？", "zh": "洗手间在哪里？", "fr": "Où sont les toilettes ?", "th": "ห้องน้ำอยู่ที่ไหน?", "vi": "Nhà vệ sinh ở đâu?", "de": "Wo ist die Toilette?", "it": "Dov'è il bagno?"}}, {"id": "move3", "cat": "move", "ko": "천천히 말해 주세요", "rom": "cheon-cheon-hi mal-hae ju-se-yo", "kana": "チョンチョニ マレ ジュセヨ", "t": {"ko": "천천히 말해 주세요", "en": "Please speak slowly.", "ja": "ゆっくり話してください。", "zh": "请说慢一点。", "fr": "Parlez lentement, s'il vous plaît.", "th": "พูดช้าๆ หน่อยได้ไหม?", "vi": "Hãy nói chậm hơn.", "de": "Bitte sprechen Sie langsam.", "it": "Parli più lentamente, per favore."}}, {"id": "move4", "cat": "move", "ko": "도와주세요!", "rom": "do-wa-ju-se-yo!", "kana": "ドワジュセヨ!", "t": {"ko": "도와주세요!", "en": "Help me, please!", "ja": "助けてください！", "zh": "请帮帮我！", "fr": "Aidez-moi, s'il vous plaît !", "th": "ช่วยด้วย!", "vi": "Giúp tôi với!", "de": "Helfen Sie mir bitte!", "it": "Aiutami, per favore!"}}];
+  var SP_TEXT = {"ko": {"title": "간단 회화 팁", "btn": "간단 회화 팁 열기", "lede": "쇼핑·식당·길찾기에서 바로 쓰는 한국어 12문장. 🔊로 듣고, 카드를 눌러 큰 글씨로 보여 주세요.", "all": "전체", "shop": "쇼핑·흥정", "food": "식당·카페", "move": "이동·길찾기·긴급", "listen": "듣기", "big": "크게 보여주기", "back": "목록", "close": "닫기", "bigHint": "상대방에게 화면을 보여 주세요", "speakAria": "한국어로 듣기"}, "en": {"title": "Quick Korean Phrases", "btn": "Open quick Korean phrases", "lede": "12 handy Korean sentences for shopping, restaurants and getting around. Tap 🔊 to hear them, or show a card in big text to the other person.", "all": "All", "shop": "Shopping · Bargaining", "food": "Food · Café", "move": "Getting around · Emergency", "listen": "Listen", "big": "Show big", "back": "List", "close": "Close", "bigHint": "Show this screen to the other person", "speakAria": "Listen in Korean"}, "ja": {"title": "かんたん韓国語フレーズ", "btn": "かんたん韓国語フレーズを開く", "lede": "ショッピング・食堂・道案内ですぐ使える韓国語12文。🔊で聞いたり、カードを大きく表示して相手に見せられます。", "all": "すべて", "shop": "ショッピング・値切り", "food": "食堂・カフェ", "move": "移動・道案内・緊急", "listen": "聞く", "big": "大きく表示", "back": "一覧", "close": "閉じる", "bigHint": "この画面を相手に見せてください", "speakAria": "韓国語で聞く"}, "zh": {"title": "实用韩语短句", "btn": "打开实用韩语短句", "lede": "购物、餐厅、问路时马上能用的12句韩语。点🔊听发音，也可以放大字体给店员看。", "all": "全部", "shop": "购物·砍价", "food": "餐厅·咖啡", "move": "交通·问路·紧急", "listen": "听", "big": "大字显示", "back": "列表", "close": "关闭", "bigHint": "请把屏幕给对方看", "speakAria": "用韩语听"}, "fr": {"title": "Phrases coréennes utiles", "btn": "Ouvrir les phrases coréennes utiles", "lede": "12 phrases coréennes à utiliser tout de suite : shopping, restaurant, déplacements. Écoutez avec 🔊, ou affichez une carte en grand pour la montrer.", "all": "Tout", "shop": "Shopping · marchandage", "food": "Restaurant · café", "move": "Déplacements · urgence", "listen": "Écouter", "big": "Afficher en grand", "back": "Liste", "close": "Fermer", "bigHint": "Montrez cet écran à votre interlocuteur", "speakAria": "Écouter en coréen"}, "th": {"title": "วลีเกาหลีใช้บ่อย", "btn": "เปิดวลีเกาหลีใช้บ่อย", "lede": "12 ประโยคเกาหลีที่ใช้ได้ทันทีเวลาช้อป กินข้าว หรือถามทาง แตะ 🔊 เพื่อฟัง หรือเปิดแบบตัวใหญ่ให้อีกฝ่ายดู", "all": "ทั้งหมด", "shop": "ช้อปปิ้ง · ต่อราคา", "food": "ร้านอาหาร · คาเฟ่", "move": "เดินทาง · ฉุกเฉิน", "listen": "ฟัง", "big": "แสดงตัวใหญ่", "back": "รายการ", "close": "ปิด", "bigHint": "โชว์หน้านี้ให้อีกฝ่ายดู", "speakAria": "ฟังเป็นภาษาเกาหลี"}, "vi": {"title": "Câu tiếng Hàn thông dụng", "btn": "Mở câu tiếng Hàn thông dụng", "lede": "12 câu tiếng Hàn dùng ngay khi mua sắm, ăn uống hay hỏi đường. Nhấn 🔊 để nghe, hoặc mở chữ lớn để đưa người kia xem.", "all": "Tất cả", "shop": "Mua sắm · trả giá", "food": "Nhà hàng · quán cà phê", "move": "Đi lại · khẩn cấp", "listen": "Nghe", "big": "Hiện chữ lớn", "back": "Danh sách", "close": "Đóng", "bigHint": "Đưa màn hình này cho người kia xem", "speakAria": "Nghe bằng tiếng Hàn"}, "de": {"title": "Koreanische Alltagsphrasen", "btn": "Koreanische Alltagsphrasen öffnen", "lede": "12 praktische koreanische Sätze für Shopping, Restaurant und unterwegs. Mit 🔊 anhören oder eine Karte groß anzeigen.", "all": "Alle", "shop": "Shopping · Handeln", "food": "Restaurant · Café", "move": "Unterwegs · Notfall", "listen": "Anhören", "big": "Groß anzeigen", "back": "Liste", "close": "Schließen", "bigHint": "Zeigen Sie dieses Bild der anderen Person", "speakAria": "Auf Koreanisch anhören"}, "it": {"title": "Frasi coreane utili", "btn": "Apri le frasi coreane utili", "lede": "12 frasi coreane pronte per acquisti, ristoranti e spostamenti. Ascoltale con 🔊 o mostra una scheda a caratteri grandi.", "all": "Tutte", "shop": "Shopping · contrattazione", "food": "Ristorante · bar", "move": "Spostamenti · emergenza", "listen": "Ascolta", "big": "Mostra grande", "back": "Elenco", "close": "Chiudi", "bigHint": "Mostra questo schermo all'altra persona", "speakAria": "Ascolta in coreano"}};
+  var spCat = 'all';
+
+  function spT() { return SP_TEXT[state.lang] || SP_TEXT.en || SP_TEXT.ko; }
+  function spEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function spHasTTS() {
+    return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  }
+  function spSpeak(text) {
+    try {
+      if (!spHasTTS()) return false;
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 0.9;
+      var vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      for (var i = 0; i < vs.length; i++) { if (vs[i] && /^ko/i.test(vs[i].lang || '')) { u.voice = vs[i]; break; } }
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function spPron(p) { return (state.lang === 'ja' && p.kana) ? p.kana : p.rom; }
+  function spMean(p) {
+    if (state.lang === 'ko') return p.t.en || '';
+    return p.t[state.lang] || p.t.en || '';
+  }
+  function spItemHtml(p, idx) {
+    var T = spT();
+    var mean = spMean(p);
+    return '<article class="sp-item" data-spid="' + spEsc(p.id) + '" data-spcat="' + spEsc(p.cat) + '">' +
+      '<p class="sp-ko" lang="ko">' + spEsc(p.ko) + '</p>' +
+      '<p class="sp-say">' + spEsc(spPron(p)) + '</p>' +
+      (mean ? '<p class="sp-mean"' + (state.lang === 'ko' ? ' lang="en"' : '') + '>' + spEsc(mean) + '</p>' : '') +
+      '<div class="sp-btns">' +
+        (spHasTTS() ? '<button type="button" class="sp-btn sp-speak" data-spspeak="' + idx + '" aria-label="' + spEsc(T.speakAria + ': ' + p.ko) + '">🔊 ' + spEsc(T.listen) + '</button>' : '') +
+        '<button type="button" class="sp-btn sp-bigbtn" data-spbig="' + idx + '" aria-label="' + spEsc(T.big + ': ' + p.ko) + '">🔎 ' + spEsc(T.big) + '</button>' +
+      '</div></article>';
+  }
+  function spChipsHtml() {
+    var T = spT();
+    var keys = ['all'].concat(SP_CATS);
+    return keys.map(function (k) {
+      var on = spCat === k;
+      var label = k === 'all' ? T.all : T[k];
+      return '<button type="button" class="sp-cat' + (on ? ' is-on' : '') + '" data-spcat="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        SP_CAT_ICON[k] + ' ' + spEsc(label) + '</button>';
+    }).join('');
+  }
+  function speechModalHtml() {
+    var T = spT();
+    return '<div class="sp-head"><h3 class="sp-title">🗣️ ' + spEsc(T.title) + '</h3>' +
+        '<button type="button" class="sp-close" data-act="modal-close" aria-label="' + spEsc(T.close) + '" title="' + spEsc(T.close) + '">✕</button></div>' +
+      '<p class="sp-lede">' + spEsc(T.lede) + '</p>' +
+      '<div class="sp-cats" role="group" aria-label="' + spEsc(T.title) + '">' + spChipsHtml() + '</div>' +
+      '<div class="sp-list" id="spList">' + SP_PHRASES.map(spItemHtml).join('') + '</div>';
+  }
+  function speechBigHtml(p, idx) {
+    var T = spT();
+    var mean = spMean(p);
+    return '<div class="sp-bighead">' +
+        '<button type="button" class="sp-back" id="spBackBtn">← ' + spEsc(T.back) + '</button>' +
+        '<span class="sp-gap"></span>' +
+        '<button type="button" class="sp-close" data-act="modal-close" aria-label="' + spEsc(T.close) + '" title="' + spEsc(T.close) + '">✕</button></div>' +
+      '<div class="sp-bigwrap">' +
+        '<p class="sp-big-ko" lang="ko">' + spEsc(p.ko) + '</p>' +
+        '<p class="sp-big-say">' + spEsc(spPron(p)) + '</p>' +
+        (mean ? '<p class="sp-big-mean"' + (state.lang === 'ko' ? ' lang="en"' : '') + '>' + spEsc(mean) + '</p>' : '') +
+        '<p class="sp-big-hint">' + spEsc(T.bigHint) + '</p>' +
+      '</div>' +
+      (spHasTTS() ? '<button type="button" class="sp-btn sp-speak sp-big-speak" data-spspeak="' + idx + '">🔊 ' + spEsc(T.listen) + '</button>' : '');
+  }
+  function spWire(root) {
+    var cats = root.querySelector('.sp-cats');
+    if (cats) {
+      cats.addEventListener('click', function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('.sp-cat') : null;
+        if (!b) return;
+        spCat = b.getAttribute('data-spcat') || 'all';
+        var btns = cats.querySelectorAll('.sp-cat');
+        for (var i = 0; i < btns.length; i++) {
+          var on = btns[i].getAttribute('data-spcat') === spCat;
+          btns[i].classList.toggle('is-on', on);
+          btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        var items = root.querySelectorAll('.sp-item');
+        for (var j = 0; j < items.length; j++) {
+          if (spCat === 'all' || items[j].getAttribute('data-spcat') === spCat) items[j].removeAttribute('hidden');
+          else items[j].setAttribute('hidden', '');
+        }
+      });
+    }
+    root.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var spk = t.closest('[data-spspeak]');
+      if (spk) {
+        var i1 = parseInt(spk.getAttribute('data-spspeak'), 10);
+        if (SP_PHRASES[i1]) spSpeak(SP_PHRASES[i1].ko);
+        return;
+      }
+      var big = t.closest('[data-spbig]');
+      if (big) {
+        var i2 = parseInt(big.getAttribute('data-spbig'), 10);
+        if (SP_PHRASES[i2]) openSpeechBig(SP_PHRASES[i2], i2);
+        return;
+      }
+      if (t.closest('#spBackBtn')) { openSpeechModal(); return; }
+    });
+  }
+  function openSpeechModal() {
+    openModal(speechModalHtml());
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) {
+      panel.classList.add('sp-card');
+      panel.setAttribute('aria-label', spT().title);
+      spWire(panel);
+    }
+  }
+  function openSpeechBig(p, idx) {
+    openModal(speechBigHtml(p, idx));
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) {
+      panel.classList.add('sp-card');
+      panel.classList.add('sp-bigcard');
+      panel.setAttribute('aria-label', p.ko);
+      spWire(panel);
+    }
+  }
+  var spFabBtn = document.getElementById('spFab');
+  if (spFabBtn) spFabBtn.addEventListener('click', openSpeechModal);
 
   /* ---------- share: copy link / native share / local QR ---------- */
   var toastTimer = null;

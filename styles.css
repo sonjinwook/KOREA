@@ -1233,7 +1233,7 @@ html[data-layout="pc"] .kto-facts > div{grid-template-columns:92px minmax(0, 1fr
 
 
 /* ── 💱 환율계산기 플로팅 버튼 + 모달 (환율 숫자: data.js FX_RATES · FX_UPDATED_AT) ── */
-.fx-fab{position:fixed; right:16px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:70; width:48px; height:48px; border-radius:999px; background:__CARD__; color:__TEXT__; border:1.5px solid __LINE__; display:grid; place-items:center; padding:0; box-shadow:0 6px 18px rgba(12,26,51,.22); cursor:pointer; transition:transform .12s ease-out; font-size:22px; line-height:1}
+.fx-fab{position:fixed; right:16px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:70; width:48px; height:48px; border-radius:999px; background:var(--card); color:var(--text); border:1.5px solid var(--fill-2); display:grid; place-items:center; padding:0; box-shadow:0 6px 18px rgba(12,26,51,.22); cursor:pointer; transition:transform .12s ease-out; font-size:22px; line-height:1}
 .fx-fab:active{transform:scale(.94)}
 .fx-fab span{display:block; line-height:1; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 html[data-layout="pc"] .fx-fab{right:28px; bottom:84px}
@@ -1297,3 +1297,42 @@ html[data-layout="pc"][data-fit="1"] .fx-fab{width:calc(48px / var(--fit-zoom, .
 .onsen-empty{padding:20px; text-align:center; color:var(--quiet); font-size:14px}
 html[data-layout="pc"] .onsen-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:start}
 html[data-layout="pc"] .onsen-facts > div{grid-template-columns:92px minmax(0, 1fr)}
+
+/* ---------- 🗣️ 간단 회화 팁 (플로팅 버튼 + 모달) ---------- */
+.sp-fab{position:fixed; right:16px; bottom:calc(132px + env(safe-area-inset-bottom)); z-index:70; width:48px; height:48px; border-radius:999px; background:var(--card); color:var(--text); border:1.5px solid var(--fill-2); display:grid; place-items:center; padding:0; box-shadow:0 6px 18px rgba(12,26,51,.22); cursor:pointer; transition:transform .12s ease-out; font-size:22px; line-height:1}
+.sp-fab:active{transform:scale(.94)}
+.sp-fab span{display:block; line-height:1; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+html[data-layout="pc"] .sp-fab{right:28px; bottom:140px}
+html[data-layout="pc"][data-fit="1"] .sp-fab{width:calc(48px / var(--fit-zoom, .5)); height:calc(48px / var(--fit-zoom, .5)); right:calc(28px / var(--fit-zoom, .5)); bottom:calc(140px / var(--fit-zoom, .5)); font-size:calc(22px / var(--fit-zoom, .5))}
+.modal-panel.sp-card{width:min(560px, 100%)}
+.modal-panel.sp-card.sp-bigcard{width:min(680px, 100%)}
+.sp-card .sp-head{display:flex; align-items:center; gap:10px; margin-bottom:2px}
+.sp-card .sp-title{flex:1; min-width:0; margin:0; font-size:18px; font-weight:800; line-height:1.3; color:var(--text)}
+.sp-card .sp-close{flex:none; width:44px; height:44px; border-radius:999px; border:0; background:var(--fill); color:var(--text); font-size:16px; font-weight:800; cursor:pointer; display:grid; place-items:center; padding:0}
+.sp-card .sp-lede{margin:0 0 12px; font-size:12.5px; font-weight:600; color:var(--quiet); line-height:1.5}
+.sp-card .sp-cats{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.sp-card .sp-cat{min-height:44px; border:1.5px solid var(--fill-2); border-radius:999px; background:var(--card); color:var(--text); font-family:inherit; font-size:12.5px; font-weight:800; padding:7px 12px; cursor:pointer}
+.sp-card .sp-cat.is-on{background:var(--key); color:var(--on-key); border-color:var(--key)}
+.sp-card .sp-cat:active{transform:scale(.96)}
+.sp-card .sp-list{display:grid; gap:10px}
+.sp-card .sp-item{border:1.5px solid var(--fill-2); border-radius:16px; padding:12px 14px; background:var(--fill)}
+.sp-card .sp-item[hidden]{display:none}
+.sp-card .sp-ko{margin:0; font-size:19px; font-weight:800; line-height:1.35; color:var(--text); letter-spacing:-.01em; word-break:keep-all; overflow-wrap:anywhere}
+.sp-card .sp-say{margin:3px 0 0; font-size:13px; font-weight:700; color:var(--key); line-height:1.4}
+.sp-card .sp-mean{margin:5px 0 0; font-size:13.5px; font-weight:600; color:var(--quiet); line-height:1.45}
+.sp-card .sp-sub{margin:3px 0 0; font-size:12px; font-weight:600; color:var(--quiet); line-height:1.4}
+.sp-card .sp-btns{display:flex; gap:8px; margin-top:10px}
+.sp-card .sp-btn{min-height:44px; padding:8px 14px; border-radius:12px; border:1.5px solid var(--fill-2); background:var(--card); color:var(--text); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; flex:1 1 0}
+.sp-card .sp-btn:active{transform:scale(.98)}
+.sp-card .sp-btn.sp-speak{flex:0 0 auto}
+.sp-card .sp-gap{flex:1 1 auto}
+.sp-card .sp-bighead{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+.sp-card .sp-back{min-height:44px; padding:0 14px; border-radius:999px; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:13.5px; font-weight:800; cursor:pointer}
+.sp-card .sp-bigwrap{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:min(46vh, 360px); padding:10px 4px}
+.sp-card .sp-big-ko{margin:0; font-size:clamp(34px, 9.5vw, 64px); font-weight:900; line-height:1.28; color:var(--text); letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere}
+.sp-card .sp-big-say{margin:14px 0 0; font-size:17px; font-weight:800; color:var(--key); line-height:1.4}
+.sp-card .sp-big-mean{margin:8px 0 0; font-size:16px; font-weight:700; color:var(--quiet); line-height:1.45}
+.sp-card .sp-big-sub{margin:5px 0 0; font-size:13.5px; font-weight:600; color:var(--quiet); line-height:1.45}
+.sp-card .sp-big-hint{margin:16px 0 0; font-size:12px; font-weight:600; color:var(--quiet)}
+.sp-card .sp-big-speak{width:100%}
+
