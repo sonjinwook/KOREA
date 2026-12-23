@@ -1376,3 +1376,92 @@ html[data-layout="pc"][data-fit="1"] .sp-fab{width:calc(48px / var(--fit-zoom, .
 .sp-card .sp-big-hint{margin:16px 0 0; font-size:12px; font-weight:600; color:var(--quiet)}
 .sp-card .sp-big-speak{width:100%}
 
+
+/* ===== 1st-person photo walkthrough (T1 · T2 · GMP · CJU · PUS · CJJ · YNY) ===== */
+.wk-card{background:var(--card); border-radius:22px; padding:12px; box-shadow:var(--shadow); min-width:0}
+.wk-airs{display:flex; gap:6px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.wk-airs::-webkit-scrollbar{display:none}
+.wk-air{flex:none; min-height:44px; padding:0 14px; border-radius:999px; background:var(--fill); color:var(--text); font-size:13px; font-weight:800; white-space:nowrap; transition:background .15s ease-out, transform .12s ease-out}
+.wk-air:active{transform:scale(.96)}
+.wk-air.is-on{background:var(--key); color:var(--on-key)}
+.wk-pick{display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:6px; align-items:center}
+.wk-pick-row{display:flex; align-items:center; gap:8px; min-width:0; max-width:100%}
+.wk-pick-lbl{flex:none; font-size:12px; font-weight:800; color:var(--quiet); white-space:nowrap}
+.wk-chips{display:flex; gap:6px; overflow-x:auto; min-width:0; padding:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.wk-chips::-webkit-scrollbar{display:none}
+.wk-chip{flex:none; display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:0 13px; border-radius:999px; background:var(--fill); color:var(--text); font-size:12.5px; font-weight:800; white-space:nowrap; transition:background .15s ease-out, transform .12s ease-out}
+.wk-chip:active{transform:scale(.96)}
+.wk-chip.is-on{background:var(--key); color:var(--on-key)}
+.wk-chip.wk-dest.is-on{background:var(--t2); color:var(--on-t2)}
+.wk-stage{position:relative; margin-top:10px; border-radius:16px; overflow:hidden; background:#0E2344; aspect-ratio:16 / 9; min-width:0}
+.wk-stage .wk-img{display:block; width:100%; height:100%; object-fit:cover}
+.wk-tl{position:absolute; left:8px; top:8px; display:flex; flex-direction:column; gap:4px; align-items:flex-start; max-width:72%; pointer-events:none}
+.wk-sign{display:inline-block; background:rgba(12,26,51,.86); color:#fff; font-size:11.5px; font-weight:800; line-height:1.25; padding:5px 9px; border-radius:8px; letter-spacing:.01em; box-shadow:0 4px 12px rgba(0,0,0,.28); overflow-wrap:anywhere}
+.wk-meta{display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,.94); color:#0C1A33; font-size:11px; font-weight:800; line-height:1.2; padding:4px 8px; border-radius:999px; box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.wk-count{position:absolute; right:8px; top:8px; background:rgba(12,26,51,.86); color:#FFD34E; font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px; line-height:1.25; pointer-events:none}
+.wk-arrow{position:absolute; left:64%; top:66%; width:58px; height:auto; transform:translate(-50%,-50%); pointer-events:none; filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.wk-arrow.dir-left{transform:translate(-50%,-50%) rotate(-90deg)}
+.wk-arrow.dir-right{transform:translate(-50%,-50%) rotate(90deg)}
+.wk-arrow.dir-down{transform:translate(-50%,-50%) rotate(180deg)}
+.wk-arrow .wa{fill:none; stroke:#FFE14D; stroke-width:11; stroke-linecap:round; stroke-linejoin:round; opacity:.3; animation:wkChev 1.15s linear infinite}
+.wk-arrow .wa2{animation-delay:.2s}
+.wk-arrow .wa3{animation-delay:.4s}
+@keyframes wkChev{0%{opacity:.22}35%{opacity:1}70%{opacity:.35}100%{opacity:.22}}
+.wk-guide{position:absolute; left:8px; bottom:8px; display:flex; align-items:flex-end; gap:5px; max-width:78%; pointer-events:none}
+.wk-av{flex:none; width:34px; height:42px; filter:drop-shadow(0 3px 5px rgba(0,0,0,.4)); animation:wkBob .9s ease-in-out infinite alternate}
+.wk-av svg{display:block; width:100%; height:100%}
+.wk-say{display:inline-block; background:#fff; color:#0C1A33; font-size:12px; font-weight:800; line-height:1.3; padding:6px 10px; border-radius:12px; border-bottom-left-radius:4px; box-shadow:0 5px 14px rgba(0,0,0,.28); max-width:100%; animation:wkPop .32s ease-out}
+@keyframes wkBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes wkPop{from{transform:translateY(6px) scale(.94); opacity:.2}to{transform:none; opacity:1}}
+.wk-prog{margin-top:10px; height:8px; border-radius:999px; background:var(--fill); overflow:hidden}
+.wk-prog i{display:block; height:100%; border-radius:999px; background:var(--key); transition:width .28s ease-out}
+.wk-nav{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px}
+.wk-btn{flex:1 1 0; min-width:0; min-height:46px; padding:0 12px; border-radius:999px; background:var(--fill); color:var(--text); font-size:13px; font-weight:800; white-space:nowrap; transition:transform .12s ease-out, background .15s ease-out}
+.wk-btn:active{transform:scale(.96)}
+.wk-btn.key{background:var(--key); color:var(--on-key)}
+.wk-btn:disabled{opacity:.4}
+.wk-dots{flex:1 1 100%; order:-1; display:flex; justify-content:center; gap:6px; min-width:0}
+.wk-dot{width:44px; height:44px; border-radius:999px; background:var(--fill); color:var(--text); font-size:14px; font-weight:800; display:grid; place-items:center; transition:background .15s ease-out, transform .12s ease-out}
+.wk-dot:active{transform:scale(.94)}
+.wk-dot.is-on{background:var(--key); color:var(--on-key)}
+.wk-body{margin-top:12px; display:grid; gap:12px; min-width:0}
+.wk-info{min-width:0}
+.wk-kicker{margin:0; font-size:12px; font-weight:800; color:var(--key); line-height:1.4}
+.wk-t{margin:4px 0 0; font-size:19px; font-weight:800; line-height:1.35; letter-spacing:-.01em}
+.wk-d{margin:6px 0 0; font-size:14.5px; line-height:1.65; color:var(--quiet)}
+.wk-branch{margin-top:12px; padding-top:10px; border-top:1px solid var(--fill-2)}
+.wk-branch-lbl{display:block; font-size:12px; font-weight:800; color:var(--quiet); margin-bottom:2px}
+.wk-steps{list-style:none; margin:0; padding:0; display:grid; gap:6px; min-width:0}
+.wk-step{min-width:0}
+.wk-step-btn{display:flex; gap:10px; align-items:center; width:100%; text-align:left; min-height:44px; padding:6px 8px; border-radius:14px; background:var(--fill); transition:background .15s ease-out}
+.wk-step.is-on .wk-step-btn{background:var(--card); box-shadow:inset 0 0 0 1.5px var(--key)}
+.wk-step-no{flex:none; width:26px; height:26px; border-radius:999px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-size:13px; font-weight:800; line-height:1}
+.wk-step.is-on .wk-step-no{background:var(--t2); color:var(--on-t2)}
+.wk-step-b{min-width:0; display:block}
+.wk-step-b b{display:block; font-size:13.5px; font-weight:800; line-height:1.3}
+.wk-step-b span{display:block; font-size:11px; color:var(--quiet); line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.wk-hint{margin:10px 2px 0; font-size:12px; color:var(--quiet); line-height:1.45}
+html[data-layout="pc"] .wk-card{padding:16px; display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); column-gap:20px; align-items:start}
+html[data-layout="pc"] .wk-airs, html[data-layout="pc"] .wk-pick{grid-column:1 / -1}
+html[data-layout="pc"] .wk-stage{grid-column:1; grid-row:3; margin-top:10px}
+html[data-layout="pc"] .wk-arrow{width:84px}
+html[data-layout="pc"] .wk-sign{font-size:13px}
+html[data-layout="pc"] .wk-meta{font-size:12px}
+html[data-layout="pc"] .wk-say{font-size:14px}
+html[data-layout="pc"] .wk-av{width:42px; height:52px}
+html[data-layout="pc"] .wk-prog{grid-column:1; grid-row:4}
+html[data-layout="pc"] .wk-nav{grid-column:1; grid-row:5; flex-wrap:nowrap}
+html[data-layout="pc"] .wk-dots{flex:0 1 auto; order:2; justify-content:flex-end}
+html[data-layout="pc"] .wk-prev{order:1; flex:0 0 auto}
+html[data-layout="pc"] .wk-next{order:3; flex:0 0 auto}
+html[data-layout="pc"] .wk-body{grid-column:2; grid-row:3 / span 3; display:block; margin-top:14px}
+html[data-layout="pc"] .wk-steps{margin-top:14px}
+html[data-layout="pc"] .wk-t{font-size:24px}
+html[data-layout="pc"] .wk-d{font-size:15.5px}
+@media (max-width: 350px){ .wk-sign{font-size:10.5px} .wk-say{font-size:11px} .wk-arrow{width:48px} .wk-av{width:30px; height:38px} }
+@media (prefers-reduced-motion: reduce){ .wk-arrow .wa, .wk-av, .wk-say{animation:none !important} }
+
+/* airport hero carousel — 6 airports: the named chips scroll sideways instead of squeezing */
+.hc-dots{justify-content:flex-start; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:2px}
+.hc-dots::-webkit-scrollbar{display:none}
+.hc-dot{flex:none}
