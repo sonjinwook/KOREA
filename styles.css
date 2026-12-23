@@ -1262,3 +1262,38 @@ html[data-layout="pc"][data-fit="1"] .fx-fab{width:calc(48px / var(--fit-zoom, .
 .fx-card .fx-all-list li{color:var(--quiet)}
 .fx-card .fx-all-list b{color:var(--text)}
 .fx-card .fx-note{margin:10px 0 0; font-size:11.5px; line-height:1.5; color:var(--quiet)}
+
+/* ---------- ♨️ onsen (한국 온천) ---------- */
+.onsen-filter{display:grid; gap:6px; margin:4px 0 14px}
+.onsen-filter-lbl{font-size:11.5px; font-weight:800; color:var(--quiet); letter-spacing:.01em; margin:0 2px}
+.onsen-filter .chips{flex-wrap:wrap; overflow:visible; padding:2px 0 4px; gap:6px}
+.onsen-filter .chip{background:var(--card); box-shadow:var(--shadow); font-weight:700; min-height:40px}
+.onsen-filter .chip[aria-pressed="true"]{background:var(--key); color:var(--on-key); box-shadow:none}
+.onsen-legend{font-size:12px; color:var(--quiet); line-height:1.45; margin:2px 2px 0}
+.onsen-grid{display:grid; gap:12px; min-width:0}
+.onsen-card{padding:0; overflow:hidden; scroll-margin-top:84px; min-width:0; border-top:4px solid var(--key)}
+.onsen-body{padding:14px 16px 16px; min-width:0}
+.onsen-top{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.onsen-region{font-size:11.5px; font-weight:800; color:var(--key); background:var(--fill); border-radius:999px; padding:4px 10px; line-height:1.2}
+.onsen-verify{font-size:11px; font-weight:700; color:var(--quiet); background:var(--card); border:1px solid var(--fill-2); border-radius:999px; padding:3px 9px; line-height:1.2}
+.onsen-name{font-size:20px; font-weight:800; letter-spacing:-.01em; margin-top:8px; line-height:1.25; overflow-wrap:anywhere}
+.onsen-area{font-size:12.5px; font-weight:700; color:var(--quiet); margin-top:2px}
+.onsen-why{font-size:15px; font-weight:700; line-height:1.5; margin-top:10px; letter-spacing:-.01em}
+.onsen-facts{margin:10px 0 0; display:grid; gap:6px; border-top:1px solid var(--fill-2); padding-top:10px}
+.onsen-facts > div{display:grid; grid-template-columns:76px minmax(0, 1fr); gap:8px}
+.onsen-facts dt{font-size:11.5px; font-weight:800; color:var(--quiet); line-height:1.5; padding-top:1px}
+.onsen-facts dd{font-size:13px; line-height:1.5; margin:0; min-width:0; overflow-wrap:anywhere}
+.onsen-facts dd .onsen-tel{color:var(--key); font-weight:800}
+.onsen-tip{font-size:12.5px; color:var(--quiet); line-height:1.5; margin-top:8px; background:var(--fill); border-radius:12px; padding:8px 10px; overflow-wrap:anywhere}
+.onsen-tip b{color:var(--text); margin-right:4px}
+.onsen-addr-row{margin-top:10px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px}
+.onsen-addr-lbl{font-size:11.5px; font-weight:800; color:var(--quiet)}
+.onsen-addr{font-size:15px; font-weight:800; line-height:1.4; letter-spacing:-.01em; overflow-wrap:anywhere}
+.onsen-map{margin-top:10px; display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:999px; font-size:13px; font-weight:800}
+.onsen-src{margin:10px 0 0; font-size:11.5px; color:var(--quiet); line-height:1.6; display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline}
+.onsen-src span{font-weight:800}
+.onsen-src a{color:var(--key); font-weight:700; text-decoration:none; border-bottom:1px solid transparent; min-height:28px; display:inline-flex; align-items:center; gap:2px}
+.onsen-src a:active{border-bottom-color:var(--key)}
+.onsen-empty{padding:20px; text-align:center; color:var(--quiet); font-size:14px}
+html[data-layout="pc"] .onsen-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:start}
+html[data-layout="pc"] .onsen-facts > div{grid-template-columns:92px minmax(0, 1fr)}

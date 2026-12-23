@@ -30,10 +30,10 @@
   var SITE_URL = 'https://sonjinwook.github.io/KOREA/';
   var QR_SRC = 'assets/ktrip-qr.svg';
   var SISTERS = D.sisters || [];
-  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', tab: 'kag.tab', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot', seoularea: 'kag.seoularea', ktoregion: 'kag.ktoregion', ktocat: 'kag.ktocat' };
+  var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', tab: 'kag.tab', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot', seoularea: 'kag.seoularea', ktoregion: 'kag.ktoregion', ktocat: 'kag.ktocat', onsreg: 'kag.onsreg' };
   var TAB_OF_ID = {
     'sec-videos': 'arrival', 'sec-checklist': 'arrival', 'sec-maps': 'arrival',
-    'sec-seoul': 'seoul', 'sec-hubs': 'seoul', 'sec-kto': 'seoul',
+    'sec-seoul': 'seoul', 'sec-hubs': 'seoul', 'sec-kto': 'seoul', 'sec-onsen': 'seoul',
     'sec-rail': 'transit', 'sec-bus': 'transit', 'sec-ferry': 'transit',
     'sec-subway': 'metro', 'sec-transit': 'metro', 'sec-essentials': 'metro',
     'sec-jeju-spots': 'seoul', 'sec-jeju-course': 'seoul',
@@ -50,6 +50,7 @@
   var BUS_SLOTS = ['all'].concat(SLOT_KEYS);
   var KTO_REGIONS = (D.kto && D.kto.regions) || ['all'];
   var KTO_CATS = (D.kto && D.kto.cats) || ['all'];
+  var ONSEN_REGIONS = (D.onsen && D.onsen.regions) || ['all'];
   /* which scenes of the 5-min checklist video cover each checklist step (scene index → start time) */
   var STEP_SCENES = {
     exchange: [{ i: 2, l: 'T1' }, { i: 5, l: 'T2' }],
@@ -135,6 +136,7 @@
     seoulArea: safeSession(SESSION.seoularea, ['seoul', 'jeju']) || ((safeSession(SESSION.airport, AIRPORTS) || 'icn') === 'cju' ? 'jeju' : 'seoul'),
     ktoRegion: safeSession(SESSION.ktoregion, KTO_REGIONS) || 'all',
     ktoCat: safeSession(SESSION.ktocat, KTO_CATS) || 'all',
+    onsenRegion: safeSession(SESSION.onsreg, ONSEN_REGIONS) || 'all',
     sel: null,
     carDir: 'next',
     langOpen: false,
@@ -1200,6 +1202,16 @@
         add('kto', kit.name, kit.area, khay, { scroll: '#sec-kto', flash: '#kto-' + kid, kto: kid });
       });
     }
+    if (D.onsen && tx.onsen && tx.onsen.spots) {
+      D.onsen.order.forEach(function (oid) {
+        var oit = tx.onsen.spots[oid], ometa = D.onsen.items[oid];
+        if (!oit || !ometa) return;
+        var ohay = [oit.name, oit.area, oit.why, oit.hours, oit.fee, oit.closed, oit.tip, ometa.addr, ometa.mapq, oid,
+          'onsen hot spring spa sauna jjimjilbang 온천 사우나 温泉 温泉 桑拿',
+          allNames(function (x) { return (x.onsen && x.onsen.spots && x.onsen.spots[oid]) ? x.onsen.spots[oid].name + ' ' + x.onsen.spots[oid].area : ''; })].join(' ');
+        add('onsen', oit.name, oit.area, ohay, { scroll: '#sec-onsen', flash: '#onsen-' + oid, onsen: oid });
+      });
+    }
     tx.jeju.transport.areas.forEach(function (a, i) {
       add('jeju', a.dest, a.time, [a.dest, a.mode, a.time, a.where, a.fare].join(' '), { airport: 'cju', scroll: '#sec-jeju-transport', flash: '#jarea' + i });
     });
@@ -1322,6 +1334,10 @@
       /* show the card even if a region/theme filter was active */
       state.ktoRegion = 'all'; ssSet(SESSION.ktoregion, 'all');
       state.ktoCat = 'all'; ssSet(SESSION.ktocat, 'all');
+    }
+    else if (go.onsen || go.scroll === '#sec-onsen') {
+      state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul');
+      state.onsenRegion = 'all'; ssSet(SESSION.onsreg, 'all');
     }
     else if (go.hub || go.scroll === '#sec-seoul' || go.scroll === '#sec-hubs') { state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul'); }
     if (go.terminal) { state.terminal = go.terminal; ssSet(SESSION.terminal, go.terminal); }
@@ -1526,6 +1542,57 @@
       '<p class="route-note">' + esc(tx.sourceNote) + '</p></section>';
   }
 
+  /* ---------- ♨️ 한국 온천 — 당일치기 노천탕·사우나 (2026-12-23) ---------- */
+  function onsenMapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
+  function renderOnsenCard(id, tx) {
+    var O = D.onsen, meta = O.items[id], it = tx.spots[id];
+    if (!meta || !it) return '';
+    var lb = tx.labels;
+    var src = (meta.src || []).map(function (s) {
+      var kind = (lb.src && lb.src[s.k]) || s.k;
+      return '<a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc(kind) + '<span aria-hidden="true">↗</span></a>';
+    }).join('');
+    var rows = '';
+    [['hours', it.hours], ['closed', it.closed], ['fee', it.fee], ['parking', it.parking]].forEach(function (r) {
+      if (!r[1]) return;
+      rows += '<div><dt>' + esc(lb[r[0]]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    });
+    rows += '<div><dt>' + esc(lb.tel) + '</dt><dd><a class="onsen-tel" href="tel:' + esc(String(meta.tel).replace(/[^0-9+]/g, '')) + '">' + esc(meta.tel) + '</a></dd></div>';
+    return '<article class="card onsen-card" id="onsen-' + esc(id) + '" data-region="' + esc(meta.region) + '">' +
+      '<div class="onsen-body">' +
+        '<div class="onsen-top"><span class="onsen-region">♨️ ' + esc(tx.regions[meta.region]) + '</span>' +
+          '<span class="onsen-verify">' + esc(lb.verify) + '</span></div>' +
+        '<h3 class="onsen-name">' + esc(it.name) + '</h3>' +
+        '<p class="onsen-area">' + esc(it.area) + '</p>' +
+        '<p class="onsen-why">' + esc(it.why) + '</p>' +
+        '<dl class="onsen-facts">' + rows + '</dl>' +
+        (it.tip ? '<p class="onsen-tip"><b>' + esc(lb.tip) + '</b> ' + esc(it.tip) + '</p>' : '') +
+        '<div class="onsen-addr-row"><span class="onsen-addr-lbl">' + esc(lb.addr) + '</span>' +
+          '<b class="onsen-addr">' + esc(meta.addr) + '</b></div>' +
+        '<a class="btn key onsen-map" href="' + esc(onsenMapUrl(meta.mapq)) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.map) + '</a>' +
+        '<p class="onsen-src"><span>' + esc(lb.source) + '</span> ' + src + '</p>' +
+      '</div></article>';
+  }
+  function renderOnsen() {
+    var O = D.onsen, tx = c().onsen;
+    if (!O || !tx) return '';
+    var reg = O.regions.indexOf(state.onsenRegion) >= 0 ? state.onsenRegion : 'all';
+    var shown = O.order.filter(function (id) { return reg === 'all' || (O.items[id] && O.items[id].region === reg); });
+    var chips = O.regions.map(function (r) {
+      return '<button type="button" class="chip" data-onsreg="' + esc(r) + '" aria-pressed="' + (r === reg) + '">' + esc(tx.regions[r]) + '</button>';
+    }).join('');
+    var cards = shown.map(function (id) { return renderOnsenCard(id, tx); }).join('');
+    return '<section class="sec onsen-sec" id="sec-onsen">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<div class="onsen-filter">' +
+        '<span class="onsen-filter-lbl">' + esc(tx.regionLabel) + '</span>' +
+        '<div class="chips" role="group" aria-label="' + esc(tx.regionLabel) + '">' + chips + '</div>' +
+        '<p class="onsen-legend">' + esc(fmt(tx.count, { n: shown.length })) + '</p>' +
+      '</div>' +
+      (shown.length ? '<div class="onsen-grid" id="onsenGrid">' + cards + '</div>' : '<p class="card onsen-empty" id="onsenGrid">' + esc(tx.empty) + '</p>') +
+      '<p class="route-note">' + esc(tx.sourceNote) + '</p></section>';
+  }
+
   function renderSeoul() {
     var tx = c().seoul;
     return '<section class="sec" id="sec-seoul">' +
@@ -1605,9 +1672,9 @@
     if (state.seoulArea === 'jeju') return sw + renderJejuSpots() + renderJejuCourses();
     if (state.airport === 'gmp') {
       var note = (c().gmp || {}).note || {};
-      return sw + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') + renderKto() + renderHubNav() + renderHubs();
+      return sw + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') + renderKto() + renderOnsen() + renderHubNav() + renderHubs();
     }
-    return sw + renderKto() + renderHubNav() + renderSeoul() + renderHubs();
+    return sw + renderKto() + renderOnsen() + renderHubNav() + renderSeoul() + renderHubs();
   }
 
   function renderOtherHero(key) {
@@ -2523,6 +2590,7 @@
     if (id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0) return 'seoul';
     if (id.indexOf('hubCard') === 0) return 'seoul';
     if (id.indexOf('kto-') === 0) return 'seoul';
+    if (id.indexOf('onsen-') === 0) return 'seoul';
     if (id.indexOf('jarea') === 0) return 'arrival';
     return null;
   }
@@ -2867,7 +2935,7 @@
     }
   }
 
-  var CLICK_SEL = '[data-tab],[data-seoularea],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-carprev],[data-carnext],[data-ktoregion],[data-ktocat],[data-flowact],[data-flowstep],[data-flowspot]';
+  var CLICK_SEL = '[data-tab],[data-seoularea],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-carprev],[data-carnext],[data-ktoregion],[data-ktocat],[data-onsreg],[data-flowact],[data-flowstep],[data-flowspot]';
 
   document.addEventListener('input', function (e) {
     var t = e.target;
@@ -3106,6 +3174,12 @@
     if (d.ktocat) {
       if (KTO_CATS.indexOf(d.ktocat) >= 0 && d.ktocat !== state.ktoCat) {
         state.ktoCat = d.ktocat; ssSet(SESSION.ktocat, d.ktocat); render();
+      }
+      return;
+    }
+    if (d.onsreg) {
+      if (ONSEN_REGIONS.indexOf(d.onsreg) >= 0 && d.onsreg !== state.onsenRegion) {
+        state.onsenRegion = d.onsreg; ssSet(SESSION.onsreg, d.onsreg); render();
       }
       return;
     }
