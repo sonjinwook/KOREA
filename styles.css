@@ -1465,3 +1465,104 @@ html[data-layout="pc"] .wk-d{font-size:15.5px}
 .hc-dots{justify-content:flex-start; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:2px}
 .hc-dots::-webkit-scrollbar{display:none}
 .hc-dot{flex:none}
+
+/* ============================================================
+   🎴 compact info cards (2026-12-23) — big-number stat pills,
+   hanbok tip bubbles, [자세히 보기 ▾] accordion, declutter
+   ============================================================ */
+:root{ --cx-v:#7C3AED; --cx-v-soft:rgba(124,58,237,.12); }
+@media (prefers-color-scheme: dark){ :root{ --cx-v:#B79BFF; --cx-v-soft:rgba(183,155,255,.16); } }
+
+.cx-stats{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; min-width:0}
+.cx-stat{display:inline-flex; align-items:center; gap:6px; padding:7px 11px 7px 9px; border-radius:14px; background:var(--fill); min-width:0; max-width:100%}
+.cx-stat-ico{font-size:14px; line-height:1; flex:none}
+.cx-stat-t{display:flex; flex-direction:column; min-width:0; text-align:left}
+.cx-stat-t b{font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:19px; font-weight:700; line-height:1.1; letter-spacing:-.005em; color:var(--text); overflow-wrap:anywhere}
+.cx-stat-sub{font-size:11px; font-weight:700; color:var(--quiet); line-height:1.3; margin-top:1px; overflow-wrap:anywhere}
+.cx-stat-t i{font-style:normal; font-size:10.5px; font-weight:800; color:var(--quiet); line-height:1.25; margin-top:2px; letter-spacing:.01em}
+.cx-stat.tone-b{background:color-mix(in srgb, var(--key) 12%, var(--card))} .cx-stat.tone-b b{color:var(--key)}
+.cx-stat.tone-t{background:color-mix(in srgb, var(--t2) 13%, var(--card))} .cx-stat.tone-t b{color:var(--t2)}
+.cx-stat.tone-g{background:color-mix(in srgb, var(--green) 13%, var(--card))} .cx-stat.tone-g b{color:var(--green)}
+.cx-stat.tone-a{background:color-mix(in srgb, var(--amber) 15%, var(--card))} .cx-stat.tone-a b{color:var(--amber)}
+.cx-stat.tone-r{background:color-mix(in srgb, var(--red) 13%, var(--card))} .cx-stat.tone-r b{color:var(--red)}
+.cx-stat.tone-v{background:var(--cx-v-soft)} .cx-stat.tone-v b{color:var(--cx-v)}
+.cx-stats-lg .cx-stat{padding:9px 13px 9px 11px; border-radius:16px; flex:1 1 140px}
+.cx-stats-lg .cx-stat-t b{font-size:24px}
+.cx-compare{margin-bottom:10px}
+
+.cx-tip{display:flex; align-items:flex-start; gap:8px; margin-top:12px; min-width:0}
+.cx-tip-av{flex:none; width:30px; height:36px; border-radius:12px; background:linear-gradient(160deg, #FFEACB 0%, #FFD3DF 100%); display:grid; place-items:center; overflow:hidden; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.cx-tip-av svg{width:21px; height:27px; display:block}
+.cx-tip-b{position:relative; flex:1; min-width:0; background:var(--fill); border-radius:4px 14px 14px 14px; padding:8px 11px; font-size:12.5px; line-height:1.5; font-weight:600; color:var(--text); overflow-wrap:anywhere}
+.cx-tip-k{display:inline-block; margin-right:6px; padding:1px 7px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:10px; font-weight:800; vertical-align:1px; white-space:nowrap}
+
+.cx-toggle{display:flex; align-items:center; justify-content:center; gap:5px; width:100%; min-height:44px; margin-top:12px; padding:0 14px; border-radius:14px; background:var(--fill); color:var(--key); font-size:13px; font-weight:800; border:0; cursor:pointer; transition:background .15s ease, transform .12s ease-out, color .15s ease-out}
+.cx-toggle:active{transform:scale(.985)}
+.cx-toggle.is-open{background:var(--key); color:var(--on-key)}
+.cx-tg-ar{font-size:11px; line-height:1; transform:translateY(-1px)}
+.cx-more{margin-top:6px; padding-top:10px; border-top:1px dashed var(--fill-2); min-width:0}
+.cx-more[hidden]{display:none !important}
+.cx-gate .cx-toggle{margin-top:8px}
+.cx-gate .cx-more{margin-top:2px}
+
+.cx-route-badge{display:inline-flex; align-items:center; gap:3px; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:800; line-height:1.35; white-space:nowrap}
+.cx-route-badge.b-fast{background:color-mix(in srgb, var(--amber) 18%, var(--card)); color:var(--amber)}
+.cx-route-badge.b-cheap{background:color-mix(in srgb, var(--green) 16%, var(--card)); color:var(--green)}
+
+.cx-recs{margin-top:12px}
+.cx-recs-t{display:block; font-size:11px; font-weight:800; color:var(--quiet); letter-spacing:.02em; margin:0 2px 5px}
+.cx-recs-row{display:grid; gap:6px}
+.cx-rec{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 5px; padding:8px 11px; border-radius:12px; background:var(--fill); font-size:12.5px; line-height:1.45}
+.cx-rec-ico{flex:none}
+.cx-rec i{font-style:normal; font-weight:800; color:var(--quiet)}
+.cx-rec i:not(:last-child)::after{content:" →"; color:var(--faint); font-weight:700}
+.cx-rec b{font-weight:800; color:var(--text)}
+
+.cx-notes{display:grid; gap:6px; margin:0 0 4px; padding:0; list-style:none; font-size:12.5px; color:var(--quiet); line-height:1.5}
+.cx-notes b{color:var(--text)}
+
+.cx-path{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:10px 0 0; padding:0; counter-reset:cxstep}
+.cx-path li{display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; background:var(--fill); font-size:12px; font-weight:800; line-height:1.3; color:var(--text)}
+.cx-path li::before{counter-increment:cxstep; content:counter(cxstep); display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; background:var(--key); color:var(--on-key); font-size:10px; font-weight:800}
+.cx-path li:not(:last-child)::after{content:"→"; margin-left:2px; color:var(--faint)}
+
+.cx-ul{margin:0; padding:0; list-style:none}
+.cx-ul li{position:relative; padding:10px 0 10px 16px; font-size:13.5px; line-height:1.5}
+.cx-ul li + li{border-top:1px solid var(--fill-2)}
+.cx-ul li::before{content:""; position:absolute; left:2px; top:17px; width:6px; height:6px; border-radius:50%; background:var(--key)}
+.cx-ul.muted li::before{background:var(--faint)}
+.cx-listcard, .cx-kvcard{padding:12px 16px}
+.cx-kvcard .kv + .cx-toggle{margin-top:10px}
+
+/* slimmer photo banners inside compact cards */
+.cx .kto-photo img{aspect-ratio:16 / 7}
+.cx .stay-photo img{aspect-ratio:16 / 7}
+.cx .hub-gallery .photo img, .cx .spot-gallery .photo img{aspect-ratio:16 / 7}
+.cx .kto-body, .cx .onsen-body, .cx .stay-body{padding:14px 16px 16px}
+.cx .kto-name, .cx .onsen-name, .cx .stay-name{font-size:19px; margin-top:6px}
+.cx .kto-badge{margin-top:8px}
+.cx .rail-h:first-child, .cx-more > .kto-why:first-child, .cx-more > .onsen-why:first-child, .cx-more > .stay-why:first-child{margin-top:2px}
+.cx-more .kto-why{margin-top:0}
+.cx-more .onsen-why, .cx-more .stay-why{margin-top:0}
+.cx-more .kto-facts, .cx-more .onsen-facts, .cx-more .stay-facts{margin-top:10px}
+.cx-more .hroutes{margin-top:8px}
+.cx-more .hub-notice{margin-top:0}
+.cx-more .banner{margin-bottom:10px}
+.cx-more .sub-links{margin-top:2px}
+
+/* declutter: lighter meta blocks */
+.jcourse .cx-stats{margin-top:8px}
+.jcourse .cx-tip{margin-top:10px}
+.jnote h4{margin-bottom:4px}
+.jnote .cx-toggle{margin-top:8px}
+.cx-more .bus-slots{margin-top:10px}
+.cx-more .bus-fares{margin-top:8px}
+.cx-more .bus-meta{margin-top:2px}
+.cx-more .ferry-lead{margin-top:0}
+.station-card .st-map{margin-top:10px}
+.station-card .st-flow{margin-top:4px}
+.card.rail-book.cx h3{margin-bottom:4px}
+.rail-book .sub-links{margin-top:8px}
+.cx-chk .chk-lead{margin-top:4px}
+.chk.cx-chk .cx-toggle{margin-top:10px}
+.cx-stat.cx-stat-long .cx-stat-t b{font-size:14px; font-weight:700; line-height:1.35; letter-spacing:0}

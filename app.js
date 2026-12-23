@@ -138,6 +138,7 @@
     ktoCat: safeSession(SESSION.ktocat, KTO_CATS) || 'all',
     onsenRegion: safeSession(SESSION.onsreg, ONSEN_REGIONS) || 'all',
     sel: null,
+    openMore: {},
     carDir: 'next',
     langOpen: false,
     flowTarget: {},
@@ -175,6 +176,156 @@
     return String(tpl).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
   }
   function r1(n) { return Math.round(n * 10) / 10; }
+  /* ---------- 🎴 compact info cards: big-number stats, hanbok tip bubble, [자세히 보기] accordion ---------- */
+  var CX_TEXT = {"ko": {"more": "자세히 보기", "less": "접기", "tipTag": "한복 꿀팁", "recTag": "이런 분께 추천", "best": "가장 빠름", "cheap": "가성비", "tips": {"kto": ["사진 명당은 입구 근처! 오전 일찍 가면 사람이 확 줄어요 📸", "폐장 1시간 전엔 입장 마감 — 서두르지 말고 여유 있게 출발하세요!"], "onsen": ["수건·세안도구는 챙겨 가세요. 현장 매점에도 있어요 🧖", "노천탕은 해 질 무렵이 제일 운치 있어요 ♨️"], "stay": ["테마 객실이 있는 곳은 예약할 때 미리 문의하면 골라 잡기 좋아요 🛏️", "짐 보관 되는지 체크! 체크아웃 후에도 가볍게 다닐 수 있어요 🎒"], "hub": ["리무진은 티머니 태그가 안 돼요 — 매표소나 무인발권기에서 표를 사세요! 🎫", "AREX 일반열차는 티머니로 바로 탑승, 서울역에서 갈아타면 가장 저렴해요 💳"], "jeju": ["일출 명소는 해 뜨기 1시간 전 도착이 포인트! 🌅", "급행버스는 교통카드 거리비례 요금 — 내릴 때 꼭 태그하세요 🚌"], "station": ["큰 캐리어는 락커에 맡기고 가볍게 한 바퀴! 🎒", "승강장은 보통 출발 15~20분 전에 확정 — 전광판을 확인하세요!"], "rail": ["좌석은 출발 1개월 전 07:00 오픈! 주말 서울–부산은 조기 매진돼요 🚄", "자동발매기는 출발 10분 전에 닫혀요 — 창구나 앱을 이용하세요!"], "bus": ["T-money로 바로 타는 건 빈 좌석 있을 때만! 주말엔 미리 예매하세요 🚌", "경부·영동선은 서울고속버스터미널, 호남선은 센트럴시티 — 터미널이 달라요!"], "ferry": ["여권 실물 필수! 출항 30분~1시간 전에 터미널 도착하세요 🛳️", "겨울 동해는 결항이 잦아요 — 출항 당일 아침 운항 정보를 꼭 확인!"], "chk": ["24시간 창구부터 먼저! 낮 창구는 06:00~22:00이에요 ⏰", "줄 서지 말고 준비물 먼저 체크! 하나씩 누르면 완료 돼요 ✅"], "sub": ["AREX에서 4호선 갈아타면 명동·홍대 한 번에! 🚇", "노선 색만 기억해도 길 찾기가 쉬워져요 🎨"], "transit": ["기후동행카드는 공항에서 못 사요 — 티머니 먼저 챙기세요! 💳", "하루 2번 이상 탄다면 기후동행카드가 이득이에요!"], "gate": ["게이트 번호 큰 글씨만 따라가면 길 잃을 일 없어요! 🚪", "출발 시간 1시간 전에는 공항에 도착하세요!"], "ess": ["줄 서기 싫으면 미리 예약! 이륙 전에 바로 켜세요 ✈️", "QR 코드만 보여 주면 바로 입장이에요 📱"]}}, "en": {"more": "See more", "less": "Show less", "tipTag": "Hanbok tip", "recTag": "Best for", "best": "Fastest", "cheap": "Best value", "tips": {"kto": ["Photo spot is near the entrance — go early and you'll skip the crowd 📸", "Last entry is an hour before closing, so leave yourself some time!"], "onsen": ["Bring a towel and your own toiletries — the shop has them too 🧖", "Sunset is the most scenic soak in the open-air bath ♨️"], "stay": ["Themed rooms fill up — ask the hotel when you book 🛏️", "Check if they hold luggage so you can travel light after check-out 🎒"], "hub": ["You can't tap T-money on the limousine — buy a ticket at the counter or kiosk! 🎫", "All-stop AREX takes T-money; transfer at Seoul Station for the cheapest ride 💳"], "jeju": ["For sunrise spots, arrive an hour before the sun comes up 🌅", "Express buses are distance-based — tap on and off with your card 🚌"], "station": ["Drop the big bags in a locker and explore light! 🎒", "Platforms are usually posted 15–20 min before departure — check the board!"], "rail": ["Seats open at 07:00 one month ahead — weekend Seoul–Busan sells out fast 🚄", "Ticket machines close 10 min before departure — use the counter or app!"], "bus": ["T-money boarding only works if there's an empty seat — book ahead on weekends 🚌", "Gyeongbu/Gangwon routes leave from the Express Terminal; Honam from Central City!"], "ferry": ["Bring your actual passport! Be at the terminal 30–60 min before sailing 🛳️", "East Sea winter ferries get cancelled often — check on the morning of sailing!"], "chk": ["Hit the 24-hour counters first — daytime desks run 06:00–22:00 ⏰", "No queues needed here: tick each item as you go ✅"], "sub": ["AREX → Line 4 gets you to Myeongdong and Hongdae in one go 🚇", "Just remember the line colours and you'll find your way 🎨"], "transit": ["You can't buy the Climate Card at the airport — get T-money first! 💳", "Riding twice a day or more? The Climate Card pays off!"], "gate": ["Follow the big gate number and you can't get lost 🚪", "Be at the airport an hour before departure!"], "ess": ["Skip the queue by booking ahead — turn it on right after landing ✈️", "Just show the QR code and walk in 📱"]}}, "ja": {"more": "詳細を見る", "less": "閉じる", "tipTag": "韓服ワンポイント", "recTag": "こんな人におすすめ", "best": "最速", "cheap": "コスパ最強", "tips": {"kto": ["写真のベストスポットは入口近く！午前中なら人がぐっと少ないです 📸", "閉館1時間前に入場締切 — 余裕をもって出発しましょう！"], "onsen": ["タオルと洗面用具は持参がおすすめ。売店でも買えます 🧖", "露天風呂は夕暮れ時がいちばん風情があります ♨️"], "stay": ["テーマ別の客室は予約時にホテルへ相談すると選びやすいです 🛏️", "荷物預かりを確認！チェックアウト後も身軽に動けます 🎒"], "hub": ["リムジンはT-moneyタッチ不可 — 券売所か券売機で切符を買いましょう！ 🎫", "AREX普通列車はT-moneyで乗車OK、ソウル駅乗換が一番お得 💳"], "jeju": ["日の出スポットは日の出1時間前に到着がカギ！ 🌅", "急行バスは距離制 — 降りるときも必ずタッチしましょう 🚌"], "station": ["大きな荷物はロッカーへ預けて身軽に観光！ 🎒", "ホームは出発15〜20分前に決まるのが普通 — 発車案内板を確認！"], "rail": ["座席は1か月前の07:00から販売開始！週末のソウル–釜山は早く売り切れます 🚄", "券売機は出発10分前に販売終了 — 窓口かアプリで！"], "bus": ["T-moneyで乗れるのは空席があるときだけ！週末は事前予約を 🚌", "京釜・嶺東は高速ターミナル、湖南はセントラルシティ — ターミナルが違います！"], "ferry": ["パスポート実物必須！出港30分〜1時間前にターミナルへ 🛳️", "冬の東海は欠航が多い — 当日の朝に運航情報を確認！"], "chk": ["24時間の窓口をまずチェック — 昼の窓口は06:00〜22:00 ⏰", "並ばずに準備物をチェック！タップするだけで完了 ✅"], "sub": ["AREXから4号線に乗り換えれば明洞・弘大へ一本！ 🚇", "路線カラーを覚えるだけでも道案内がぐっと楽に 🎨"], "transit": ["気候同行カードは空港では買えません — まずT-moneyを！ 💳", "1日2回以上乗るなら気候同行カードがお得！"], "gate": ["ゲート番号の大きな表示をたどれば迷いません 🚪", "出発の1時間前には空港に到着しましょう！"], "ess": ["並びたくなければ事前予約！着陸後すぐオンに ✈️", "QRコードを見せるだけで入場OK 📱"]}}, "zh": {"more": "查看详情", "less": "收起", "tipTag": "韩服小贴士", "recTag": "推荐给这样的你", "best": "最快", "cheap": "性价比", "tips": {"kto": ["最佳机位在入口附近！早上来人会少很多 📸", "闭馆前1小时停止入场——提前出发更从容！"], "onsen": ["毛巾和洗漱用品记得带！现场小店也有卖 🧖", "露天温泉黄昏时最有氛围 ♨️"], "stay": ["主题房可选，预订时记得先问问酒店 🛏️", "确认行李寄存——退房后也能轻装出门 🎒"], "hub": ["机场大巴不能刷T-money——请到售票处或自助机买票！ 🎫", "AREX普通列车可用T-money，到首尔站换乘最省钱 💳"], "jeju": ["看日出请提前1小时到！ 🌅", "急行巴士按里程收费——下车也别忘了刷卡 🚌"], "station": ["大件行李寄存在储物柜，轻松逛街！ 🎒", "站台一般出发前15~20分钟才公布，看电子屏！"], "rail": ["座位提前1个月07:00开售！周末首尔—釜山很快售罄 🚄", "自助售票机出发前10分钟停售——用窗口或App！"], "bus": ["T-money直接上车仅限有空位时！周末请提前预订 🚌", "京釜·岭东在高速客运站，湖南在Central City——不是同一个站！"], "ferry": ["必须带护照原件！开船前30~60分钟到码头 🛳️", "冬季东海常停航——开船当天早上先查运行信息！"], "chk": ["先找24小时窗口——白天窗口06:00~22:00 ⏰", "不用排队，把东西一项项勾选就行 ✅"], "sub": ["AREX换乘4号线，明洞·弘大直达！ 🚇", "记住线路颜色，找路就轻松多了 🎨"], "transit": ["机场买不到气候同行卡——先备好T-money！ 💳", "一天坐2次以上，气候同行卡更划算！"], "gate": ["跟着大大的登机口号码走，不会迷路 🚪", "提前1小时到机场吧！"], "ess": ["不想排队就提前预订！落地就打开 ✈️", "出示QR码即可入场 📱"]}}, "fr": {"more": "Voir plus", "less": "Réduire", "tipTag": "Astuce hanbok", "recTag": "Idéal pour", "best": "Le plus rapide", "cheap": "Meilleur prix", "tips": {"kto": ["Le meilleur spot photo est près de l'entrée — venez tôt 📸", "Dernière entrée une heure avant la fermeture — partez tranquille !"], "onsen": ["Serviette et trousse de toilette : à prendre, la boutique en vend aussi 🧖", "Le coucher du soleil est le moment le plus magique pour le bain en plein air ♨️"], "stay": ["Chambres à thème : demandez à l'hôtel au moment de réserver 🛏️", "Vérifiez la consigne à bagages — on voyage léger après le check-out 🎒"], "hub": ["Pas de T-money dans le limousine — prenez un billet au guichet ou à la borne ! 🎫", "L'AREX omnibus accepte T-money ; changement à Seoul Station = le moins cher 💳"], "jeju": ["Pour le lever du soleil, arrivez une heure avant 🌅", "Bus express : tarif à la distance — tapez aussi à la descente 🚌"], "station": ["Déposez les gros sacs au casier et promenez-vous léger ! 🎒", "Le quai est annoncé 15–20 min avant — regardez les écrans !"], "rail": ["Les places ouvrent à 07:00 un mois avant — le week-end se vend vite 🚄", "Les bornes ferment 10 min avant le départ — guichet ou appli !"], "bus": ["T-money direct seulement s'il reste une place — réservez le week-end 🚌", "Gyeongbu/Gangwon : terminal Express ; Honam : Central City — deux gares différentes !"], "ferry": ["Passeport physique obligatoire ! Au terminal 30–60 min avant 🛳️", "En hiver, les traversées de la mer de l'Est sont souvent annulées — vérifiez le matin même !"], "chk": ["Commencez par les guichets 24 h — en journée, 06:00–22:00 ⏰", "Pas de file : cochez chaque étape au fur et à mesure ✅"], "sub": ["AREX → ligne 4 : Myeongdong et Hongdae d'un coup 🚇", "Retenez juste les couleurs des lignes, ça simplifie tout 🎨"], "transit": ["La Climate Card ne s'achète pas à l'aéroport — prenez d'abord T-money ! 💳", "Deux trajets ou plus par jour ? La Climate Card vaut le coup !"], "gate": ["Suivez le grand numéro de porte, impossible de se perdre 🚪", "Soyez à l'aéroport 1 h avant le départ !"], "ess": ["Évitez la file : réservez à l'avance — activez dès l'atterrissage ✈️", "Montrez le QR code et entrez 📱"]}}, "th": {"more": "ดูเพิ่มเติม", "less": "ย่อ", "tipTag": "ทริคชุดฮันบก", "recTag": "เหมาะสำหรับ", "best": "เร็วที่สุด", "cheap": "คุ้มที่สุด", "tips": {"kto": ["มุมถ่ายรูปสวยอยู่ใกล้ทางเข้า มาเช้าคนจะน้อยลง 📸", "ปิดรับเข้าชม 1 ชั่วโมงก่อนปิด — ออกเดินทางเผื่อเวลาไว้!"], "onsen": ["พกผ้าและของใช้ส่วนตัวมาด้วย ร้านในที่ก็มีขาย 🧖", "บ่อ露天ตอนพระอาทิตย์ตกบรรยากาศดีที่สุด ♨️"], "stay": ["ห้องแบบมีธีม ถามโรงแรมตอนจองจะเลือกได้ง่าย 🛏️", "เช็กว่าฝากกระเป๋าได้ไหม จะได้เที่ยวเบา ๆ หลังเช็กเอาต์ 🎒"], "hub": ["รถลีมูซีนแตะ T-money ไม่ได้ — ซื้อตั๋วที่เคาน์เตอร์หรือตู้ขายตั๋ว! 🎫", "AREX ขบวนธรรมดาใช้ T-money ได้ ต่อที่สถานีโซลประหยัดสุด 💳"], "jeju": ["จุดชมพระอาทิตย์ขึ้น มาก่อนพระอาทิตย์ขึ้น 1 ชั่วโมง! 🌅", "รถด่วนคิดตามระยะทาง — แตะบัตรทั้งขึ้นและลง 🚌"], "station": ["ฝากกระเป๋าใบใหญ่ไว้ในล็อกเกอร์ แล้วเที่ยวแบบเบา ๆ! 🎒", "ชานชาลามักประกาศก่อนออก 15–20 นาที — ดูป้ายไฟ!"], "rail": ["ที่นั่งเปิดจอง 07:00 ก่อนเดินทาง 1 เดือน — เสาร์อาทิตย์โซล–ปูซานเต็มเร็ว 🚄", "ตู้ขายตั๋วปิดก่อนออก 10 นาที — ใช้เคาน์เตอร์หรือแอป!"], "bus": ["แตะ T-money ขึ้นได้เฉพาะเมื่อมีที่นั่งว่าง — วันหยุดจองล่วงหน้า 🚌", "สายคย็องบู/ย็องดงขึ้นที่สถานี Express ส่วนโฮนัมขึ้น Central City — คนละสถานี!"], "ferry": ["ต้องพกพาสปอร์ตตัวจริง! ถึงท่าเรือก่อนออกเรือ 30–60 นาที 🛳️", "ทะเลตะวันออกหน้าหนาวยกเลิกบ่อย — เช้าวันออกเรือเช็กข้อมูลวิ่งเรือ!"], "chk": ["เริ่มที่เคาน์เตอร์ 24 ชั่วโมงก่อน — เคาน์เตอร์กลางวัน 06:00–22:00 ⏰", "ไม่ต้องต่อคิว แค่กดเช็กทีละอย่างก็เสร็จ ✅"], "sub": ["AREX ต่อสาย 4 ไปมย็องดง·ฮงแดได้ในเที่ยวเดียว 🚇", "จำสีของแต่ละสายไว้ หาทางง่ายขึ้นเยอะ 🎨"], "transit": ["การ์ด Climate ซื้อที่สนามบินไม่ได้ — เตรียม T-money ก่อน! 💳", "นั่งวันละ 2 ครั้งขึ้นไป การ์ด Climate คุ้มกว่า!"], "gate": ["เดินตามเลขประตูตัวใหญ่ ไม่มีทางหลง 🚪", "มาถึงสนามบินก่อนออก 1 ชั่วโมง!"], "ess": ["ไม่อยากต่อคิว จองล่วงหน้าเลย — เปิดใช้ได้ทันทีหลังลงเครื่อง ✈️", "โชว์ QR ก็เข้าได้เลย 📱"]}}, "vi": {"more": "Xem thêm", "less": "Thu gọn", "tipTag": "Mẹo hanbok", "recTag": "Phù hợp với", "best": "Nhanh nhất", "cheap": "Đáng tiền nhất", "tips": {"kto": ["Góc chụp đẹp ngay gần cổng vào — đi sớm sẽ vắng hẳn 📸", "Ngừng bán vé trước giờ đóng 1 tiếng — đi sớm cho thong thả!"], "onsen": ["Nhớ mang khăn và đồ vệ sinh cá nhân — cửa hàng ở đó cũng có bán 🧖", "Bồn lộ thiên đẹp nhất lúc hoàng hôn ♨️"], "stay": ["Phòng theo chủ đề có hạn — hỏi khách sạn ngay khi đặt 🛏️", "Hỏi xem có giữ hành lý không để nhẹ bước sau khi trả phòng 🎒"], "hub": ["Xe limousine không quẹt được T-money — mua vé ở quầy hoặc máy bán vé! 🎫", "Tàu AREX thường dùng được T-money, đổi ở ga Seoul là rẻ nhất 💳"], "jeju": ["Ngắm bình minh thì đến trước 1 tiếng! 🌅", "Xe buýt nhanh tính theo quãng đường — nhớ quẹt cả khi xuống 🚌"], "station": ["Gửi hành lý cồng kềnh vào tủ locker rồi đi chơi nhẹ nhõm! 🎒", "Sân ga thường công bố trước 15–20 phút — xem bảng điện tử!"], "rail": ["Ghế mở bán lúc 07:00 trước 1 tháng — cuối tuần Seoul–Busan hết rất nhanh 🚄", "Máy bán vé đóng trước 10 phút — dùng quầy hoặc ứng dụng!"], "bus": ["Quẹt T-money lên xe chỉ khi còn chỗ trống — cuối tuần nên đặt trước 🚌", "Tuyến Gyeongbu/Gangwon đi bến Express, Honam đi Central City — khác bến!"], "ferry": ["Bắt buộc mang hộ chiếu bản gốc! Có mặt trước giờ tàu chạy 30–60 phút 🛳️", "Biển Đông mùa đông hay hủy chuyến — sáng ngày đi nhớ kiểm tra lịch chạy!"], "chk": ["Ưu tiên quầy 24 giờ trước — quầy ban ngày 06:00–22:00 ⏰", "Không phải xếp hàng, chỉ tích từng mục là xong ✅"], "sub": ["AREX đổi sang tuyến 4 là tới Myeongdong, Hongdae một chuyến! 🚇", "Chỉ cần nhớ màu tuyến là tìm đường dễ hẳn 🎨"], "transit": ["Thẻ Climate không mua được ở sân bay — chuẩn bị T-money trước! 💳", "Đi từ 2 lượt/ngày trở lên thì thẻ Climate lời hơn!"], "gate": ["Đi theo số cổng thật to là không lạc 🚪", "Có mặt ở sân bay trước giờ bay 1 tiếng!"], "ess": ["Ngại xếp hàng thì đặt trước — vừa hạ cánh là bật ngay ✈️", "Chỉ cần đưa mã QR là vào được 📱"]}}, "de": {"more": "Mehr erfahren", "less": "Weniger anzeigen", "tipTag": "Hanbok-Tipp", "recTag": "Ideal für", "best": "Am schnellsten", "cheap": "Bester Preis", "tips": {"kto": ["Der Foto-Spot liegt gleich am Eingang — früh da sein lohnt sich 📸", "Letzter Einlass eine Stunde vor Schluss — lieber etwas früher los!"], "onsen": ["Handtuch und Toilettenartikel mitnehmen — im Laden gibt's auch welche 🧖", "Sonnenuntergang ist der schönste Moment im Freibad ♨️"], "stay": ["Themenzimmer sind gefragt — am besten beim Buchen nachfragen 🛏️", "Gepäckaufbewahrung checken: nach dem Check-out locker weiterreisen 🎒"], "hub": ["Im Limousine gilt kein T-money — Ticket am Schalter oder Automaten kaufen! 🎫", "AREX-Bummelzug nimmt T-money, Umstieg Seoul Station ist am günstigsten 💳"], "jeju": ["Für Sonnenaufgangs-Spots eine Stunde vorher da sein 🌅", "Expressbusse rechnen nach Distanz — beim Aussteigen auch tippen 🚌"], "station": ["Großes Gepäck ins Schließfach und leicht weiter! 🎒", "Gleise stehen meist 15–20 Min. vorher fest — auf die Anzeigetafel schauen!"], "rail": ["Plätze gibt es ab 07:00 einen Monat vorher — Wochenenden sind schnell weg 🚄", "Automaten schließen 10 Min. vor Abfahrt — Schalter oder App nutzen!"], "bus": ["T-money beim Einsteigen klappt nur bei freiem Platz — am Wochenende vorbuchen 🚌", "Gyeongbu/Gangwon: Express-Terminal, Honam: Central City — zwei verschiedene Terminals!"], "ferry": ["Reisepass im Original Pflicht! 30–60 Min. vor Abfahrt am Terminal 🛳️", "Im Winter fallen Ostsee-Fähren oft aus — am Morgen des Abfahrtstags prüfen!"], "chk": ["Erst die 24-h-Schalter abhaken — tagsüber 06:00–22:00 ⏰", "Keine Warteschlange: einfach Punkt für Punkt abhaken ✅"], "sub": ["AREX → Linie 4 bringt dich direkt nach Myeongdong und Hongdae 🚇", "Linienfarben merken — dann findest du dich leicht zurecht 🎨"], "transit": ["Die Climate Card gibt's nicht am Flughafen — zuerst T-money besorgen! 💳", "Ab zwei Fahrten am Tag lohnt sich die Climate Card!"], "gate": ["Einfach der großen Gate-Nummer folgen — so verläufst du dich nicht 🚪", "Eine Stunde vor Abflug am Flughafen sein!"], "ess": ["Keine Schlange: vorher buchen — direkt nach der Landung aktivieren ✈️", "QR-Code zeigen und reinspazieren 📱"]}}, "it": {"more": "Scopri di più", "less": "Chiudi", "tipTag": "Consiglio hanbok", "recTag": "Ideale per", "best": "Più veloce", "cheap": "Miglior prezzo", "tips": {"kto": ["Lo spot foto migliore è vicino all'ingresso — arriva presto 📸", "Ultimo ingresso un'ora prima della chiusura — parti con calma!"], "onsen": ["Porta asciugamano e cose da bagno — le vendono anche lì 🧖", "Il tramonto è il momento più bello per il bagno all'aperto ♨️"], "stay": ["Le camere a tema vanno a ruba — chiedi in hotel al momento di prenotare 🛏️", "Controlla il deposito bagagli per girare leggero dopo il check-out 🎒"], "hub": ["Sul limousine non si paga con T-money — compra il biglietto allo sportello o alla macchina! 🎫", "L'AREX ordinario accetta T-money; cambio a Seoul Station = la soluzione più economica 💳"], "jeju": ["Per l'alba arriva un'ora prima 🌅", "Bus express a tariffa chilometrica — passa la carta anche scendendo 🚌"], "station": ["Lascia le valigie grandi in armadietto e gira leggero! 🎒", "I binari si conoscono 15–20 min prima — controlla i tabelloni!"], "rail": ["I posti aprono alle 07:00 un mese prima — nel weekend Seoul–Busan va sold out 🚄", "Le macchine chiudono 10 min prima — usa sportello o app!"], "bus": ["T-money a bordo solo se c'è posto libero — prenota nel weekend 🚌", "Gyeongbu/Gangwon: terminal Express; Honam: Central City — due terminal diversi!"], "ferry": ["Passaporto cartaceo obbligatorio! Al terminal 30–60 min prima 🛳️", "D'inverno i traghetti del Mare dell'Est saltano spesso — controlla la mattina stessa!"], "chk": ["Inizia dagli sportelli 24 ore — di giorno 06:00–22:00 ⏰", "Niente code: spunta ogni voce mentre procedi ✅"], "sub": ["AREX → linea 4: Myeongdong e Hongdae in un colpo 🚇", "Basta ricordare i colori delle linee e ti orienti facile 🎨"], "transit": ["La Climate Card non si compra in aeroporto — prima prendi T-money! 💳", "Due corse o più al giorno? La Climate Card conviene!"], "gate": ["Segui il grande numero del gate e non ti perdi 🚪", "In aeroporto un'ora prima della partenza!"], "ess": ["Niente fila: prenota prima — attiva appena atterri ✈️", "Mostra il QR code ed entri 📱"]}}};
+  function cxT() { return CX_TEXT[state.lang] || CX_TEXT.en; }
+  function cxShort(s, max) {
+    s = String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    max = max || 30;
+    if (!s) return '';
+    var parts = s.split(/\s*[·•|]\s+|\s+\/\s+|\s+—\s+|\s+–\s+/);
+    var out = (parts[0] || s).replace(/\s*\(.*$/, '').trim();
+    if (out.length < 4) out = (parts[0] || s).trim();
+    if (out.length > max) {
+      var arrow = out.split(/\s*(?:→|->)\s*/);
+      if (arrow.length > 1 && arrow[0].length >= 6 && arrow[0].length <= max) out = arrow[0].trim();
+    }
+    if (out.length > max) {
+      var cut = out.slice(0, max - 1);
+      var sp = cut.lastIndexOf(' ');
+      if (sp > max * 0.55) cut = cut.slice(0, sp);
+      out = cut.replace(/[\s,·.;:]+$/, '') + '…';
+    }
+    return out;
+  }
+  function cxStat(big, label, tone, ico, sub) {
+    if (big == null || big === '') return '';
+    return '<span class="cx-stat tone-' + (tone || 'b') + (String(big).length > 13 ? ' cx-stat-long' : '') + '">' +
+      (ico ? '<span class="cx-stat-ico" aria-hidden="true">' + ico + '</span>' : '') +
+      '<span class="cx-stat-t"><b>' + esc(big) + '</b>' +
+      (sub ? '<span class="cx-stat-sub">' + esc(sub) + '</span>' : '') +
+      (label ? '<i>' + esc(label) + '</i>' : '') + '</span></span>';
+  }
+  function cxStats(list, cls) {
+    var out = (list || []).map(function (x) { return x ? cxStat(x[0], x[1], x[2], x[3], x[4]) : ''; }).join('');
+    return out ? '<div class="cx-stats' + (cls ? ' ' + cls : '') + '">' + out + '</div>' : '';
+  }
+  function cxTipBubble(cat, i) {
+    var t = cxT(), list = (t.tips && t.tips[cat]) || [];
+    if (!list.length) return '';
+    var txt = list[Math.abs(i || 0) % list.length];
+    return '<div class="cx-tip"><span class="cx-tip-av" aria-hidden="true">' + WALKER_SVG + '</span>' +
+      '<span class="cx-tip-b"><span class="cx-tip-k">' + esc(t.tipTag) + '</span>' + esc(txt) + '</span></div>';
+  }
+  function cxMore(id, detailHtml) {
+    if (!detailHtml) return '';
+    var open = !!(state.openMore && state.openMore[id]);
+    var t = cxT();
+    return '<button type="button" class="cx-toggle' + (open ? ' is-open' : '') + '" data-more="' + esc(id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + esc(id) + '">' +
+      '<span class="cx-tg-t">' + esc(open ? t.less : t.more) + '</span><span class="cx-tg-ar" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>' +
+      '<div class="cx-more" id="' + esc(id) + '"' + (open ? '' : ' hidden') + '>' + detailHtml + '</div>';
+  }
+  function cxSetOpen(id, open) {
+    var box = document.getElementById(id);
+    if (box) box.hidden = !open;
+    var btns = document.querySelectorAll('[data-more="' + id + '"]');
+    var t = cxT();
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.classList.toggle('is-open', !!open);
+      var lbl = b.querySelector('.cx-tg-t'), ar = b.querySelector('.cx-tg-ar');
+      if (lbl) lbl.textContent = open ? t.less : t.more;
+      if (ar) ar.textContent = open ? '▴' : '▾';
+    }
+    if (!state.openMore) state.openMore = {};
+    if (open) state.openMore[id] = 1; else delete state.openMore[id];
+  }
+  function cxToggle(id) { var box = document.getElementById(id); cxSetOpen(id, !box || box.hidden); }
+  function cxReveal(el) {
+    if (!el) return;
+    var box = null;
+    if (el.classList && el.classList.contains('cx-more')) box = el;
+    else if (el.closest) box = el.closest('.cx-more');
+    if (!box && el.querySelector) box = el.querySelector('.cx-more[hidden]');
+    if (box && box.hidden && box.id) cxSetOpen(box.id, true);
+  }
+  function cxMoney(s) {
+    var m = String(s || '').replace(/\u00a0/g, ' ').match(/(?:₩|KRW)\s?[\d,]+/i);
+    if (m) return m[0].replace(/\s+/g, ' ').replace(/^KRW\s?/i, '₩');
+    var m2 = String(s || '').match(/[\d,]+\s?(?:원|won|yen|円|元|บาท|đồng|동)/i);
+    return m2 ? m2[0] : '';
+  }
+  function cxFare(s) { var m = String(s || '').match(/₩[\d,]+(?:[~–-][₩\d,]+)?/); return m ? m[0] : cxShort(s, 16); }
+  function cxMoneyNum(s) { var m = cxMoney(s); var n = m.replace(/[^\d]/g, ''); return n ? parseInt(n, 10) : null; }
+  function cxMinNum(s) {
+    var m = String(s || '').match(/(\d+)\s*(?:시간|분|min|分|分钟|นาที|phút|Min\.?|minut)/i);
+    if (!m) return null;
+    /* "1시간 30분" → 90 */
+    var h = String(s || '').match(/(\d+)\s*(?:시간|hours?|hrs?|時間|小时|ชั่วโมง|giờ|Stunden?|ore)/i);
+    var mm = String(s || '').match(/(\d+)\s*(?:분|min|分|分钟|นาที|phút|Min\.?|minut)/i);
+    var v = 0;
+    if (h) v += parseInt(h[1], 10) * 60;
+    if (mm) v += parseInt(mm[1], 10);
+    return v || null;
+  }
+  function cxDur(s) {
+    var m = String(s || '').match(/(?:약\s*)?\d+(?:\s*[~–-]\s*\d+)?\s*(?:시간(?:\s*\d+\s*분)?|분|hours?|hrs?|時間|小时|ชั่วโมง|giờ|Stunden?|ore|min(?:utes?)?)/i);
+    return m ? m[0].trim() : '';
+  }
+  function cxRouteBadges(routes) {
+    var out = (routes || []).map(function () { return ''; });
+    if (!routes || routes.length < 2) return out;
+    var T = cxT();
+    var fnums = routes.map(function (r) { return cxMoneyNum(r.fare); });
+    var tnums = routes.map(function (r) { return cxMinNum((r.time || '') + ' ' + (r.fare || '')); });
+    function minOf(a) { var v = a.filter(function (n) { return n != null && n > 0; }); return v.length ? Math.min.apply(null, v) : null; }
+    function cnt(a, v) { return a.filter(function (n) { return n === v; }).length; }
+    var fmin = minOf(fnums), tmin = minOf(tnums);
+    routes.forEach(function (r, i) {
+      var b = '';
+      if (tmin != null && tnums[i] === tmin && cnt(tnums, tmin) === 1) b += '<span class="cx-route-badge b-fast">⚡ ' + esc(T.best) + '</span>';
+      if (fmin != null && fnums[i] === fmin && cnt(fnums, fmin) === 1) b += '<span class="cx-route-badge b-cheap">💰 ' + esc(T.cheap) + '</span>';
+      out[i] = b;
+    });
+    return out;
+  }
+  function cxRecList(items, cls) {
+    var arr = (items || []).map(function (q) {
+      var parts = String(q || '').split(/\s*(?:→|->|⇒)\s*/);
+      var who = parts.length > 1 ? parts[0] : '';
+      var what = parts.length > 1 ? parts.slice(1).join(' → ') : parts[0];
+      if (!what) return '';
+      return '<span class="cx-rec"><span class="cx-rec-ico" aria-hidden="true">👍</span>' +
+        (who ? '<i>' + esc(who) + '</i>' : '') + '<b>' + esc(what) + '</b></span>';
+    }).join('');
+    if (!arr) return '';
+    return '<div class="cx-recs' + (cls ? ' ' + cls : '') + '"><span class="cx-recs-t">' + esc(cxT().recTag) + '</span><div class="cx-recs-row">' + arr + '</div></div>';
+  }
+  function cxGate(g, gateWord, id) {
+    return '<article class="card gate cx-gate"><div class="gate-no"><span class="gate-word">' + esc(gateWord) + '</span>' + esc(g.gate) + '</div>' +
+      '<div class="gate-body"><h3>' + esc(g.title) + '</h3>' +
+      cxMore(id, '<ul>' + (g.rows || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>') +
+      '</div></article>';
+  }
+  function cxKvRows(rows) {
+    return '<dl class="kv">' + (rows || []).map(function (r) {
+      return '<div class="kv-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  function cxKvCard(rows, id) {
+    rows = rows || [];
+    if (rows.length <= 2) return '<div class="card cx-kvcard">' + cxKvRows(rows) + '</div>';
+    return '<div class="card cx-kvcard">' + cxKvRows(rows.slice(0, 2)) + cxMore(id, cxKvRows(rows.slice(2))) + '</div>';
+  }
+  function cxList(items, muted, id) {
+    items = items || [];
+    var cls = 'cx-ul' + (muted ? ' muted' : '');
+    function li(x) { return '<li>' + esc(x) + '</li>'; }
+    if (items.length <= 1) return '<div class="card cx-listcard"><ul class="' + cls + '">' + items.map(li).join('') + '</ul></div>';
+    return '<div class="card cx-listcard"><ul class="' + cls + '">' + items.slice(0, 1).map(li).join('') + '</ul>' +
+      cxMore(id, '<ul class="' + cls + '">' + items.slice(1).map(li).join('') + '</ul>') + '</div>';
+  }
 
   /* ---------- screen mode: 자동 / 📱 모바일 / 💻 PC ---------- */
   function layoutFor(view) {
@@ -702,29 +853,34 @@
             esc(tx.items[id].name) + '</button>';
         }).join('') + '</div></div>';
     }).join('');
-    var routes = (hub.routes || []).map(function (r) {
-      return '<article class="hroute">' +
-        '<div class="hroute-head"><span class="hroute-mode">' + esc(r.label) + '</span>' +
-        (r.fare ? '<span class="hroute-fare">' + esc(r.fare) + '</span>' : '') + '</div>' +
-        (r.time ? '<div class="hroute-time">' + esc(r.time) + '</div>' : '') +
-        (r.where ? '<div class="hroute-where">' + esc(r.where) + '</div>' : '') +
-        (r.note ? '<p class="hroute-note">' + esc(r.note) + '</p>' : '') + '</article>';
+    var rArr = hub.routes || [];
+    var badges = cxRouteBadges(rArr);
+    var notes = [];
+    var routes = rArr.map(function (r, ri) {
+      if (r.note) notes.push('<li><b>' + esc(r.label) + '</b> ' + esc(r.note) + '</li>');
+      return '<article class="hroute cx-route">' +
+        '<div class="hroute-head"><span class="hroute-mode">' + esc(r.label) + '</span>' + (badges[ri] || '') + '</div>' +
+        cxStats([[cxShort(r.fare, 20), '', 'g', '💰'], [cxShort(r.time, 24), '', 'b', '⏱']]) +
+        (r.where ? '<div class="hroute-where">📍 ' + esc(r.where) + '</div>' : '') +
+        '</article>';
     }).join('');
     var pending = (hub.pending && hub.pending.length) ?
       '<div class="hub-pending"><h4>' + esc(tx.soonTitle) + '</h4><ul>' +
       hub.pending.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' : '';
+    var detail = (notes.length ? '<ul class="cx-notes">' + notes.join('') + '</ul>' : '') + pending + hubExplore(hid);
 
     return '<section class="sec" id="sec-hubs">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       chips +
-      '<article class="card hub-card" id="hubCard">' +
-        '<div class="hub-head"><h3>' + esc(hub.name) + '</h3><span class="hub-tag">' + esc(hub.tag) + '</span></div>' +
+      '<article class="card hub-card cx" id="hubCard">' +
+        '<div class="hub-head"><h3>' + esc(hub.name) + '</h3></div>' +
         photoGallery(D.hubs.photos && D.hubs.photos[hid], tx.photoCaptions && tx.photoCaptions[hid], 'two-up hub-gallery') +
         '<p class="hub-lead">' + esc(hub.lead) + '</p>' +
         (hub.notice ? '<div class="banner hub-notice" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(hub.notice) + '</span></div>' : '') +
-        '<div class="hroutes">' + routes + '</div>' + pending +
+        '<div class="hroutes">' + routes + '</div>' +
+        cxTipBubble('hub', HUB_ORDER.indexOf(hid)) +
         hubAffiliate(hid) +
-        hubExplore(hid) +
+        cxMore('cm-hub-' + hid, detail) +
       '</article>' +
       '<p class="route-note">' + esc(tx.sourceNote) + '</p>' +
       '</section>';
@@ -836,6 +992,7 @@
         '<div class="sub-top"><span class="sub-note">' + esc(tx.note) + '</span>' +
         '<button type="button" class="btn key sub-zoom-btn" data-act="subway-zoom">' + esc(tx.zoom) + '</button></div>' +
         '<div class="sub-stage">' + subwaySVG(false) + '</div>' +
+        cxTipBubble('sub', 0) +
       '</div>' +
       '<div class="card sub-official"><h3>' + esc(tx.officialTitle) + '</h3><div class="sub-links">' + links + '</div></div>' +
       '</section>';
@@ -917,11 +1074,6 @@
     }
     if (dd.firstExtra) extras.push(fmt(tx.extraFirst || '{t}', { t: dd.firstExtra }));
     if (lineKey === 'honam' && dir === 'up') extras.push(tx.honamExtraUp);
-    var fl = '<div class="rail-fl">' +
-      '<div class="fl"><span class="fl-lbl">' + esc(tx.first) + '</span><span class="fl-val">' + esc(dd.first) + '</span><span class="fl-sub">→ ' + esc(dd.firstArr) + (ndF ? ' (' + esc(tx.nextDay) + ')' : '') + '</span></div>' +
-      '<div class="fl"><span class="fl-lbl">' + esc(tx.last) + '</span><span class="fl-val">' + esc(dd.last) + '</span><span class="fl-sub">→ ' + esc(dd.lastArr) + (ndL ? ' (' + esc(tx.nextDay) + ')' : '') + '</span></div>' +
-      '<div class="fl"><span class="fl-lbl">' + esc(tx.fastest) + '</span><span class="fl-val">' + esc(durRange(dd.fastest)) + '</span><span class="fl-sub">' + esc(fmt(tx.dailyCount, { n: dd.daily, m: dd.total })) + '</span></div>' +
-      '</div>';
     var extraHtml = extras.length ? '<p class="rail-extra">' + extras.map(esc).join(' · ') + '</p>' : '';
     var slotRows = SLOT_KEYS.map(function (sk) {
       var sl = dd.slots[sk];
@@ -945,7 +1097,7 @@
       return '<a class="sub-link" href="' + esc(b[1]) + '" target="_blank" rel="' + (b[0] === 'aff' ? 'sponsored ' : '') + 'noopener noreferrer">' +
         esc(b[2]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
     }).join('');
-    var stationCards = D.rail.stationOrder.map(function (sk) {
+    var stationCards = D.rail.stationOrder.map(function (sk, si) {
       var media = D.rail.stationMedia[sk], st = tx.stations[sk];
       var caps = st.photoCaptions || [];
       var gallery = '<div class="photo-gallery two-up rail-gallery">' + media.photos.map(function (src, i) {
@@ -955,35 +1107,51 @@
       var flowBlock = (sk === 'seoul' || sk === 'busan') && (c().flow || {})[sk]
         ? '<div class="st-flow"><h4 class="rail-h">' + esc(((c().flow || {})[sk] || {}).title || '') + '</h4>' + flowHtml(sk) + '</div>'
         : '';
-      return '<article class="card station-card" id="station-' + esc(sk) + '">' +
-        '<div class="hub-head"><h3>' + esc(st.name) + '</h3><span class="hub-tag">' + esc(st.tag) + '</span></div>' +
+      var stDetail = '<h4 class="rail-h">' + esc(st.diagramTitle) + '</h4>' + stationDiagramSVG(sk, st) +
+        '<div class="st-side"><h4 class="rail-h">' + esc(st.linesTitle) + '</h4><ul class="st-list">' + (st.lines || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="chk-tip st-tips"><b>' + esc(st.tipsTitle) + '</b><ul class="chk-list">' + (st.tips || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+      var tagStats = (st.tag || '').split(/\s+·\s+/).map(function (t, i) { return [t, '', ['v', 'b', 't', 'a'][i % 4], ['🚄', '🚇', '🚌', '🚶'][i % 4]]; });
+      return '<article class="card station-card cx" id="station-' + esc(sk) + '">' +
+        '<div class="hub-head"><h3>' + esc(st.name) + '</h3></div>' +
         gallery +
         '<p class="hub-lead">' + esc(st.lead) + '</p>' +
+        cxStats(tagStats) +
+        cxTipBubble('station', si) +
         flowBlock +
-        '<div class="st-layout"><div class="st-diagram"><h4 class="rail-h">' + esc(st.diagramTitle) + '</h4>' + stationDiagramSVG(sk, st) + '</div>' +
-        '<div class="st-side"><h4 class="rail-h">' + esc(st.linesTitle) + '</h4><ul class="st-list">' + (st.lines || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-        '<a class="btn ghost st-map" href="' + esc(media.maps) + '" target="_blank" rel="noopener noreferrer">' + esc(st.maps) + ' ↗</a></div></div>' +
-        '<div class="chk-tip st-tips"><b>' + esc(st.tipsTitle) + '</b><ul class="chk-list">' + (st.tips || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        '<a class="btn ghost st-map" href="' + esc(media.maps) + '" target="_blank" rel="noopener noreferrer">' + esc(st.maps) + ' ↗</a>' +
+        cxMore('cm-station-' + sk, stDetail) +
         '</article>';
     }).join('');
 
+    var railDetail = '<h4 class="rail-h">' + esc(tx.stopsTitle) + '</h4>' +
+      '<div class="rail-table-wrap"><table class="rail-stops"><thead><tr><th scope="col">' + esc(tx.stopCols.station) + '</th><th scope="col">' + esc(tx.stopCols.time) + '</th><th scope="col">' + esc(tx.stopCols.fare) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="rail-note">' + esc(tx.stopsNote) + '</p>' +
+      '<h4 class="rail-h">' + esc(tx.slotsTitle) + '</h4>' +
+      '<ul class="slot-list">' + slotRows + '</ul>' +
+      '<p class="rail-note">' + esc(tx.firstLastNote) + '</p>' +
+      '<div class="rail-srt"><h4 class="rail-h">' + esc(tx.srtTitle) + '</h4><p class="rail-note">' + esc(tx.srtSub) + '</p><ul class="srt-list">' + srtRows + '</ul></div>';
+
+    var tipIdx = (lineKey === 'gyeongbu') === (dir === 'down') ? 0 : 1;
     return '<section class="sec" id="sec-rail">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       lineTabs + dirSeg +
-      '<div class="card rail-card" id="railLineCard">' +
+      '<div class="card rail-card cx" id="railLineCard">' +
         '<div class="rail-head"><h3>' + esc(tx.lineNames[lineKey]) + '</h3><span class="rail-tag">' + esc(tx.lineTags[lineKey]) + '</span></div>' +
-        fl + extraHtml +
-        '<h4 class="rail-h">' + esc(tx.stopsTitle) + '</h4>' +
-        '<div class="rail-table-wrap"><table class="rail-stops"><thead><tr><th scope="col">' + esc(tx.stopCols.station) + '</th><th scope="col">' + esc(tx.stopCols.time) + '</th><th scope="col">' + esc(tx.stopCols.fare) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<p class="rail-note">' + esc(tx.stopsNote) + '</p>' +
-        '<h4 class="rail-h">' + esc(tx.slotsTitle) + '</h4>' +
-        '<ul class="slot-list">' + slotRows + '</ul>' +
-        '<p class="rail-note">' + esc(tx.firstLastNote) + '</p>' +
-        '<div class="rail-srt"><h4 class="rail-h">' + esc(tx.srtTitle) + '</h4><p class="rail-note">' + esc(tx.srtSub) + '</p><ul class="srt-list">' + srtRows + '</ul></div>' +
+        cxStats([
+          [durRange(dd.fastest), tx.fastest, 'b', '⚡'],
+          [dd.first, tx.first, 'g', '🌅'],
+          [dd.last, tx.last, 'a', '🌙'],
+          [cxShort(fmt(tx.dailyCount, { n: dd.daily, m: dd.total }), 15), '', 'v', '🚄']
+        ]) +
+        extraHtml +
+        cxTipBubble('rail', tipIdx) +
+        cxMore('cm-rail-' + lineKey + '-' + dir, railDetail) +
       '</div>' +
       '<h3 class="sub-h">' + esc(tx.stationCardsTitle) + '</h3>' + stationCards +
-      '<div class="card rail-book"><h3>' + esc(tx.bookingTitle) + '</h3><div class="sub-links">' + bookLinks + '</div>' +
-        '<h4 class="rail-h">' + esc(tx.tipsTitle) + '</h4><ul class="chk-list rail-tips">' + (tx.tips || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="card rail-book cx">' +
+        '<h3>' + esc(tx.bookingTitle) + '</h3><div class="sub-links">' + bookLinks + '</div>' +
+        cxMore('cm-rail-book', '<h4 class="rail-h">' + esc(tx.tipsTitle) + '</h4><ul class="chk-list rail-tips">' + (tx.tips || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>') +
+      '</div>' +
       '<p class="route-note">' + esc(tx.verified) + '</p>' +
       '</section>';
   }
@@ -1014,11 +1182,17 @@
     });
     return parts.join('');
   }
+  function busFareMin(r) {
+    var vals = Object.keys(r.fares || {}).map(function (k) { return Number(String(r.fares[k]).replace(/,/g, '')); })
+      .filter(function (n) { return isFinite(n) && n > 0; });
+    if (!vals.length) return '';
+    return '₩' + Math.min.apply(null, vals).toLocaleString('en-US');
+  }
   function renderBusResults() {
     var tx = c().rail.bus;
     var keys = busMatches();
     if (!keys.length) return '<p class="bus-empty">' + esc(tx.noResults) + '</p>';
-    return keys.map(function (rk) {
+    return keys.map(function (rk, bi) {
       var r = D.bus.routes[rk];
       var slotKeys = state.busSlot === 'all' ? SLOT_KEYS : [state.busSlot];
       var slotHtml = slotKeys.map(function (sk) {
@@ -1027,15 +1201,24 @@
         return '<div class="bus-slot"><span class="bs-name">' + esc(tx.slotNames[sk]) + '</span><span class="bs-val">' +
           esc(fmt(tx.slotLine, { n: sl.n, gap: gapStr(sl, tx), sample: sl.sample.join(', ') })) + '</span></div>';
       }).join('');
-      return '<article class="bus-card" id="busCard-' + esc(rk) + '" data-bus-card="' + esc(rk) + '">' +
-        '<div class="bus-head"><h4>' + esc(tx.dest[rk]) + '</h4><span class="bus-term">' + esc(tx.terminalShort[r.terminal]) + '</span></div>' +
-        '<div class="bus-meta">' +
+      var total = Object.keys(r.slots).reduce(function (a, k) { return a + (r.slots[k].n || 0); }, 0);
+      var detail = '<div class="bus-meta">' +
           '<span><b>' + esc(tx.firstLastLabel) + '</b> ' + esc(r.first) + ' – ' + esc(r.last) + (r.extra ? ' <em>(' + esc(fmt(tx.nightExtra, { t: r.extra })) + ')</em>' : '') + '</span>' +
           '<span><b>' + esc(tx.durLabel) + '</b> ' + esc(durRange(r.dur)) + '</span>' +
-          '<span>' + esc(fmt(tx.dailyLabel, { n: Object.keys(r.slots).reduce(function (a, k) { return a + (r.slots[k].n || 0); }, 0) })) + '</span>' +
+          '<span>' + esc(fmt(tx.dailyLabel, { n: total })) + '</span>' +
         '</div>' +
         '<div class="bus-fares"><b>' + esc(tx.fareLabel) + '</b> ' + busFareHtml(r, tx) + '</div>' +
-        '<div class="bus-slots"><div class="bus-slots-h">' + esc(tx.slotHeading) + '</div>' + slotHtml + '</div>' +
+        '<div class="bus-slots"><div class="bus-slots-h">' + esc(tx.slotHeading) + '</div>' + slotHtml + '</div>';
+      return '<article class="bus-card cx" id="busCard-' + esc(rk) + '" data-bus-card="' + esc(rk) + '">' +
+        '<div class="bus-head"><h4>' + esc(tx.dest[rk]) + '</h4><span class="bus-term">' + esc(tx.terminalShort[r.terminal]) + '</span></div>' +
+        cxStats([
+          [busFareMin(r), tx.fareLabel, 'g', '💰'],
+          [durRange(r.dur), tx.durLabel, 'b', '⏱'],
+          [r.first + '–' + r.last, tx.firstLastLabel, 'a', '🕐'],
+          [fmt(tx.dailyLabel, { n: total }), '', 'v', '🚌']
+        ]) +
+        cxTipBubble('bus', bi) +
+        cxMore('cm-bus-' + rk, detail) +
         '</article>';
     }).join('');
   }
@@ -1063,7 +1246,7 @@
         '<div class="bus-count" id="busCount" aria-live="polite">' + esc(fmt(tx.resultsCount, { n: keys.length })) + '</div>' +
         '<div id="busResults">' + renderBusResults() + '</div>' +
       '</div>' +
-      '<div class="card rail-book"><h3>' + esc(tx.bookTitle) + '</h3><ol class="bus-book-list">' + tx.bookRows.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+      '<div class="card rail-book cx"><h3>' + esc(tx.bookTitle) + '</h3>' + cxMore('cm-bus-book', '<ol class="bus-book-list">' + tx.bookRows.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>') + '</div>' +
       '<p class="route-note">' + esc(tx.note) + '</p>' +
       '</section>';
   }
@@ -1078,42 +1261,53 @@
   function renderFerry() {
     var tx = c().ferry;
     if (!tx || !D.ferry) return '';
-    var altCards = D.ferry.jejuAltOrder.map(function (k) {
+    var altCards = D.ferry.jejuAltOrder.map(function (k, ai) {
       var fc = tx.altCards[k];
-      return '<article class="card ferry-card" id="ferry-' + esc(k) + '">' +
-        '<div class="hub-head"><h4>' + esc(fc.name) + '</h4><span class="ferry-tag">' + esc(fc.tag) + '</span></div>' +
-        '<p class="ferry-lead">' + esc(fc.lead) + '</p>' +
+      var dur = cxDur(fc.tag);
+      var fare = cxFare(fc.fareNote);
+      var tm = String(fc.shipsNote || '').match(/\b\d{1,2}:\d{2}\b/);
+      var detail = '<p class="ferry-lead">' + esc(fc.lead) + '</p>' +
         '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.dep) + '</span><span>' + esc(fc.shipsNote) + '</span></div>' +
         (fc.backNote ? '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.back) + '</span><span>' + esc(fc.backNote) + '</span></div>' : '') +
         '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.fare) + '</span><span>' + esc(fc.fareNote) + '</span></div>' +
-        '<p class="ferry-tip">' + esc(fc.tip) + '</p>' +
+        '<p class="ferry-tip">' + esc(fc.tip) + '</p>';
+      return '<article class="card ferry-card cx" id="ferry-' + esc(k) + '">' +
+        '<div class="hub-head"><h4>' + esc(fc.name) + '</h4><span class="ferry-tag">' + esc(fc.tag) + '</span></div>' +
+        cxStats([[fare, tx.portLabels.fare, 'g', '🎫'], [dur, '', 'b', '⛴️'], [tm ? tm[0] : '', tx.portLabels.dep, 'a', '🕐']]) +
+        cxTipBubble('ferry', ai) +
         '<a class="sub-link" href="' + esc(fc.link) + '" target="_blank" rel="noopener noreferrer">' + esc(tx.altLink) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>' +
+        cxMore('cm-ferry-' + k, detail) +
         '</article>';
     }).join('');
     var portCards = D.ferry.ulleungPortOrder.map(function (k) {
       var p = tx.ports[k], st = D.ferry.ulleungPorts[k];
       var status = tx.portStatus[st.status] || '';
-      var rows = [];
-      if (p.lead) rows.push('<p class="ferry-lead">' + esc(p.lead) + '</p>');
-      rows.push('<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.status) + '</span><span class="ferry-status s-' + esc(st.status) + '">' + esc(status) + '</span></div>');
-      if (st.dep) rows.push('<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.dep) + '</span><span>' + esc(st.dep + ' → ' + st.arr + ' · ' + durStr(st.dur)) + (st.back ? ' · ' + esc(tx.portLabels.back) + ' ' + esc(st.back + ' → ' + st.backArr) : '') + '</span></div>');
-      rows.push('<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.fare) + '</span><span>' + esc(p.fare) + '</span></div>');
-      if (p.phone && p.phone !== '—') rows.push('<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.phone) + '</span><span>' + esc(p.phone) + '</span></div>');
-      return '<article class="card ferry-card" id="ferry-' + esc(k) + '">' +
-        '<div class="hub-head"><h4>' + esc(p.name) + '</h4><span class="ferry-tag">' + esc(p.tag) + '</span></div>' + rows.join('') +
+      var tone = st.status === 'winter-reverse' ? 't' : (st.status === 'winter-off' ? 'a' : 'r');
+      var detail = (p.lead ? '<p class="ferry-lead">' + esc(p.lead) + '</p>' : '') +
+        '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.status) + '</span><span class="ferry-status s-' + esc(st.status) + '">' + esc(status) + '</span></div>' +
+        (st.dep ? '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.dep) + '</span><span>' + esc(st.dep + ' → ' + st.arr + ' · ' + durStr(st.dur)) + (st.back ? ' · ' + esc(tx.portLabels.back) + ' ' + esc(st.back + ' → ' + st.backArr) : '') + '</span></div>' : '') +
+        '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.fare) + '</span><span>' + esc(p.fare) + '</span></div>' +
+        ((p.phone && p.phone !== '—') ? '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.phone) + '</span><span>' + esc(p.phone) + '</span></div>' : '');
+      return '<article class="card ferry-card cx" id="ferry-' + esc(k) + '">' +
+        '<div class="hub-head"><h4>' + esc(p.name) + '</h4><span class="ferry-tag">' + esc(p.tag) + '</span></div>' +
+        cxStats([[cxShort(status, 20), tx.portLabels.status, tone, '⛴️'], [cxMoney(p.fare) || cxShort(p.fare, 18), tx.portLabels.fare, 'g', '🎫'], [st.dep ? String(st.dep) : '', tx.portLabels.dep, 'b', '🕐']]) +
         '<a class="sub-link" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + esc(p.phone && p.phone !== '—' ? p.phone : tx.altLink) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>' +
+        cxMore('cm-port-' + k, detail) +
         '</article>';
     }).join('');
     var dk = tx.dokdo;
-    var dokdoHtml = '<article class="card ferry-card" id="ferry-dokdo">' +
-      '<div class="hub-head"><h4>' + esc(dk.name) + '</h4><span class="ferry-tag">' + esc(dk.tag) + '</span></div>' +
-      '<p class="ferry-lead">' + esc(dk.lead) + '</p>' +
+    var dokdoDetail = '<p class="ferry-lead">' + esc(dk.lead) + '</p>' +
       '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.fare) + '</span><span>' + esc(dk.fare) + '</span></div>' +
       '<div class="ferry-row"><span class="fr-lbl">' + esc(tx.portLabels.phone) + '</span><span>' + esc(dk.phone) + '</span></div>' +
       '<p class="ferry-note">' + esc(dk.season) + '</p>' +
       '<h4 class="rail-h">' + esc(dk.conditionsTitle) + '</h4>' +
-      '<ul class="chk-list ferry-cond">' + (dk.conditions || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<ul class="chk-list ferry-cond">' + (dk.conditions || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    var dokdoHtml = '<article class="card ferry-card cx" id="ferry-dokdo">' +
+      '<div class="hub-head"><h4>' + esc(dk.name) + '</h4><span class="ferry-tag">' + esc(dk.tag) + '</span></div>' +
+      cxStats([[cxMoney(dk.fare) || cxFare(dk.fare), tx.portLabels.fare, 'g', '🎫'], [cxDur(dk.tag), '', 'b', '⛴️'], [String(dk.phone || ''), tx.portLabels.phone, 'v', '📞']]) +
+      cxTipBubble('ferry', 1) +
       '<a class="sub-link" href="' + esc(dk.link) + '" target="_blank" rel="noopener noreferrer">' + esc(dk.phone) + ' ↗</a>' +
+      cxMore('cm-dokdo', dokdoDetail) +
       '</article>';
     var bookLinks = Object.keys(tx.bookLinks).map(function (k) {
       var u = D.links[k] || '#';
@@ -1139,8 +1333,8 @@
       '<h4 class="rail-h">' + esc(tx.portsTitle) + '</h4>' +
       '<div class="ferry-grid">' + portCards + '</div>' +
       '<h3 class="sub-h">' + esc(tx.dokdoTitle) + '</h3>' + dokdoHtml +
-      '<div class="card rail-book"><h3>' + esc(tx.bookTitle) + '</h3><div class="sub-links">' + bookLinks + '</div>' +
-        '<ul class="chk-list rail-tips">' + (tx.bookRows || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="card rail-book cx"><h3>' + esc(tx.bookTitle) + '</h3><div class="sub-links">' + bookLinks + '</div>' +
+        cxMore('cm-ferry-book', '<ul class="chk-list rail-tips">' + (tx.bookRows || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>') + '</div>' +
       '<p class="route-note">' + esc(tx.verified) + '</p>' +
       '</section>';
   }
@@ -1392,10 +1586,13 @@
     render();
     setTimeout(function () {
       /* land exactly on the matched item (station / stop / card / place), not on its section top */
-      flashTarget(go.flash);
       var ftgt = null;
       if (go.flash) { try { ftgt = document.querySelector(go.flash); } catch (err) { ftgt = null; } }
       var tgt = ftgt || (go.scroll === '#top' ? document.getElementById('top') : (go.scroll ? (document.querySelector(go.scroll) || document.getElementById(go.scroll.slice(1))) : null));
+      /* the matched item may sit inside [자세히 보기] — open that card's detail first */
+      if (ftgt) cxReveal(ftgt);
+      else if (tgt && tgt.querySelector) cxReveal(tgt);
+      flashTarget(go.flash);
       if (tgt) tgt.scrollIntoView({ behavior: 'auto', block: 'start' });
       if (go.flowKey && go.flowSpot) setTimeout(function () { flowOpenModal(go.flowKey, go.flowSpot); }, 140);
     }, 40);
@@ -1407,15 +1604,16 @@
     var items = tx.items.map(function (it) {
       var on = isDone(it.id);
       var lines = state.terminal === 't1' ? it.t1 : it.t2;
-      return '<div class="chk" role="checkbox" tabindex="0" aria-checked="' + on + '" data-chk="' + it.id + '">' +
+      var detail = '<ul class="chk-list">' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+        (it.tip ? '<p class="chk-tip"><b>' + esc(tx.tipLabel) + '</b> ' + esc(it.tip) + '</p>' : '') +
+        (it.warn ? '<p class="chk-warn"><b>' + esc(tx.warnLabel) + '</b> ' + esc(it.warn) + '</p>' : '') +
+        (it.aff ? '<div class="chk-aff"><a class="hub-link" href="' + esc(affUrl(it.aff)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(tx.affLabel) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a></div>' : '');
+      return '<div class="chk cx-chk" role="checkbox" tabindex="0" aria-checked="' + on + '" data-chk="' + it.id + '">' +
         '<div class="chk-top"><span class="chk-no">' + esc(it.no) + '</span>' +
         '<span class="chk-title">' + esc(it.title) + '</span>' +
         '<span class="chk-box" aria-hidden="true">' + CHECK_SM + '</span></div>' +
         '<p class="chk-lead">' + esc(it.lead) + '</p>' +
-        '<ul class="chk-list">' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
-        (it.tip ? '<p class="chk-tip"><b>' + esc(tx.tipLabel) + '</b> ' + esc(it.tip) + '</p>' : '') +
-        (it.warn ? '<p class="chk-warn"><b>' + esc(tx.warnLabel) + '</b> ' + esc(it.warn) + '</p>' : '') +
-        (it.aff ? '<div class="chk-aff"><a class="hub-link" href="' + esc(affUrl(it.aff)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(tx.affLabel) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a></div>' : '') +
+        cxMore('cm-chk-' + it.id, detail) +
         '</div>';
     }).join('');
     return '<section class="sec" id="sec-checklist">' +
@@ -1513,7 +1711,7 @@
 
   /* ---------- ⭐ 외국인 인기 명소 16곳 (한국관광공사 통계) ---------- */
   function ktoMapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
-  function renderKtoCard(id, tx) {
+  function renderKtoCard(id, tx, idx) {
     var K = D.kto, meta = K.items[id], it = tx.spots[id];
     if (!meta || !it) return '';
     var lb = tx.labels, photo = K.photos && K.photos[id];
@@ -1523,7 +1721,18 @@
           '<img src="' + esc(photo) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async">' +
           '<span class="kto-photo-cap">🔍 ' + esc(lb.enlarge) + '</span></button>'
       : '<div class="kto-photo kto-photo-fallback" aria-hidden="true"><span>' + esc(meta.emoji) + '</span></div>';
-    return '<article class="card kto-card" id="kto-' + esc(id) + '" data-region="' + esc(meta.region) + '" data-cat="' + esc(meta.cat) + '">' +
+    var detail = '<p class="kto-why">' + esc(it.why) + '</p>' +
+      '<p class="kto-access-note"><b>' + esc(tx.accessLabel) + '</b> ' + esc(it.accessNote) + '</p>' +
+      '<dl class="kto-facts">' +
+        '<div><dt>' + esc(lb.hours) + '</dt><dd>' + esc(it.hours) + '</dd></div>' +
+        '<div><dt>' + esc(lb.fee) + '</dt><dd>' + esc(it.fee) + '</dd></div>' +
+        '<div><dt>' + esc(lb.closed) + '</dt><dd>' + esc(it.closed) + '</dd></div>' +
+        '<div><dt>' + esc(lb.go) + '</dt><dd>' + esc(it.go) + '</dd></div>' +
+        '<div><dt>' + esc(lb.course) + '</dt><dd>' + esc(it.course) + '</dd></div>' +
+      '</dl>' +
+      '<div class="kto-addr-row"><span class="kto-addr-lbl">' + esc(lb.addr) + '</span>' +
+        '<b class="kto-addr">' + esc(it.addr || meta.addr) + '</b></div>';
+    return '<article class="card kto-card cx" id="kto-' + esc(id) + '" data-region="' + esc(meta.region) + '" data-cat="' + esc(meta.cat) + '">' +
       photoHtml +
       '<div class="kto-body">' +
         '<div class="kto-top"><span class="kto-cat">' + esc(tx.cats[meta.cat]) + '</span>' +
@@ -1531,18 +1740,10 @@
         '<h3 class="kto-name">' + esc(meta.emoji) + ' ' + esc(it.name) + '</h3>' +
         '<p class="kto-area">' + esc(it.area) + '</p>' +
         '<p class="kto-badge"><span class="kto-badge-tag">' + esc(lb.stats) + '</span>' + esc(it.badge) + '</p>' +
-        '<p class="kto-why">' + esc(it.why) + '</p>' +
-        '<p class="kto-access-note"><b>' + esc(tx.accessLabel) + '</b> ' + esc(it.accessNote) + '</p>' +
-        '<dl class="kto-facts">' +
-          '<div><dt>' + esc(lb.hours) + '</dt><dd>' + esc(it.hours) + '</dd></div>' +
-          '<div><dt>' + esc(lb.fee) + '</dt><dd>' + esc(it.fee) + '</dd></div>' +
-          '<div><dt>' + esc(lb.closed) + '</dt><dd>' + esc(it.closed) + '</dd></div>' +
-          '<div><dt>' + esc(lb.go) + '</dt><dd>' + esc(it.go) + '</dd></div>' +
-          '<div><dt>' + esc(lb.course) + '</dt><dd>' + esc(it.course) + '</dd></div>' +
-        '</dl>' +
-        '<div class="kto-addr-row"><span class="kto-addr-lbl">' + esc(lb.addr) + '</span>' +
-          '<b class="kto-addr">' + esc(it.addr || meta.addr) + '</b></div>' +
+        cxStats([[cxShort(it.hours, 24), lb.hours, 'b', '🕒'], [cxShort(it.fee, 22), lb.fee, 'g', '🎫'], [cxShort(it.go, 24), lb.go, 'v', '🚇']]) +
+        cxTipBubble('kto', idx) +
         '<a class="btn key kto-map" href="' + esc(ktoMapUrl(meta.mapq)) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.map) + '</a>' +
+        cxMore('cm-kto-' + id, detail) +
       '</div></article>';
   }
   function renderKto() {
@@ -1560,7 +1761,7 @@
     var catChips = K.cats.map(function (k) {
       return '<button type="button" class="chip" data-ktocat="' + esc(k) + '" aria-pressed="' + (k === cat) + '">' + esc(tx.cats[k]) + '</button>';
     }).join('');
-    var cards = shown.map(function (id) { return renderKtoCard(id, tx); }).join('');
+    var cards = shown.map(function (id, i) { return renderKtoCard(id, tx, i); }).join('');
     return '<section class="sec kto-sec" id="sec-kto">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       '<div class="kto-filter">' +
@@ -1576,7 +1777,7 @@
 
   /* ---------- ♨️ 한국 온천 — 당일치기 노천탕·사우나 (2026-12-23) ---------- */
   function onsenMapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
-  function renderOnsenCard(id, tx) {
+  function renderOnsenCard(id, tx, idx) {
     var O = D.onsen, meta = O.items[id], it = tx.spots[id];
     if (!meta || !it) return '';
     var lb = tx.labels;
@@ -1590,19 +1791,22 @@
       rows += '<div><dt>' + esc(lb[r[0]]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
     });
     rows += '<div><dt>' + esc(lb.tel) + '</dt><dd><a class="onsen-tel" href="tel:' + esc(String(meta.tel).replace(/[^0-9+]/g, '')) + '">' + esc(meta.tel) + '</a></dd></div>';
-    return '<article class="card onsen-card" id="onsen-' + esc(id) + '" data-region="' + esc(meta.region) + '">' +
+    var detail = '<p class="onsen-why">' + esc(it.why) + '</p>' +
+      '<dl class="onsen-facts">' + rows + '</dl>' +
+      (it.tip ? '<p class="onsen-tip"><b>' + esc(lb.tip) + '</b> ' + esc(it.tip) + '</p>' : '') +
+      '<div class="onsen-addr-row"><span class="onsen-addr-lbl">' + esc(lb.addr) + '</span>' +
+        '<b class="onsen-addr">' + esc(meta.addr) + '</b></div>' +
+      '<p class="onsen-src"><span>' + esc(lb.source) + '</span> ' + src + '</p>';
+    return '<article class="card onsen-card cx" id="onsen-' + esc(id) + '" data-region="' + esc(meta.region) + '">' +
       '<div class="onsen-body">' +
         '<div class="onsen-top"><span class="onsen-region">♨️ ' + esc(tx.regions[meta.region]) + '</span>' +
           '<span class="onsen-verify">' + esc(lb.verify) + '</span></div>' +
         '<h3 class="onsen-name">' + esc(it.name) + '</h3>' +
         '<p class="onsen-area">' + esc(it.area) + '</p>' +
-        '<p class="onsen-why">' + esc(it.why) + '</p>' +
-        '<dl class="onsen-facts">' + rows + '</dl>' +
-        (it.tip ? '<p class="onsen-tip"><b>' + esc(lb.tip) + '</b> ' + esc(it.tip) + '</p>' : '') +
-        '<div class="onsen-addr-row"><span class="onsen-addr-lbl">' + esc(lb.addr) + '</span>' +
-          '<b class="onsen-addr">' + esc(meta.addr) + '</b></div>' +
+        cxStats([[cxShort(it.fee, 22), lb.fee, 'g', '🎫'], [cxShort(it.hours, 24), lb.hours, 'b', '🕒'], [String(meta.tel || ''), lb.tel, 'v', '📞'], [cxShort(it.parking, 12), lb.parking, 't', '🅿️']]) +
+        cxTipBubble('onsen', idx) +
         '<a class="btn key onsen-map" href="' + esc(onsenMapUrl(meta.mapq)) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.map) + '</a>' +
-        '<p class="onsen-src"><span>' + esc(lb.source) + '</span> ' + src + '</p>' +
+        cxMore('cm-onsen-' + id, detail) +
       '</div></article>';
   }
   function renderOnsen() {
@@ -1613,7 +1817,7 @@
     var chips = O.regions.map(function (r) {
       return '<button type="button" class="chip" data-onsreg="' + esc(r) + '" aria-pressed="' + (r === reg) + '">' + esc(tx.regions[r]) + '</button>';
     }).join('');
-    var cards = shown.map(function (id) { return renderOnsenCard(id, tx); }).join('');
+    var cards = shown.map(function (id, i) { return renderOnsenCard(id, tx, i); }).join('');
     return '<section class="sec onsen-sec" id="sec-onsen">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       '<div class="onsen-filter">' +
@@ -1627,7 +1831,7 @@
 
   /* ---------- ⭐ 주인장 추천 숙소 (2026-12-23) ---------- */
   function stayMapUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
-  function renderStayCard(id, tx) {
+  function renderStayCard(id, tx, idx) {
     var S = D.stays, meta = S.items[id], it = tx.spots[id];
     if (!meta || !it) return '';
     var lb = tx.labels, photo = S.photos && S.photos[id];
@@ -1647,26 +1851,29 @@
       rows += '<div><dt>' + esc(lb[r[0]]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
     });
     rows += '<div><dt>' + esc(lb.tel) + '</dt><dd><a class="stay-tel" href="tel:' + esc(String(meta.tel).replace(/[^0-9+]/g, '')) + '">' + esc(meta.tel) + '</a></dd></div>';
-    return '<article class="card stay-card" id="stay-' + esc(id) + '" data-region="' + esc(meta.region) + '">' +
+    var detail = '<p class="stay-why">' + esc(it.why) + '</p>' +
+      '<dl class="stay-facts">' + rows + '</dl>' +
+      (it.tip ? '<p class="stay-tip"><b>' + esc(lb.tip) + '</b> ' + esc(it.tip) + '</p>' : '') +
+      '<div class="stay-addr-row"><span class="stay-addr-lbl">' + esc(lb.addr) + '</span>' +
+        '<b class="stay-addr">' + esc(meta.addr) + '</b></div>' +
+      '<p class="stay-src"><span>' + esc(lb.source) + '</span> ' + src + '</p>';
+    return '<article class="card stay-card cx" id="stay-' + esc(id) + '" data-region="' + esc(meta.region) + '">' +
       photoHtml +
       '<div class="stay-body">' +
         '<div class="stay-top"><span class="stay-badge">' + esc(lb.badge) + '</span>' +
           '<span class="stay-verify">' + esc(lb.verify) + '</span></div>' +
         '<h3 class="stay-name">' + esc(it.name) + '</h3>' +
         '<p class="stay-area">' + esc(it.area) + '</p>' +
-        '<p class="stay-why">' + esc(it.why) + '</p>' +
-        '<dl class="stay-facts">' + rows + '</dl>' +
-        (it.tip ? '<p class="stay-tip"><b>' + esc(lb.tip) + '</b> ' + esc(it.tip) + '</p>' : '') +
-        '<div class="stay-addr-row"><span class="stay-addr-lbl">' + esc(lb.addr) + '</span>' +
-          '<b class="stay-addr">' + esc(meta.addr) + '</b></div>' +
+        cxStats([[cxShort(it.rooms, 20), lb.rooms, 'v', '🛏️'], [cxShort(it.hours, 20), lb.checkin, 'b', '🕐'], [cxShort(it.parking, 14), lb.parking, 't', '🅿️'], [String(meta.tel || ''), lb.tel, 'g', '📞']]) +
+        cxTipBubble('stay', idx) +
         '<a class="btn key stay-map" href="' + esc(stayMapUrl(meta.mapq)) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.map) + '</a>' +
-        '<p class="stay-src"><span>' + esc(lb.source) + '</span> ' + src + '</p>' +
+        cxMore('cm-stay-' + id, detail) +
       '</div></article>';
   }
   function renderStays() {
     var S = D.stays, tx = c().stays;
     if (!S || !tx) return '';
-    var cards = S.order.map(function (id) { return renderStayCard(id, tx); }).join('');
+    var cards = S.order.map(function (id, i) { return renderStayCard(id, tx, i); }).join('');
     return '<section class="sec stay-sec" id="sec-stays">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       '<div class="stay-grid" id="stayGrid">' + cards + '</div>' +
@@ -1675,12 +1882,14 @@
 
   function renderSeoul() {
     var tx = c().seoul;
+    var cmpStats = tx.cols.map(function (name, i) {
+      return [cxFare(tx.rows[1][i]), name, ['b', 'g', 'a'][i % 3], ['⚡', '💰', '🚌'][i % 3], cxShort(tx.rows[0][i], 18)];
+    });
     return '<section class="sec" id="sec-seoul">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      cxStats(cmpStats, 'cx-stats-lg cx-compare') +
       cmpTable(tx.cols, tx.colTags, tx.rowLabels, tx.rows, ['var(--key)', 'var(--t2)', 'var(--c-exchange)']) +
-      '<div class="quick"><h3>' + esc(tx.quickTitle) + '</h3><ul>' + tx.quick.map(function (q) {
-        return '<li>' + esc(q) + '</li>';
-      }).join('') + '</ul></div>' +
+      cxRecList(tx.quick) +
       hubAffiliate('seoul') +
       '<h3 class="routes-title">' + esc(tx.routesTitle) + '</h3>' +
       '<div class="routes">' + tx.routes.map(function (r) {
@@ -1699,16 +1908,18 @@
 
   function renderTransit() {
     var tx = c().transit;
+    var ruleParts = String(tx.rule || '').split(/[.;。]\s*/).filter(function (x) { return x && x.indexOf('→') >= 0; });
     return '<section class="sec" id="sec-transit">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       '<div class="banner" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(tx.warn) + '</span></div>' +
       cmpTable(tx.cols, tx.colTags, tx.rowLabels, tx.rows, ['var(--key)', 'var(--green)']) +
-      '<div class="break"><h3>' + esc(tx.breakTitle) + '</h3>' +
-      '<ul>' + tx.breakRows.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
-      '<p class="bnote">' + esc(tx.breakNote) + '</p>' +
-      '<p class="rule">' + esc(tx.rule) + '</p></div>' +
-      '<div class="card break"><h3>' + esc(tx.buyTitle) + '</h3>' +
-      '<ul class="one">' + tx.buyRows.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
+      cxRecList(ruleParts.length ? ruleParts : [tx.rule], 'cx-recs-transit') +
+      '<div class="card break cx"><h3>' + esc(tx.breakTitle) + '</h3>' +
+      cxStats([[tx.breakRows[0] || '', '', 'b', '💡']]) +
+      cxMore('cm-transit-break', '<ul>' + tx.breakRows.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+        '<p class="bnote">' + esc(tx.breakNote) + '</p>') + '</div>' +
+      '<div class="card break cx"><h3>' + esc(tx.buyTitle) + '</h3>' +
+      cxMore('cm-transit-buy', '<ul class="one">' + tx.buyRows.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>') + '</div>' +
       '</section>';
   }
 
@@ -1716,11 +1927,12 @@
     var tx = c().cards;
     return '<section class="sec" id="sec-essentials">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
-      '<div class="ess-grid">' + tx.items.map(function (it) {
+      '<div class="ess-grid">' + tx.items.map(function (it, i) {
         return '<article class="ess">' +
           '<div class="ess-top"><span class="ess-tag">' + esc(it.tag) + '</span>' +
           '<span class="ess-badge">' + esc(tx.badge) + '</span></div>' +
           '<h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
+          cxTipBubble('ess', i) +
           '<a class="btn key" href="' + esc(affUrl(it.key)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(it.cta) + '</a></article>';
       }).join('') + '</div>' +
       '<p class="fine">' + esc(tx.disclosure) + '</p>' +
@@ -1777,25 +1989,18 @@
     if (key === 'gmp') {
       out += tx.sections.map(function (s, si) {
         return '<section class="sec" id="gmpSec' + si + '"><div class="sec-head"><h2>' + esc(s.title) + '</h2></div>' +
-          '<div class="card"><dl class="kv">' + s.rows.map(function (r) {
-            return '<div class="kv-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
-          }).join('') + '</dl></div></section>';
+          cxKvCard(s.rows, 'cm-kv-gmp-' + si) + '</section>';
       }).join('');
     } else {
       out += '<section class="sec"><div class="sec-head"><h2>' + esc(tx.gatesTitle) + '</h2></div>' +
-        '<div class="gates">' + tx.gates.map(function (g) {
-          return '<article class="card gate"><div class="gate-no"><span class="gate-word">' + esc(tx.gateWord) + '</span>' + esc(g.gate) + '</div>' +
-            '<div class="gate-body"><h3>' + esc(g.title) + '</h3><ul>' + g.rows.map(function (r) {
-              return '<li>' + esc(r) + '</li>';
-            }).join('') + '</ul></div></article>';
-        }).join('') + '</div></section>';
+        '<div class="gates">' + tx.gates.map(function (g, gi) { return cxGate(g, tx.gateWord, 'cm-gate-' + key + '-' + gi); }).join('') + '</div></section>';
       out += '<section class="sec"><div class="sec-head"><h2>' + esc(tx.goodTitle) + '</h2></div>' +
-        '<ul class="card list-card">' + tx.good.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></section>';
+        cxList(tx.good, false, 'cm-good-' + key) + '</section>';
       out += '<section class="sec"><div class="sec-head"><h2>' + esc(tx.verifyTitle) + '</h2></div>' +
-        '<ul class="card list-card muted">' + tx.verifyList.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></section>';
+        cxList(tx.verifyList, true, 'cm-verify-' + key) + '</section>';
     }
     out += '<section class="sec"><div class="sec-head"><h2>' + esc(tx.soonTitle) + '</h2></div>' +
-      '<ul class="card list-card muted">' + tx.soonList.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></section>';
+      cxList(tx.soonList || [], true, 'cm-soon-' + key) + '</section>';
     return out;
   }
 
@@ -1851,25 +2056,36 @@
         '<span class="jspot-name">' + esc(it.name) + '</span>' +
         '<span class="jspot-line">' + esc(it.line) + '</span></button>';
     }).join('') + '</div>';
-    var routes = (item.routes || []).map(function (r) {
-      return '<article class="hroute">' +
-        '<div class="hroute-head"><span class="hroute-mode">' + esc(r.label) + '</span>' +
-        (r.fare ? '<span class="hroute-fare">' + esc(r.fare) + '</span>' : '') + '</div>' +
-        (r.time ? '<div class="hroute-time">' + esc(r.time) + '</div>' : '') +
-        (r.where ? '<div class="hroute-where">' + esc(r.where) + '</div>' : '') +
-        (r.note ? '<p class="hroute-note">' + esc(r.note) + '</p>' : '') + '</article>';
+    var rArr = item.routes || [];
+    var badges = cxRouteBadges(rArr);
+    var notes = [];
+    var routesHtml = rArr.map(function (r, ri) {
+      if (r.note) notes.push('<li><b>' + esc(r.label) + '</b> ' + esc(r.note) + '</li>');
+      return '<article class="hroute cx-route">' +
+        '<div class="hroute-head"><span class="hroute-mode">' + esc(r.label) + '</span>' + (badges[ri] || '') + '</div>' +
+        cxStats([[cxShort(r.fare, 24), '', 'g', '💰'], [cxShort(r.time, 30), '', 'b', '⏱']]) +
+        (r.where ? '<div class="hroute-where">📍 ' + esc(r.where) + '</div>' : '') +
+        '</article>';
     }).join('');
+    var detail =
+      (item.notice ? '<div class="banner hub-notice" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(item.notice) + '</span></div>' : '') +
+      '<div class="hroutes">' + routesHtml + '</div>' +
+      (notes.length ? '<ul class="cx-notes">' + notes.join('') + '</ul>' : '') +
+      jejuExploreSpot(sel);
+    var tagPills = String(item.tag || '').split(/\s+·\s+/).map(function (t, i) {
+      return [t, '', ['b', 'g', 'a'][i % 3], ['🕒', '🎫', '📅'][i % 3]];
+    });
     return '<section class="sec" id="sec-jeju-spots">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       picker +
-      '<article class="card hub-card jspot-card" id="jspotDetail">' +
-        '<div class="hub-head"><h3>' + esc(item.name) + '</h3><span class="hub-tag">' + esc(item.tag) + '</span></div>' +
+      '<article class="card hub-card jspot-card cx" id="jspotDetail">' +
+        '<div class="hub-head"><h3>' + esc(item.name) + '</h3><span class="hub-tag">' + esc(item.line) + '</span></div>' +
         '<p class="jspot-area-line">' + esc(item.area) + '</p>' +
+        cxStats(tagPills) +
         photoGallery(D.jeju.photos && D.jeju.photos[sel], item.photos, 'two-up spot-gallery') +
         '<p class="hub-lead">' + esc(item.lead) + '</p>' +
-        (item.notice ? '<div class="banner hub-notice" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(item.notice) + '</span></div>' : '') +
-        '<div class="hroutes">' + routes + '</div>' +
-        jejuExploreSpot(sel) +
+        cxTipBubble('jeju', ids.indexOf(sel)) +
+        cxMore('cm-jspot-' + sel, detail) +
       '</article>' +
       '<p class="route-note">' + esc(tx.sourceNote) + '</p>' +
       '</section>';
@@ -1878,10 +2094,7 @@
   function renderJejuTransport() {
     var tx = c().jeju.transport;
     var gateWord = (c().cju && c().cju.gateWord) || 'GATE';
-    var gates = tx.gates.map(function (g) {
-      return '<article class="card gate"><div class="gate-no"><span class="gate-word">' + esc(gateWord) + '</span>' + esc(g.gate) + '</div>' +
-        '<div class="gate-body"><h3>' + esc(g.title) + '</h3><ul>' + g.rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div></article>';
-    }).join('');
+    var gates = tx.gates.map(function (g, gi) { return cxGate(g, gateWord, 'cm-jgate-' + gi); }).join('');
     var areas = tx.areas.map(function (a, ai) {
       return '<article class="jarea" id="jarea' + ai + '">' +
         '<div class="jarea-head"><h4>' + esc(a.dest) + '</h4><span class="jarea-fare">' + esc(a.fare) + '</span></div>' +
@@ -1889,8 +2102,9 @@
         '<div class="jarea-time">' + esc(a.time) + '</div>' +
         '<div class="jarea-where">' + esc(a.where) + '</div></article>';
     }).join('');
-    var notes = tx.notes.map(function (n) {
-      return '<article class="card jnote"><h4>' + esc(n.title) + '</h4><ul>' + n.rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></article>';
+    var notes = tx.notes.map(function (n, ni) {
+      return '<article class="card jnote"><h4>' + esc(n.title) + '</h4>' +
+        cxMore('cm-jnote-' + ni, '<ul>' + n.rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>') + '</article>';
     }).join('');
     return '<section class="sec" id="sec-jeju-transport">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
@@ -1909,10 +2123,13 @@
     return '<section class="sec" id="sec-jeju-course">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       '<div class="jcourses">' + tx.items.map(function (it, ci) {
-        return '<article class="card jcourse" id="jejuCourse' + ci + '"><h3>' + esc(it.title) + '</h3>' +
-          '<div class="jcourse-meta">' + esc(it.meta) + '</div>' +
-          '<p class="jcourse-body">' + esc(it.body) + '</p>' +
-          '<p class="jcourse-tip">' + esc(it.tip) + '</p></article>';
+        var meta = String(it.meta || '').split(/\s+·\s+/).map(function (t, i) { return [t, '', i ? 'b' : 'v', i ? '🚌' : '📅']; });
+        var steps = String(it.body || '').split(/\s*(?:→|->)\s*/).filter(function (x) { return x; });
+        return '<article class="card jcourse cx" id="jejuCourse' + ci + '"><h3>' + esc(it.title) + '</h3>' +
+          cxStats(meta) +
+          '<ol class="cx-path">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+          (it.tip ? '<div class="cx-tip"><span class="cx-tip-av" aria-hidden="true">' + WALKER_SVG + '</span><span class="cx-tip-b"><span class="cx-tip-k">' + esc(cxT().tipTag) + '</span>' + esc(it.tip) + '</span></div>' : '') +
+          '</article>';
       }).join('') + '</div></section>';
   }
 
@@ -2720,12 +2937,10 @@
     var tx = c()[code]; if (!tx || !tx.sections) return '';
     return tx.sections.map(function (s, si) {
       return '<section class="sec" id="' + code + 'Sec' + si + '"><div class="sec-head"><h2>' + esc(s.title) + '</h2></div>' +
-        '<div class="card"><dl class="kv">' + s.rows.map(function (r) {
-          return '<div class="kv-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
-        }).join('') + '</dl></div></section>';
+        cxKvCard(s.rows, 'cm-kv-' + code + '-' + si) + '</section>';
     }).join('') +
       '<section class="sec"><div class="sec-head"><h2>' + esc(tx.soonTitle) + '</h2></div>' +
-      '<ul class="card list-card muted">' + (tx.soonList || []).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></section>';
+      cxList(tx.soonList || [], true, 'cm-kv-' + code + '-soon') + '</section>';
   }
 
   function paneNewAirport(code, tab) {
@@ -2773,12 +2988,11 @@
     idxs.forEach(function (i, k) {
       var sc = (g.sections || [])[i]; if (!sc) return;
       out += (k === 0 ? '<div class="sec-head"><h2>' + esc(sc.title) + '</h2></div>' : '<h3 class="sub-h">' + esc(sc.title) + '</h3>') +
-        '<div class="card"><dl class="kv">' + sc.rows.map(function (r) {
-          return '<div class="kv-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
-        }).join('') + '</dl></div>';
+        cxKvCard(sc.rows, 'cm-kv-' + id + '-' + i);
     });
     return out + '</section>';
   }
+
   function paneGmp(tab) {
     var g = c().gmp, note = (g.note || {});
     if (tab === 'arrival') return renderOtherBody('gmp');
@@ -2799,8 +3013,7 @@
     var tx = c().jeju.transport, gateWord = (c().cju && c().cju.gateWord) || 'GATE';
     var keep = ['1', '3', '4', '5'];
     var gates = tx.gates.filter(function (g) { return keep.indexOf(g.gate) >= 0; }).map(function (g) {
-      return '<article class="card gate"><div class="gate-no"><span class="gate-word">' + esc(gateWord) + '</span>' + esc(g.gate) + '</div>' +
-        '<div class="gate-body"><h3>' + esc(g.title) + '</h3><ul>' + g.rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div></article>';
+      return cxGate(g, gateWord, 'cm-jq-' + g.gate);
     }).join('');
     return '<section class="sec" id="sec-jeju-airport">' +
       '<div class="sec-head"><h2>' + esc(tx.gatesTitle) + '</h2><p>' + esc(tx.gatesSub) + '</p></div>' +
@@ -3372,7 +3585,7 @@
     }
   }
 
-  var CLICK_SEL = '[data-tab],[data-seoularea],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-carprev],[data-carnext],[data-ktoregion],[data-ktocat],[data-onsreg],[data-flowact],[data-flowstep],[data-flowspot],[data-walkair],[data-walkorigin],[data-walkdest],[data-walknav],[data-walkstep]';
+  var CLICK_SEL = '[data-tab],[data-seoularea],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-carprev],[data-carnext],[data-ktoregion],[data-ktocat],[data-onsreg],[data-flowact],[data-flowstep],[data-flowspot],[data-walkair],[data-walkorigin],[data-walkdest],[data-walknav],[data-walkstep],[data-more]';
 
   document.addEventListener('input', function (e) {
     var t = e.target;
@@ -3414,6 +3627,7 @@
     var el = e.target && e.target.closest ? e.target.closest(CLICK_SEL) : null;
     if (!el) return;
     var d = el.dataset || {};
+    if (d.more) { cxToggle(d.more); return; }
     if (d.tab) {
       var tabChanged = false;
       if (TABS.indexOf(d.tab) >= 0 && d.tab !== state.tab) {
