@@ -991,7 +991,7 @@ html[data-layout="pc"] .station-card{margin-top:12px}
 html[data-layout="pc"] .series-nav{margin-top:18px}
 html[data-layout="pc"] .series-kicker{font-size:13px}
 html[data-layout="pc"] .series-tip{font-size:12px}
-html[data-layout="pc"] .series-cards{grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; margin-top:10px}
+html[data-layout="pc"] .series-cards{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:10px}
 html[data-layout="pc"] .series-card, html[data-layout="pc"] .series-card:nth-child(n+4){grid-column:auto}
 html[data-layout="pc"] .series-card{flex-direction:row; align-items:center; gap:14px; min-height:80px; padding:16px 22px; border-radius:20px}
 html[data-layout="pc"] .series-emoji{font-size:28px}

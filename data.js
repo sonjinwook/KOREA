@@ -3014,6 +3014,22 @@ window.KAG = {
             "short": "World Travel",
             "desc": "62 places in 10 cities across 4 countries — Tokyo, Osaka, Fukuoka, Taipei, Kaohsiung, New York, LA, Hawaii, Shanghai and Beijing — with airport transfers, sights, hotels, food and embassies in 5 languages, plus Klook booking links.",
             "cta": "Open the travel guide"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "Fuel",
+            "name": "K-Gas Station Lowest-Price Map",
+            "short": "Gas Prices",
+            "desc": "Today's official Opinet gasoline and diesel prices at a glance — 7 city gas stations within 3 km in Yangju and 7 highway rest-area stations within 40 km, with brand icons, a price-pin map, price table, Naver Map & KakaoMap directions and re-sort by my location. 5 languages.",
+            "cta": "Open the gas-price map"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "Medical",
+            "name": "K-Emergency & Weekend Hospital / Pharmacy Map",
+            "short": "Emergency & Weekend",
+            "desc": "Within a 1-hour drive of my location: 17 round-the-clock emergency rooms, 8 weekend and night children's clinics (Dalbit Children's Hospital) and 8 holiday and late-night pharmacies — with map pins, phone numbers and directions. Covers Yangju, Uijeongbu, Pocheon and northeast Seoul, in 5 languages with an emergency phrasebook.",
+            "cta": "Open the medical map"
           }
         }
       },
@@ -5673,6 +5689,22 @@ window.KAG = {
             "short": "海外旅行",
             "desc": "東京・大阪・福岡・台北・高雄・ニューヨーク・LA・ハワイ・上海・北京など4か国10都市62か所の空港からのアクセス・見どころ・ホテル・グルメ・大使館情報を5言語で紹介。Klook予約リンク付き。",
             "cta": "海外旅行ガイドを見る"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "ガソリン",
+            "name": "K-ガソリン最安値マップ",
+            "short": "ガソリン最安値",
+            "desc": "今日のオピネット公示のガソリン・軽油価格を、楊州市内3kmのスタンド7か所と高速道路40kmのサービスエリア給油所7か所で比べられる地図。ブランドアイコン・価格ピンの地図・価格表・Naver地図／KakaoMapルート、現在地基準の並べ替え、5言語対応。",
+            "cta": "ガソリン最安値マップを見る"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "救急・薬局",
+            "name": "K-救急・週末 病院／薬局マップ",
+            "short": "救急・週末病院",
+            "desc": "現在地から車で1時間以内の24時間救急外来17か所、週末・夜間の小児科（ダルビッ子ども病院）8か所、休日・深夜薬局8か所を、地図・電話・ルート案内で一覧できる生活圏マップ（楊州・議政府・抱川・ソウル北東部）。5言語・救急会話付き。",
+            "cta": "救急・病院マップを見る"
           }
         }
       },
@@ -8332,6 +8364,22 @@ window.KAG = {
             "short": "海外旅行",
             "desc": "涵盖东京、大阪、福冈、台北、高雄、纽约、洛杉矶、夏威夷、上海、北京等4国10城62处，含机场交通、景点、酒店、美食与使馆信息，5种语言，附Klook预订链接。",
             "cta": "查看海外旅行指南"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "加油",
+            "name": "K-加油站最低价地图",
+            "short": "加油站最低价",
+            "desc": "一眼比较今日 Opinet 公示的汽油、柴油价格 —— 杨州市区3公里内7家加油站与高速公路40公里内7家服务区加油站，含品牌图标、价格图钉地图、价格表、Naver地图与KakaoMap路线、按我的位置重新排序，支持5种语言。",
+            "cta": "查看加油站最低价地图"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "急诊·药店",
+            "name": "K-急诊·周末 医院/药店地图",
+            "short": "急诊·周末医院",
+            "desc": "以我的位置为准、车程1小时以内：24小时急诊室17处、周末与夜间儿科（月光儿童医院）8处、节假日与深夜药店8处，配有地图、电话和路线导航。覆盖杨州、议政府、抱川及首尔东北部，支持5种语言并附急诊用语。",
+            "cta": "查看急诊·医院地图"
           }
         }
       },
@@ -10991,6 +11039,22 @@ window.KAG = {
             "short": "해외여행",
             "desc": "도쿄·오사카·후쿠오카·타이베이·가오슝·뉴욕·LA·하와이·상하이·베이징 등 4개국 10개 도시 62곳의 공항 이동·명소·숙소·맛집·대사관 정보를 5개 언어로 담았습니다. 클룩 예약 링크 포함.",
             "cta": "해외여행 가이드 보기"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "주유",
+            "name": "K-주유소 최저가 지도",
+            "short": "주유소 최저가",
+            "desc": "오늘 오피넷 공시 휘발유·경유 가격을 양주 시내 3km 주유소 7곳과 고속도로 40km 휴게소 주유소 7곳에서 비교하는 지도. 정유사 브랜드 아이콘·가격 핀 지도·가격표·네이버 지도·카카오맵 길찾기, 내 위치 기준 재정렬, 5개 언어.",
+            "cta": "주유소 최저가 지도 보기"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "응급·약국",
+            "name": "K-응급·주말 병원/약국 지도",
+            "short": "응급·주말 병원",
+            "desc": "내 위치 기준 차로 1시간 이내 24시간 응급실 17곳, 주말·야간 달빛어린이병원 8곳, 휴일·심야 약국 8곳을 지도·전화·길찾기로 한눈에 보는 생활권 지도(양주·의정부·포천·서울 동북부). 5개 언어·응급 회화 포함.",
+            "cta": "응급·병원 지도 보기"
           }
         }
       },
@@ -13650,6 +13714,22 @@ window.KAG = {
             "short": "Voyages",
             "desc": "62 lieux dans 10 villes de 4 pays — Tokyo, Osaka, Fukuoka, Taipei, Kaohsiung, New York, Los Angeles, Hawaï, Shanghai et Pékin — transports depuis l'aéroport, sites, hôtels, gastronomie et ambassades en 5 langues, avec liens de réservation Klook.",
             "cta": "Voir le guide de voyage"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "Carburant",
+            "name": "Carte des stations-service les moins chères",
+            "short": "Prix du carburant",
+            "desc": "Les prix officiels Opinet du jour de l'essence et du diesel : 7 stations en ville à moins de 3 km (Yangju) et 7 stations d'aires d'autoroute à moins de 40 km — icônes de marque, carte à épingles de prix, tableau des prix, itinéraires Naver Map et KakaoMap, tri selon ma position. En 5 langues.",
+            "cta": "Voir la carte des prix du carburant"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "Urgences",
+            "name": "Carte des urgences et des hôpitaux · pharmacies du week-end",
+            "short": "Urgences & week-end",
+            "desc": "À moins d'une heure de route de ma position : 17 services d'urgences ouverts 24 h/24, 8 cliniques pour enfants ouvertes le week-end et la nuit (hôpital pour enfants Dalbit) et 8 pharmacies de garde et de nuit — carte, téléphone et itinéraires. Couvre Yangju, Uijeongbu, Pocheon et le nord-est de Séoul, en 5 langues avec un guide de phrases d'urgence.",
+            "cta": "Voir la carte médicale"
           }
         }
       },
@@ -16309,6 +16389,22 @@ window.KAG = {
             "short": "เที่ยวต่างประเทศ",
             "desc": "62 สถานที่ใน 10 เมือง 4 ประเทศ — โตเกียว โอซาก้า ฟุกุโอกะ ไทเป เกาสง นิวยอร์ก LA ฮาวาย เซี่ยงไฮ้ และปักกิ่ง — การเดินทางจากสนามบิน สถานที่เที่ยว โรงแรม อาหาร และสถานทูต ใน 5 ภาษา พร้อมลิงก์จอง Klook",
             "cta": "เปิดคู่มือเที่ยวต่างประเทศ"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "น้ำมัน",
+            "name": "แผนที่ปั๊มน้ำมันราคาถูกที่สุด",
+            "short": "ปั๊มน้ำมันราคาถูก",
+            "desc": "เปรียบเทียบราคาเบนซินและดีเซลทางการของ Opinet วันนี้ — ปั๊มในเมือง 7 แห่งในรัศมี 3 กม. (ยางจู) และปั๊มในปั๊มบริการบนทางด่วน 7 แห่งในรัศมี 40 กม. พร้อมไอคอนแบรนด์ แผนที่หมุดราคา ตารางราคา เส้นทาง Naver Map และ KakaoMap และเรียงใหม่ตามตำแหน่งของฉัน รองรับ 5 ภาษา",
+            "cta": "เปิดแผนที่ปั๊มน้ำมันราคาถูก"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "ฉุกเฉิน",
+            "name": "แผนที่โรงพยาบาลฉุกเฉิน · สุดสัปดาห์ และร้านขายยา",
+            "short": "ฉุกเฉิน·สุดสัปดาห์",
+            "desc": "ภายในขับรถ 1 ชั่วโมงจากตำแหน่งของฉัน: ห้องฉุกเฉิน 24 ชั่วโมง 17 แห่ง คลินิกเด็กที่เปิดวันหยุดสุดสัปดาห์และกลางคืน (โรงพยาบาลเด็ก Dalbit) 8 แห่ง และร้านขายยาที่เปิดวันหยุดและดึก 8 แห่ง — แผนที่ เบอร์โทร และเส้นทาง ครอบคลุมยางจู อึยจองบู โพชอน และตะวันออกเฉียงเหนือของโซล รองรับ 5 ภาษา พร้อมบทสนทนาฉุกเฉิน",
+            "cta": "เปิดแผนที่โรงพยาบาลฉุกเฉิน"
           }
         }
       },
@@ -18968,6 +19064,22 @@ window.KAG = {
             "short": "Du lịch quốc tế",
             "desc": "62 điểm đến tại 10 thành phố thuộc 4 quốc gia — Tokyo, Osaka, Fukuoka, Đài Bắc, Cao Hùng, New York, LA, Hawaii, Thượng Hải và Bắc Kinh — gồm di chuyển từ sân bay, điểm tham quan, khách sạn, ẩm thực và đại sứ quán bằng 5 ngôn ngữ, kèm link đặt Klook.",
             "cta": "Mở cẩm nang du lịch"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "Nhiên liệu",
+            "name": "Bản đồ cây xăng giá thấp nhất",
+            "short": "Giá xăng dầu",
+            "desc": "Giá xăng và dầu diesel chính thức của Opinet hôm nay — 7 cây xăng trong bán kính 3 km ở Yangju và 7 cây xăng trạm dừng nghỉ trên cao tốc trong bán kính 40 km, kèm biểu tượng thương hiệu, bản đồ ghim giá, bảng giá, chỉ đường Naver Map và KakaoMap, sắp xếp lại theo vị trí của tôi. Hỗ trợ 5 ngôn ngữ.",
+            "cta": "Mở bản đồ giá xăng dầu"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "Cấp cứu",
+            "name": "Bản đồ bệnh viện cấp cứu · cuối tuần và nhà thuốc",
+            "short": "Cấp cứu · cuối tuần",
+            "desc": "Trong vòng 1 giờ lái xe từ vị trí của tôi: 17 phòng cấp cứu 24/24, 8 phòng khám nhi mở cuối tuần và ban đêm (Bệnh viện Nhi Dalbit) và 8 nhà thuốc mở ngày lễ và ban đêm — kèm bản đồ, số điện thoại và chỉ đường. Bao gồm Yangju, Uijeongbu, Pocheon và đông bắc Seoul, hỗ trợ 5 ngôn ngữ và mẫu câu cấp cứu.",
+            "cta": "Mở bản đồ y tế"
           }
         }
       },
@@ -21627,6 +21739,22 @@ window.KAG = {
             "short": "Weltreise",
             "desc": "62 Orte in 10 Städten in 4 Ländern — Tokio, Osaka, Fukuoka, Taipeh, Kaohsiung, New York, LA, Hawaii, Shanghai und Peking — mit Flughafentransfer, Sehenswürdigkeiten, Hotels, Essen und Botschaften in 5 Sprachen, inklusive Klook-Buchungslinks.",
             "cta": "Reiseführer öffnen"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "Tanken",
+            "name": "Karte der günstigsten Tankstellen",
+            "short": "Tankpreise",
+            "desc": "Die heutigen offiziellen Opinet-Preise für Benzin und Diesel — 7 Tankstellen im Stadtgebiet innerhalb von 3 km (Yangju) und 7 Autobahnraststätten-Tankstellen innerhalb von 40 km, mit Marken-Icons, Preis-Pin-Karte, Preistabelle, Routen in Naver Map und KakaoMap sowie Neusortierung nach meinem Standort. In 5 Sprachen.",
+            "cta": "Tankstellenkarte öffnen"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "Notfall",
+            "name": "Karte für Notaufnahmen, Wochenend-Kliniken und Apotheken",
+            "short": "Notfall & Wochenende",
+            "desc": "Bis zu 1 Stunde Fahrt von meinem Standort: 17 rund um die Uhr besetzte Notaufnahmen, 8 am Wochenende und nachts geöffnete Kinderkliniken (Dalbit-Kinderkrankenhaus) und 8 an Feiertagen und spät abends geöffnete Apotheken — mit Karte, Telefonnummern und Routen. Abgedeckt sind Yangju, Uijeongbu, Pocheon und der Nordosten Seouls, in 5 Sprachen mit Notfall-Sprachführer.",
+            "cta": "Medizinische Karte öffnen"
           }
         }
       },
@@ -24286,6 +24414,22 @@ window.KAG = {
             "short": "World Travel",
             "desc": "62 luoghi in 10 città di 4 paesi — Tokyo, Osaka, Fukuoka, Taipei, Kaohsiung, New York, LA, Hawaii, Shanghai e Pechino — con trasferimenti aeroportuali, attrazioni, hotel, cibo e ambasciate in 5 lingue, più link di prenotazione Klook.",
             "cta": "Apri la guida di viaggio"
+          },
+          "gas": {
+            "emoji": "⛽",
+            "no": "Carburante",
+            "name": "Mappa dei distributori di benzina più economici",
+            "short": "Prezzi carburante",
+            "desc": "I prezzi ufficiali Opinet di oggi per benzina e gasolio — 7 distributori in città entro 3 km (Yangju) e 7 distributori nelle aree di servizio autostradali entro 40 km, con icone delle marche, mappa a spilli dei prezzi, tabella prezzi, indicazioni su Naver Map e KakaoMap e nuovo ordinamento in base alla mia posizione. In 5 lingue.",
+            "cta": "Apri la mappa dei prezzi del carburante"
+          },
+          "medical": {
+            "emoji": "🏥",
+            "no": "Emergenza",
+            "name": "Mappa di pronto soccorso, ospedali e farmacie del fine settimana",
+            "short": "Emergenza & fine settimana",
+            "desc": "Entro un'ora di auto dalla mia posizione: 17 pronto soccorso aperti 24 ore su 24, 8 cliniche pediatriche aperte nel fine settimana e di notte (ospedale pediatrico Dalbit) e 8 farmacie aperte nei giorni festivi e a tarda sera — con mappa, telefoni e indicazioni stradali. Copre Yangju, Uijeongbu, Pocheon e il nord-est di Seul, in 5 lingue con frasario d'emergenza.",
+            "cta": "Apri la mappa medica"
           }
         }
       },
@@ -27372,6 +27516,14 @@ window.KAG = {
     {
       "id": "worldtrip",
       "url": "https://world-trip-guide.vercel.app/"
+    },
+    {
+      "id": "gas",
+      "url": "https://korea-gas-guide.vercel.app/"
+    },
+    {
+      "id": "medical",
+      "url": "https://korea-medical-guide.vercel.app/"
     }
   ],
   "flowMap": {
