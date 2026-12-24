@@ -626,7 +626,7 @@
     return out;
   }
 
-  /* Top series row — the other K-Trip guides as one horizontally scrolling line of chips (PDF p.7) */
+  /* Top series row — the other K-Trip guides as compact wrapping chip rows (6 chips in 2 rows on mobile, 2026-12-24) */
   function renderSeriesNav() {
     var tx = c().sisters || {}, sx = c().series || {}, list = sisterItems();
     if (!list.length) return '';
