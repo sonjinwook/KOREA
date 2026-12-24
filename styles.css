@@ -1580,3 +1580,6 @@ html[data-layout="pc"] .wk-d{font-size:15.5px}
 .cx-chk .chk-lead{margin-top:4px}
 .chk.cx-chk .cx-toggle{margin-top:10px}
 .cx-stat.cx-stat-long .cx-stat-t b{font-size:14px; font-weight:700; line-height:1.35; letter-spacing:0}
+
+.wk-stage.wk-tap{cursor:pointer; -webkit-tap-highlight-color:transparent}
+.wk-stage.wk-tap:active{filter:brightness(.94)}
