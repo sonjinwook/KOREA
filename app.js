@@ -20,7 +20,7 @@
     transit: 'checklist.icn.transit'
   };
   var VIEWS = ['auto', 'mobile', 'pc'];
-  var TABS = ['arrival', 'seoul', 'transit', 'metro', 'sister'];
+  var TABS = ['arrival', 'seoul', 'transit', 'metro'];
   var CAR_MS = 4500;        /* airport carousel: auto-advance interval */
   var CAR_PAUSE_MS = 8000;  /* pause auto-advance this long after a touch */
   var LANG_FLAG = { en: '🇺🇸', ja: '🇯🇵', zh: '🇨🇳', ko: '🇰🇷', fr: '🇫🇷', th: '🇹🇭', vi: '🇻🇳', de: '🇩🇪', it: '🇮🇹', ru: '🇷🇺' };
@@ -37,8 +37,7 @@
     'sec-twalk': 'transit', 'sec-rail': 'transit', 'sec-bus': 'transit', 'sec-ferry': 'transit',
     'sec-subway': 'metro', 'sec-transit': 'metro', 'sec-essentials': 'metro',
     'sec-jeju-spots': 'seoul', 'sec-jeju-course': 'seoul',
-    'sec-jeju-transport': 'arrival', 'sec-jeju-extras': 'arrival',
-    'sec-sister': 'sister'
+    'sec-jeju-transport': 'arrival', 'sec-jeju-extras': 'arrival'
   };
   var VLANG_CODES = D.videos.nations.map(function (n) { return n.code; });
   var HUB_ORDER = D.hubs.order;
@@ -134,7 +133,7 @@
     searchIdx: null,
     searchIdxLang: null,
     flashSel: null,
-    view: safeSession(SESSION.view, VIEWS) || 'auto',
+    view: 'auto',
     tab: safeSession(SESSION.tab, TABS) || 'arrival',
     seoulArea: safeSession(SESSION.seoularea, ['seoul', 'jeju']) || ((safeSession(SESSION.airport, AIRPORTS) || 'icn') === 'cju' ? 'jeju' : 'seoul'),
     ktoRegion: safeSession(SESSION.ktoregion, KTO_REGIONS) || 'all',
@@ -444,6 +443,61 @@
   }
   function pinsFor(term, id) { return (D.pins[term] && D.pins[term][id]) || []; }
 
+  /* ---------- terminal map pins: 25px letter discs (₩ ATM SIM 24 BAG WC i BUS) + legend (PDF p.8) ---------- */
+  var PIN_R = 13.2;                                  /* SVG units → ~24px disc at 390px, ~22px at 360px */
+  function pinGlyph(p) {
+    if (p.cat === 'exchange') return '₩';
+    if (p.cat === 'atm') return 'ATM';
+    if (p.cat === 'sim') return 'SIM';
+    if (p.cat === 'convenience') return '24';
+    if (p.cat === 'luggage') return 'BAG';
+    if (p.cat === 'restroom') return 'WC';
+    if (p.cat === 'info') return p.id.indexOf('bus') >= 0 ? 'BUS' : 'i';
+    if (p.cat === 'transit') return 'BUS';
+    return '•';
+  }
+  function pinTone(p) { return (p.cat === 'info' && p.id.indexOf('bus') >= 0) ? 'bus' : p.cat; }
+  function glyphCls(g) { return g.length >= 3 ? ' s3' : ''; }
+  /* Spread the letter pins from their real spots so no two discs overlap (deterministic; runs per render) */
+  function layoutPins(aim) {
+    var n = aim.length, soft = PIN_R * 2 + 2.6;
+    var xmin = 20 + PIN_R + 1.2, xmax = 340 - PIN_R - 1.2, ymin = 86.5, ymax = 189.5;
+    var p = aim.map(function (o) { return { x: o.x, y: o.y, x0: o.x, y0: o.y, o: o }; });
+    var i, j, a, b, dx, dy, d, push, ux, uy, k;
+    function repel() {
+      for (i = 0; i < n; i++) {
+        for (j = i + 1; j < n; j++) {
+          a = p[i]; b = p[j];
+          dx = b.x - a.x; dy = b.y - a.y; d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 1e-6) { dx = 1; dy = 0; d = 1; }
+          if (d < soft) {
+            push = (soft - d) / 2; ux = dx / d; uy = dy / d;
+            a.x -= ux * push; a.y -= uy * push;
+            b.x += ux * push; b.y += uy * push;
+          }
+        }
+      }
+    }
+    for (k = 0; k < 700; k++) {
+      repel();
+      for (i = 0; i < n; i++) {
+        a = p[i];
+        a.x += (a.x0 - a.x) * 0.04; a.y += (a.y0 - a.y) * 0.04;
+        a.x = a.x < xmin ? xmin : (a.x > xmax ? xmax : a.x);
+        a.y = a.y < ymin ? ymin : (a.y > ymax ? ymax : a.y);
+      }
+    }
+    for (k = 0; k < 600; k++) {
+      repel();
+      for (i = 0; i < n; i++) {
+        a = p[i];
+        a.x += (a.x0 - a.x) * 0.002; a.y += (a.y0 - a.y) * 0.002;
+        a.x = a.x < xmin ? xmin : (a.x > xmax ? xmax : a.x);
+        a.y = a.y < ymin ? ymin : (a.y > ymax ? ymax : a.y);
+      }
+    }
+    return p;
+  }
   function mapSVG(term, decor) {
     var g = D.geo[term];
     var tx = c();
@@ -455,33 +509,58 @@
     out.push('<path class="fan" d="M20 214 Q180 254 340 214 L340 84 Q180 -24 20 84 Z"/>');
     g.halls.forEach(function (h) {
       var x = r1(xAt(h.t)), y = r1(curveTopY(h.t));
-      out.push('<g class="hall" aria-hidden="true"><rect x="' + r1(x - 13) + '" y="' + r1(y - 11) + '" width="26" height="22" rx="7"/>' +
+      out.push('<g class="hall" aria-hidden="true"><rect x="' + r1(x - 12) + '" y="' + r1(y - 11) + '" width="24" height="22" rx="7"/>' +
         '<text x="' + x + '" y="' + y + '">' + esc(h.l) + '</text></g>');
     });
     for (var n = 1; n <= g.exits; n++) {
       var t = exitT(term, n), ex = r1(xAt(t)), ey = r1(curveBotY(t));
-      out.push('<g class="exit" aria-hidden="true"><rect x="' + r1(ex - 13) + '" y="' + r1(ey - 11) + '" width="26" height="22" rx="7"/>' +
+      out.push('<g class="exit" aria-hidden="true"><rect x="' + r1(ex - 10) + '" y="' + r1(ey - 11) + '" width="20" height="22" rx="6"/>' +
         '<text x="' + ex + '" y="' + ey + '">' + n + '</text></g>');
     }
-    placesFor(term).forEach(function (p) {
-      pinsFor(term, p.id).forEach(function (pin) {
-        var xy = pinXY(term, pin), x = r1(xy[0]), y = r1(xy[1]);
-        var dim = !decor && state.cat !== 'all' && state.cat !== p.cat;
-        var on = !decor && state.sel === p.id;
-        var cls = 'pin c-' + p.cat + (dim ? ' dim' : '') + (on ? ' on' : '');
-        var label = p.name + (p.time ? ', ' + p.time : '') + ' — ' + p.floor + ' ' + p.where;
-        if (decor) {
-          out.push('<g class="' + cls + '"><circle class="dot" cx="' + x + '" cy="' + y + '" r="6"/></g>');
-        } else {
-          out.push('<g class="' + cls + '" data-loc="' + esc(p.id) + '" role="button" tabindex="0" aria-label="' + esc(label) + '">' +
-            '<circle class="halo" cx="' + x + '" cy="' + y + '" r="15"/>' +
-            '<circle class="hit" cx="' + x + '" cy="' + y + '" r="14.5"/>' +
-            '<circle class="dot" cx="' + x + '" cy="' + y + '" r="' + (on ? 8 : 6.5) + '"/></g>');
-        }
+    if (decor) {
+      placesFor(term).forEach(function (p) {
+        pinsFor(term, p.id).forEach(function (pin) {
+          var xy = pinXY(term, pin), x = r1(xy[0]), y = r1(xy[1]);
+          out.push('<g class="pin c-' + pinTone(p) + '"><circle class="dot" cx="' + x + '" cy="' + y + '" r="6"/></g>');
+        });
       });
-    });
+    } else {
+      var aim = [];
+      placesFor(term).forEach(function (p) {
+        pinsFor(term, p.id).forEach(function (pin) {
+          var xy = pinXY(term, pin);
+          aim.push({ x: xy[0], y: xy[1], p: p });
+        });
+      });
+      layoutPins(aim).forEach(function (q) {
+        var p = q.o.p, x = r1(q.x), y = r1(q.y), gl = pinGlyph(p);
+        var dim = state.cat !== 'all' && state.cat !== p.cat;
+        var on = state.sel === p.id;
+        var cls = 'pin c-' + pinTone(p) + (dim ? ' dim' : '') + (on ? ' on' : '');
+        var label = p.name + (p.time ? ', ' + p.time : '') + ' — ' + p.floor + ' ' + p.where;
+        out.push('<g class="' + cls + '" data-loc="' + esc(p.id) + '" role="button" tabindex="0" aria-label="' + esc(label) + '">' +
+          '<circle class="halo" cx="' + x + '" cy="' + y + '" r="16"/>' +
+          '<circle class="hit" cx="' + x + '" cy="' + y + '" r="15.2"/>' +
+          '<circle class="dot" cx="' + x + '" cy="' + y + '" r="' + (on ? PIN_R + 1.2 : PIN_R) + '"/>' +
+          '<text class="pt' + glyphCls(gl) + '" x="' + x + '" y="' + y + '">' + esc(gl) + '</text></g>');
+      });
+    }
     out.push('</svg>');
     return out.join('');
+  }
+  /* Legend right under the map — labels come from the localized map category names (10 languages) */
+  function mapLegendHtml(term) {
+    var tx = c().map, seen = {}, list = [];
+    placesFor(term).forEach(function (p) {
+      if (!pinsFor(term, p.id).length) return;
+      var tone = pinTone(p);
+      if (!seen[tone]) seen[tone] = { glyph: pinGlyph(p), label: tone === 'bus' ? p.name : (((tx.cats || {})[tone]) || tone) };
+    });
+    ['exchange', 'atm', 'sim', 'convenience', 'luggage', 'restroom', 'info', 'bus'].forEach(function (tone) {
+      if (seen[tone]) list.push('<span class="lg" role="listitem"><i class="lg-dot c-' + tone + glyphCls(seen[tone].glyph) + '" aria-hidden="true">' + esc(seen[tone].glyph) + '</i>' + esc(seen[tone].label) + '</span>');
+    });
+    if (!list.length) return '';
+    return '<div class="map-legend" role="list" aria-label="' + esc(tx.title) + '">' + list.join('') + '</div>';
   }
 
   /* ---------- header / tabs ---------- */
@@ -534,18 +613,6 @@
             (on ? '<span class="lang-check" aria-hidden="true">✓</span>' : '') + '</button>';
         }).join('') +
       '</div>';
-    var vb = document.getElementById('viewbar');
-    if (vb) {
-      var vw = tx.view || {}, sh = tx.share || {};
-      vb.setAttribute('role', 'group');
-      vb.setAttribute('aria-label', vw.aria || 'Screen mode');
-      vb.innerHTML = '<span class="viewbar-lbl">' + esc(vw.label || '') + '</span>' +
-        '<div class="viewseg" role="group" aria-label="' + esc(vw.aria || 'Screen mode') + '">' +
-        [['auto', vw.auto || 'Auto'], ['mobile', vw.mobile || 'Mobile'], ['pc', vw.pc || 'PC']].map(function (o) {
-          return '<button type="button" data-view="' + o[0] + '" aria-pressed="' + (state.view === o[0]) + '">' + esc(o[1]) + '</button>';
-        }).join('') + '</div>' +
-        '<button type="button" class="viewbar-share" data-act="share-qr">🔗 ' + esc(sh.button || 'Share') + '</button>';
-    }
   }
 
   /* ---------- K-Trip series guides (K-POP & K-Drama, Camping · Van life · Fishing) ---------- */
@@ -559,24 +626,20 @@
     return out;
   }
 
-  /* Top series navigation — the first row of the page: this K-Trip guide + the two K-Trip series guides */
+  /* Top series row — the other K-Trip guides as one horizontally scrolling line of chips (PDF p.7) */
   function renderSeriesNav() {
-    var tx = c().sisters || {}, sx = c().series || {}, home = sx.home || {}, list = sisterItems();
+    var tx = c().sisters || {}, sx = c().series || {}, list = sisterItems();
     if (!list.length) return '';
     var nw = tx.newWin || '';
     return '<nav class="series-nav" id="seriesNav" aria-label="' + esc(sx.aria || tx.kicker || 'K-Trip series') + '">' +
       '<div class="series-head"><span class="series-kicker">' + esc(sx.kicker || tx.kicker || '') + '</span>' +
       (nw ? '<span class="series-tip">↗ ' + esc(nw) + '</span>' : '') + '</div>' +
-      '<div class="series-cards">' +
-        '<a class="series-card is-current" href="#top" aria-current="page" aria-label="' + esc(home.name || '') + '">' +
-          '<span class="series-emoji" aria-hidden="true">' + esc(home.emoji || '✈️') + '</span>' +
-          '<span class="series-text"><span class="series-name">' + esc(home.name || '') + '</span></span>' +
-        '</a>' +
+      '<div class="series-chips" role="list">' +
         list.map(function (it) {
-          return '<a class="series-card" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+          return '<a class="series-chip" role="listitem" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
             esc(it.short + ' — ' + nw) + '">' +
             '<span class="series-emoji" aria-hidden="true">' + esc(it.emoji) + '</span>' +
-            '<span class="series-text"><span class="series-name">' + esc(it.short) + '</span></span>' +
+            '<span class="series-name">' + esc(it.short) + '</span>' +
             '<span class="series-ar" aria-hidden="true">↗</span></a>';
         }).join('') +
       '</div></nav>';
@@ -638,10 +701,12 @@
         '<div class="hc-track" style="transform:translateX(-' + (idx * 100) + '%)">' + slides + '</div>' +
       '</div>' +
       '<div class="hc-bar">' +
-        '<button type="button" class="hc-arrow" data-carprev aria-label="' + esc(tx.carPrev || 'Previous') + '">‹</button>' +
+        '<div class="hc-ctl">' +
+          '<button type="button" class="hc-arrow" data-carprev aria-label="' + esc(tx.carPrev || 'Previous') + '">‹</button>' +
+          '<span class="hc-count" aria-live="polite">' + (idx + 1) + ' / ' + AIRPORTS.length + '</span>' +
+          '<button type="button" class="hc-arrow" data-carnext aria-label="' + esc(tx.carNext || 'Next') + '">›</button>' +
+        '</div>' +
         '<div class="hc-dots" role="group" aria-label="' + esc(tx.airportLabel) + '">' + dots + '</div>' +
-        '<button type="button" class="hc-arrow" data-carnext aria-label="' + esc(tx.carNext || 'Next') + '">›</button>' +
-        '<span class="hc-count" aria-live="polite">' + (idx + 1) + ' / ' + AIRPORTS.length + '</span>' +
       '</div></section>';
   }
 
@@ -727,7 +792,7 @@
     var ck = D.copy[lang].chk;
     var ui = c().videos;
     var out = '<h3 class="vsteps-title">' + esc(ui.stepsTitle) + '</h3>' +
-      '<p class="vsteps-sub">' + esc(ui.stepsSub) + '</p><ol class="vsteps">';
+      (video ? '<p class="vsteps-sub">' + esc(ui.stepsSub) + '</p>' : '') + '<ol class="vsteps">';
     ck.items.forEach(function (it, idx) {
       var seeks = video ? seeksFor(video, it.id) : [];
       var on = state.vstep === it.id;
@@ -840,7 +905,7 @@
       ui.nextList.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
 
     return '<section class="sec" id="sec-videos">' +
-      '<div class="sec-head"><h2>' + esc(ui.title) + '</h2><p>' + esc(ui.sub) + '</p></div>' +
+      '<div class="sec-head"><h2>' + esc(ui.title) + '</h2>' + (video ? '<p>' + esc(ui.sub) + '</p>' : '') + '</div>' +
       chips + body + next + '</section>';
   }
 
@@ -1692,6 +1757,7 @@
         '<div class="map-layout">' +
           '<div class="map-pane">' +
             '<div class="map-stage">' + mapSVG(term, false) + '</div>' +
+            mapLegendHtml(term) +
             '<p class="map-strip">' + esc(tx.floorStrip[term]) + '</p>' +
             selHtml +
           '</div>' +
@@ -2926,11 +2992,14 @@
       : '<button type="button" class="wk-btn wk-next key" data-walknav="next">' + esc(ui.next || '') + ' <span aria-hidden="true">▶</span></button>';
     var pct = Math.round(((step + 1) / total) * 100);
     var aff = c().affCta || {};
+    /* AREX only runs to/from Incheon (T1·T2) and Gimpo — other airports show eSIM only (PDF p.9) */
+    var hasArex = key === 't1' || key === 't2' || key === 'gmp';
+    var ctaTag = (c().cards && c().cards.items && c().cards.items[0] && c().cards.items[0].tag) || 'eSIM';
     var bookCta = '<div class="wk-cta" id="walkBook">' +
-      '<span class="wk-cta-t"><span aria-hidden="true">✈️</span> ' + esc(aff.walk || 'eSIM · AREX') + '</span>' +
+      '<span class="wk-cta-t"><span aria-hidden="true">✈️</span> ' + esc(hasArex ? (aff.walk || 'eSIM · AREX') : ctaTag) + '</span>' +
       '<span class="wk-cta-btns">' +
         '<a class="wk-cta-btn" href="' + esc(affUrl('esim', 'arrival_walk')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs('esim', 'arrival_walk') + '>' + esc(aff.esim || 'eSIM') + ' <span aria-hidden="true">↗</span></a>' +
-        '<a class="wk-cta-btn" href="' + esc(affUrl('arex', 'arrival_walk')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs('arex', 'arrival_walk') + '>' + esc(aff.arex || 'AREX') + ' <span aria-hidden="true">↗</span></a>' +
+        (hasArex ? '<a class="wk-cta-btn wk-cta-ar" href="' + esc(affUrl('arex', 'arrival_walk')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs('arex', 'arrival_walk') + '>' + esc(aff.arex || 'AREX') + ' <span aria-hidden="true">↗</span></a>' : '') +
       '</span>' +
     '</div>';
 
@@ -2944,7 +3013,7 @@
         walkStageHtml(key, scId, sc, ui, tx, total, step) +
         '<div class="wk-prog" role="progressbar" aria-valuemin="1" aria-valuemax="' + total + '" aria-valuenow="' + (step + 1) +
           '" aria-label="' + esc(fmt(ui.progressAria || '{n} / {total}', { n: step + 1, total: total })) + '"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="wk-nav">' + prevBtn + '<div class="wk-dots" role="group" aria-label="' + esc(ui.progressAria || '') + '">' + dotsHtml + '</div>' + nextBtn + '</div>' +
+        '<div class="wk-nav">' + prevBtn + '<div class="wk-dots" role="group" aria-label="' + esc(fmt(ui.progressAria || '{n} / {total}', { n: step + 1, total: total })) + '">' + dotsHtml + '</div>' + nextBtn + '</div>' +
         '<div class="wk-body">' +
           '<div class="wk-info">' +
             '<p class="wk-kicker"><span class="wk-num">' + esc(fmt(ui.stepOf || '{n} / {total}', { n: step + 1, total: total })) + '</span> · ' + esc(mt.sign || '') + '</p>' +
@@ -3083,7 +3152,7 @@
         twStageHtml(key, scId, sc, ui, placeName, total, step) +
         '<div class="wk-prog" role="progressbar" aria-valuemin="1" aria-valuemax="' + total + '" aria-valuenow="' + (step + 1) +
           '" aria-label="' + esc(fmt(ui.progressAria || '{n} / {total}', { n: step + 1, total: total })) + '"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="wk-nav">' + prevBtn + '<div class="wk-dots" role="group" aria-label="' + esc(ui.progressAria || '') + '">' + dotsHtml + '</div>' + nextBtn + '</div>' +
+        '<div class="wk-nav">' + prevBtn + '<div class="wk-dots" role="group" aria-label="' + esc(fmt(ui.progressAria || '{n} / {total}', { n: step + 1, total: total })) + '">' + dotsHtml + '</div>' + nextBtn + '</div>' +
         '<div class="wk-body">' +
           '<div class="wk-info">' +
             '<p class="wk-kicker"><span class="wk-num">' + esc(fmt(ui.stepOf || '{n} / {total}', { n: step + 1, total: total })) + '</span> · ' + esc(twMeta(key, scId).sign || '') + '</p>' +
@@ -3136,7 +3205,7 @@
     return '<nav class="maintabs" id="maintabs" role="group" aria-label="' + esc(tx.aria || 'Sections') + '">' +
       TABS.map(function (t, i) {
         var it = items[t] || {}, on = state.tab === t;
-        return '<button type="button" class="maintab' + (i === TABS.length - 1 ? ' wide' : '') + '" data-tab="' + t + '" aria-pressed="' + on + '">' +
+        return '<button type="button" class="maintab" data-tab="' + t + '" aria-pressed="' + on + '">' +
           '<span class="mt-emoji" aria-hidden="true">' + esc(it.emoji || '') + '</span>' +
           '<span class="mt-text"><span class="mt-label">' + esc(it.label || t) + '</span>' +
           '<span class="mt-sub">' + esc(it.sub || '') + '</span></span></button>';
@@ -3937,7 +4006,7 @@
       state.cat = d.cat; ssSet(SESSION.cat, d.cat); state.sel = null; render();
       return;
     }
-    if (d.chk) { toggleChk(d.chk); return; }
+    if (d.chk) { state.focusSel = '[data-chk="' + d.chk + '"]'; toggleChk(d.chk); return; }
     if (d.loc !== undefined) { state.sel = (state.sel === d.loc) ? null : d.loc; render(); return; }
     if (d.scroll) {
       var tgt = document.getElementById(d.scroll);
