@@ -623,27 +623,93 @@ body.modal-open{overflow:hidden}
 .hub-link-ar{font-size:11px; color:var(--quiet); flex:none}
 
 /* ---------- Seoul subway transfer diagram ---------- */
+.sub-head-lines{display:flex; gap:4px; margin-bottom:8px; max-width:260px}
+.sub-head-lines i{flex:1 1 0; height:5px; border-radius:999px}
 .sub-card{margin-top:4px; min-width:0}
-.sub-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin-bottom:10px}
-.sub-note{flex:1 1 220px; min-width:0; font-size:12.5px; line-height:1.5; color:var(--quiet)}
+.sub-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px 12px; margin-bottom:10px}
+.sub-titles{flex:1 1 auto; min-width:0}
+.sub-title{display:flex; align-items:center; gap:6px; font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.01em}
+.sub-ico{font-size:16px; line-height:1; flex:none}
+.sub-note{margin-top:4px; min-width:0; font-size:12.5px; line-height:1.5; color:var(--quiet)}
 .sub-zoom-btn{flex:none; min-height:40px; padding:0 14px; font-size:13px}
-.sub-stage{width:100%; min-width:0}
+.sub-fs-btn{display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border-radius:999px; font-size:13.5px; font-weight:800; white-space:nowrap; box-shadow:0 4px 14px color-mix(in srgb, var(--key) 30%, transparent); transition:transform .12s ease-out}
+.sub-fs-btn svg{width:16px; height:16px; flex:none}
+.sub-fs-btn:active{transform:scale(.96)}
+.sub-legend{display:flex; flex-wrap:wrap; gap:5px 6px; margin:0 0 10px}
+.sub-lg{display:inline-flex; align-items:center; gap:5px; padding:3px 9px 3px 7px; border-radius:999px; background:var(--fill); color:var(--text); font-size:11.5px; font-weight:700; line-height:1.35; white-space:nowrap}
+.sub-lg-dot{width:9px; height:9px; border-radius:50%; flex:none}
+.sub-stage{position:relative; width:100%; min-width:0; cursor:pointer; border-radius:18px; border:1.5px solid var(--fill-2); background:color-mix(in srgb, var(--key) 4%, var(--card)); padding:8px 6px 8px; transition:border-color .15s ease-out, transform .12s ease-out}
+@media (hover:hover){ .sub-stage:hover{border-color:var(--key)} }
+.sub-stage:active{transform:scale(.995)}
+.sub-mapwrap{min-width:0}
+.sub-mapwrap .sub-svg{width:100%; max-width:560px; margin:0 auto}
+.sub-tap-hint{display:flex; align-items:center; gap:6px; width:fit-content; max-width:100%; margin:8px auto 2px; padding:5px 12px; border-radius:999px; background:color-mix(in srgb, var(--key) 11%, var(--card)); color:var(--key); font-size:12px; font-weight:800; line-height:1.35; text-align:center}
+.sub-tap-hint svg{width:14px; height:14px; flex:none}
 .sub-svg{display:block; width:100%; height:auto; font-family:Pretendard, system-ui, sans-serif}
 .sub-svg .sub-band{fill:var(--fill)}
-.sub-svg .sub-dot{fill:var(--card); stroke-width:3}
-.sub-svg text{fill:var(--text)}
-.sub-svg .sub-name{font-size:11.5px; font-weight:800}
-.sub-svg .sub-hint{font-size:8.6px; font-weight:600; fill:var(--quiet)}
-.sub-svg .sub-lb{fill:#fff; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:14px; font-weight:800}
-.sub-svg .sub-lb.arex{font-size:11px; letter-spacing:.02em}
+.sub-svg .sub-dot{fill:var(--card); stroke-width:3.2}
+.sub-svg text{fill:var(--text); pointer-events:none}
+.sub-svg .sub-hit{fill:transparent; pointer-events:all}
+.sub-svg .sub-halo{fill:none; stroke:var(--key); stroke-width:3; opacity:0; transition:opacity .15s ease-out}
+.sub-svg .sub-node{cursor:pointer; outline:none}
+.sub-svg .sub-node.sel .sub-halo{opacity:1}
+.sub-svg .sub-node.sel .sub-dot{stroke:var(--key); stroke-width:4}
+.sub-svg .sub-node:focus-visible .sub-halo{opacity:.9; stroke-dasharray:4 3}
+.sub-svg .sub-name{font-size:13px; font-weight:800}
+.sub-svg .sub-hint{font-size:9.4px; font-weight:600; fill:var(--quiet)}
+.sub-svg .sub-lb{fill:#fff; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:15px; font-weight:800}
+.sub-svg .sub-lb.arex{font-size:11.5px; letter-spacing:.02em}
 .sub-svg .sub-lb.dark{fill:#1A1305}
-.sub-svg .sub-bt{fill:#fff; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:7.4px; font-weight:800}
+.sub-svg .sub-bt{fill:#fff; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:8px; font-weight:800}
 .sub-svg .sub-bt.dark{fill:#1A1305}
 .sub-official{margin-top:10px}
 .sub-official h3{font-size:14px; font-weight:800}
 .sub-links{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; min-width:0}
 .sub-link{display:inline-flex; align-items:center; gap:4px; min-height:40px; max-width:100%; padding:6px 12px; border-radius:12px; background:var(--fill); color:var(--text); font-size:12.5px; font-weight:700; line-height:1.25; text-decoration:none; border:1px solid var(--fill-2); overflow-wrap:anywhere}
 .sub-link:active{transform:scale(.97)}
+
+/* ---------- subway full-screen viewer ---------- */
+.modal.modal-subfs{padding:0; display:block}
+.modal.modal-subfs .modal-back{display:none}
+.modal-panel.panel-subfs{width:100vw; max-width:none; height:100dvh; max-height:none; border-radius:0; padding:0; overflow:hidden; display:flex; flex-direction:column; background:var(--card); box-shadow:none}
+.subfs{position:relative; display:flex; flex-direction:column; flex:1 1 auto; width:100%; min-height:0; background:var(--card)}
+.subfs-head{flex:none; display:flex; align-items:center; gap:10px; padding:calc(6px + env(safe-area-inset-top)) 10px 6px 14px; border-bottom:1px solid var(--fill-2); background:var(--card)}
+.subfs-title{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px}
+.subfs-ico{font-size:19px; line-height:1; flex:none}
+.subfs-title h3{font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.subfs-close{flex:none; width:44px; height:44px; border-radius:999px; background:var(--fill); color:var(--text); font-size:18px; font-weight:800; display:grid; place-items:center; transition:transform .12s ease-out}
+.subfs-close:active{transform:scale(.94)}
+.subfs-stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background:color-mix(in srgb, var(--key) 5%, var(--card)); touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none}
+.subfs-stage:active{cursor:grabbing}
+.subfs-canvas{position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform}
+.subfs-canvas .sub-svg{width:auto; height:auto; min-width:0; max-width:none; margin:0}
+.subfs-hint{flex:none; padding:7px 12px; border-bottom:1px solid var(--fill-2); background:color-mix(in srgb, var(--key) 8%, var(--card)); color:var(--text); font-size:12px; font-weight:700; line-height:1.35; text-align:center; transition:opacity .3s ease-out, visibility .3s}
+.subfs-hint.off{opacity:0; visibility:hidden}
+.subfs-ctrls{position:absolute; right:12px; bottom:14px; z-index:3; display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+.subfs-ctl{width:46px; height:46px; border-radius:14px; background:var(--card); border:1.5px solid var(--line); color:var(--text); font-size:23px; font-weight:800; line-height:1; display:grid; place-items:center; box-shadow:0 6px 16px rgba(8,20,45,.18); transition:transform .12s ease-out, background .15s ease-out}
+.subfs-ctl:active{transform:scale(.94); background:var(--fill)}
+.subfs-ctl.subfs-fit{width:auto; min-width:46px; padding:0 12px; font-size:12.5px; font-weight:800; white-space:nowrap}
+.subfs-pct{position:absolute; left:12px; bottom:14px; z-index:2; padding:4px 10px; border-radius:999px; background:var(--card); border:1px solid var(--fill-2); color:var(--quiet); font-size:11.5px; font-weight:800; pointer-events:none}
+.subfs-foot{flex:none; padding:7px 12px calc(7px + env(safe-area-inset-bottom)); border-top:1px solid var(--fill-2); background:var(--card)}
+.subfs-legend{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:1px}
+.subfs-legend::-webkit-scrollbar{display:none}
+.subfs-legend .sub-lg{flex:none; font-size:11.5px}
+.subfs-sheet{position:absolute; left:10px; right:70px; bottom:calc(62px + env(safe-area-inset-bottom)); z-index:4; background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:11px 12px 12px 14px; box-shadow:0 14px 36px rgba(6,18,40,.24); max-height:44%; overflow:auto}
+.subfs-sheet[hidden]{display:none}
+.subfs-sheet-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.subfs-sheet-t{min-width:0}
+.subfs-sheet-k{display:block; font-size:11px; font-weight:700; color:var(--quiet); letter-spacing:.01em}
+.subfs-sheet-name{display:block; margin-top:1px; font-size:16.5px; font-weight:800; line-height:1.28; letter-spacing:-.01em; overflow-wrap:anywhere}
+.subfs-sheet-x{flex:none; width:34px; height:34px; border-radius:999px; background:var(--fill); color:var(--text); font-size:14px; font-weight:800; display:grid; place-items:center}
+.subfs-lines{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+.subfs-line{display:inline-flex; align-items:center; gap:5px; padding:3px 9px 3px 7px; border-radius:999px; background:var(--fill); color:var(--text); font-size:12px; font-weight:700; line-height:1.35}
+.subfs-line i{width:9px; height:9px; border-radius:50%; flex:none}
+.subfs-transfer{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:7px}
+.subfs-tr-lbl{font-size:11.5px; font-weight:800; color:var(--quiet); margin-right:2px}
+.subfs-badge{display:inline-flex; align-items:center; justify-content:center; height:19px; padding:0 7px; border-radius:10px; color:#fff; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:11px; font-weight:800; line-height:1}
+.subfs-badge.dark{color:#1A1305}
+.subfs-nearby{margin-top:8px; padding-top:8px; border-top:1px solid var(--fill-2); font-size:12.5px; line-height:1.45; color:var(--text)}
+.subfs-nearby b{font-weight:800; color:var(--key); margin-right:6px}
 .modal-panel.panel-wide{width:min(940px, 100%)}
 .modal-panel.panel-card{width:min(760px, 100%)}
 .qr-frame{background:#fff; border-radius:18px; padding:12px; box-shadow:0 0 0 1px var(--fill-2); width:min(272px, 74vw)}
@@ -660,8 +726,6 @@ body.modal-open{overflow:hidden}
 .share-btn{flex:1 1 140px; min-width:0}
 .toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:120; max-width:min(360px, calc(100vw - 32px)); background:#0C1A33; color:#fff; font-size:13.5px; font-weight:700; line-height:1.4; padding:11px 16px; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.3); text-align:center}
 .toast[hidden]{display:none}
-.sub-zoom{overflow:auto; -webkit-overflow-scrolling:touch; border-radius:14px}
-.sub-zoom .sub-svg{min-width:720px}
 
 /* ---------- photos (airport, hub and Jeju spot galleries) ---------- */
 .airport-photos{margin-top:10px}
@@ -779,7 +843,10 @@ html[data-layout="pc"] .ess{padding:18px}
 html[data-layout="pc"] .hroutes{grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px}
 html[data-layout="pc"] .hub-card{padding:20px}
 html[data-layout="pc"] .sub-card{padding:18px 20px}
+html[data-layout="pc"] .sub-legend{gap:6px 7px}
+html[data-layout="pc"] .sub-mapwrap .sub-svg{max-width:600px}
 html[data-layout="pc"] .sub-official{padding:16px 20px}
+html[data-layout="pc"] .subfs-close{padding:0}
 html[data-layout="pc"] .gates{grid-template-columns:repeat(2, minmax(0, 1fr))}
 html[data-layout="pc"] .kv{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:24px}
 html[data-layout="pc"] .break{padding:16px 20px}

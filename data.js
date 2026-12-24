@@ -102,3 +102,16 @@ var FX_RATES = {
   });
 })();
 /* ===== ARRIVAL-CTA-end ===== */
+
+/* ===== SUBWAY-FS-start (지하철 전체화면 뷰어 · 지하철 카드 UI 개편 · 2026-12-25) ===== */
+(function () {
+  var K = window.KAG; if (!K) return;
+  var T = {"ko":{"full":"전체화면","fsTitle":"서울 지하철 노선도","tap":"눌러서 전체화면으로 크게 보기","pan":"끌어서 이동 · ＋/− 확대","fit":"맞춤","zoomIn":"확대","zoomOut":"축소","linesLabel":"지나는 노선","transfer":"환승","nearby":"주변","stClose":"역 정보 닫기"},"en":{"full":"Full screen","fsTitle":"Seoul subway map","tap":"Tap to open full screen","pan":"Drag to move · +/− to zoom","fit":"Fit","zoomIn":"Zoom in","zoomOut":"Zoom out","linesLabel":"Lines","transfer":"Transfer","nearby":"Nearby","stClose":"Close station info"},"ja":{"full":"全画面","fsTitle":"ソウル地下鉄 路線図","tap":"タップで全画面に拡大","pan":"ドラッグで移動 · ＋/− で拡大","fit":"全体表示","zoomIn":"拡大","zoomOut":"縮小","linesLabel":"乗り換え路線","transfer":"乗り換え","nearby":"周辺","stClose":"駅情報を閉じる"},"zh":{"full":"全屏","fsTitle":"首尔地铁线路图","tap":"点击全屏查看","pan":"拖动移动 · ＋/− 缩放","fit":"适应","zoomIn":"放大","zoomOut":"缩小","linesLabel":"途经线路","transfer":"换乘","nearby":"周边","stClose":"关闭车站信息"},"fr":{"full":"Plein écran","fsTitle":"Plan du métro de Séoul","tap":"Touchez pour ouvrir en plein écran","pan":"Glisser pour déplacer · +/− pour zoomer","fit":"Ajuster","zoomIn":"Zoom avant","zoomOut":"Zoom arrière","linesLabel":"Lignes","transfer":"Correspondance","nearby":"À proximité","stClose":"Fermer les infos de station"},"th":{"full":"เต็มหน้าจอ","fsTitle":"แผนที่รถไฟใต้ดินโซล","tap":"แตะเพื่อขยายเต็มหน้าจอ","pan":"ลากเพื่อเลื่อน · ＋/− เพื่อซูม","fit":"พอดี","zoomIn":"ซูมเข้า","zoomOut":"ซูมออก","linesLabel":"สายที่ผ่าน","transfer":"เปลี่ยนสาย","nearby":"ใกล้ๆ","stClose":"ปิดข้อมูลสถานี"},"vi":{"full":"Toàn màn hình","fsTitle":"Sơ đồ tàu điện ngầm Seoul","tap":"Chạm để mở toàn màn hình","pan":"Kéo để di chuyển · ＋/− để thu phóng","fit":"Vừa khung","zoomIn":"Phóng to","zoomOut":"Thu nhỏ","linesLabel":"Tuyến đi qua","transfer":"Chuyển tuyến","nearby":"Gần đó","stClose":"Đóng thông tin ga"},"de":{"full":"Vollbild","fsTitle":"Seoul U-Bahn-Plan","tap":"Tippen für Vollbild","pan":"Ziehen zum Verschieben · +/− zum Zoomen","fit":"Einpassen","zoomIn":"Vergrößern","zoomOut":"Verkleinern","linesLabel":"Linien","transfer":"Umstieg","nearby":"In der Nähe","stClose":"Stationsinfo schließen"},"it":{"full":"Schermo intero","fsTitle":"Mappa della metro di Seul","tap":"Tocca per aprire a schermo intero","pan":"Trascina per spostare · +/− per zoom","fit":"Adatta","zoomIn":"Ingrandisci","zoomOut":"Riduci","linesLabel":"Linee","transfer":"Cambio","nearby":"Nei dintorni","stClose":"Chiudi info stazione"},"ru":{"full":"На весь экран","fsTitle":"Схема метро Сеула","tap":"Нажмите, чтобы открыть на весь экран","pan":"Тяните для перемещения · +/− для масштаба","fit":"Вписать","zoomIn":"Увеличить","zoomOut":"Уменьшить","linesLabel":"Линии","transfer":"Пересадка","nearby":"Рядом","stClose":"Закрыть информацию о станции"}};
+  Object.keys(T).forEach(function (l) {
+    var c = K.copy[l]; if (!c || !c.subway) return;
+    Object.keys(T[l]).forEach(function (k) {
+      if (c.subway[k] === undefined || k === 'fsTitle') c.subway[k] = T[l][k];
+    });
+  });
+})();
+/* ===== SUBWAY-FS-end ===== */
