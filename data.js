@@ -91,3 +91,14 @@ var FX_RATES = {
   }
 })();
 /* ===== WALK-end ===== */
+
+/* ===== ARRIVAL-CTA-start (공항 도착 화면 eSIM·AREX 바로 예약 CTA · 체크리스트 예약 링크 · 2026-12-24) ===== */
+(function () {
+  var K = window.KAG; if (!K) return;
+  var T = {"ko":{"walk":"eSIM · AREX 바로 예약","esim":"eSIM 예약","arex":"AREX 예약"},"en":{"walk":"eSIM · AREX — book now","esim":"Book eSIM","arex":"Book AREX"},"ja":{"walk":"eSIM・AREX をすぐ予約","esim":"eSIM 予約","arex":"AREX 予約"},"zh":{"walk":"立即预订 eSIM · AREX","esim":"预订 eSIM","arex":"预订 AREX"},"fr":{"walk":"eSIM · AREX : réservez maintenant","esim":"Réserver eSIM","arex":"Réserver AREX"},"th":{"walk":"จอง eSIM · AREX ได้เลย","esim":"จอง eSIM","arex":"จอง AREX"},"vi":{"walk":"Đặt ngay eSIM · AREX","esim":"Đặt eSIM","arex":"Đặt AREX"},"de":{"walk":"eSIM · AREX sofort buchen","esim":"eSIM buchen","arex":"AREX buchen"},"it":{"walk":"Prenota subito eSIM · AREX","esim":"Prenota eSIM","arex":"Prenota AREX"},"ru":{"walk":"eSIM · AREX — бронируйте сразу","esim":"Забронировать eSIM","arex":"Забронировать AREX"}};
+  Object.keys(T).forEach(function (l) {
+    var c = K.copy[l]; if (!c) return;
+    c.affCta = T[l];
+  });
+})();
+/* ===== ARRIVAL-CTA-end ===== */

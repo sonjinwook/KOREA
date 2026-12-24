@@ -72,6 +72,8 @@
     try { sessionStorage.setItem(key, val); } catch (e) { /* storage off */ }
   }
   function detectLang() {
+    var ql = queryLang();
+    if (ql) return ql; /* ?lang=<code> in the URL wins over the browser language and the saved session */
     var saved = safeSession(SESSION.lang, ORDER);
     if (saved) return saved;
     var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
@@ -146,6 +148,7 @@
     flowPaused: false,
     walk: { key: null, origin: 'arr', dest: 'rail', step: 0 }
   };
+  if (queryLang()) ssSet(SESSION.lang, state.lang);
   var carNextAt = Date.now() + CAR_MS;
   var carSwipedAt = 0;
   var carLastScroll = 0;
@@ -159,10 +162,46 @@
   var FLOW_HOLD_MS = 30000;
 
   function c() { return D.copy[state.lang]; }
-  function affUrl(key) {
+  /* ?lang=<code> — valid only for the languages in D.langs (ko en ja zh fr th vi de it ru) */
+  function queryLang() {
+    var q = '';
+    try {
+      if (window.URLSearchParams) q = new URLSearchParams(location.search).get('lang') || '';
+    } catch (e) { q = ''; }
+    if (!q) {
+      var m = String(location.search || '').match(/[?&]lang=([^&]*)/);
+      if (m) {
+        q = m[1];
+        try { q = decodeURIComponent(q.replace(/\+/g, ' ')); } catch (e2) { /* keep raw */ }
+      }
+    }
+    q = String(q).trim().toLowerCase();
+    return ORDER.indexOf(q) >= 0 ? q : null;
+  }
+  /* keep the address bar in step with the language picked from the globe menu so the URL stays shareable */
+  function syncLangUrl() {
+    try {
+      if (!window.history || !history.replaceState) return;
+      var u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* ignore */ }
+  }
+  /* Klook affiliate link with a per-placement sub-ID: aff_sid=<slot>_<lang>.
+     Verified 2026-12-24: Klook's own affiliate landing URLs carry aff_sid, and product pages opened
+     with &aff_sid=... keep aid=149129 (plus aff_adid on the Korean links) and add the
+     affiliate-alwayson utm tags — e.g. /ja/activity/104972/?aid=149129&aff_sid=arrival_walk_ja. */
+  function affTag(url, slot) {
+    if (!slot || !url || url === '#' || url.indexOf('klook.com') < 0) return url;
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'aff_sid=' + encodeURIComponent(slot + '_' + state.lang);
+  }
+  function affUrl(key, slot) {
     var a = (D.affiliate && D.affiliate[key]) || null;
     if (!a) return '#';
-    return a[state.lang] || a.ko || a.en || '#';
+    return affTag(a[state.lang] || a.ko || a.en || '#', slot);
+  }
+  function affAttrs(key, slot) {
+    return ' data-aff-key="' + esc(key) + '" data-aff-slot="' + esc(slot || '') + '" data-aff-lang="' + esc(state.lang) + '"';
   }
   function langMeta() {
     for (var i = 0; i < D.langs.length; i++) if (D.langs[i].code === state.lang) return D.langs[i];
@@ -835,7 +874,7 @@
     var tx = c().hubs.aff;
     if (!tx || !tx[id]) return '';
     return '<div class="hub-aff">' +
-      '<a class="btn key" href="' + esc(affUrl(key)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(tx[id]) + '</a>' +
+      '<a class="btn key" href="' + esc(affUrl(key, 'seoul_hub')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs(key, 'seoul_hub') + '>' + esc(tx[id]) + '</a>' +
       '<span class="hub-aff-note">' + esc(tx.note) + '</span></div>';
   }
 
@@ -1088,14 +1127,14 @@
         from: railName(r.from), to: railName(r.to), first: r.first, last: r.last, n: r.n, fast: durStr(r.fastest), fare: r.fare
       })) + '</li>';
     }).join('');
-    var klook = affUrl('korailpass');
+    var klook = affUrl('korailpass', 'transit_rail');
     var bookLinks = [
-      ['url', D.links.korail, tx.bookingLinks.korail],
-      ['url', D.links.korailpass, tx.bookingLinks.pass],
-      ['aff', klook, tx.bookingLinks.klook],
-      ['url', D.links.klookrail, tx.bookingLinks.klookRail]
+      ['url', D.links.korail, tx.bookingLinks.korail, ''],
+      ['url', D.links.korailpass, tx.bookingLinks.pass, ''],
+      ['aff', klook, tx.bookingLinks.klook, 'korailpass'],
+      ['aff', affTag(D.links.klookrail, 'transit_rail'), tx.bookingLinks.klookRail, 'klookrail']
     ].map(function (b) {
-      return '<a class="sub-link" href="' + esc(b[1]) + '" target="_blank" rel="' + (b[0] === 'aff' ? 'sponsored ' : '') + 'noopener noreferrer">' +
+      return '<a class="sub-link" href="' + esc(b[1]) + '" target="_blank" rel="' + (b[0] === 'aff' ? 'sponsored ' : '') + 'noopener noreferrer"' + (b[0] === 'aff' ? affAttrs(b[3], 'transit_rail') : '') + '>' +
         esc(b[2]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
     }).join('');
     var stationCards = D.rail.stationOrder.map(function (sk, si) {
@@ -1599,21 +1638,25 @@
     }, 40);
   }
 
+  var CHK_AFF = { sim: 'esim', transit: 'arex' };
   function renderChecklist() {
     var tx = c().chk;
+    var afftx = c().affCta || {};
     var done = doneCount();
     var items = tx.items.map(function (it) {
       var on = isDone(it.id);
       var lines = state.terminal === 't1' ? it.t1 : it.t2;
+      var qk = CHK_AFF[it.id] || it.aff || null;
+      var quick = qk ? '<div class="chk-quick-row"><a class="chk-quick" href="' + esc(affUrl(qk, 'arrival_chk')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs(qk, 'arrival_chk') + '>' + esc(afftx[qk] || qk.toUpperCase()) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a></div>' : '';
       var detail = '<ul class="chk-list">' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
         (it.tip ? '<p class="chk-tip"><b>' + esc(tx.tipLabel) + '</b> ' + esc(it.tip) + '</p>' : '') +
-        (it.warn ? '<p class="chk-warn"><b>' + esc(tx.warnLabel) + '</b> ' + esc(it.warn) + '</p>' : '') +
-        (it.aff ? '<div class="chk-aff"><a class="hub-link" href="' + esc(affUrl(it.aff)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(tx.affLabel) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a></div>' : '');
+        (it.warn ? '<p class="chk-warn"><b>' + esc(tx.warnLabel) + '</b> ' + esc(it.warn) + '</p>' : '');
       return '<div class="chk cx-chk" role="checkbox" tabindex="0" aria-checked="' + on + '" data-chk="' + it.id + '">' +
         '<div class="chk-top"><span class="chk-no">' + esc(it.no) + '</span>' +
         '<span class="chk-title">' + esc(it.title) + '</span>' +
         '<span class="chk-box" aria-hidden="true">' + CHECK_SM + '</span></div>' +
         '<p class="chk-lead">' + esc(it.lead) + '</p>' +
+        quick +
         cxMore('cm-chk-' + it.id, detail) +
         '</div>';
     }).join('');
@@ -1934,7 +1977,7 @@
           '<span class="ess-badge">' + esc(tx.badge) + '</span></div>' +
           '<h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
           cxTipBubble('ess', i) +
-          '<a class="btn key" href="' + esc(affUrl(it.key)) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(it.cta) + '</a></article>';
+          '<a class="btn key" href="' + esc(affUrl(it.key, 'metro_ess')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs(it.key, 'metro_ess') + '>' + esc(it.cta) + '</a></article>';
       }).join('') + '</div>' +
       '<p class="fine">' + esc(tx.disclosure) + '</p>' +
       '</section>';
@@ -2141,7 +2184,7 @@
       '<div class="ess-grid"><article class="ess">' +
         '<div class="ess-top"><span class="ess-tag">' + esc(tx.tag) + '</span><span class="ess-badge">' + esc(tx.badge) + '</span></div>' +
         '<h3>' + esc(tx.itemTitle) + '</h3><p>' + esc(tx.itemText) + '</p>' +
-        '<a class="btn key" href="' + esc(affUrl('esim')) + '" target="_blank" rel="sponsored noopener noreferrer">' + esc(tx.cta) + '</a></article></div>' +
+        '<a class="btn key" href="' + esc(affUrl('esim', 'arrival_jeju')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs('esim', 'arrival_jeju') + '>' + esc(tx.cta) + '</a></article></div>' +
       '<p class="fine">' + esc(tx.disclosure) + '</p></section>';
   }
 
@@ -2907,6 +2950,14 @@
       ? '<button type="button" class="wk-btn wk-next key" data-walknav="restart"><span aria-hidden="true">↻</span> ' + esc(ui.restart || '') + '</button>'
       : '<button type="button" class="wk-btn wk-next key" data-walknav="next">' + esc(ui.next || '') + ' <span aria-hidden="true">▶</span></button>';
     var pct = Math.round(((step + 1) / total) * 100);
+    var aff = c().affCta || {};
+    var bookCta = '<div class="wk-cta" id="walkBook">' +
+      '<span class="wk-cta-t"><span aria-hidden="true">✈️</span> ' + esc(aff.walk || 'eSIM · AREX') + '</span>' +
+      '<span class="wk-cta-btns">' +
+        '<a class="wk-cta-btn" href="' + esc(affUrl('esim', 'arrival_walk')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs('esim', 'arrival_walk') + '>' + esc(aff.esim || 'eSIM') + ' <span aria-hidden="true">↗</span></a>' +
+        '<a class="wk-cta-btn" href="' + esc(affUrl('arex', 'arrival_walk')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs('arex', 'arrival_walk') + '>' + esc(aff.arex || 'AREX') + ' <span aria-hidden="true">↗</span></a>' +
+      '</span>' +
+    '</div>';
 
     return '<section class="sec walksec" id="sec-walk" data-walkkey="' + esc(key) + '">' +
       '<div class="sec-head"><p class="flow-kicker">' + esc(ui.kicker || '') + '</p>' +
@@ -2929,6 +2980,7 @@
           '</div>' +
           '<ol class="wk-steps">' + stepsHtml + '</ol>' +
         '</div>' +
+        bookCta +
       '</div>' +
       '<p class="wk-hint">' + esc(ui.hint || '') + '</p>' +
       '</section>';
@@ -3477,6 +3529,9 @@
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
   }
+  function shareUrl() {
+    return SITE_URL + '?lang=' + encodeURIComponent(state.lang);
+  }
   function selectShareUrl() {
     var el = document.getElementById('shareUrl');
     if (el && window.getSelection && document.createRange) {
@@ -3489,11 +3544,11 @@
   function legacyCopy() {
     try {
       var ta = document.createElement('textarea');
-      ta.value = SITE_URL;
+      ta.value = shareUrl();
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
       document.body.appendChild(ta);
-      ta.select(); ta.setSelectionRange(0, SITE_URL.length);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
       var ok = document.execCommand('copy');
       document.body.removeChild(ta);
       return !!ok;
@@ -3514,7 +3569,7 @@
     var sh = c().share || {};
     if (navigator.share) {
       try {
-        navigator.share({ title: c().meta.title, text: sh.text || '', url: SITE_URL }).catch(function (e) {
+        navigator.share({ title: c().meta.title, text: sh.text || '', url: shareUrl() }).catch(function (e) {
           if (e && e.name === 'AbortError') return;
           copyLink();
         });
@@ -3529,10 +3584,10 @@
     openModal('<div class="modal-head"><h3>' + esc(sh.title || 'Share') + '</h3>' +
       '<button type="button" class="btn ghost" data-act="modal-close">' + esc(sh.close || 'Close') + '</button></div>' +
       '<div class="share-modal">' +
-        '<div class="qr-frame"><img class="qr-img" id="shareQr" src="' + QR_SRC + '" alt="' + esc((sh.qrTitle || 'QR code') + ' — ' + SITE_URL) + '"></div>' +
+        '<div class="qr-frame"><img class="qr-img" id="shareQr" src="' + QR_SRC + '" alt="' + esc((sh.qrTitle || 'QR code') + ' — ' + shareUrl()) + '"></div>' +
         '<p class="qr-note">' + esc(sh.qrNote || '') + '</p>' +
         '<div class="share-url"><span class="share-url-lbl">' + esc(sh.urlLabel || 'Link') + '</span>' +
-        '<span class="share-url-val" id="shareUrl">' + esc(SITE_URL) + '</span></div>' +
+        '<span class="share-url-val" id="shareUrl">' + esc(shareUrl()) + '</span></div>' +
         '<div class="share-modal-btns">' +
           '<button type="button" class="btn key" data-act="share-copy">' + esc(sh.copy || 'Copy link') + '</button>' +
           '<button type="button" class="btn ghost" data-act="share-native">' + esc(sh.native || 'Share') + '</button>' +
@@ -3622,9 +3677,22 @@
     }
   }
 
+  /* affiliate click log — in memory only, no network; QA/console can read window.KAG_AFF.clicks or listen for 'kag-aff-click' */
+  var AFF_CLICKS = [];
+  window.KAG_AFF = { clicks: AFF_CLICKS };
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-aff-key]') : null;
+    if (!a) return;
+    var rec = { key: a.getAttribute('data-aff-key') || '', slot: a.getAttribute('data-aff-slot') || '', lang: a.getAttribute('data-aff-lang') || state.lang, url: a.href, at: Date.now() };
+    AFF_CLICKS.push(rec);
+    try { window.dispatchEvent(new CustomEvent('kag-aff-click', { detail: rec })); } catch (err) { /* ignore */ }
+  }, true);
+
   document.addEventListener('click', function (e) {
     var inLangs = e.target && e.target.closest ? e.target.closest('#langs') : null;
     if (state.langOpen && !inLangs) setLangMenu(false);
+    /* outbound links open normally and never toggle a surrounding checkbox card */
+    if (e.target && e.target.closest && e.target.closest('a[href]')) return;
     var el = e.target && e.target.closest ? e.target.closest(CLICK_SEL) : null;
     if (!el) return;
     var d = el.dataset || {};
@@ -3663,6 +3731,7 @@
       state.langOpen = false;
       if (d.lang !== state.lang) {
         state.lang = d.lang; ssSet(SESSION.lang, d.lang);
+        syncLangUrl();
         if (!safeSession(SESSION.vlang, VLANG_CODES)) {
           state.vlang = defaultVlang(d.lang);
           state.vid = (firstVideo(state.vlang) || {}).id || null;
