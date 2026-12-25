@@ -595,6 +595,8 @@ body.modal-open{overflow:hidden}
 .area-btn{display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 14px; border-radius:16px; background:var(--card); color:var(--text); font-size:15.5px; font-weight:800; letter-spacing:-.01em; box-shadow:var(--shadow); transition:transform .12s ease-out, background .15s ease-out}
 .area-btn .area-emoji{font-size:19px; line-height:1}
 .area-btn.on{background:var(--key); color:var(--on-key); box-shadow:none}
+/* region filter is 전체·경기·인천·강원… (not 서울/제주) → neither top button is marked */
+.area-seg-neutral .area-btn{color:var(--quiet)}
 .area-btn:active{transform:scale(.97)}
 .hubnav-lbl{display:block; font-size:11.5px; font-weight:700; color:var(--quiet); letter-spacing:.01em; margin:0 2px 2px}
 .hubnav .chips{padding-top:0; padding-bottom:4px}
@@ -1679,6 +1681,11 @@ html[data-layout="pc"] .wk-d{font-size:15.5px}
 .cx-chk .chk-lead{margin-top:4px}
 .chk.cx-chk .cx-toggle{margin-top:10px}
 .cx-stat.cx-stat-long .cx-stat-t b{font-size:14px; font-weight:700; line-height:1.35; letter-spacing:0}
+/* ⭐ 외국인 인기 명소 카드 — '가는 법' 안내 문구: 한 줄 말줄임 없이 카드 폭에 맞춰 자연스럽게 줄바꿈 */
+.cx-stat.cx-stat-wide{flex:1 1 100%; align-items:flex-start; padding-top:8px; padding-bottom:8px}
+.cx-stat-wide .cx-stat-ico{margin-top:2px}
+.cx-stat-wide .cx-stat-t{flex:1 1 auto}
+.cx-stat.cx-stat-wide .cx-stat-t b{font-size:13.5px; font-weight:700; line-height:1.5; letter-spacing:-.005em; white-space:normal; word-break:keep-all; overflow-wrap:anywhere}
 
 .wk-stage.wk-tap{cursor:pointer; -webkit-tap-highlight-color:transparent}
 .wk-stage.wk-tap:active{filter:brightness(.94)}

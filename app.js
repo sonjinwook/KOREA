@@ -112,6 +112,14 @@
   }
 
   var initVlang = safeSession(SESSION.vlang, VLANG_CODES) || defaultVlang(detectLang());
+  /* 🏙️서울 / 🍊제주 top switch and the ⭐외국인 인기 명소 region filter are one linked choice, kept in state.ktoRegion:
+     'seoul' → [서울] on, 'jeju' → [제주] on, any other region (전체·경기·인천·강원·부산·경주·전주) → top switch neutral. */
+  var initKtoRegion = safeSession(SESSION.ktoregion, KTO_REGIONS);
+  if (!initKtoRegion) {
+    /* first visit, or a session saved before the two controls were linked */
+    var initAreaSaved = safeSession(SESSION.seoularea, ['seoul', 'jeju']);
+    initKtoRegion = initAreaSaved || ((safeSession(SESSION.airport, AIRPORTS) || 'icn') === 'cju' ? 'jeju' : 'seoul');
+  }
   var state = {
     lang: detectLang(),
     airport: safeSession(SESSION.airport, AIRPORTS) || 'icn',
@@ -135,8 +143,8 @@
     flashSel: null,
     view: 'auto',
     tab: safeSession(SESSION.tab, TABS) || 'arrival',
-    seoulArea: safeSession(SESSION.seoularea, ['seoul', 'jeju']) || ((safeSession(SESSION.airport, AIRPORTS) || 'icn') === 'cju' ? 'jeju' : 'seoul'),
-    ktoRegion: safeSession(SESSION.ktoregion, KTO_REGIONS) || 'all',
+    seoulArea: initKtoRegion === 'jeju' ? 'jeju' : 'seoul',
+    ktoRegion: initKtoRegion,
     ktoCat: safeSession(SESSION.ktocat, KTO_CATS) || 'all',
     onsenRegion: safeSession(SESSION.onsreg, ONSEN_REGIONS) || 'all',
     sel: null,
@@ -238,16 +246,16 @@
     }
     return out;
   }
-  function cxStat(big, label, tone, ico, sub) {
+  function cxStat(big, label, tone, ico, sub, extra) {
     if (big == null || big === '') return '';
-    return '<span class="cx-stat tone-' + (tone || 'b') + (String(big).length > 13 ? ' cx-stat-long' : '') + '">' +
+    return '<span class="cx-stat tone-' + (tone || 'b') + (String(big).length > 13 ? ' cx-stat-long' : '') + (extra ? ' ' + extra : '') + '">' +
       (ico ? '<span class="cx-stat-ico" aria-hidden="true">' + ico + '</span>' : '') +
       '<span class="cx-stat-t"><b>' + esc(big) + '</b>' +
       (sub ? '<span class="cx-stat-sub">' + esc(sub) + '</span>' : '') +
       (label ? '<i>' + esc(label) + '</i>' : '') + '</span></span>';
   }
   function cxStats(list, cls) {
-    var out = (list || []).map(function (x) { return x ? cxStat(x[0], x[1], x[2], x[3], x[4]) : ''; }).join('');
+    var out = (list || []).map(function (x) { return x ? cxStat(x[0], x[1], x[2], x[3], x[4], x[5]) : ''; }).join('');
     return out ? '<div class="cx-stats' + (cls ? ' ' + cls : '') + '">' + out + '</div>' : '';
   }
   function cxTipBubble(cat, i) {
@@ -716,7 +724,8 @@
     var from = AIRPORTS.indexOf(state.airport), to = AIRPORTS.indexOf(code);
     state.carDir = (to === (from + 1) % AIRPORTS.length) ? 'next' : 'prev';
     state.airport = code; ssSet(SESSION.airport, code);
-    state.seoulArea = code === 'cju' ? 'jeju' : 'seoul'; ssSet(SESSION.seoularea, state.seoulArea);
+    if (code === 'cju') setKtoRegion('jeju', true);
+    else if (state.ktoRegion === 'jeju') setKtoRegion('seoul', true);
     state.sel = null; state.cat = 'all'; ssSet(SESSION.cat, 'all');
     if (code === 'cju' && !(c().jeju.spots.items[state.spot])) state.spot = JEJU_ORDER[0];
     render();
@@ -1726,24 +1735,25 @@
     closeModal();
     if (go.airport && go.airport !== state.airport) {
       state.airport = go.airport; ssSet(SESSION.airport, go.airport);
-      state.seoulArea = go.airport === 'cju' ? 'jeju' : 'seoul'; ssSet(SESSION.seoularea, state.seoulArea);
+      if (go.airport === 'cju') setKtoRegion('jeju', true);
+      else if (state.ktoRegion === 'jeju') setKtoRegion('seoul', true);
       state.sel = null; if (go.airport !== 'icn') { state.cat = 'all'; ssSet(SESSION.cat, 'all'); }
     }
-    if (go.spot || go.scroll === '#sec-jeju-spots' || go.scroll === '#sec-jeju-course') { state.seoulArea = 'jeju'; ssSet(SESSION.seoularea, 'jeju'); }
+    if (go.spot || go.scroll === '#sec-jeju-spots' || go.scroll === '#sec-jeju-course') { setKtoRegion('jeju', true); }
     else if (go.kto || go.scroll === '#sec-kto') {
-      state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul');
-      /* show the card even if a region/theme filter was active */
-      state.ktoRegion = 'all'; ssSet(SESSION.ktoregion, 'all');
-      state.ktoCat = 'all'; ssSet(SESSION.ktocat, 'all');
+      /* show the searched card: open its own region and clear the theme filter */
+      var ktoHit = (go.kto && D.kto && D.kto.items) ? D.kto.items[go.kto] : null;
+      var ktoHitReg = (ktoHit && KTO_REGIONS.indexOf(ktoHit.region) >= 0) ? ktoHit.region : 'all';
+      setKtoRegion(ktoHitReg, true);
     }
     else if (go.onsen || go.scroll === '#sec-onsen') {
-      state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul');
+      if (state.ktoRegion === 'jeju') setKtoRegion('seoul', true);
       state.onsenRegion = 'all'; ssSet(SESSION.onsreg, 'all');
     }
     else if (go.stay || go.scroll === '#sec-stays') {
-      state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul');
+      if (state.ktoRegion === 'jeju') setKtoRegion('seoul', true);
     }
-    else if (go.hub || go.scroll === '#sec-seoul' || go.scroll === '#sec-hubs') { state.seoulArea = 'seoul'; ssSet(SESSION.seoularea, 'seoul'); }
+    else if (go.hub || go.scroll === '#sec-seoul' || go.scroll === '#sec-hubs') { if (state.ktoRegion === 'jeju') setKtoRegion('seoul', true); }
     if (go.terminal) { state.terminal = go.terminal; ssSet(SESSION.terminal, go.terminal); }
     if (go.cat) { state.cat = go.cat; ssSet(SESSION.cat, go.cat); }
     if (go.hub) { state.hub = go.hub; ssSet(SESSION.hub, go.hub); }
@@ -1927,7 +1937,7 @@
         '<h3 class="kto-name">' + esc(meta.emoji) + ' ' + esc(it.name) + '</h3>' +
         '<p class="kto-area">' + esc(it.area) + '</p>' +
         '<p class="kto-badge"><span class="kto-badge-tag">' + esc(lb.stats) + '</span>' + esc(it.badge) + '</p>' +
-        cxStats([[cxShort(it.hours, 24), lb.hours, 'b', '🕒'], [cxShort(it.fee, 22), lb.fee, 'g', '🎫'], [cxShort(it.go, 24), lb.go, 'v', '🚇']]) +
+        cxStats([[cxShort(it.hours, 24), lb.hours, 'b', '🕒'], [cxShort(it.fee, 22), lb.fee, 'g', '🎫'], [it.go, lb.go, 'v', '🚇', '', 'cx-stat-wide']]) +
         cxTipBubble('kto', idx) +
         '<a class="btn key kto-map" href="' + esc(ktoMapUrl(meta.mapq)) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.map) + '</a>' +
         cxMore('cm-kto-' + id, detail) +
@@ -2134,12 +2144,26 @@
     return '';
   }
 
-  /* 🏙️ Seoul ↔ 🍊 Jeju switch at the top of the 서울·제주 tab, whatever airport was showing */
+  /* 🏙️ Seoul ↔ 🍊 Jeju switch at the top of the 서울·제주 tab, whatever airport was showing.
+     Linked with the ⭐외국인 인기 명소 region filter through state.ktoRegion (see setKtoRegion). */
+  var KTO_AREA_REGIONS = ['seoul', 'jeju'];
+  function areaOfKtoRegion(reg) { return reg === 'jeju' ? 'jeju' : 'seoul'; }
+  function ktoAreaActive() { return KTO_AREA_REGIONS.indexOf(state.ktoRegion) >= 0 ? state.ktoRegion : ''; }
+  function setKtoRegion(reg, resetCat) {
+    if (KTO_REGIONS.indexOf(reg) < 0) return false;
+    var changed = false;
+    if (state.ktoRegion !== reg) { state.ktoRegion = reg; ssSet(SESSION.ktoregion, reg); changed = true; }
+    var area = areaOfKtoRegion(reg);
+    if (state.seoulArea !== area) { state.seoulArea = area; ssSet(SESSION.seoularea, area); changed = true; }
+    if (resetCat && state.ktoCat !== 'all') { state.ktoCat = 'all'; ssSet(SESSION.ktocat, 'all'); changed = true; }
+    return changed;
+  }
   function renderSeoulAreaSwitch() {
     var tx = c().seoulArea || {};
-    var cur = state.seoulArea === 'jeju' ? 'jeju' : 'seoul';
+    /* 서울/제주 highlight only while that exact region is chosen; 전체·경기·인천·강원… leave both neutral */
+    var cur = ktoAreaActive();
     var opts = [['seoul', '🏙️', tx.seoul || 'Seoul'], ['jeju', '🍊', tx.jeju || 'Jeju']];
-    return '<nav class="area-seg" id="seoulArea" role="group" aria-label="' + esc(tx.aria || 'Seoul / Jeju') + '">' +
+    return '<nav class="area-seg' + (cur ? '' : ' area-seg-neutral') + '" id="seoulArea" role="group" aria-label="' + esc(tx.aria || 'Seoul / Jeju') + '" data-area="' + (cur || 'none') + '">' +
       opts.map(function (o) {
         var on = cur === o[0];
         return '<button type="button" class="area-btn' + (on ? ' on' : '') + '" data-seoularea="' + o[0] + '" aria-pressed="' + on + '">' +
@@ -2148,7 +2172,8 @@
   }
   function seoulPaneBody() {
     var sw = renderSeoulAreaSwitch();
-    if (state.seoulArea === 'jeju') return sw + renderJejuSpots() + renderJejuCourses();
+    /* 제주 view carries the ⭐외국인 인기 명소 section too, filtered to 제주 by the linked switch */
+    if (state.seoulArea === 'jeju') return sw + renderKto() + renderJejuSpots() + renderJejuCourses();
     if (state.airport === 'gmp') {
       var note = (c().gmp || {}).note || {};
       return sw + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') + renderKto() + renderOnsen() + renderStays() + renderHubNav() + renderHubs();
@@ -4632,8 +4657,7 @@
         state.tab = d.tab; ssSet(SESSION.tab, d.tab);
         tabChanged = true;
       }
-      if (d.seoularea && (d.seoularea === 'seoul' || d.seoularea === 'jeju') && d.seoularea !== state.seoulArea) {
-        state.seoulArea = d.seoularea; ssSet(SESSION.seoularea, d.seoularea);
+      if (d.seoularea && KTO_AREA_REGIONS.indexOf(d.seoularea) >= 0 && setKtoRegion(d.seoularea, true)) {
         tabChanged = true;
       }
       if (tabChanged) {
@@ -4643,10 +4667,8 @@
       return;
     }
     if (d.seoularea) {
-      if ((d.seoularea === 'seoul' || d.seoularea === 'jeju') && d.seoularea !== state.seoulArea) {
-        state.seoulArea = d.seoularea; ssSet(SESSION.seoularea, d.seoularea);
-        render();
-      }
+      /* top [서울] / [제주] switch → the ⭐외국인 인기 명소 region filter follows (theme back to 전체) */
+      if (KTO_AREA_REGIONS.indexOf(d.seoularea) >= 0 && setKtoRegion(d.seoularea, true)) render();
       return;
     }
     if (d.view) {
@@ -4824,9 +4846,10 @@
       return;
     }
     if (d.ktoregion) {
-      if (KTO_REGIONS.indexOf(d.ktoregion) >= 0 && d.ktoregion !== state.ktoRegion) {
-        state.ktoRegion = d.ktoregion; ssSet(SESSION.ktoregion, d.ktoregion); render();
-      }
+      /* region chip → the top switch follows: 서울/제주 select that tab; whole other regions leave it neutral */
+      var kReg = d.ktoregion;
+      var kRegCatReset = (kReg === 'seoul' || kReg === 'jeju') && kReg !== state.ktoRegion;
+      if (setKtoRegion(kReg, kRegCatReset) || kRegCatReset) render();
       return;
     }
     if (d.ktocat) {
@@ -4870,7 +4893,8 @@
       var yW = window.pageYOffset || document.documentElement.scrollTop || 0;
       if (wkA.airport !== state.airport) {
         state.airport = wkA.airport; ssSet(SESSION.airport, wkA.airport);
-        state.seoulArea = wkA.airport === 'cju' ? 'jeju' : 'seoul'; ssSet(SESSION.seoularea, state.seoulArea);
+        if (wkA.airport === 'cju') setKtoRegion('jeju', true);
+        else if (state.ktoRegion === 'jeju') setKtoRegion('seoul', true);
         state.sel = null; state.cat = 'all'; ssSet(SESSION.cat, 'all');
         if (wkA.airport === 'cju' && !(c().jeju.spots.items[state.spot])) state.spot = JEJU_ORDER[0];
       }
@@ -5040,7 +5064,7 @@
     var id = (location.hash || '').replace(/^#/, '');
     var changed = false;
     if (id.indexOf('sec-jeju-spots') === 0 || id.indexOf('sec-jeju-course') === 0 || id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0) {
-      if (state.seoulArea !== 'jeju') { state.seoulArea = 'jeju'; ssSet(SESSION.seoularea, 'jeju'); changed = true; }
+      if (state.ktoRegion !== 'jeju') { setKtoRegion('jeju', true); changed = true; }
     }
     var tab = tabForId(id);
     if (tab && tab !== state.tab) { state.tab = tab; ssSet(SESSION.tab, tab); changed = true; }
