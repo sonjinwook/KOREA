@@ -2349,9 +2349,65 @@
       }).join('') + '</ul></details>';
   }
 
+  /* ---------- 💝 support (donate): K bank account copy + Buy Me a Coffee ---------- */
+  var SUPPORT_ACCT = '100241484504';
+  var SUPPORT_BMC = 'https://buymeacoffee.com/ktripguide';
+  var SUPPORT_TEXT = {"ko": {"title": "도움이 됐다면 후원해 주세요", "lede": "K트립 가이드는 광고 없이 무료로 운영됩니다. 작은 후원이 사이트를 이어 가는 데 큰 힘이 됩니다.", "kr": "국내 후원 · 계좌번호 복사", "krSub": "케이뱅크 100241484504 · 예금주 손진욱", "gl": "해외 후원 · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "계좌번호가 복사됐어요 — 100241484504", "fail": "복사가 안 되면 계좌번호 100241484504를 직접 입력해 주세요."}, "en": {"title": "If this guide helped you, please support us", "lede": "K-Trip Guide is free and ad-free. A small donation helps us keep this guide going.", "kr": "Support from Korea · Copy account number", "krSub": "K bank 100241484504 · Account holder: Son Jinwook", "gl": "Support from abroad · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "Account number copied — 100241484504", "fail": "Copy failed — please enter the account number 100241484504 manually."}, "ja": {"title": "お役に立てたなら、ぜひ応援してください", "lede": "Kトリップガイドは広告なしで無料運営しています。小さなご支援がガイドを続ける大きな力になります。", "kr": "韓国からの応援 · 口座番号をコピー", "krSub": "Kバンク 100241484504 · 名義：ソン・ジヌク", "gl": "海外からの応援 · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "口座番号をコピーしました — 100241484504", "fail": "コピーできない場合は口座番号 100241484504 を直接入力してください。"}, "zh": {"title": "如果这份指南帮到了你，欢迎支持我们", "lede": "K-Trip Guide 无广告、免费运营。小小的支持是我们继续制作这份指南的动力。", "kr": "韩国国内支持 · 复制银行账号", "krSub": "K bank 100241484504 · 户名：Son Jinwook", "gl": "海外支持 · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "已复制账号 — 100241484504", "fail": "复制失败时，请手动输入账号 100241484504。"}, "fr": {"title": "Si ce guide vous a aidé, soutenez-nous", "lede": "K-Trip Guide est gratuit et sans publicité. Un petit don nous aide à faire vivre ce guide.", "kr": "Soutien depuis la Corée · Copier le numéro de compte", "krSub": "K bank 100241484504 · Titulaire : Son Jinwook", "gl": "Soutien depuis l'étranger · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "Numéro de compte copié — 100241484504", "fail": "Échec de la copie — saisissez le numéro de compte 100241484504."}, "th": {"title": "หากคู่มือนี้เป็นประโยชน์ โปรดสนับสนุนเรา", "lede": "K-Trip Guide ใช้งานฟรีและไม่มีโฆษณา การสนับสนุนเล็ก ๆ น้อย ๆ ช่วยให้เราดูแลคู่มือนี้ต่อไปได้", "kr": "สนับสนุนจากเกาหลี · คัดลอกเลขบัญชี", "krSub": "K bank 100241484504 · ชื่อบัญชี: Son Jinwook", "gl": "สนับสนุนจากต่างประเทศ · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "คัดลอกเลขบัญชีแล้ว — 100241484504", "fail": "หากคัดลอกไม่สำเร็จ กรุณาพิมพ์เลขบัญชี 100241484504 ด้วยตนเอง"}, "vi": {"title": "Nếu hướng dẫn này hữu ích, hãy ủng hộ chúng tôi", "lede": "K-Trip Guide miễn phí và không có quảng cáo. Một khoản ủng hộ nhỏ giúp chúng tôi duy trì hướng dẫn này.", "kr": "Ủng hộ từ Hàn Quốc · Sao chép số tài khoản", "krSub": "K bank 100241484504 · Chủ tài khoản: Son Jinwook", "gl": "Ủng hộ từ nước ngoài · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "Đã sao chép số tài khoản — 100241484504", "fail": "Nếu không sao chép được, vui lòng nhập số tài khoản 100241484504."}, "de": {"title": "Wenn dir dieser Guide geholfen hat, unterstütze uns", "lede": "K-Trip Guide ist kostenlos und werbefrei. Eine kleine Spende hilft uns, diesen Guide weiterzuführen.", "kr": "Unterstützung aus Korea · Kontonummer kopieren", "krSub": "K bank 100241484504 · Kontoinhaber: Son Jinwook", "gl": "Unterstützung aus dem Ausland · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "Kontonummer kopiert — 100241484504", "fail": "Kopieren fehlgeschlagen – bitte die Kontonummer 100241484504 manuell eingeben."}, "it": {"title": "Se questa guida ti è stata utile, sostienici", "lede": "K-Trip Guide è gratuita e senza pubblicità. Una piccola donazione ci aiuta a portarla avanti.", "kr": "Sostieni dalla Corea · Copia il numero di conto", "krSub": "K bank 100241484504 · Intestatario: Son Jinwook", "gl": "Sostieni dall'estero · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "Numero di conto copiato — 100241484504", "fail": "Copia non riuscita: inserisci manualmente il numero di conto 100241484504."}, "ru": {"title": "Если этот гид вам помог, поддержите нас", "lede": "K-Trip Guide работает бесплатно и без рекламы. Небольшая поддержка помогает нам развивать этот гид.", "kr": "Поддержка из Кореи · Скопировать номер счёта", "krSub": "K bank 100241484504 · Владелец: Son Jinwook", "gl": "Поддержка из-за рубежа · Buy Me a Coffee", "glSub": "buymeacoffee.com/ktripguide", "copied": "Номер счёта скопирован — 100241484504", "fail": "Не удалось скопировать — введите номер счёта 100241484504 вручную."}};
+  var supportStatusTimer = null;
+  function supportTx() { return SUPPORT_TEXT[state.lang] || SUPPORT_TEXT.en; }
+  function renderSupport() {
+    var s = supportTx();
+    return '<section class="support" id="support" aria-labelledby="supportTitle">' +
+      '<p class="support-title" id="supportTitle">💝 ' + esc(s.title) + '</p>' +
+      '<p class="support-lede" id="supportLede">' + esc(s.lede) + '</p>' +
+      '<div class="support-btns">' +
+        '<button type="button" class="support-btn support-btn-kr" id="supportCopy" data-act="support-copy" data-acct="' + SUPPORT_ACCT + '" aria-label="' + esc(s.kr + ' — ' + s.krSub) + '">' +
+          '<span class="support-ico" aria-hidden="true">🏦</span>' +
+          '<span class="support-txt"><span class="support-main" id="supportKr">' + esc(s.kr) + '</span>' +
+          '<span class="support-sub" id="supportKrSub">' + esc(s.krSub) + '</span></span></button>' +
+        '<a class="support-btn support-btn-gl" id="supportBmc" href="' + SUPPORT_BMC + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="support-ico" aria-hidden="true">☕</span>' +
+          '<span class="support-txt"><span class="support-main" id="supportGl">' + esc(s.gl) + '</span>' +
+          '<span class="support-sub" id="supportGlSub">' + esc(s.glSub) + '</span></span></a>' +
+      '</div>' +
+      '<p class="support-status" id="supportStatus" role="status" aria-live="polite" hidden></p>' +
+    '</section>';
+  }
+  function supportShowStatus(msg) {
+    var el = document.getElementById('supportStatus');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    if (supportStatusTimer) clearTimeout(supportStatusTimer);
+    supportStatusTimer = setTimeout(function () { el.hidden = true; }, 4200);
+  }
+  function supportLegacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copySupportAcct() {
+    var s = supportTx();
+    function done(ok) {
+      supportShowStatus(ok ? ('✓ ' + s.copied) : s.fail);
+      showToast(ok ? s.copied : s.fail);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SUPPORT_ACCT).then(function () { done(true); }, function () { done(supportLegacyCopy(SUPPORT_ACCT)); });
+    } else { done(supportLegacyCopy(SUPPORT_ACCT)); }
+  }
+
   function renderFooter() {
     var tx = c().footer, sh = c().share || {};
-    return '<div class="foot-brand">' + esc((c().brandName || 'K-Trip Guide') + ' — ' + c().brandSub) + '</div>' +
+    return renderSupport() + '<div class="foot-brand">' + esc((c().brandName || 'K-Trip Guide') + ' — ' + c().brandSub) + '</div>' +
       '<p class="foot-verified">' + esc(tx.verified) + '</p>' +
       '<div class="share-row">' +
         '<button type="button" class="btn share-btn key" data-act="share-copy">' + esc(sh.copy || 'Copy link') + '</button>' +
@@ -4401,6 +4457,7 @@
     }
     if (d.act === 'share-qr') { openShareModal(); return; }
     if (d.act === 'share-copy') { copyLink(); return; }
+    if (d.act === 'support-copy') { copySupportAcct(); return; }
     if (d.act === 'share-native') { shareNative(); return; }
     if (d.act === 'reset') { resetChk(); return; }
     if (d.act === 'unselect') { state.sel = null; render(); return; }
