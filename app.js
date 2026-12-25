@@ -1858,7 +1858,10 @@
         '<div class="chips" role="group" aria-label="' + esc(tx.title) + '">' + chips + '</div>' +
         '<div class="map-layout">' +
           '<div class="map-pane">' +
-            '<div class="map-stage">' + mapSVG(term, false) + '</div>' +
+            '<div class="map-stage" id="mapStage">' +
+              '<div class="map-zoom" id="mapZoom">' + mapSVG(term, false) + '</div>' +
+              '<button type="button" class="map-reset" data-act="map-reset" aria-label="' + esc(tx.reset || 'Reset map') + '" title="' + esc(tx.reset || 'Reset map') + '" hidden>⟲</button>' +
+            '</div>' +
             mapLegendHtml(term) +
             '<p class="map-strip">' + esc(tx.floorStrip[term]) + '</p>' +
             selHtml +
@@ -3469,6 +3472,7 @@
     var html = renderSeriesNav() + renderMainTabs() + head + renderPane(tab);
     app.innerHTML = html;
     bindPlayer();
+    initMapNav();
   }
 
   function render() {
@@ -3500,6 +3504,7 @@
     if (!subfs) return;
     var st = subfs;
     subfs = null;
+    if (st.cleanup) { try { st.cleanup(); } catch (err) { /* ignore */ } }
     if (st.onResize) window.removeEventListener('resize', st.onResize);
     modal.classList.remove('modal-subfs');
     if (st.hist && !fromPop) {
@@ -4006,8 +4011,6 @@
       '<div class="subfs-stage" id="subfsStage">' +
         '<div class="subfs-canvas" id="subfsCanvas">' + subwaySVG(true) + '</div>' +
         '<div class="subfs-ctrls">' +
-          '<button type="button" class="subfs-ctl" data-act="subfs-zoomin" aria-label="' + esc(tx.zoomIn) + '" title="' + esc(tx.zoomIn) + '">＋</button>' +
-          '<button type="button" class="subfs-ctl" data-act="subfs-zoomout" aria-label="' + esc(tx.zoomOut) + '" title="' + esc(tx.zoomOut) + '">−</button>' +
           '<button type="button" class="subfs-ctl subfs-fit" data-act="subfs-fit" aria-label="' + esc(tx.fit) + '" title="' + esc(tx.fit) + '">' + esc(tx.fit) + '</button>' +
         '</div>' +
         '<div class="subfs-pct" id="subfsPct" aria-hidden="true">100%</div>' +
@@ -4026,7 +4029,7 @@
     var svg = canvas ? canvas.querySelector('svg') : null;
     if (!stage || !canvas || !svg) return;
     svg.style.width = vbW + 'px'; svg.style.height = vbH + 'px';
-    var sb = { vbW: vbW, vbH: vbH, s: 1, x: 0, y: 0, fit: 1, fitW: 1, min: 0.2, max: 6, sel: null, drag: null, pinch: null, dragAt: 0, hist: false, onResize: null };
+    var sb = { vbW: vbW, vbH: vbH, s: 1, x: 0, y: 0, fit: 1, fitW: 1, min: 0.2, max: 6, sel: null, drag: null, pinch: null, dragAt: 0, hist: false, onResize: null, anim: 0, glide: 0, lastTap: null, cleanup: null };
     subfs = sb;
     try {
       if (window.history && history.pushState) { history.pushState({ kagSubwayFs: 1 }, ''); sb.hist = true; }
@@ -4040,9 +4043,45 @@
     }
     function apply() {
       clampXY();
-      canvas.style.transform = 'translate(' + Math.round(sb.x) + 'px,' + Math.round(sb.y) + 'px) scale(' + sb.s + ')';
+      canvas.style.transform = 'translate(' + sb.x.toFixed(2) + 'px,' + sb.y.toFixed(2) + 'px) scale(' + sb.s.toFixed(4) + ')';
       var pct = document.getElementById('subfsPct');
       if (pct) pct.textContent = Math.round(sb.s / sb.fit * 100) + '%';
+    }
+    function stopAnim() { if (sb.anim) { cancelAnimationFrame(sb.anim); sb.anim = 0; } }
+    function stopGlide() { if (sb.glide) { cancelAnimationFrame(sb.glide); sb.glide = 0; } }
+    /* navi-style eased zoom (double-tap, Fit, keyboard) */
+    function animateTo(ns, nx, ny, dur) {
+      stopAnim();
+      if (isReduced()) { sb.s = ns; sb.x = nx; sb.y = ny; apply(); return; }
+      var s0 = sb.s, x0 = sb.x, y0 = sb.y, t0 = Date.now();
+      dur = dur || 190;
+      function step() {
+        if (subfs !== sb) { sb.anim = 0; return; }
+        var p = Math.min(1, (Date.now() - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        sb.s = s0 + (ns - s0) * e;
+        sb.x = x0 + (nx - x0) * e;
+        sb.y = y0 + (ny - y0) * e;
+        apply();
+        sb.anim = p < 1 ? requestAnimationFrame(step) : 0;
+      }
+      sb.anim = requestAnimationFrame(step);
+    }
+    /* navi-style momentum after a flick drag */
+    function glide(vx, vy) {
+      stopGlide();
+      if (isReduced()) return;
+      var last = Date.now();
+      function step() {
+        if (subfs !== sb) { sb.glide = 0; return; }
+        var t = Date.now(), dt = Math.min(32, t - last); last = t;
+        sb.x += vx * dt; sb.y += vy * dt;
+        apply();
+        var dc = Math.pow(0.93, dt / 16.7);
+        vx *= dc; vy *= dc;
+        sb.glide = (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) ? requestAnimationFrame(step) : 0;
+      }
+      sb.glide = requestAnimationFrame(step);
     }
     function metrics() {
       var r = sz(), pad = 14;
@@ -4058,29 +4097,34 @@
       var s0 = sb.fitW;
       if (s0 > sb.fit * 1.9) s0 = sb.fit * 1.9; /* wide screen: keep the diagram a comfortable size, scroll vertically */
       sb.s = Math.max(sb.min, Math.min(sb.max, s0));
+      sb.base = sb.s;
       sb.x = (r.w - sb.vbW * sb.s) / 2;
       sb.y = EDGE;
       apply();
     }
-    function zoomAt(factor, cx, cy) {
+    function zoomAt(factor, cx, cy, animate) {
+      stopAnim(); stopGlide();
       var ns = Math.max(sb.min, Math.min(sb.max, sb.s * factor));
       if (Math.abs(ns - sb.s) < 1e-4) return;
       var k = ns / sb.s;
-      sb.x = cx - (cx - sb.x) * k;
-      sb.y = cy - (cy - sb.y) * k;
-      sb.s = ns;
-      hideHint(); apply();
+      var nx = cx - (cx - sb.x) * k, ny = cy - (cy - sb.y) * k;
+      hideHint();
+      if (animate) { animateTo(ns, nx, ny, 190); return; }
+      sb.x = nx; sb.y = ny; sb.s = ns;
+      apply();
     }
-    function zoomCenter(f) { zoomAt(f, sz().w / 2, sz().h / 2); }
-    function fitAll() {
+    function zoomCenter(f) { zoomAt(f, sz().w / 2, sz().h / 2, true); }
+    function fitAll(animate) {
+      stopAnim(); stopGlide();
       metrics();
       var r = sz();
-      sb.s = sb.fit;
-      sb.x = (r.w - sb.vbW * sb.s) / 2;
-      sb.y = (r.h - sb.vbH * sb.s) / 2;
-      hideHint(); apply();
+      var ns = sb.fit, nx = (r.w - sb.vbW * ns) / 2, ny = (r.h - sb.vbH * ns) / 2;
+      hideHint();
+      if (animate !== false) { animateTo(ns, nx, ny, 200); return; }
+      sb.s = ns; sb.x = nx; sb.y = ny;
+      apply();
     }
-    function panBy(dx, dy) { sb.x += dx; sb.y += dy; hideHint(); apply(); }
+    function panBy(dx, dy) { stopAnim(); stopGlide(); sb.x += dx; sb.y += dy; hideHint(); apply(); }
     function hideHint() { var h = document.getElementById('subfsHint'); if (h) h.classList.add('off'); }
     function selectStation(key) {
       sb.sel = key || null;
@@ -4110,13 +4154,17 @@
     stage.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target && e.target.closest && e.target.closest('.subfs-ctrls')) return;
+      stopAnim(); stopGlide();
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
       hideHint();
       var ids = Object.keys(pts);
       if (ids.length === 1) {
-        sb.drag = { x: e.clientX, y: e.clientY, sx: sb.x, sy: sb.y, moved: false };
+        sb.drag = { x: e.clientX, y: e.clientY, sx: sb.x, sy: sb.y, moved: false, lx: e.clientX, ly: e.clientY, lt: Date.now(), vx: 0, vy: 0 };
         sb.pinch = null;
+        sb.tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), moved: false, type: e.pointerType, node: !!(e.target && e.target.closest && e.target.closest('.sub-node')) };
       } else if (ids.length === 2) {
+        sb.tap = null;
+        sb.lastTap = null;
         /* capture only once a gesture really starts — capturing on pointerdown retargets the click away from station nodes */
         ids.forEach(function (id) { try { stage.setPointerCapture(Number(id)); } catch (err) { /* ignore */ } });
         var a = pts[ids[0]], b = pts[ids[1]];
@@ -4147,31 +4195,61 @@
       }
       if (!sb.drag) return;
       var dx = e.clientX - sb.drag.x, dy = e.clientY - sb.drag.y;
+      if (sb.tap && sb.tap.id === e.pointerId && Math.abs(dx) + Math.abs(dy) > 8) sb.tap.moved = true;
       if (!sb.drag.moved && Math.abs(dx) + Math.abs(dy) > 5) {
         sb.drag.moved = true;
         try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
       }
       if (sb.drag.moved) {
-        sb.x = sb.drag.sx + dx; sb.y = sb.drag.sy + dy;
-        sb.dragAt = Date.now();
+        var dg = sb.drag, now = Date.now(), dt = now - dg.lt;
+        if (dt > 4) {
+          dg.vx = (e.clientX - dg.lx) / dt; dg.vy = (e.clientY - dg.ly) / dt;
+          dg.lx = e.clientX; dg.ly = e.clientY; dg.lt = now;
+        }
+        sb.x = dg.sx + dx; sb.y = dg.sy + dy;
+        sb.dragAt = now;
         apply();
       }
     });
     function endPtr(e) {
       if (!pts[e.pointerId]) return;
       delete pts[e.pointerId];
+      var wasPinch = !!sb.pinch, now = Date.now();
       if (pcount() < 2) sb.pinch = null;
-      if (sb.drag && sb.drag.moved) sb.dragAt = Date.now();
+      if (sb.drag && sb.drag.moved) {
+        sb.dragAt = now;
+        var dg0 = sb.drag;
+        if (!wasPinch && e.type === 'pointerup' && now - dg0.lt < 70) {
+          var sp = Math.sqrt(dg0.vx * dg0.vx + dg0.vy * dg0.vy);
+          if (sp > 0.12) glide(Math.max(-2.4, Math.min(2.4, dg0.vx)) * 0.9, Math.max(-2.4, Math.min(2.4, dg0.vy)) * 0.9);
+        }
+      }
+      /* touch double-tap zoom (pointer events carry no dblclick on mobile) */
+      if (e.type === 'pointerup' && sb.tap && sb.tap.id === e.pointerId) {
+        var tp = sb.tap; sb.tap = null;
+        if (!tp.moved && !tp.node && tp.type !== 'mouse' && now - tp.t < 300 && !wasPinch) {
+          var lt = sb.lastTap;
+          if (lt && now - lt.t < 330 && Math.abs(tp.x - lt.x) < 32 && Math.abs(tp.y - lt.y) < 32) {
+            sb.lastTap = null;
+            sb.dragAt = now;
+            var rr = stage.getBoundingClientRect(), zx = tp.x - rr.left, zy = tp.y - rr.top;
+            if (sb.s > (sb.base || sb.fitW) * 1.3) fitAll(true); else zoomAt(1.75, zx, zy, true);
+          } else {
+            sb.lastTap = { x: tp.x, y: tp.y, t: now };
+          }
+        }
+      }
       if (pcount() === 0) sb.drag = null;
       else if (pcount() === 1) {
         var id = Object.keys(pts)[0], p = pts[id];
-        sb.drag = { x: p.x, y: p.y, sx: sb.x, sy: sb.y, moved: true };
+        sb.drag = { x: p.x, y: p.y, sx: sb.x, sy: sb.y, moved: true, lx: p.x, ly: p.y, lt: now, vx: 0, vy: 0 };
       }
     }
     stage.addEventListener('pointerup', endPtr);
     stage.addEventListener('pointercancel', endPtr);
     stage.addEventListener('wheel', function (e) {
       e.preventDefault();
+      stopAnim(); stopGlide();
       var r = stage.getBoundingClientRect();
       var f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015));
       zoomAt(Math.max(0.5, Math.min(2, f)), e.clientX - r.left, e.clientY - r.top);
@@ -4179,7 +4257,7 @@
     stage.addEventListener('dblclick', function (e) {
       if (e.target && e.target.closest && e.target.closest('.sub-node,.subfs-ctrls')) return;
       var r = stage.getBoundingClientRect();
-      if (sb.s > sb.fitW * 1.8) fitAll(); else zoomAt(1.7, e.clientX - r.left, e.clientY - r.top);
+      if (sb.s > (sb.base || sb.fitW) * 1.3) fitAll(true); else zoomAt(1.75, e.clientX - r.left, e.clientY - r.top, true);
     });
     stage.addEventListener('click', function (e) {
       if (Date.now() - (sb.dragAt || 0) < 350) return;
@@ -4187,11 +4265,13 @@
       if (sb.sel) selectStation(null);
     });
     sb.onResize = function () {
+      stopAnim(); stopGlide();
       var oldFit = sb.fit;
       metrics();
-      if (oldFit > 0) sb.s = Math.max(sb.min, Math.min(sb.max, sb.s * (sb.fit / oldFit)));
+      if (oldFit > 0) { var rr = sb.fit / oldFit; sb.s = Math.max(sb.min, Math.min(sb.max, sb.s * rr)); sb.base = (sb.base || oldFit) * rr; }
       apply();
     };
+    sb.cleanup = function () { stopAnim(); stopGlide(); };
     window.addEventListener('resize', sb.onResize);
     initialView();
     setTimeout(function () { hideHint(); }, 4500);
@@ -4217,6 +4297,242 @@
     if (subfsHistBack > 0) { subfsHistBack--; return; }
     if (subfs) closeSubwayModal(true);
   });
+  /* ---------- terminal map (#sec-maps): navi-style pinch / double-tap / drag zoom, no +/- buttons ----------
+     At 1x a one-finger swipe still scrolls the page; a two-finger touch starts pinch zoom. Once zoomed,
+     one-finger drag pans and a small ⟲ reset chip appears. Zoom survives re-renders (pin select, language). */
+  var MAP_NAV = { key: '', s: 1, x: 0, y: 0, dragAt: 0, lastTap: null, lastClick: null, touchAt: 0 };
+  var mapNavApi = null;
+  var MAP_NAV_MAX = 5;
+  function initMapNav() {
+    var stage = document.getElementById('mapStage');
+    mapNavApi = null;
+    if (!stage) return;
+    var wrap = stage.querySelector('.map-zoom');
+    var svg = wrap ? wrap.querySelector('svg') : null;
+    if (!wrap || !svg) return;
+    var mz = MAP_NAV;
+    var navKey = state.terminal + '|' + state.cat;
+    if (mz.key !== navKey) { mz.key = navKey; mz.s = 1; mz.x = 0; mz.y = 0; }
+    if (!(mz.s >= 1)) { mz.s = 1; mz.x = 0; mz.y = 0; }
+    var resetBtn = stage.querySelector('.map-reset');
+    var animT = 0, glide = 0;
+    var touch = { mode: null, x: 0, y: 0, sx: 0, sy: 0, moved: false, t0: 0, pinch: null, lx: 0, ly: 0, lt: 0, vx: 0, vy: 0 };
+    var mouse = { drag: null };
+    function nowMs() { return Date.now(); }
+    function dims() { return { w: wrap.clientWidth || 1, h: wrap.clientHeight || 1 }; }
+    function direct() { wrap.classList.remove('is-anim'); if (animT) { clearTimeout(animT); animT = 0; } }
+    function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = 0; } }
+    function clamp() {
+      if (mz.s <= 1.001) { mz.s = 1; mz.x = 0; mz.y = 0; return; }
+      var d = dims(), sw = d.w * mz.s, sh = d.h * mz.s;
+      mz.x = Math.min(0, Math.max(d.w - sw, mz.x));
+      mz.y = Math.min(0, Math.max(d.h - sh, mz.y));
+    }
+    function apply() {
+      clamp();
+      wrap.style.transform = 'translate(' + mz.x.toFixed(2) + 'px,' + mz.y.toFixed(2) + 'px) scale(' + mz.s.toFixed(4) + ')';
+      var on = mz.s > 1.001;
+      stage.classList.toggle('is-zoomed', on);
+      if (resetBtn) resetBtn.hidden = !on;
+    }
+    function local(clientX, clientY) {
+      var sr = stage.getBoundingClientRect();
+      return { x: clientX - sr.left - wrap.offsetLeft, y: clientY - sr.top - wrap.offsetTop };
+    }
+    function glideBy(vx, vy) {
+      stopGlide();
+      if (isReduced()) return;
+      var last = nowMs();
+      function step() {
+        if (MAP_NAV !== mz || !document.contains(wrap)) { glide = 0; return; }
+        var t = nowMs(), dt = Math.min(32, t - last); last = t;
+        mz.x += vx * dt; mz.y += vy * dt;
+        apply();
+        var dc = Math.pow(0.93, dt / 16.7);
+        vx *= dc; vy *= dc;
+        glide = (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) ? requestAnimationFrame(step) : 0;
+      }
+      glide = requestAnimationFrame(step);
+    }
+    function zoomAt(factor, cx, cy, animate) {
+      stopGlide();
+      var ns = Math.max(1, Math.min(MAP_NAV_MAX, mz.s * factor));
+      if (Math.abs(ns - mz.s) < 0.001) return;
+      var k = ns / mz.s;
+      var nx = cx - (cx - mz.x) * k, ny = cy - (cy - mz.y) * k;
+      direct();
+      mz.s = ns; mz.x = nx; mz.y = ny;
+      if (animate && !isReduced()) {
+        wrap.classList.add('is-anim');
+        animT = setTimeout(function () { wrap.classList.remove('is-anim'); animT = 0; }, 250);
+      }
+      apply();
+    }
+    function reset(animate) {
+      stopGlide();
+      direct();
+      mz.s = 1; mz.x = 0; mz.y = 0;
+      if (animate && !isReduced()) {
+        wrap.classList.add('is-anim');
+        animT = setTimeout(function () { wrap.classList.remove('is-anim'); animT = 0; }, 250);
+      }
+      apply();
+    }
+    function dblZoom(clientX, clientY) {
+      var q = local(clientX, clientY);
+      if (mz.s >= MAP_NAV_MAX - 0.05) reset(true);
+      else zoomAt(mz.s <= 1.001 ? 2.4 : 1.9, q.x, q.y, true);
+    }
+    apply();
+
+    /* ----- touch: pinch (2 fingers) always; drag-pan only while zoomed; double-tap zoom ----- */
+    stage.addEventListener('touchstart', function (e) {
+      mz.touchAt = nowMs();
+      mz.lastClick = null;
+      if (e.touches.length >= 2) {
+        if (e.cancelable) { try { e.preventDefault(); } catch (err) { /* ignore */ } }
+        direct(); stopGlide();
+        touch.mode = 'pinch'; touch.moved = true; mz.lastTap = null;
+        var a = e.touches[0], b = e.touches[1];
+        var mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2;
+        var dx0 = a.clientX - b.clientX, dy0 = a.clientY - b.clientY;
+        var p0 = local(mx, my);
+        touch.pinch = { d0: Math.sqrt(dx0 * dx0 + dy0 * dy0) || 1, s0: mz.s, x0: mz.x, y0: mz.y, px: p0.x, py: p0.y };
+        return;
+      }
+      if (e.touches.length === 1) {
+        var c = e.touches[0];
+        if (mz.s > 1.001) {
+          direct(); stopGlide();
+          mz.lastTap = null;
+          touch.mode = 'drag'; touch.x = c.clientX; touch.y = c.clientY; touch.sx = mz.x; touch.sy = mz.y;
+          touch.moved = false; touch.t0 = nowMs(); touch.lx = c.clientX; touch.ly = c.clientY; touch.lt = nowMs(); touch.vx = 0; touch.vy = 0;
+          return;
+        }
+        /* 1x: let the browser scroll the page; watch for a double tap */
+        touch.mode = 'idle'; touch.x = c.clientX; touch.y = c.clientY; touch.t0 = nowMs(); touch.moved = false;
+        var lt = mz.lastTap;
+        if (lt && nowMs() - lt.t < 320 && Math.abs(c.clientX - lt.x) < 30 && Math.abs(c.clientY - lt.y) < 30) {
+          if (e.cancelable) { try { e.preventDefault(); } catch (err) { /* ignore */ } }
+          mz.lastTap = null; touch.mode = 'tapzoom';
+          dblZoom(c.clientX, c.clientY);
+        }
+      }
+    }, { passive: false });
+    stage.addEventListener('touchmove', function (e) {
+      if (touch.mode === 'pinch' && e.touches.length >= 2) {
+        if (e.cancelable) { try { e.preventDefault(); } catch (err) { /* ignore */ } }
+        var a = e.touches[0], b = e.touches[1];
+        var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        var p = touch.pinch;
+        var ns = Math.max(1, Math.min(MAP_NAV_MAX, p.s0 * d / p.d0));
+        var k = ns / p.s0;
+        var mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2;
+        var q = local(mx, my);
+        mz.s = ns;
+        mz.x = q.x - (p.px - p.x0) * k;
+        mz.y = q.y - (p.py - p.y0) * k;
+        apply();
+        return;
+      }
+      if (touch.mode === 'drag' && e.touches.length === 1) {
+        if (e.cancelable) { try { e.preventDefault(); } catch (err) { /* ignore */ } }
+        var c = e.touches[0];
+        var ddx = c.clientX - touch.x, ddy = c.clientY - touch.y;
+        if (!touch.moved && Math.abs(ddx) + Math.abs(ddy) > 5) touch.moved = true;
+        if (touch.moved) {
+          var tnow = nowMs(), dt = tnow - touch.lt;
+          if (dt > 4) {
+            touch.vx = (c.clientX - touch.lx) / dt; touch.vy = (c.clientY - touch.ly) / dt;
+            touch.lx = c.clientX; touch.ly = c.clientY; touch.lt = tnow;
+          }
+          mz.x = touch.sx + ddx; mz.y = touch.sy + ddy;
+          mz.dragAt = tnow;
+          apply();
+        }
+        return;
+      }
+      if (touch.mode === 'tapzoom' && e.cancelable) { try { e.preventDefault(); } catch (err) { /* ignore */ } return; }
+      if (touch.mode === 'idle' && e.touches.length === 1) {
+        var c2 = e.touches[0];
+        if (Math.abs(c2.clientX - touch.x) + Math.abs(c2.clientY - touch.y) > 8) { touch.moved = true; mz.lastTap = null; }
+      }
+    }, { passive: false });
+    function touchEnd(e) {
+      if (e.touches.length === 0) {
+        if (touch.mode === 'drag' && touch.moved) {
+          mz.dragAt = nowMs();
+          if (nowMs() - touch.lt < 70) {
+            var sp = Math.sqrt(touch.vx * touch.vx + touch.vy * touch.vy);
+            if (sp > 0.12) glideBy(Math.max(-2.4, Math.min(2.4, touch.vx)) * 0.9, Math.max(-2.4, Math.min(2.4, touch.vy)) * 0.9);
+          }
+        }
+        if (touch.mode === 'idle' && !touch.moved && nowMs() - touch.t0 < 300 && e.changedTouches && e.changedTouches.length === 1) {
+          var c = e.changedTouches[0];
+          mz.lastTap = { x: c.clientX, y: c.clientY, t: nowMs() };
+        }
+        touch.mode = null; touch.pinch = null;
+      } else if (e.touches.length === 1 && touch.mode === 'pinch') {
+        var c2 = e.touches[0];
+        touch.mode = 'drag'; touch.x = c2.clientX; touch.y = c2.clientY; touch.sx = mz.x; touch.sy = mz.y;
+        touch.moved = true; touch.lt = nowMs(); touch.lx = c2.clientX; touch.ly = c2.clientY; touch.vx = 0; touch.vy = 0;
+      }
+    }
+    stage.addEventListener('touchend', touchEnd);
+    stage.addEventListener('touchcancel', function () { touch.mode = null; touch.pinch = null; mz.lastTap = null; });
+
+    /* ----- mouse: drag-pan while zoomed, double-click zoom, wheel (ctrl or while zoomed) ----- */
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.map-reset')) return;
+      if (mz.s <= 1.001) return;
+      direct(); stopGlide();
+      mouse.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: mz.x, sy: mz.y, moved: false };
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!mouse.drag || e.pointerId !== mouse.drag.id) return;
+      var dx = e.clientX - mouse.drag.x, dy = e.clientY - mouse.drag.y;
+      if (!mouse.drag.moved && Math.abs(dx) + Math.abs(dy) > 4) mouse.drag.moved = true;
+      if (mouse.drag.moved) { mz.dragAt = nowMs(); mz.x = mouse.drag.sx + dx; mz.y = mouse.drag.sy + dy; apply(); }
+    });
+    function mEnd(e) {
+      if (mouse.drag && e.pointerId === mouse.drag.id) { if (mouse.drag.moved) mz.dragAt = nowMs(); mouse.drag = null; }
+    }
+    stage.addEventListener('pointerup', mEnd);
+    stage.addEventListener('pointercancel', mEnd);
+    stage.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && mz.s <= 1.001) return; /* 1x: keep normal page scrolling */
+      e.preventDefault();
+      direct(); stopGlide();
+      var q = local(e.clientX, e.clientY);
+      var f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015));
+      zoomAt(Math.max(0.5, Math.min(2, f)), q.x, q.y, false);
+    }, { passive: false });
+    /* one capture listener: a drag/swipe never selects the pin under the finger, and a desktop
+       double-click zooms (works even when the first click re-rendered the map) */
+    stage.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.map-reset')) return;
+      var n = nowMs();
+      if (n - mz.dragAt < 350) { e.preventDefault(); e.stopPropagation(); return; }
+      if (n - mz.touchAt < 700) return;
+      if (e.detail === 0) return;
+      var lc = mz.lastClick;
+      if (lc && n - lc.t < 330 && Math.abs(e.clientX - lc.x) < 8 && Math.abs(e.clientY - lc.y) < 8) {
+        mz.lastClick = null;
+        e.preventDefault(); e.stopPropagation();
+        dblZoom(e.clientX, e.clientY);
+      } else {
+        mz.lastClick = { x: e.clientX, y: e.clientY, t: n };
+      }
+    }, true);
+
+    mapNavApi = {
+      reset: function (animate) { reset(animate); },
+      reapply: function () { direct(); stopGlide(); apply(); }
+    };
+  }
   /* ---------- events ---------- */
   function seekVideo(t, step) {
     var a = document.getElementById('kagAudio');
@@ -4443,10 +4759,9 @@
     if (d.card) { openCardModal(d.card, d.cardTitle || ''); return; }
     if (d.act === 'subway-zoom') { openSubwayModal(); return; }
     if (d.act === 'subway-station') { subwayStationAct(d.station); return; }
+    if (d.act === 'map-reset') { if (mapNavApi) mapNavApi.reset(true); return; }
     if (d.act && d.act.indexOf('subfs-') === 0 && subfs) {
-      if (d.act === 'subfs-zoomin') subfs.api.zoomCenter(1.25);
-      else if (d.act === 'subfs-zoomout') subfs.api.zoomCenter(0.8);
-      else if (d.act === 'subfs-fit') subfs.api.fitAll();
+      if (d.act === 'subfs-fit') subfs.api.fitAll();
       else if (d.act === 'subfs-stclose') subfs.api.select(null);
       return;
     }
@@ -4787,7 +5102,7 @@
 
   syncTabFromHash();
   applyView();
-  window.addEventListener('resize', function () { applyView(); if (flowCam) flowCamRelayout(); });
+  window.addEventListener('resize', function () { applyView(); if (flowCam) flowCamRelayout(); if (mapNavApi) mapNavApi.reapply(); });
   window.addEventListener('orientationchange', function () { setTimeout(applyView, 50); });
   render();
   if (location.hash && location.hash.length > 1) {
