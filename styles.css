@@ -700,7 +700,7 @@ body.modal-open{overflow:hidden}
 .subfs-ctl.subfs-fit{width:auto; min-width:46px; padding:0 12px; font-size:12.5px; font-weight:800; white-space:nowrap}
 .subfs-pct{position:absolute; left:12px; bottom:14px; z-index:2; padding:4px 10px; border-radius:999px; background:var(--card); border:1px solid var(--fill-2); color:var(--quiet); font-size:11.5px; font-weight:800; pointer-events:none}
 .subfs-foot{flex:none; padding:7px 12px calc(7px + env(safe-area-inset-bottom)); border-top:1px solid var(--fill-2); background:var(--card)}
-.subfs-legend{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:1px}
+.subfs-legend{display:flex; flex-wrap:wrap; gap:5px 6px; padding-bottom:1px}
 .subfs-legend::-webkit-scrollbar{display:none}
 .subfs-legend .sub-lg{flex:none; font-size:11.5px}
 .subfs-sheet{position:absolute; left:10px; right:12px; bottom:calc(62px + env(safe-area-inset-bottom)); z-index:4; background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:11px 12px 12px 14px; box-shadow:0 14px 36px rgba(6,18,40,.24); max-height:44%; overflow:auto}
@@ -1705,3 +1705,92 @@ html[data-layout="pc"] .wk-d{font-size:15.5px}
 .support-sub{font-size:12px; line-height:1.3; opacity:.9; overflow-wrap:anywhere}
 .support-status{margin:10px 0 0; padding:8px 12px; border-radius:10px; background:var(--fill-2); color:var(--text); font-size:12.5px; font-weight:700; line-height:1.4; overflow-wrap:anywhere}
 .support-status[hidden]{display:none}
+
+/* ===== 2026-12-26 K트립 지하철 교차 노선도 · 열차 이동 시뮬레이션 · 빠른 환승 ===== */
+.sub-svg .sub-rail{stroke-width:5.2; stroke-linecap:round; stroke-linejoin:round; transition:opacity .2s ease-out}
+.sub-svg.has-route .sub-rail{opacity:.34}
+.sub-svg .sub-tick{opacity:.6}
+.sub-svg .sub-name{font-size:13.6px; font-weight:800; paint-order:stroke; stroke:var(--card); stroke-width:3.2px; stroke-linejoin:round; stroke-linecap:round}
+.sub-svg .sub-dot{fill:var(--card); stroke-width:2.7}
+.sub-svg .sub-node.tf .sub-dot{stroke:var(--text); stroke-width:2.3}
+.sub-svg .sub-node.sel .sub-dot{stroke:var(--key); stroke-width:4}
+.sub-svg .sub-halo{stroke-width:3.2}
+.sub-svg .sub-route-base{fill:none; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; opacity:.24}
+.sub-svg .sub-route-go{fill:none; stroke-width:6.6; stroke-linecap:round; stroke-linejoin:round}
+.sub-svg .sub-route-tr{fill:none; stroke:#E08A00; stroke-width:2.8; stroke-dasharray:4 3}
+.sub-svg .sub-route-tr.on{stroke-width:4.6}
+.sub-svg .sub-pin{fill:none; stroke-width:2.8}
+.sub-svg .sub-pin-a{stroke:#0E8A4F}
+.sub-svg .sub-pin-b{stroke:#C0342B}
+.sub-svg .sub-train .tr-bg{stroke:#fff; stroke-width:2}
+.sub-svg .sub-train .tr-body{fill:#fff}
+.sub-svg .sub-train .tr-win{fill:#0C1A33}
+.sub-svg .sub-train .tr-wh{fill:#fff}
+.sub-planner{margin-top:14px; padding-top:14px; border-top:1px solid var(--fill-2); min-width:0}
+.sub-plan-head{display:flex; align-items:center; gap:7px; font-size:14.5px; font-weight:800; margin-bottom:9px}
+.sub-plan-row{display:flex; align-items:flex-end; gap:8px; min-width:0}
+.sub-sel-wrap{flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:4px}
+.sub-sel-lbl{display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; color:var(--quiet); letter-spacing:.01em}
+.sub-dot-a,.sub-dot-b{display:inline-block; width:9px; height:9px; border-radius:50%; flex:none}
+.sub-dot-a{background:#0E8A4F}
+.sub-dot-b{background:#C0342B}
+.sub-sel{width:100%; min-width:0; height:44px; padding:0 30px 0 12px; border-radius:12px; border:1.5px solid var(--line); background-color:var(--card); color:var(--text); font-size:14px; font-weight:800; font-family:inherit; appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2355647E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; background-size:12px; text-overflow:ellipsis; cursor:pointer}
+.sub-swap{flex:none; width:44px; height:44px; border-radius:12px; background:var(--fill); color:var(--text); font-size:19px; font-weight:800; display:grid; place-items:center; transition:transform .12s ease-out}
+.sub-swap:active{transform:scale(.94)}
+.sub-presets{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center}
+.sub-presets-lbl{flex:none; font-size:11.5px; font-weight:800; color:var(--quiet); margin-right:2px}
+.sub-chip{min-height:36px; padding:5px 11px; border-radius:999px; background:var(--fill); border:1.5px solid transparent; color:var(--text); font-size:12.5px; font-weight:700; line-height:1.25; text-align:left}
+.sub-chip.on{border-color:var(--key); background:color-mix(in srgb, var(--key) 12%, var(--card)); color:var(--key); font-weight:800}
+.sub-chip:active{transform:scale(.97)}
+.sub-plan-go{display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; margin-top:11px}
+.sub-run-btn{min-height:46px; padding:0 18px; border-radius:999px; font-size:14px; font-weight:800; display:inline-flex; align-items:center; gap:7px}
+.sub-plan-sum{font-size:12.5px; font-weight:800; color:var(--text); line-height:1.4}
+.sub-sim{margin-top:10px; padding:10px 12px; border-radius:14px; background:var(--fill); font-size:13px; line-height:1.45; color:var(--text)}
+.sub-sim-ready{display:flex; gap:7px; align-items:flex-start; font-size:12.5px; color:var(--quiet); font-weight:600}
+.sub-sim-run{display:flex; flex-direction:column; gap:5px}
+.sub-live-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13px}
+.sub-live-dir{font-size:12px; font-weight:700; color:var(--quiet)}
+.sub-live-row2{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font-size:12.5px; color:var(--text)}
+.sub-live-bar{height:7px; border-radius:999px; background:var(--fill-2); overflow:hidden}
+.sub-live-bar i{display:block; height:100%; width:2%; border-radius:999px; background:var(--key); transition:width .12s linear}
+.sub-live-count{font-size:11.5px; font-weight:800; color:var(--quiet); text-align:right; font-variant-numeric:tabular-nums}
+.sub-sim-xfer{background:color-mix(in srgb, #E08A00 14%, var(--card)); border:1px solid color-mix(in srgb, #E08A00 40%, transparent)}
+.sub-sim-done{background:color-mix(in srgb, #0E8A4F 12%, var(--card)); border:1px solid color-mix(in srgb, #0E8A4F 35%, transparent)}
+.sub-done-h{font-size:14px; font-weight:800}
+.sub-done-sum{font-size:12.5px; color:var(--quiet); margin-top:2px; font-weight:700}
+.sub-steps{margin-top:12px; display:flex; flex-direction:column; gap:7px}
+.sub-steps-h{font-size:11.5px; font-weight:800; color:var(--quiet); letter-spacing:.02em}
+.sub-step{border:1.5px solid var(--fill-2); border-radius:14px; padding:9px 11px; background:var(--card); transition:border-color .2s ease-out, box-shadow .2s ease-out}
+.sub-step.on{border-color:var(--key); box-shadow:0 4px 14px color-mix(in srgb, var(--key) 22%, transparent)}
+.sub-leg{display:flex; align-items:center; gap:9px}
+.sub-leg-badge{display:inline-flex; align-items:center; justify-content:center; flex:none; min-width:26px; height:22px; padding:0 8px; border-radius:11px; font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:13px; font-weight:800; line-height:1}
+.sub-leg-main{min-width:0; display:flex; flex-direction:column; gap:1px}
+.sub-leg-main b{font-size:13.5px; font-weight:800; line-height:1.3; overflow-wrap:anywhere}
+.sub-leg-main span{font-size:11.5px; font-weight:700; color:var(--quiet); line-height:1.35}
+.sub-tr-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13.5px; font-weight:800}
+.sub-tr-ico{flex:none}
+.sub-tr-lines{display:inline-flex; align-items:center; gap:4px; margin-left:auto}
+.sub-tr-lines .sub-leg-badge{min-width:22px; height:19px; font-size:11.5px; padding:0 6px}
+.sub-tr-doors{display:flex; align-items:stretch; gap:6px; margin-top:8px}
+.sub-door-col{flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:1px; background:var(--fill); border-radius:11px; padding:7px 8px}
+.sub-door-k{font-size:10.5px; font-weight:800; color:var(--quiet)}
+.sub-door-big{font-family:"Barlow Condensed", Pretendard, system-ui, sans-serif; font-size:24px; font-weight:800; line-height:1.05}
+.sub-door-big.sub-door-any{font-size:14px; line-height:1.5}
+.sub-door-sm{font-size:11.5px; font-weight:700; color:var(--text)}
+.sub-door-dir{font-size:11.5px; font-weight:700; color:var(--quiet); line-height:1.35; overflow-wrap:anywhere}
+.sub-tr-arrow{align-self:center; flex:none; font-size:15px; font-weight:800; color:var(--quiet)}
+.sub-tr-walk{margin-top:7px; font-size:12px; font-weight:700; color:var(--quiet)}
+.sub-tr-ft-lbl{display:inline-block; padding:1px 7px; border-radius:999px; background:color-mix(in srgb, var(--key) 12%, var(--card)); color:var(--key); font-weight:800}
+.sub-tr-nodata{margin-top:6px; font-size:12px; line-height:1.45; color:var(--quiet)}
+.sub-ft-note{margin-top:10px; font-size:10.5px; line-height:1.5; color:var(--faint)}
+.subfs-setrow{display:flex; gap:6px; margin-top:9px}
+.subfs-setbtn{flex:1 1 0; min-height:40px; border-radius:11px; background:var(--fill); color:var(--text); font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:5px}
+.subfs-setbtn.from{border:1.5px solid color-mix(in srgb, #0E8A4F 50%, transparent)}
+.subfs-setbtn.to{border:1.5px solid color-mix(in srgb, #C0342B 50%, transparent)}
+.subfs-setbtn:active{transform:scale(.97)}
+html[data-layout="pc"] .sub-mapwrap .sub-svg{max-width:640px}
+@media (max-width:360px){
+  .sub-plan-row{flex-wrap:wrap}
+  .sub-swap{order:2; margin:0 auto}
+  .sub-chip{font-size:12px}
+}

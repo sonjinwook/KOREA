@@ -1001,10 +1001,9 @@
       '</section>';
   }
 
-  /* ---------- Seoul subway transfer diagram ---------- */
-  var SUBW = { w: 420, padTop: 16, rowH: 128, x0: 86, x1: 396, lineOff: 60 };
-  var SUB_FS_NAME = 13, SUB_FS_HINT = 9.4, SUB_FS_BT = 8;
-  function subName(k) { var tx = c().subway; return (tx.stations && tx.stations[k]) || k; }
+  /* ---------- Seoul subway crossing network · train simulator · quick transfer (2026-12-26) ---------- */
+  var SUB_WALK_DEFAULT = 360;   /* no published transfer data → assume ~6 min walk for routing/estimate */
+  var SUB_WAIT = 180;           /* average wait when changing trains (routing cost only) */
   function charW(code, size) {
     if (code === 32) return size * 0.32;
     if (code >= 0x1100 && (code <= 0x11ff || (code >= 0x2e80 && code <= 0x9fff) || (code >= 0xac00 && code <= 0xd7af) || (code >= 0xf900 && code <= 0xfaff) || (code >= 0xff00 && code <= 0xffef))) return size * 1.04;
@@ -1027,151 +1026,256 @@
     for (var i = 0; i < t.length; i++) w += charW(t.charCodeAt(i), size);
     return w * 1.05;
   }
-  function clampTextX(x, text, size) {
-    var hw = estW(text, size) / 2;
-    var min = 6 + hw, max = SUBW.w - 6 - hw;
-    if (min > max) return SUBW.w / 2;
-    return Math.max(min, Math.min(max, x));
-  }
   function badgeText(k) { var tx = c().subway; return (tx.badges && tx.badges[k]) || k; }
-  function badgeW(t) {
-    var w = 0;
-    for (var i = 0; i < t.length; i++) w += t.charCodeAt(i) > 0x2e80 ? 9.6 : 6.4;
-    return Math.max(15, w + 8);
-  }
-  function badgeRow(keys, cx, cy) {
-    var S = D.subway;
-    var items = keys.map(function (k) {
-      var t = badgeText(k);
-      return { k: k, t: t, w: badgeW(t) };
-    });
-    var total = items.reduce(function (a, b) { return a + b.w; }, 0) + 4 * Math.max(0, items.length - 1);
-    var x = cx - total / 2;
-    if (x < 6) x = 6;
-    if (x + total > SUBW.w - 6) x = SUBW.w - 6 - total;
-    var out = [];
-    items.forEach(function (it) {
-      var fill = (S.badgeColors && S.badgeColors[it.k]) || '#44536B';
-      var light = (S.lightBadges || []).indexOf(it.k) >= 0;
-      out.push('<g class="sub-badge">' +
-        '<rect x="' + r1(x) + '" y="' + r1(cy - 5) + '" width="' + r1(it.w) + '" height="10" rx="5" fill="' + fill + '"/>' +
-        '<text x="' + r1(x + it.w / 2) + '" y="' + r1(cy + 3.2) + '" text-anchor="middle" class="sub-bt' + (light ? ' dark' : '') + '">' + esc(it.t) + '</text></g>');
-      x += it.w + 4;
-    });
-    return out.join('');
-  }
-  /* One side of a line row: fit each station name into its lane — wrap long names with spaces onto two lines,
-     then clamp to the viewBox and shrink neighbours that would still touch. */
-  function subSplitLines(text, fs) {
-    var toks = text.split(' ');
-    if (toks.length < 2) return null;
-    var best = null;
-    for (var i = 1; i < toks.length; i++) {
-      var a = toks.slice(0, i).join(' '), b = toks.slice(i).join(' ');
-      var w = Math.max(estW(a, fs), estW(b, fs));
-      if (!best || w < best.w) best = { w: w, lines: [a, b] };
-    }
-    return best ? best.lines : null;
-  }
-  function subLabelLayout(items, baseFs) {
-    var out = items.map(function (it) {
-      var w = estW(it.text, baseFs), lines = null;
-      if (w > 136) {
-        var sp = subSplitLines(it.text, baseFs);
-        if (sp) { lines = sp; w = Math.max(estW(sp[0], baseFs), estW(sp[1], baseFs)); }
-      }
-      return { x: it.x, text: it.text, lines: lines || [it.text], two: !!lines, fs: baseFs, w: w, cx: it.x };
-    });
-    for (var pass = 0; pass < 10; pass++) {
-      out.forEach(function (lb) {
-        var hw = lb.w / 2, c = lb.x;
-        if (c - hw < 6) c = 6 + hw;
-        if (c + hw > SUBW.w - 6) c = SUBW.w - 6 - hw;
-        lb.cx = c;
+  var SUB_IX = null;
+  function subIx() {
+    if (SUB_IX) return SUB_IX;
+    var S = D.subway, ix = { line: {}, serves: {}, idx: {} };
+    S.lines.forEach(function (ln) {
+      ix.line[ln.id] = ln;
+      var pos = ix.idx[ln.id] = {};
+      ln.order.forEach(function (k, i) {
+        pos[k] = i;
+        (ix.serves[k] = ix.serves[k] || []).push(ln.id);
       });
-      var changed = false;
-      for (var i = 0; i + 1 < out.length; i++) {
-        var a = out[i], b = out[i + 1];
-        var need = (a.w + b.w) / 2 + 5, d = b.cx - a.cx;
-        if (d < need) {
-          var f = Math.max(0.55, (d - 5) / ((a.w + b.w) / 2 || 1));
-          a.w *= f; b.w *= f; a.fs *= f; b.fs *= f;
-          changed = true;
-        }
+    });
+    SUB_IX = ix;
+    return ix;
+  }
+  function subName(k) { var tx = c().subway; return (tx.stations && tx.stations[k]) || k; }
+  function subLineName(id) { var tx = c().subway; return (tx.lineNames && tx.lineNames[id]) || id; }
+  function subDirName(d) { var tx = c().subway; return (tx.dirs && tx.dirs[d]) || d; }
+  function subFacLabel(fac) {
+    var tx = c().subway, map = { e: tx.ftEsc, s: tx.ftStairs, l: tx.ftElev }, out = [];
+    for (var i = 0; i < (fac || '').length; i++) { var f = map[fac.charAt(i)]; if (f) out.push(f); }
+    return out.join(' · ');
+  }
+  function subBadgeHtml(id, cls) {
+    var ln = subIx().line[id], S = D.subway;
+    if (!ln) return '';
+    var light = (S.lightBadges || []).indexOf(id) >= 0;
+    return '<span class="sub-leg-badge' + (cls ? ' ' + cls : '') + '" style="background:' + ln.color + ';color:' + (light ? '#1A1305' : '#fff') + '">' + esc(ln.badge) + '</span>';
+  }
+
+  /* ---------- SVG map ---------- */
+  function subWrap(text, fs, maxLen, forced) {
+    var name = String(text || '');
+    if (forced && forced.length) {
+      var fw = 0;
+      forced.forEach(function (ln) { fw = Math.max(fw, estW(ln, fs)); });
+      var ffs = fw > maxLen ? Math.max(9.4, fs * maxLen / fw) : fs;
+      return { lines: forced, fs: ffs };
+    }
+    var w0 = estW(name, fs);
+    if (w0 <= maxLen) return { lines: [name], fs: fs };
+    var parts = name.split(' ');
+    var best = null;
+    if (parts.length > 1) {
+      for (var i = 1; i < parts.length; i++) {
+        var a = parts.slice(0, i).join(' '), b = parts.slice(i).join(' ');
+        var w = Math.max(estW(a, fs), estW(b, fs));
+        if (!best || w < best.w) best = { w: w, lines: [a, b] };
       }
+    } else if (/[\u3000-\u9fff\uac00-\ud7af]/.test(name)) {
+      var op = name.indexOf('(');
+      if (op > 1) best = { lines: [name.slice(0, op), name.slice(op)], w: Math.max(estW(name.slice(0, op), fs), estW(name.slice(op), fs)) };
+      else if (name.length >= 5) {
+        var mid = Math.ceil(name.length / 2);
+        var a2 = name.slice(0, mid), b2 = name.slice(mid);
+        best = { lines: [a2, b2], w: Math.max(estW(a2, fs), estW(b2, fs)) };
+      }
+    }
+    var lines = best ? best.lines : [name];
+    var w = best ? best.w : w0;
+    if (w > maxLen) {
+      var nfs = Math.max(9.2, fs * maxLen / w);
+      return { lines: lines, fs: nfs };
+    }
+    return { lines: lines, fs: fs };
+  }
+  function subLabelLay(st, lp, name, forced) {
+    var S = D.subway, base = 13.6, gap = 8, anchor = 'middle', x = st.x, maxLen = 94;
+    if (lp === 'l' || lp === 'tl' || lp === 'bl') { anchor = 'end'; x = st.x - gap; maxLen = Math.min(Math.max(st.x - 10, 34), 150); }
+    else if (lp === 'r' || lp === 'tr' || lp === 'br') { anchor = 'start'; x = st.x + gap; maxLen = Math.min(Math.max(S.w - st.x - 10, 34), 150); }
+    var lay = subWrap(name, base, maxLen, forced);
+    var two = lay.lines.length > 1, ys;
+    if (lp === 't') ys = two ? [st.y - 23, st.y - 9.6] : [st.y - 10.4];
+    else if (lp === 'b') ys = two ? [st.y + 12.4, st.y + 25.8] : [st.y + 19.6];
+    else if (lp === 'tl') ys = two ? [st.y - 19.5, st.y - 6.6] : [st.y - 6.8];
+    else if (lp === 'bl') ys = two ? [st.y + 6.6, st.y + 19.5] : [st.y + 15.8];
+    else if (lp === 'tr') ys = two ? [st.y - 14, st.y - 1] : [st.y - 6.8];
+    else if (lp === 'br') ys = two ? [st.y + 13, st.y + 26] : [st.y + 19.4];
+    else ys = two ? [st.y - 1.6, st.y + 11.6] : [st.y + 5];
+    var w = 0;
+    lay.lines.forEach(function (ln) { w = Math.max(w, estW(ln, lay.fs)); });
+    return { lp: lp, anchor: anchor, x: x, ys: ys, lines: lay.lines, fs: lay.fs, base: base, w: w, box: subBox(x, anchor, w, ys, lay.fs) };
+  }
+  function subBox(x, anchor, w, ys, fs) {
+    var x0, x1;
+    if (anchor === 'end') { x0 = x - w; x1 = x; }
+    else if (anchor === 'start') { x0 = x; x1 = x + w; }
+    else { x0 = x - w / 2; x1 = x + w / 2; }
+    return { x0: x0 - 2.5, x1: x1 + 2.5, y0: ys[0] - fs * 1.0, y1: ys[ys.length - 1] + fs * 0.38 };
+  }
+  function subFitLay(lay, fs) {
+    var w = 0;
+    lay.lines.forEach(function (ln) { w = Math.max(w, estW(ln, fs)); });
+    return { lp: lay.lp, anchor: lay.anchor, x: lay.x, ys: lay.ys, lines: lay.lines, fs: fs, base: lay.base, w: w, box: subBox(lay.x, lay.anchor, w, lay.ys, fs) };
+  }
+  function subLabelLayouts(ix) {
+    var S = D.subway, names = {}, pref = {}, chosen = {};
+    var wraps = c().subway.stWraps || {};
+    S.order.forEach(function (k) {
+      names[k] = subName(k); pref[k] = S.stations[k].lp || 'b';
+      chosen[k] = subLabelLay(S.stations[k], pref[k], names[k], wraps[k]);
+    });
+    var nodes = S.order.map(function (k) { return { x: S.stations[k].x, y: S.stations[k].y, r: (ix.serves[k].length >= 2 ? 7.6 : 6.4) }; });
+    var cands = ['t', 'b', 'l', 'r', 'tl', 'tr', 'bl', 'br'];
+    function cost(k, lay, arr) {
+      var cst = lay.lp === pref[k] ? 0 : 5;
+      cst += Math.max(0, 13.6 - lay.fs) * 34;
+      if (lay.box.x0 < 4) cst += (4 - lay.box.x0) * 45;
+      if (lay.box.x1 > S.w - 4) cst += (lay.box.x1 - (S.w - 4)) * 45;
+      if (lay.box.y0 < 3) cst += (3 - lay.box.y0) * 45;
+      if (lay.box.y1 > S.h - 3) cst += (lay.box.y1 - (S.h - 3)) * 45;
+      for (var i = 0; i < arr.length; i++) {
+        var o = arr[i];
+        var ox = Math.min(lay.box.x1, o.box.x1) - Math.max(lay.box.x0, o.box.x0);
+        var oy = Math.min(lay.box.y1, o.box.y1) - Math.max(lay.box.y0, o.box.y0);
+        if (ox > -3 && oy > -2) cst += (ox + 3) * (oy + 2) * 4 + 40;
+      }
+      for (var j = 0; j < nodes.length; j++) {
+        var nd = nodes[j];
+        var dx = Math.max(lay.box.x0 - nd.x, 0, nd.x - lay.box.x1);
+        var dy = Math.max(lay.box.y0 - nd.y, 0, nd.y - lay.box.y1);
+        if (dx * dx + dy * dy < nd.r * nd.r) cst += 250;
+      }
+      return cst;
+    }
+    for (var pass = 0; pass < 6; pass++) {
+      var changed = false;
+      S.order.forEach(function (k) {
+        if (chosen[k].lp === pref[k] && cost(k, chosen[k], []) <= 0.01) {
+          var others0 = S.order.filter(function (x) { return x !== k; }).map(function (x) { return chosen[x]; });
+          if (cost(k, chosen[k], others0) <= 0.01) return;
+        }
+        var others = S.order.filter(function (x) { return x !== k; }).map(function (x) { return chosen[x]; });
+        var cur = chosen[k], best = cur, bestCost = cost(k, cur, others);
+        var list = [pref[k]].concat(cands.filter(function (c) { return c !== pref[k]; }));
+        list.forEach(function (lp) {
+          var lay = subLabelLay(S.stations[k], lp, names[k], wraps[k]);
+          var cst = cost(k, lay, others);
+          if (cst < bestCost - 0.01) { bestCost = cst; best = lay; }
+        });
+        if (best.lp !== cur.lp || Math.abs(best.fs - cur.fs) > 0.01) { chosen[k] = best; changed = true; }
+      });
       if (!changed) break;
     }
-    out.forEach(function (lb) {
-      if (lb.fs < 7.6) { lb.w *= 7.6 / lb.fs; lb.fs = 7.6; }
-    });
+    /* final safety net: shrink whichever label still touches a neighbour */
+    for (var it = 0; it < 12; it++) {
+      var any = false;
+      for (var i = 0; i < S.order.length; i++) {
+        for (var m = i + 1; m < S.order.length; m++) {
+          var A = chosen[S.order[i]], B = chosen[S.order[m]];
+          var ox = Math.min(A.box.x1, B.box.x1) - Math.max(A.box.x0, B.box.x0);
+          var oy = Math.min(A.box.y1, B.box.y1) - Math.max(A.box.y0, B.box.y0);
+          if (ox > 1 && oy > 1) {
+            any = true;
+            if (A.fs > 10.2) chosen[S.order[i]] = subFitLay(A, Math.max(10.2, A.fs * 0.93));
+            if (B.fs > 10.2) chosen[S.order[m]] = subFitLay(B, Math.max(10.2, B.fs * 0.93));
+          }
+        }
+      }
+      if (!any) break;
+    }
+    return chosen;
+  }
+  function subLabelSvg(k, lay) {
+    var fsStyle = Math.abs(lay.fs - lay.base) > 0.05 ? ' style="font-size:' + r1(lay.fs) + 'px"' : '';
+    var out = '<text class="sub-name" data-lbl="' + esc(k) + '" x="' + r1(lay.x) + '" y="' + r1(lay.ys[0]) + '" text-anchor="' + lay.anchor + '"' + fsStyle + '>';
+    out += '<tspan x="' + r1(lay.x) + '" y="' + r1(lay.ys[0]) + '">' + esc(lay.lines[0]) + '</tspan>';
+    if (lay.lines.length > 1) out += '<tspan x="' + r1(lay.x) + '" y="' + r1(lay.ys[1]) + '">' + esc(lay.lines[1]) + '</tspan>';
+    out += '</text>';
     return out;
   }
-  function subNameText(lb, up, ly, lid) {
-    var out = [];
-    var fsStyle = Math.abs(lb.fs - SUB_FS_NAME) > 0.05 ? ' style="font-size:' + r1(lb.fs) + 'px"' : '';
-    var ys = lb.two ? (up ? [ly - 47, ly - 35.5] : [ly + 24.5, ly + 36]) : [ly + (up ? -37 : 25)];
-    lb.lines.forEach(function (ln, k) {
-      out.push('<text data-lid="' + lid + '" x="' + r1(lb.cx) + '" y="' + r1(ys[k]) + '" text-anchor="middle" class="sub-name"' + fsStyle + '>' + esc(ln) + '</text>');
-    });
+  function subTicksSvg(line) {
+    var S = D.subway, n = line.order.length, out = [];
+    var edges = line.loop ? n : n - 1;
+    for (var i = 0; i < edges; i++) {
+      var a = S.stations[line.order[i]], b = S.stations[line.order[(i + 1) % n]];
+      var stops = line.stops[i] || 0;
+      for (var j = 1; j < stops; j++) {
+        var f = j / stops;
+        out.push('<circle class="sub-tick" cx="' + r1(a.x + (b.x - a.x) * f) + '" cy="' + r1(a.y + (b.y - a.y) * f) + '" r="1.7" fill="' + line.color + '"/>');
+      }
+    }
     return out.join('');
   }
-  function subwaySVG(zoom) {
-    var S = D.subway, tx = c().subway;
-    var rows = S.lines;
-    var h = SUBW.padTop + rows.length * SUBW.rowH + 14;
+  function subNodeSvg(k, ix) {
+    var S = D.subway, st = S.stations[k];
+    var serving = ix.serves[k] || [];
+    var tf = serving.length >= 2;
+    var ln = ix.line[serving[0]] || {};
+    var label = subName(k) + ' — ' + serving.map(function (id) { return subLineName(id); }).join(' · ');
+    return '<g class="sub-node' + (tf ? ' tf' : '') + '" data-act="subway-station" data-station="' + esc(k) + '" role="button" tabindex="0" aria-label="' + esc(label) + '">' +
+      '<circle class="sub-halo" cx="' + st.x + '" cy="' + st.y + '" r="' + (tf ? 12.5 : 11) + '"/>' +
+      '<circle class="sub-hit" cx="' + st.x + '" cy="' + st.y + '" r="16"/>' +
+      '<circle class="sub-dot" cx="' + st.x + '" cy="' + st.y + '" r="' + (tf ? 5.4 : 4.2) + '"' + (tf ? '' : ' stroke="' + (ln.color || '#44536B') + '"') + '/>' +
+      '</g>';
+  }
+  function subRoutePathsSvg(ix) {
+    var plan = subCurrent && subCurrent.plan;
+    if (!plan) return '';
     var out = [];
-    out.push('<svg class="sub-svg' + (zoom ? ' zoom' : '') + '" viewBox="0 0 ' + SUBW.w + ' ' + h + '" role="group" aria-label="' + esc(tx.aria) + '">');
-    rows.forEach(function (line, ri) {
-      var rowTop = SUBW.padTop + ri * SUBW.rowH;
-      var ly = rowTop + SUBW.lineOff;
-      var n = line.stations.length;
-      var xs = line.stations.map(function (st, j) {
-        return n === 1 ? (SUBW.x0 + SUBW.x1) / 2 : SUBW.x0 + (SUBW.x1 - SUBW.x0) * (j / (n - 1));
-      });
-      out.push('<rect class="sub-band" x="4" y="' + r1(rowTop + 2) + '" width="' + (SUBW.w - 8) + '" height="' + (SUBW.rowH - 6) + '" rx="16"/>');
-      var isArex = line.badge === 'AREX';
-      out.push('<g class="sub-line-badge"><title>' + esc((tx.lineNames && tx.lineNames[line.id]) || line.badge) + '</title>');
-      if (isArex) {
-        out.push('<rect x="10" y="' + r1(ly - 12.5) + '" width="58" height="25" rx="8" fill="' + line.color + '"/>' +
-          '<text x="39" y="' + r1(ly + 3.8) + '" text-anchor="middle" class="sub-lb arex">AREX</text>');
-      } else {
-        var darkNum = line.id === '9';
-        out.push('<circle cx="26" cy="' + r1(ly) + '" r="13" fill="' + line.color + '"/>' +
-          '<text x="26" y="' + r1(ly + 4.8) + '" text-anchor="middle" class="sub-lb' + (darkNum ? ' dark' : '') + '">' + esc(line.badge) + '</text>');
-      }
-      out.push('</g>');
-      out.push('<line x1="' + r1(xs[0]) + '" y1="' + r1(ly) + '" x2="' + r1(xs[n - 1]) + '" y2="' + r1(ly) + '" stroke="' + line.color + '" stroke-width="7.5" stroke-linecap="round"/>');
-      var upItems = [], dnItems = [];
-      line.stations.forEach(function (st, j) {
-        var it = { x: xs[j], text: subName(st.s) };
-        (j % 2 === 0 ? upItems : dnItems).push(it);
-      });
-      var upL = subLabelLayout(upItems, SUB_FS_NAME);
-      var dnL = subLabelLayout(dnItems, SUB_FS_NAME);
-      var ui = 0, di = 0;
-      line.stations.forEach(function (st, j) {
-        var x = xs[j], up = j % 2 === 0;
-        var L = up ? upL[ui++] : dnL[di++];
-        var name = subName(st.s);
-        var hint = st.hint ? ((tx.hints && tx.hints[st.hint]) || '') : '';
-        var hfs = SUB_FS_HINT, hw = hint ? estW(hint, hfs) : 0;
-        if (hint && hw > SUBW.w - 12) { hfs = hfs * (SUBW.w - 12) / hw; hw = estW(hint, hfs); }
-        var hx = hint ? Math.max(6 + hw / 2, Math.min(SUBW.w - 6 - hw / 2, x)) : x;
-        var aria = name + (hint ? ' — ' + hint : '');
-        out.push('<g class="sub-node" data-act="subway-station" data-station="' + esc(st.s) + '" role="button" tabindex="0" aria-label="' + esc(aria) + '">' +
-          '<circle class="sub-halo" cx="' + r1(x) + '" cy="' + r1(ly) + '" r="' + (st.x ? 13.5 : 12.5) + '"/>' +
-          '<circle class="sub-hit" cx="' + r1(x) + '" cy="' + r1(ly) + '" r="17"/>' +
-          '<circle class="sub-dot" cx="' + r1(x) + '" cy="' + r1(ly) + '" r="' + (st.x ? 6.4 : 5.6) + '" stroke="' + line.color + '"/>' +
-          '</g>');
-        out.push(subNameText(L, up, ly, line.id + '-' + st.s + '-' + j));
-        var hy = up ? (L.two ? ly - 24 : ly - 25.5) : (L.two ? ly + 47.5 : ly + 36.5);
-        if (hint) {
-          var hfsStyle = Math.abs(hfs - SUB_FS_HINT) > 0.05 ? ' style="font-size:' + r1(hfs) + 'px"' : '';
-          out.push('<text x="' + r1(hx) + '" y="' + r1(hy) + '" text-anchor="middle" class="sub-hint"' + hfsStyle + '>' + esc(hint) + '</text>');
-        }
-        if (st.x) out.push(badgeRow(st.x, x, up ? (L.two ? ly - 14 : ly - 14.5) : (L.two ? ly + 58 : ly + 47)));
-      });
+    plan.legs.forEach(function (leg, li) {
+      var ln = ix.line[leg.line];
+      var d = 'M' + leg.stations.map(function (k) { var st = D.subway.stations[k]; return st.x + ' ' + st.y; }).join(' L');
+      out.push('<path class="sub-route-base" data-leg="' + li + '" d="' + d + '" stroke="' + ln.color + '"/>');
+      out.push('<path class="sub-route-go" id="subGo-' + li + '" data-leg="' + li + '" d="' + d + '" stroke="' + ln.color + '"/>');
     });
+    return '<g class="sub-route sub-route-paths" pointer-events="none">' + out.join('') + '</g>';
+  }
+  function subRouteMarksSvg(ix) {
+    var S = D.subway, plan = subCurrent && subCurrent.plan;
+    if (!plan) return '';
+    var out = [];
+    plan.transfers.forEach(function (tr, ti) {
+      var st = S.stations[tr.station];
+      out.push('<circle class="sub-route-tr" id="subTr-' + ti + '" cx="' + st.x + '" cy="' + st.y + '" r="11"/>');
+    });
+    var a = S.stations[plan.from], b = S.stations[plan.to];
+    out.push('<circle class="sub-pin sub-pin-a" cx="' + a.x + '" cy="' + a.y + '" r="12"/>');
+    out.push('<circle class="sub-pin sub-pin-b" cx="' + b.x + '" cy="' + b.y + '" r="12"/>');
+    out.push('<g class="sub-train" id="subTrain" transform="translate(' + a.x + ',' + a.y + ')">' +
+      '<circle class="tr-bg" r="11" fill="' + ix.line[plan.legs[0].line].color + '"/>' +
+      '<rect class="tr-body" x="-5.6" y="-5.6" width="11.2" height="9.2" rx="2.6"/>' +
+      '<rect class="tr-win" x="-3.8" y="-3.8" width="7.6" height="3.6" rx="1.1"/>' +
+      '<circle class="tr-wh" cx="-3.3" cy="5.9" r="1.6"/><circle class="tr-wh" cx="3.3" cy="5.9" r="1.6"/></g>');
+    return '<g class="sub-route sub-route-marks" pointer-events="none">' + out.join('') + '</g>';
+  }
+  function subwaySVG(zoom) {
+    var S = D.subway, tx = c().subway, ix = subIx();
+    subEnsurePlan();
+    var hasRoute = !!(subCurrent && subCurrent.plan);
+    var out = [];
+    out.push('<svg class="sub-svg' + (zoom ? ' zoom' : '') + (hasRoute ? ' has-route' : '') + '" viewBox="0 0 ' + S.w + ' ' + S.h + '" role="group" aria-label="' + esc(tx.aria) + '">');
+    out.push('<g class="sub-net" aria-hidden="true">');
+    S.lines.forEach(function (line) {
+      var pts = line.order.map(function (k) { var st = S.stations[k]; return st.x + ',' + st.y; });
+      if (line.loop) pts.push(pts[0]);
+      out.push('<polyline class="sub-rail" points="' + pts.join(' ') + '" stroke="' + line.color + '" fill="none"/>');
+      out.push(subTicksSvg(line));
+    });
+    out.push('</g>');
+    out.push(subRoutePathsSvg(ix));
+    out.push('<g class="sub-labels" aria-hidden="true">');
+    var lays = subLabelLayouts(ix);
+    S.order.forEach(function (k) { out.push(subLabelSvg(k, lays[k])); });
+    out.push('</g>');
+    out.push('<g class="sub-nodes">');
+    S.order.forEach(function (k) { out.push(subNodeSvg(k, ix)); });
+    out.push('</g>');
+    out.push(subRouteMarksSvg(ix));
     out.push('</svg>');
     return out.join('');
   }
@@ -1184,8 +1288,239 @@
       return '<span class="sub-lg"><i class="sub-lg-dot" style="background:' + line.color + '" aria-hidden="true"></i>' + esc(nm) + '</span>';
     }).join('');
   }
+
+  /* ---------- route planning (Dijkstra over station × line × direction) ---------- */
+  var subCurrent = null;
+  function subFtFind(k, fl, ad, tl, bd) {
+    var list = (D.subway.ft && D.subway.ft[k]) || [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r[0] === fl && r[1] === ad && r[3] === tl && r[4] === bd) return r;
+    }
+    return null;
+  }
+  function subEdgeIdx(ln, i, dir) {
+    var n = ln.order.length;
+    if (dir === 0) return ln.loop ? i : (i < n - 1 ? i : -1);
+    return i > 0 ? i - 1 : -1;
+  }
+  function subNextIdx(ln, i, dir) {
+    var n = ln.order.length;
+    if (ln.loop) return dir === 0 ? (i + 1) % n : (i - 1 + n) % n;
+    var j = dir === 0 ? i + 1 : i - 1;
+    return (j >= 0 && j < n) ? j : -1;
+  }
+  function subPlan(from, to) {
+    if (!from || !to || from === to) return null;
+    var ix = subIx();
+    var dist = {}, prev = {}, heap = [];
+    function push(id, d) {
+      heap.push([d, id]);
+      var i = heap.length - 1;
+      while (i > 0) {
+        var p = (i - 1) >> 1;
+        if (heap[p][0] <= heap[i][0]) break;
+        var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p;
+      }
+    }
+    function pop() {
+      if (!heap.length) return null;
+      var top = heap[0], last = heap.pop();
+      if (heap.length) {
+        heap[0] = last;
+        var i = 0;
+        for (;;) {
+          var l = i * 2 + 1, r = l + 1, m = i;
+          if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+          if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+          if (m === i) break;
+          var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m;
+        }
+      }
+      return top;
+    }
+    function sid(line, dir, k) { return line + '|' + dir + '|' + k; }
+    (ix.serves[from] || []).forEach(function (line) {
+      var ln = ix.line[line], i = ix.idx[line][from];
+      [0, 1].forEach(function (dir) {
+        if (subEdgeIdx(ln, i, dir) < 0) return;
+        var id = sid(line, dir, from);
+        dist[id] = 0; prev[id] = null; push(id, 0);
+      });
+    });
+    var goal = null;
+    for (;;) {
+      var cur = pop();
+      if (!cur) break;
+      var d0 = cur[0], id0 = cur[1];
+      if (d0 > (dist[id0] === undefined ? Infinity : dist[id0])) continue;
+      var p = id0.split('|'), line = p[0], dir = parseInt(p[1], 10), k = p[2];
+      if (k === to) { goal = id0; break; }
+      var ln = ix.line[line], i = ix.idx[line][k];
+      var ei = subEdgeIdx(ln, i, dir);
+      if (ei >= 0) {
+        var j = subNextIdx(ln, i, dir), nk = ln.order[j], nid = sid(line, dir, nk);
+        var nd = d0 + ln.min[ei] * 60;
+        if (dist[nid] === undefined || nd < dist[nid]) {
+          dist[nid] = nd; prev[nid] = { from: id0, kind: 'm', line: line, dir: dir, edge: ei, fromKey: k, toKey: nk, stops: ln.stops[ei], min: ln.min[ei] };
+          push(nid, nd);
+        }
+      }
+      (ix.serves[k] || []).forEach(function (l2) {
+        if (l2 === line) return;
+        var ln2 = ix.line[l2], i2 = ix.idx[l2][k];
+        [0, 1].forEach(function (dir2) {
+          if (subEdgeIdx(ln2, i2, dir2) < 0) return;
+          var ad = dir === 0 ? ln.fwd[i] : ln.bwd[i];
+          var bd = dir2 === 0 ? ln2.fwd[i2] : ln2.bwd[i2];
+          var rec = ad && bd ? subFtFind(k, line, ad, l2, bd) : null;
+          var walk = rec ? rec[6] : SUB_WALK_DEFAULT;
+          var nid2 = sid(l2, dir2, k);
+          var nd2 = d0 + SUB_WAIT + walk;
+          if (dist[nid2] === undefined || nd2 < dist[nid2]) {
+            dist[nid2] = nd2;
+            prev[nid2] = { from: id0, kind: 'x', station: k, fromLine: line, fromDir: dir, dir: dir2, line: l2, alightDir: ad || '', boardDir: bd || '', ft: rec, walk: walk };
+            push(nid2, nd2);
+          }
+        });
+      });
+    }
+    if (!goal) return null;
+    /* reconstruct transitions */
+    var trans = [], id = goal;
+    while (prev[id]) { var t = prev[id]; trans.push(t); id = t.from; }
+    trans.reverse();
+    var legs = [], transfers = [], curLeg = null, totalStops = 0, travelMin = 0, walkMin = 0;
+    trans.forEach(function (t) {
+      if (t.kind === 'm') {
+        if (!curLeg || curLeg.line !== t.line || curLeg.dir !== t.dir) {
+          curLeg = { line: t.line, dir: t.dir, stations: [t.fromKey], edges: [], stops: 0, min: 0 };
+          legs.push(curLeg);
+        }
+        curLeg.stations.push(t.toKey);
+        curLeg.edges.push({ a: t.fromKey, b: t.toKey, stops: t.stops, min: t.min });
+        curLeg.stops += t.stops; curLeg.min += t.min;
+        totalStops += t.stops; travelMin += t.min;
+      } else if (t.kind === 'x') {
+        var wm = Math.max(1, Math.ceil(t.walk / 60));
+        transfers.push({ station: t.station, from: t.fromLine, to: t.line, alightDir: t.alightDir, boardDir: t.boardDir, ft: t.ft, walk: t.walk, walkMin: wm });
+        walkMin += wm;
+        curLeg = null;
+      }
+    });
+    legs.forEach(function (leg) {
+      leg.from = leg.stations[0]; leg.to = leg.stations[leg.stations.length - 1];
+      leg.min = Math.round(leg.min);
+      var ln = ix.line[leg.line], si = ix.idx[leg.line][leg.from];
+      leg.startDir = leg.dir === 0 ? ln.fwd[si] : ln.bwd[si];
+    });
+    return { from: from, to: to, legs: legs, transfers: transfers, totalStops: totalStops, travelMin: Math.round(travelMin), walkMin: walkMin, totalMin: Math.round(travelMin) + walkMin };
+  }
+  function subEnsurePlan() {
+    var S = D.subway;
+    if (!state.subFrom) state.subFrom = S.presets[0][0];
+    if (!state.subTo) state.subTo = S.presets[0][1];
+    if (subCurrent && subCurrent.from === state.subFrom && subCurrent.to === state.subTo) return subCurrent;
+    subCurrent = { from: state.subFrom, to: state.subTo, plan: subPlan(state.subFrom, state.subTo) };
+    return subCurrent;
+  }
+  function subSelectOrder() {
+    var S = D.subway, keys = S.order.slice();
+    var head = ['t2', 't1'].filter(function (k) { return keys.indexOf(k) >= 0; });
+    var rest = keys.filter(function (k) { return head.indexOf(k) < 0; });
+    try { rest.sort(function (a, b) { return subName(a).localeCompare(subName(b), state.lang); }); } catch (e) { rest.sort(function (a, b) { return subName(a) < subName(b) ? -1 : 1; }); }
+    return head.concat(rest);
+  }
+  function subPlanSumText(plan) {
+    var tx = c().subway;
+    if (!plan) return tx.same;
+    var t = plan.transfers.length ? fmt(tx.planTransfer, { k: plan.transfers.length }) : tx.planDirect;
+    return fmt(tx.planSummary, { n: plan.totalStops, m: plan.totalMin, t: t });
+  }
+  function subTotalText(plan) {
+    var tx = c().subway;
+    if (plan.transfers.length) return fmt(tx.simTotal, { n: plan.totalStops, m: plan.totalMin, k: plan.transfers.length });
+    return fmt(tx.simTotalDirect, { n: plan.totalStops, m: plan.totalMin });
+  }
+  function subDoorCol(kind, door, dirName, fac, ln) {
+    var tx = c().subway, out = '<div class="sub-door-col"><span class="sub-door-k">' + esc(kind) + '</span>';
+    if (door) {
+      var parts = door.split('-');
+      out += '<b class="sub-door-big" style="color:' + ln.color + '">' + esc(door) + '</b>' +
+        '<span class="sub-door-sm">' + esc(fmt(tx.ftDoor, { c: parts[0], d: parts[1] })) + '</span>';
+    } else {
+      out += '<b class="sub-door-big sub-door-any" style="color:' + ln.color + '">' + esc(tx.ftAny) + '</b>';
+    }
+    out += '<span class="sub-door-dir">' + esc(fmt(tx.ftToward, { dir: subDirName(dirName) })) + (fac ? ' · ' + esc(subFacLabel(fac)) : '') + '</span></div>';
+    return out;
+  }
+  function subTransferCardHtml(tr, ti) {
+    var tx = c().subway, ix = subIx(), lnA = ix.line[tr.from], lnB = ix.line[tr.to], ft = tr.ft;
+    var head = '<div class="sub-tr-head"><span class="sub-tr-ico" aria-hidden="true">🔁</span><b>' + esc(fmt(tx.simTransferAt, { station: subName(tr.station) })) + '</b>' +
+      '<span class="sub-tr-lines">' + subBadgeHtml(tr.from) + '<span aria-hidden="true">→</span>' + subBadgeHtml(tr.to) + '</span></div>';
+    var body;
+    if (ft) {
+      if (ft[2] || ft[5]) {
+        body = '<div class="sub-tr-doors">' + subDoorCol(tx.ftAlight, ft[2], ft[1], ft[7], lnA) +
+          '<span class="sub-tr-arrow" aria-hidden="true">→</span>' +
+          subDoorCol(tx.ftBoard, ft[5], ft[4], ft[8], lnB) + '</div>' +
+          '<div class="sub-tr-walk"><span class="sub-tr-ft-lbl">' + esc(tx.ftTitle) + '</span> · ' + esc(fmt(tx.simWalkMin, { m: tr.walkMin })) + '</div>';
+      } else {
+        body = '<div class="sub-tr-walk">' + esc(tx.ftAny) + ' · ' + esc(fmt(tx.ftToward, { dir: subDirName(ft[1]) })) + ' → ' + esc(fmt(tx.ftToward, { dir: subDirName(ft[4]) })) + ' · ' + esc(fmt(tx.simWalkMin, { m: tr.walkMin })) + '</div>';
+      }
+    } else {
+      body = '<p class="sub-tr-nodata">' + esc(tx.ftNoData) + '</p>';
+    }
+    return '<div class="sub-step sub-tr" id="subTrCard-' + ti + '">' + head + body + '</div>';
+  }
+  function subStepsHtml(plan) {
+    if (!plan) return '';
+    var tx = c().subway, out = '';
+    plan.legs.forEach(function (leg, li) {
+      out += '<div class="sub-step sub-leg" id="subLeg-' + li + '">' + subBadgeHtml(leg.line) +
+        '<div class="sub-leg-main"><b>' + esc(subName(leg.from)) + ' → ' + esc(subName(leg.to)) + '</b>' +
+        '<span>' + esc(subLineName(leg.line)) + (leg.startDir ? ' · ' + esc(fmt(tx.ftToward, { dir: subDirName(leg.startDir) })) : '') + ' · ' + esc(fmt(tx.simLeg, { n: leg.stops, m: leg.min })) + '</span></div></div>';
+      if (li < plan.transfers.length) out += subTransferCardHtml(plan.transfers[li], li);
+    });
+    return '<div class="sub-steps-h">' + esc(tx.simSteps) + '</div>' + out;
+  }
+  function subSimReadyHtml() {
+    var tx = c().subway;
+    return '<span class="sub-sim-ico" aria-hidden="true">🧭</span><span>' + esc(tx.simReady) + '</span>';
+  }
+  function subPlannerHtml() {
+    var tx = c().subway, S = D.subway;
+    var keys = subSelectOrder();
+    var opts = function (sel) {
+      return keys.map(function (k) { return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + esc(subName(k)) + '</option>'; }).join('');
+    };
+    var chips = (S.presets || []).map(function (p) {
+      var on = p[0] === state.subFrom && p[1] === state.subTo;
+      return '<button type="button" class="sub-chip' + (on ? ' on' : '') + '" data-act="sub-preset" data-from="' + esc(p[0]) + '" data-to="' + esc(p[1]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(subName(p[0])) + ' <span aria-hidden="true">→</span> ' + esc(subName(p[1])) + '</button>';
+    }).join('');
+    var plan = subCurrent && subCurrent.plan;
+    return '<div class="sub-planner" id="subPlanner">' +
+      '<div class="sub-plan-head"><span aria-hidden="true">🚆</span><b>' + esc(tx.planner) + '</b></div>' +
+      '<div class="sub-plan-row">' +
+        '<label class="sub-sel-wrap sub-sel-from"><span class="sub-sel-lbl"><i class="sub-dot-a" aria-hidden="true"></i>' + esc(tx.from) + '</span>' +
+          '<select id="subFrom" class="sub-sel" aria-label="' + esc(tx.from) + '">' + opts(state.subFrom) + '</select></label>' +
+        '<button type="button" class="sub-swap" data-act="sub-swap" aria-label="' + esc(tx.swap) + '" title="' + esc(tx.swap) + '">⇄</button>' +
+        '<label class="sub-sel-wrap sub-sel-to"><span class="sub-sel-lbl"><i class="sub-dot-b" aria-hidden="true"></i>' + esc(tx.to) + '</span>' +
+          '<select id="subTo" class="sub-sel" aria-label="' + esc(tx.to) + '">' + opts(state.subTo) + '</select></label>' +
+      '</div>' +
+      '<div class="sub-presets" role="group" aria-label="' + esc(tx.presets) + '"><span class="sub-presets-lbl">' + esc(tx.presets) + '</span>' + chips + '</div>' +
+      '<div class="sub-plan-go">' +
+        '<button type="button" class="btn key sub-run-btn" data-act="sub-run" id="subRun"><span aria-hidden="true">▶</span> ' + esc(tx.run) + '</button>' +
+        '<div class="sub-plan-sum" id="subPlanSum">' + esc(subPlanSumText(plan)) + '</div>' +
+      '</div>' +
+      '<div class="sub-sim sub-sim-ready" id="subSim" role="status" aria-live="polite">' + subSimReadyHtml() + '</div>' +
+      '<div class="sub-steps" id="subSteps">' + subStepsHtml(plan) + '</div>' +
+      '<p class="sub-ft-note">' + esc(tx.ftNote) + ' ' + esc(tx.simNote) + '</p>' +
+      '</div>';
+  }
   function renderSubway() {
     var tx = c().subway;
+    subEnsurePlan();
     var links = (tx.links || []).map(function (l) {
       return '<a class="sub-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) +
         '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
@@ -1209,10 +1544,187 @@
           '<div class="sub-mapwrap">' + subwaySVG(false) + '</div>' +
           '<span class="sub-tap-hint" aria-hidden="true">' + SUB_ICON_EXPAND + '<span>' + esc(tx.tap || tx.zoom) + '</span></span>' +
         '</div>' +
+        subPlannerHtml() +
         cxTipBubble('sub', 0) +
       '</div>' +
       '<div class="card sub-official"><h3>' + esc(tx.officialTitle) + '</h3><div class="sub-links">' + links + '</div></div>' +
       '</section>';
+  }
+
+  /* ---------- train ride animation ---------- */
+  var subAnim = null;
+  function subStopAnim() { if (subAnim) { try { cancelAnimationFrame(subAnim.raf); } catch (e) { /* ignore */ } subAnim = null; } }
+  function subResetUi() {
+    var plan = subCurrent && subCurrent.plan;
+    var tx = c().subway;
+    var i, el;
+    for (i = 0; i < 40; i++) {
+      if ((el = document.getElementById('subLeg-' + i))) { el.classList.remove('on'); el.classList.remove('done'); }
+      if ((el = document.getElementById('subTrCard-' + i))) { el.classList.remove('on'); el.classList.remove('done'); }
+    }
+    plan && plan.legs.forEach(function (l, li) { var p = document.getElementById('subGo-' + li); if (p) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; } });
+    plan && plan.transfers.forEach(function (t, ti) { var c2 = document.getElementById('subTr-' + ti); if (c2) c2.classList.remove('on'); });
+    var sim = document.getElementById('subSim'); if (sim) { sim.className = 'sub-sim sub-sim-ready'; sim.innerHTML = subSimReadyHtml(); }
+    var train = document.getElementById('subTrain');
+    if (train && plan) {
+      var a = D.subway.stations[plan.from];
+      train.style.display = '';
+      train.setAttribute('transform', 'translate(' + a.x + ',' + a.y + ')');
+    }
+    var btn = document.getElementById('subRun');
+    if (btn) { btn.disabled = false; btn.innerHTML = '<span aria-hidden="true">▶</span> ' + esc(tx.run); }
+  }
+  function subStartAnim() {
+    var plan = subCurrent && subCurrent.plan;
+    if (!plan) return;
+    subStopAnim();
+    var S = D.subway, tx = c().subway;
+    var svg = document.querySelector('#sec-subway svg.sub-svg');
+    if (!svg) return;
+    for (var ci = 0; ci < 40; ci++) {
+      var cl1 = document.getElementById('subLeg-' + ci); if (cl1) { cl1.classList.remove('done'); cl1.classList.remove('on'); }
+      var cl2 = document.getElementById('subTrCard-' + ci); if (cl2) { cl2.classList.remove('done'); cl2.classList.remove('on'); }
+    }
+    var steps = [], stopsBefore = 0;
+    plan.legs.forEach(function (leg, li) {
+      leg.edges.forEach(function (e, ei) {
+        steps.push({ kind: 'ride', leg: li, ei: ei, a: e.a, b: e.b, stops: e.stops, stopsBefore: stopsBefore, dur: Math.max(380, Math.round(e.stops * 230)) });
+        stopsBefore += e.stops;
+      });
+      if (li < plan.transfers.length) steps.push({ kind: 'xfer', leg: li, tr: plan.transfers[li], stopsBefore: stopsBefore, dur: 1700 });
+    });
+    var total = 0; steps.forEach(function (s) { s.t0 = total; total += s.dur; });
+    /* per-leg geometry for the reveal */
+    var legGeo = plan.legs.map(function (leg) {
+      var acc = 0, edges = leg.edges.map(function (e) {
+        var A = S.stations[e.a], B = S.stations[e.b];
+        var len = Math.sqrt((B.x - A.x) * (B.x - A.x) + (B.y - A.y) * (B.y - A.y));
+        var g = { len: len, start: acc }; acc += len; return g;
+      });
+      return { edges: edges, total: acc || 1 };
+    });
+    var goPaths = plan.legs.map(function (leg, li) { var p = document.getElementById('subGo-' + li); return p ? { el: p, len: (p.getTotalLength ? p.getTotalLength() : 1) || 1 } : null; });
+    var train = document.getElementById('subTrain');
+    var trainBg = train ? train.querySelector('.tr-bg') : null;
+    var simEl = document.getElementById('subSim');
+    var btn = document.getElementById('subRun');
+    var trEls = plan.transfers.map(function (t, ti) { return document.getElementById('subTrCard-' + ti); });
+    var trRings = plan.transfers.map(function (t, ti) { return document.getElementById('subTr-' + ti); });
+    var legEls = plan.legs.map(function (l, li) { return document.getElementById('subLeg-' + li); });
+    if (isReduced()) { subFinishAnim(plan); return; }
+    var obj = { plan: plan, steps: steps, total: total, t0: Date.now(), raf: 0 };
+    subAnim = obj;
+    if (btn) btn.innerHTML = '<span aria-hidden="true">■</span> ' + esc(tx.stop);
+    goPaths.forEach(function (g) { if (g && g.el) { g.el.style.strokeDasharray = g.len + ' ' + g.len; g.el.style.strokeDashoffset = g.len; } });
+    if (train) { var a0 = S.stations[plan.from]; train.style.display = ''; train.setAttribute('transform', 'translate(' + a0.x + ',' + a0.y + ')'); }
+    var lastKey = '';
+    function setLive(html, cls) { if (!simEl) return; simEl.className = 'sub-sim ' + (cls || ''); simEl.innerHTML = html; }
+    function frame() {
+      if (subAnim !== obj) return;
+      var el = Date.now() - obj.t0;
+      if (el >= total) { subFinishAnim(plan); return; }
+      var si = 0;
+      while (si < steps.length - 1 && el >= steps[si + 1].t0) si++;
+      var st = steps[si], f = Math.min(1, (el - st.t0) / st.dur);
+      if (st.kind === 'ride') {
+        var leg = plan.legs[st.leg], ln = subIx().line[leg.line];
+        var A = S.stations[st.a], B = S.stations[st.b];
+        if (train) {
+          train.style.display = '';
+          train.setAttribute('transform', 'translate(' + r1(A.x + (B.x - A.x) * f) + ',' + r1(A.y + (B.y - A.y) * f) + ')');
+        }
+        if (trainBg && trainBg.getAttribute('fill') !== ln.color) trainBg.setAttribute('fill', ln.color);
+        var geo = legGeo[st.leg];
+        var frac = 0;
+        if (st.ei >= 0 && geo.edges[st.ei]) frac = (geo.edges[st.ei].start + geo.edges[st.ei].len * f) / geo.total;
+        goPaths.forEach(function (g, li) {
+          if (!g) return;
+          if (li < st.leg) g.el.style.strokeDashoffset = 0;
+          else if (li === st.leg) g.el.style.strokeDashoffset = g.len * (1 - frac);
+          else g.el.style.strokeDashoffset = g.len;
+        });
+        var key = 'r' + si;
+        if (key !== lastKey) {
+          lastKey = key;
+          trEls.forEach(function (n) { if (n) n.classList.remove('on'); });
+          trRings.forEach(function (n) { if (n) n.classList.remove('on'); });
+          legEls.forEach(function (n, li) { if (n) n.classList.toggle('on', li === st.leg); });
+          var html = '<div class="sub-live-row">' + subBadgeHtml(leg.line) + '<b>' + esc(fmt(tx.simRide, { line: subLineName(leg.line) })) + '</b>' +
+            (leg.startDir ? '<span class="sub-live-dir">' + esc(fmt(tx.simToward, { dir: subDirName(leg.startDir) })) + '</span>' : '') + '</div>' +
+            '<div class="sub-live-row2"><span>' + esc(tx.simAt) + ' <b>' + esc(subName(st.a)) + '</b></span><span aria-hidden="true">→</span><span>' + esc(tx.simNext) + ' <b>' + esc(subName(st.b)) + '</b></span></div>' +
+            '<div class="sub-live-bar"><i id="subLiveBar"></i></div>' +
+            '<div class="sub-live-count"><span id="subLiveCount"></span></div>';
+          setLive(html, 'sub-sim-run');
+        }
+        var bar = document.getElementById('subLiveBar'), cnt = document.getElementById('subLiveCount');
+        var doneStops = st.stopsBefore + st.stops * f;
+        if (bar) bar.style.width = Math.max(2, Math.min(100, doneStops / (plan.totalStops || 1) * 100)) + '%';
+        if (cnt) cnt.textContent = Math.floor(doneStops) + ' / ' + plan.totalStops;
+      } else {
+        if (train) train.style.display = 'none';
+        var tkey = 'x' + si;
+        if (tkey !== lastKey) {
+          lastKey = tkey;
+          legEls.forEach(function (n) { if (n) n.classList.remove('on'); });
+          trEls.forEach(function (n, ti) { if (n) n.classList.toggle('on', ti === st.leg); });
+          trRings.forEach(function (n, ti) { if (n) n.classList.toggle('on', ti === st.leg); });
+          var tr = st.tr, ft = tr.ft;
+          var sub = ft ? ((ft[2] || tx.ftAny) + ' → ' + (ft[5] || tx.ftAny) + ' · ' + fmt(tx.simWalkMin, { m: tr.walkMin })) : tx.ftNoData;
+          var html2 = '<div class="sub-live-row"><span class="sub-tr-ico" aria-hidden="true">🔁</span><b>' + esc(fmt(tx.simTransferAt, { station: subName(tr.station) })) + '</b></div>' +
+            '<div class="sub-live-row2"><span>' + esc(sub) + '</span></div>' +
+            '<div class="sub-live-bar"><i id="subLiveBar"></i></div>' +
+            '<div class="sub-live-count"><span id="subLiveCount"></span></div>';
+          setLive(html2, 'sub-sim-run sub-sim-xfer');
+          var bar2 = document.getElementById('subLiveBar'), cnt2 = document.getElementById('subLiveCount');
+          if (bar2) bar2.style.width = Math.max(2, Math.min(100, st.stopsBefore / (plan.totalStops || 1) * 100)) + '%';
+          if (cnt2) cnt2.textContent = st.stopsBefore + ' / ' + plan.totalStops;
+        }
+      }
+      obj.raf = requestAnimationFrame(frame);
+    }
+    obj.raf = requestAnimationFrame(frame);
+  }
+  function txtStops(n, total) { return Math.floor(n) + ' / ' + total; }
+  function subFinishAnim(plan) {
+    subAnim = null;
+    var S = D.subway, tx = c().subway;
+    var i, el;
+    for (i = 0; i < 40; i++) {
+      if ((el = document.getElementById('subLeg-' + i))) { el.classList.remove('on'); el.classList.add('done'); }
+      if ((el = document.getElementById('subTrCard-' + i))) { el.classList.remove('on'); el.classList.add('done'); }
+    }
+    plan.legs.forEach(function (l, li) { var p = document.getElementById('subGo-' + li); if (p) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; } });
+    plan.transfers.forEach(function (t, ti) { var c2 = document.getElementById('subTr-' + ti); if (c2) c2.classList.remove('on'); });
+    var train = document.getElementById('subTrain');
+    if (train) {
+      var b = S.stations[plan.to];
+      train.style.display = '';
+      train.setAttribute('transform', 'translate(' + b.x + ',' + b.y + ')');
+    }
+    var sim = document.getElementById('subSim');
+    if (sim) {
+      sim.className = 'sub-sim sub-sim-done';
+      sim.innerHTML = '<div class="sub-done-h"><span aria-hidden="true">🎉</span> <b>' + esc(fmt(tx.simDone, { station: subName(plan.to) })) + '</b></div>' +
+        '<div class="sub-done-sum">' + esc(subTotalText(plan)) + '</div>';
+    }
+    var btn = document.getElementById('subRun');
+    if (btn) btn.innerHTML = '<span aria-hidden="true">↻</span> ' + esc(tx.replay);
+  }
+  function subBindPlanner() {
+    var fs = document.getElementById('subFrom'), ts = document.getElementById('subTo');
+    if (!fs || !ts) return;
+    fs.addEventListener('change', function () {
+      if (fs.value === state.subFrom) return;
+      state.subFrom = fs.value; subStopAnim(); subCurrent = null; render();
+      var pl = document.getElementById('subPlanner'); if (pl && pl.scrollIntoView) pl.scrollIntoView({ block: 'nearest' });
+    });
+    ts.addEventListener('change', function () {
+      if (ts.value === state.subTo) return;
+      state.subTo = ts.value; subStopAnim(); subCurrent = null; render();
+      var pl = document.getElementById('subPlanner'); if (pl && pl.scrollIntoView) pl.scrollIntoView({ block: 'nearest' });
+    });
+    /* arriving from another tab / language switch: leave the map in a clean, finished-looking state */
+    subAnim && subStopAnim();
   }
 
   /* ---------- Rail & Bus section (KTX, stations, express bus filter) ---------- */
@@ -3498,6 +4010,7 @@
     app.innerHTML = html;
     bindPlayer();
     initMapNav();
+    subBindPlanner();
   }
 
   function render() {
@@ -3990,22 +4503,12 @@
   var subfs = null;
   var subfsHistBack = 0;
   function subStationInfo(key) {
-    var S = D.subway, tx = c().subway;
-    var lines = [], badges = [], hint = '';
-    S.lines.forEach(function (line) {
-      line.stations.forEach(function (st) {
-        if (st.s !== key) return;
-        if (lines.indexOf(line) < 0) lines.push(line);
-        if (st.hint && !hint) hint = (tx.hints && tx.hints[st.hint]) || '';
-        (st.x || []).forEach(function (b) { if (badges.indexOf(b) < 0) badges.push(b); });
-      });
-    });
-    var lineIds = lines.map(function (l) { return l.id; });
-    var extra = badges.filter(function (b) {
-      var id = b === 'AREX' ? 'arex' : b;
-      return lineIds.indexOf(id) < 0 && lineIds.indexOf(b) < 0;
-    });
-    return { key: key, name: subName(key), lines: lines, badges: extra, hint: hint };
+    var S = D.subway, tx = c().subway, ix = subIx();
+    var ids = ix.serves[key] || [];
+    var lines = ids.map(function (id) { return ix.line[id]; });
+    var badges = (S.extra && S.extra[key]) || [];
+    var hint = (S.hints && S.hints.indexOf(key) >= 0) ? ((tx.hints && tx.hints[key]) || '') : '';
+    return { key: key, name: subName(key), lines: lines, badges: badges, hint: hint };
   }
   function subSheetHtml(key) {
     var info = subStationInfo(key), tx = c().subway, S = D.subway;
@@ -4022,11 +4525,16 @@
       '<strong class="subfs-sheet-name">' + esc(info.name) + '</strong></div>' +
       '<button type="button" class="subfs-sheet-x" data-act="subfs-stclose" aria-label="' + esc(tx.stClose || tx.close || 'Close') + '">✕</button></div>' +
       '<div class="subfs-lines">' + ln + '</div>' + bx +
-      (info.hint ? '<p class="subfs-nearby"><b>' + esc(tx.nearby || '') + '</b>' + esc(info.hint) + '</p>' : '');
+      (info.hint ? '<p class="subfs-nearby"><b>' + esc(tx.nearby || '') + '</b>' + esc(info.hint) + '</p>' : '') +
+      '<div class="subfs-setrow">' +
+        '<button type="button" class="subfs-setbtn from" data-act="subfs-setfrom" data-station="' + esc(key) + '"><i class="sub-dot-a" aria-hidden="true"></i>' + esc(tx.setFrom || '') + '</button>' +
+        '<button type="button" class="subfs-setbtn to" data-act="subfs-setto" data-station="' + esc(key) + '"><i class="sub-dot-b" aria-hidden="true"></i>' + esc(tx.setTo || '') + '</button>' +
+      '</div>';
   }
   function openSubwayModal(stKey) {
     var tx = c().subway, S = D.subway;
-    var vbW = SUBW.w, vbH = SUBW.padTop + S.lines.length * SUBW.rowH + 14;
+    subEnsurePlan();
+    var vbW = S.w, vbH = S.h;
     var html = '<div class="subfs" id="subfs">' +
       '<div class="subfs-head">' +
         '<div class="subfs-title"><span class="subfs-ico" aria-hidden="true">🚇</span><h3>' + esc(tx.fsTitle || tx.title) + '</h3></div>' +
@@ -4781,10 +5289,34 @@
     if (d.card) { openCardModal(d.card, d.cardTitle || ''); return; }
     if (d.act === 'subway-zoom') { openSubwayModal(); return; }
     if (d.act === 'subway-station') { subwayStationAct(d.station); return; }
+    if (d.act === 'sub-run') {
+      if (subAnim) { subStopAnim(); subResetUi(); } else subStartAnim();
+      return;
+    }
+    if (d.act === 'sub-swap') {
+      var sf0 = state.subFrom; state.subFrom = state.subTo; state.subTo = sf0; subStopAnim(); subCurrent = null; render(); return;
+    }
+    if (d.act === 'sub-preset') {
+      if (d.from && d.to) { state.subFrom = d.from; state.subTo = d.to; subStopAnim(); subCurrent = null; render(); }
+      return;
+    }
     if (d.act === 'map-reset') { if (mapNavApi) mapNavApi.reset(true); return; }
     if (d.act && d.act.indexOf('subfs-') === 0 && subfs) {
       if (d.act === 'subfs-fit') subfs.api.fitAll();
       else if (d.act === 'subfs-stclose') subfs.api.select(null);
+      else if (d.act === 'subfs-setfrom' || d.act === 'subfs-setto') {
+        var sk = d.station;
+        if (!sk) return;
+        if (d.act === 'subfs-setfrom') state.subFrom = sk; else state.subTo = sk;
+        subStopAnim(); subCurrent = null;
+        var setMsg = fmt(d.act === 'subfs-setfrom' ? c().subway.setFromDone : c().subway.setToDone, { name: subName(sk) });
+        closeSubwayModal();
+        render();
+        showToast(setMsg);
+        var pl0 = document.getElementById('subPlanner');
+        if (pl0 && pl0.scrollIntoView) pl0.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       return;
     }
     if (d.act === 'share-qr') { openShareModal(); return; }
