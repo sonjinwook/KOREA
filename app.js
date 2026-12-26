@@ -1486,7 +1486,7 @@
   }
   function subSimReadyHtml() {
     var tx = c().subway;
-    return '<span class="sub-sim-ico" aria-hidden="true">🧭</span><span>' + esc(tx.simReady) + '</span>';
+    return '<span class="sub-sim-ico" aria-hidden="true">🧭</span><span>' + esc(tx.simReady) + ' ' + esc(tx.pickHint || '') + '</span>';
   }
   function subPlannerHtml() {
     var tx = c().subway, S = D.subway;
