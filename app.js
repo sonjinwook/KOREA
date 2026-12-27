@@ -131,6 +131,10 @@
     spot: safeSession(SESSION.spot, JEJU_ORDER) || JEJU_ORDER[0],
     railLine: safeSession(SESSION.railline, RAIL_LINES) || RAIL_LINES[0],
     railDir: safeSession(SESSION.raildir, RAIL_DIRS) || 'down',
+    railOdFrom: 'seoul',
+    railOdTo: 'busan',
+    busOdFrom: 'gyeongbu',
+    busOdTo: 'busan',
     busRegion: safeSession(SESSION.busregion, BUS_REGIONS) || 'all',
     busSlot: safeSession(SESSION.busslot, BUS_SLOTS) || 'all',
     busQuery: '',
@@ -1489,12 +1493,12 @@
       return '<button type="button" class="sub-chip' + (on ? ' on' : '') + '" data-act="sub-preset" data-from="' + esc(p[0]) + '" data-to="' + esc(p[1]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(subName(p[0])) + ' <span aria-hidden="true">→</span> ' + esc(subName(p[1])) + '</button>';
     }).join('');
     var plan = subCurrent && subCurrent.plan;
-    return '<div class="sub-planner" id="subPlanner">' +
+    return '<div class="sub-planner sub-planner-top" id="subPlanner">' +
       '<div class="sub-plan-head"><span aria-hidden="true">🚆</span><b>' + esc(tx.planner) + '</b></div>' +
       '<div class="sub-plan-row">' +
         '<label class="sub-sel-wrap sub-sel-from"><span class="sub-sel-lbl"><i class="sub-dot-a" aria-hidden="true"></i>' + esc(tx.from) + '</span>' +
           '<select id="subFrom" class="sub-sel" aria-label="' + esc(tx.from) + '">' + opts(state.subFrom) + '</select></label>' +
-        '<button type="button" class="sub-swap" data-act="sub-swap" aria-label="' + esc(tx.swap) + '" title="' + esc(tx.swap) + '">⇄</button>' +
+        '<button type="button" class="sub-swap" id="subSwap" data-act="sub-swap" aria-label="' + esc(tx.swap) + '" title="' + esc(tx.swap) + '"><span class="sub-swap-i" aria-hidden="true">⇄</span><span class="sub-swap-t">' + esc(tx.swapShort || tx.swap) + '</span></button>' +
         '<label class="sub-sel-wrap sub-sel-to"><span class="sub-sel-lbl"><i class="sub-dot-b" aria-hidden="true"></i>' + esc(tx.to) + '</span>' +
           '<select id="subTo" class="sub-sel" aria-label="' + esc(tx.to) + '">' + opts(state.subTo) + '</select></label>' +
       '</div>' +
@@ -1504,6 +1508,11 @@
         '<div class="sub-plan-sum" id="subPlanSum">' + esc(subPlanSumText(plan)) + '</div>' +
       '</div>' +
       '<div class="sub-sim sub-sim-ready" id="subSim" role="status" aria-live="polite">' + subSimReadyHtml() + '</div>' +
+      '</div>';
+  }
+  function subStepsBoxHtml() {
+    var tx = c().subway, plan = subCurrent && subCurrent.plan;
+    return '<div class="sub-steps-box" id="subStepsBox">' +
       '<div class="sub-steps" id="subSteps">' + subStepsHtml(plan) + '</div>' +
       '<p class="sub-ft-note">' + esc(tx.ftNote) + ' ' + esc(tx.simNote) + '</p>' +
       '</div>';
@@ -1529,12 +1538,13 @@
           '</div>' +
           '<button type="button" class="btn key sub-zoom-btn sub-fs-btn" data-act="subway-zoom" aria-label="' + esc(fsLbl) + '">' + SUB_ICON_EXPAND + '<span>' + esc(fsLbl) + '</span></button>' +
         '</div>' +
+        subPlannerHtml() +
         '<div class="sub-legend">' + subLegendHtml() + '</div>' +
         '<div class="sub-stage" data-act="subway-zoom" title="' + esc(tx.tap || tx.zoom) + '">' +
           '<div class="sub-mapwrap">' + subwaySVG(false) + '</div>' +
           '<span class="sub-tap-hint" aria-hidden="true">' + SUB_ICON_EXPAND + '<span>' + esc(tx.tap || tx.zoom) + '</span></span>' +
         '</div>' +
-        subPlannerHtml() +
+        subStepsBoxHtml() +
         cxTipBubble('sub', 0) +
       '</div>' +
       '<div class="card sub-official"><h3>' + esc(tx.officialTitle) + '</h3><div class="sub-links">' + links + '</div></div>' +
@@ -1827,6 +1837,7 @@
     var tipIdx = (lineKey === 'gyeongbu') === (dir === 'down') ? 0 : 1;
     return '<section class="sec" id="sec-rail">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      railOdHtml() +
       lineTabs + dirSeg +
       '<div class="card rail-card cx" id="railLineCard">' +
         '<div class="rail-head"><h3>' + esc(tx.lineNames[lineKey]) + '</h3><span class="rail-tag">' + esc(tx.lineTags[lineKey]) + '</span></div>' +
@@ -1927,6 +1938,7 @@
     var keys = busMatches();
     return '<section class="sec" id="sec-bus">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      busOdHtml() +
       '<div class="card bus-filter">' +
         '<label class="sr-only" for="busSearch">' + esc(tx.searchLabel) + '</label>' +
         '<div class="bus-search-row"><input id="busSearch" class="bus-input" type="search" autocomplete="off" placeholder="' + esc(tx.searchPlaceholder) + '" value="' + esc(state.busQuery) + '">' +
@@ -4016,6 +4028,7 @@
     bindPlayer();
     initMapNav();
     subBindPlanner();
+    bindOd();
   }
 
   function render() {
@@ -5307,6 +5320,22 @@
       if (d.from && d.to) { state.subFrom = d.from; state.subTo = d.to; subStopAnim(); subCurrent = null; render(); }
       return;
     }
+    if (d.act === 'rail-od-swap') {
+      var rof = railOdFrom(), rot = railOdTo();
+      state.railOdFrom = rot; state.railOdTo = rof; render(); odEnsureVisible('railOd'); return;
+    }
+    if (d.act === 'bus-od-swap') {
+      var bof = busOdFrom(), bot = busOdTo();
+      state.busOdFrom = bot; state.busOdTo = bof; render(); odEnsureVisible('busOd'); return;
+    }
+    if (d.act === 'rail-od-preset') {
+      if (railOdId(d.rfrom) && railOdId(d.rto)) { state.railOdFrom = d.rfrom; state.railOdTo = d.rto; render(); odEnsureVisible('railOd'); }
+      return;
+    }
+    if (d.act === 'bus-od-preset') {
+      if (busOdId(d.bfrom) && busOdId(d.bto)) { state.busOdFrom = d.bfrom; state.busOdTo = d.bto; render(); odEnsureVisible('busOd'); }
+      return;
+    }
     if (d.act === 'map-reset') { if (mapNavApi) mapNavApi.reset(true); return; }
     if (d.act && d.act.indexOf('subfs-') === 0 && subfs) {
       if (d.act === 'subfs-fit') subfs.api.fitAll();
@@ -6206,6 +6235,330 @@
     }
   });
   /* ── /🚕 taxi ── */
+
+  /* ═══════════ 🚄🚌 KTX · 고속·시외버스 출발↔도착 조회 + ⇄ 방향 전환 (OD-SWAP · 2026-12-27) ═══════════ */
+  var RAIL_OD_SELECT = ['icn1', 'icn2', 'seoul', 'yongsan', 'suseo', 'gwangmyeong', 'cheonan', 'osong', 'daejeon', 'gimcheon', 'dongdaegu', 'gyeongju', 'ulsan', 'busan', 'gwangju', 'mokpo', 'iksan', 'jeonju', 'yeosu', 'gangneung'];
+  var RAIL_OD_RAIL = ['seoul', 'yongsan', 'suseo', 'gwangmyeong', 'cheonan', 'osong', 'daejeon', 'gimcheon', 'dongdaegu', 'gyeongju', 'ulsan', 'busan', 'gwangju', 'mokpo', 'iksan', 'jeonju', 'yeosu', 'gangneung'];
+  var RAIL_OD_PRESETS = [['seoul', 'busan'], ['suseo', 'busan'], ['seoul', 'gangneung'], ['yongsan', 'gwangju'], ['yongsan', 'yeosu'], ['icn1', 'busan']];
+  var BUS_OD_ORDER = ['icn1', 'icn2', 'gyeongbu', 'central', 'dongseoul', 'busan', 'daegu', 'daejeon', 'gwangju', 'jeonju', 'gangneung', 'sokcho', 'gyeongju', 'yeosu', 'suwon', 'mokpo'];
+  var BUS_OD_PRESETS = [['icn1', 'busan'], ['icn2', 'daejeon'], ['gyeongbu', 'busan'], ['central', 'gwangju'], ['dongseoul', 'sokcho'], ['icn2', 'gangneung']];
+
+  function odT(kind) { return kind === 'bus' ? ((c().rail.bus || {}).od || {}) : ((c().rail || {}).od || {}); }
+  function odWon(n) { return '₩' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function odRange(r) { return !r ? '' : (r[0] === r[1] ? odWon(r[0]) : odWon(r[0]) + ' ~ ' + odWon(r[1])); }
+  function odMin(t) { var p = String(t || '0:0').split(':'); return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0); }
+  function odGap(a, b, n) {
+    var x = odMin(a), y = odMin(b);
+    if (y <= x) y += 1440;
+    if (!n || n < 2 || y <= x) return 0;
+    return Math.max(1, Math.round((y - x) / (n - 1)));
+  }
+  function odNumStr(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ---------- rail (KTX / SRT) ---------- */
+  function railOdId(x) { return RAIL_OD_SELECT.indexOf(x) >= 0 ? x : null; }
+  function railOdFrom() { return railOdId(state.railOdFrom) || 'seoul'; }
+  function railOdTo() { return railOdId(state.railOdTo) || 'busan'; }
+  function railOdIsAir(id) { return id === 'icn1' || id === 'icn2'; }
+  function railStnName(id) {
+    if (railOdIsAir(id)) return ((c().subway || {}).stations || {})[id === 'icn1' ? 't1' : 't2'] || id;
+    return odT('rail').stn ? (odT('rail').stn[id] || id) : id;
+  }
+  function railOdPair(a, b) { return (D.railOd && D.railOd.pairs && D.railOd.pairs[a + '|' + b]) || null; }
+  function railOdAddr(id) { return (D.railOd && D.railOd.addr && D.railOd.addr[id]) || ''; }
+  function railOdVia(a, b) {
+    var best = null;
+    RAIL_OD_RAIL.forEach(function (h) {
+      if (h === a || h === b) return;
+      var p1 = railOdPair(a, h), p2 = railOdPair(h, b);
+      if (!p1 || !p2) return;
+      var t = p1.f + p2.f;
+      if (!best || t < best.t) best = { hub: h, t: t, p1: p1, p2: p2, fare: p1.s[0] + p2.s[0] };
+    });
+    return best;
+  }
+  function railOdBookLinks() {
+    var bl = (c().rail.bookingLinks || {});
+    var items = [
+      ['url', D.links.korail, bl.korail, ''],
+      ['url', D.links.korailpass, bl.pass, ''],
+      ['aff', affUrl('korailpass', 'transit_rail_od'), bl.klook, 'korailpass'],
+      ['aff', affTag(D.links.klookrail, 'transit_rail_od'), bl.klookRail, 'klookrail']
+    ];
+    return items.map(function (b) {
+      if (!b[1] || !b[2]) return '';
+      return '<a class="sub-link" href="' + esc(b[1]) + '" target="_blank" rel="' + (b[0] === 'aff' ? 'sponsored ' : '') + 'noopener noreferrer"' + (b[0] === 'aff' ? affAttrs(b[3], 'transit_rail_od') : '') + '>' + esc(b[2]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+    }).join('');
+  }
+  function railOdViaHtml(tx, a, b) {
+    var via = railOdVia(a, b);
+    if (!via) return '<p class="od-miss-b">' + esc(tx.viaNone || '') + '</p>';
+    return '<div class="od-via" id="railOdVia" data-hub="' + esc(via.hub) + '">' +
+      '<p class="od-via-t">' + esc(tx.viaTitle) + ' · ' + esc(railStnName(via.hub)) + '</p>' +
+      '<p class="od-via-leg">' + esc(fmt(tx.viaLeg, { a: railStnName(a), hub: railStnName(via.hub), b: railStnName(b), m1: durStr(via.p1.f), m2: durStr(via.p2.f) })) + '</p>' +
+      '<p class="od-via-sum">' + esc(fmt(tx.viaWait, { m: durStr(via.t + 15) })) + ' · ' + esc(fmt(tx.viaFare, { fare: odNumStr(via.fare) })) + '</p>' +
+      '<p class="od-via-note">' + esc(tx.viaNote) + '</p>' +
+      '<div class="od-via-btns">' +
+        '<button type="button" class="od-chip" data-act="rail-od-preset" data-rfrom="' + esc(a) + '" data-rto="' + esc(via.hub) + '">' + esc(railStnName(a)) + ' → ' + esc(railStnName(via.hub)) + '</button>' +
+        '<button type="button" class="od-chip" data-act="rail-od-preset" data-rfrom="' + esc(via.hub) + '" data-rto="' + esc(b) + '">' + esc(railStnName(via.hub)) + ' → ' + esc(railStnName(b)) + '</button>' +
+      '</div></div>';
+  }
+  function railOdAirLeg(tx, airId, stn, legHub, p, arexName, arexMin, fareAdd, aAir) {
+    var hubNm = railStnName(legHub);
+    var title = aAir ? fmt(legHub === 'seoul' ? tx.airSeoulT : tx.airGmT, { dst: railStnName(stn) })
+      : (railStnName(stn) + ' → ' + hubNm + ' KTX');
+    var totMin = p.f + 12 + arexMin;
+    var totFare = p.s[0] + fareAdd;
+    var btnLbl = legHub === 'seoul' ? tx.airSetSeoul : tx.airSetGm;
+    return '<div class="od-air-leg" data-hub="' + esc(legHub) + '"><b>' + esc(title) + '</b>' +
+      '<span class="od-air-legline">' + esc(durStr(p.f) + ' · ' + odRange(p.s) + ' · ' + fmt(tx.dailyFmt, { n: p.d, g: odGap(p.a, p.b, p.d) }) + ' · ' + p.a + '~' + p.b) + '</span>' +
+      '<span class="od-air-total">' + esc(fmt(tx.airTotal, { arex: arexName, m: durStr(totMin), fare: odNumStr(totFare) })) + '</span>' +
+      (aAir ? '<button type="button" class="od-chip" data-act="rail-od-preset" data-rfrom="' + esc(legHub) + '" data-rto="' + esc(stn) + '">' + esc(btnLbl) + '</button>' : '') +
+      '</div>';
+  }
+  function railOdAirHtml(a, b) {
+    var tx = odT('rail');
+    var route = esc(railStnName(a)) + ' <span aria-hidden="true">→</span> ' + esc(railStnName(b));
+    var head = '<div class="od-res-head"><span class="od-badge">✈️ → 🚄</span><b class="od-route">' + route + '</b></div>';
+    var aAir = railOdIsAir(a), bAir = railOdIsAir(b);
+    if (aAir && bAir) {
+      return '<div class="od-res od-air" id="railOdBox" data-air="1" data-direct="0" data-same="1" data-from="' + esc(a) + '" data-to="' + esc(b) + '">' + head +
+        '<p class="od-miss-b">' + esc(tx.airSame || '') + '</p></div>';
+    }
+    var airId = aAir ? a : b, stn = aAir ? b : a;
+    var t1 = airId === 'icn1';
+    var arexMin = t1 ? 43 : 51, busMin = t1 ? 50 : 70;
+    var opts = '<div class="od-air-opt"><b>🚄 ' + esc(tx.arexExT) + '</b><span>' + esc(tx.arexExS) + '</span></div>' +
+      '<div class="od-air-opt"><b>🚄 ' + esc(tx.arexAllT) + '</b><span>' + esc(tx.arexAllS) + '</span></div>' +
+      '<div class="od-air-opt"><b>🚌 ' + esc(tx.bus6770T) + '</b><span>' + esc(tx.bus6770S) + '</span></div>';
+    var legs = '';
+    var pSeoul = aAir ? railOdPair('seoul', stn) : railOdPair(stn, 'seoul');
+    if (pSeoul) legs += railOdAirLeg(tx, airId, stn, 'seoul', pSeoul, tx.arexExT, arexMin, 13000, aAir);
+    var pGm = aAir ? railOdPair('gwangmyeong', stn) : railOdPair(stn, 'gwangmyeong');
+    if (pGm) legs += railOdAirLeg(tx, airId, stn, 'gwangmyeong', pGm, tx.bus6770T, busMin, 16000, aAir);
+    if (!legs) legs = '<p class="od-miss-b">' + esc(fmt(tx.airNoKtx, { stn: railStnName('seoul'), dst: railStnName(stn) })) + '</p>';
+    var arexLnk = '<a class="sub-link" href="https://www.airportrailroad.com/train/express/introduce" target="_blank" rel="noopener noreferrer">' + esc(tx.airBookArex) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>' +
+      '<a class="sub-link" href="' + esc(affUrl('arex', 'transit_rail_od')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs('arex', 'transit_rail_od') + '>AREX · Klook<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+    return '<div class="od-res od-air" id="railOdBox" data-air="1" data-direct="0" data-air-id="' + esc(airId) + '" data-stn="' + esc(stn) + '" data-from="' + esc(a) + '" data-to="' + esc(b) + '">' + head +
+      '<p class="od-air-lead">' + esc(tx.airLead) + '</p>' + opts +
+      '<h4 class="od-h">' + esc(tx.bookTitle) + ' · KTX</h4>' + legs +
+      '<div class="od-links">' + arexLnk + '</div>' +
+      '<p class="od-note">' + esc(tx.airNote) + '</p>' +
+      '<p class="od-note">' + esc(tx.note) + '</p></div>';
+  }
+  function railOdResultHtml(a, b) {
+    var tx = odT('rail');
+    var route = esc(railStnName(a)) + ' <span aria-hidden="true">→</span> ' + esc(railStnName(b));
+    var head = '<div class="od-res-head"><span class="od-badge">KTX · SRT</span><b class="od-route">' + route + '</b></div>';
+    if (a === b) {
+      return '<div class="od-res od-same" id="railOdBox" data-direct="0" data-same="1" data-from="' + esc(a) + '" data-to="' + esc(b) + '">' + head +
+        '<p class="od-miss-b">' + esc(tx.same) + '</p></div>';
+    }
+    if (railOdIsAir(a) || railOdIsAir(b)) return railOdAirHtml(a, b);
+    var rec = railOdPair(a, b);
+    if (!rec) {
+      var via0 = railOdVia(a, b);
+      return '<div class="od-res od-miss" id="railOdBox" data-direct="0" data-via="' + esc(via0 ? via0.hub : '') + '" data-from="' + esc(a) + '" data-to="' + esc(b) + '">' + head +
+        '<p class="od-miss-t">' + esc(tx.noTitle) + '</p>' +
+        (via0 ? '<p class="od-miss-b">' + esc(fmt(tx.noBody, { hub: railStnName(via0.hub) })) + '</p>' : '') +
+        railOdViaHtml(tx, a, b) +
+        '<h4 class="od-h">' + esc(tx.bookTitle) + '</h4><div class="od-links">' + railOdBookLinks() + '</div></div>';
+    }
+    var gap = odGap(rec.a, rec.b, rec.d);
+    var stats = cxStats([
+      [durStr(rec.f), tx.durLbl, 'b', '⏱', tx.typicalLbl + ' ' + durStr(rec.m)],
+      [odWon(rec.s[0]), tx.stdLbl, 'g', '💰', rec.s[1] !== rec.s[0] ? '~ ' + odWon(rec.s[1]) : ''],
+      [rec.a, tx.firstLbl, 'a', '🌅'],
+      [rec.b, tx.lastLbl, 'a', '🌙', rec.ln ? tx.nextDay : '']
+    ]);
+    var typeStr = Object.keys(rec.ty || {}).map(function (k) { return k + ' ' + rec.ty[k]; }).join(' · ');
+    var subline = '<p class="od-subline">' + esc(fmt(tx.dailyFmt, { n: rec.d, g: gap })) + (typeStr ? ' · ' + esc(typeStr) : '') + '</p>';
+    var frows = '<div class="od-fares">' +
+      '<div class="od-frow"><span class="od-fk">' + esc(tx.stdLbl) + '</span><span class="od-fv">' + esc(odRange(rec.s)) + '</span></div>' +
+      (rec.c ? '<div class="od-frow"><span class="od-fk">' + esc(tx.fcLbl) + '</span><span class="od-fv">' + esc(odRange(rec.c)) + '</span></div>' : '') +
+      (rec.u ? '<div class="od-frow"><span class="od-fk">' + esc(tx.upLbl) + '</span><span class="od-fv">' + esc(odRange(rec.u)) + '</span></div>' : '') +
+      '</div>';
+    var slots = '';
+    if (rec.sl) {
+      slots = '<h4 class="od-h">' + esc(tx.slotTitle) + '</h4><ul class="od-slots">' + SLOT_KEYS.map(function (sk) {
+        var v = rec.sl[sk];
+        if (!v) return '';
+        return '<li class="od-slot" data-slot="' + esc(sk) + '"><span class="od-slot-k">' + esc((c().rail.slotNames || {})[sk] || sk) + '</span><span class="od-slot-v">' + esc(fmt(tx.slotFmt, { n: v[0], s: v[1] })) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    var where = '<h4 class="od-h">' + esc(tx.addrLbl) + '</h4><div class="od-where">' +
+      '<div class="od-wrow"><span class="od-wk">' + esc(railStnName(a)) + '</span><span class="od-wv">' + esc(railOdAddr(a)) + '</span></div>' +
+      '<div class="od-wrow"><span class="od-wk">' + esc(railStnName(b)) + '</span><span class="od-wv">' + esc(railOdAddr(b)) + '</span></div></div>';
+    return '<div class="od-res" id="railOdBox" data-from="' + esc(a) + '" data-to="' + esc(b) + '" data-direct="1" data-fastest="' + rec.f + '" data-typical="' + rec.m + '" data-std-min="' + rec.s[0] + '" data-std-max="' + rec.s[1] + '" data-daily="' + rec.d + '" data-first="' + esc(rec.a) + '" data-last="' + esc(rec.b) + '">' +
+      head + stats + subline + frows + slots + where +
+      '<h4 class="od-h">' + esc(tx.bookTitle) + '</h4><div class="od-links">' + railOdBookLinks() + '</div>' +
+      '<p class="od-note">' + esc(tx.note) + '</p></div>';
+  }
+
+  /* ---------- bus (express / intercity) ---------- */
+  function busOdId(x) { return BUS_OD_ORDER.indexOf(x) >= 0 ? x : null; }
+  function busOdFrom() { return busOdId(state.busOdFrom) || 'gyeongbu'; }
+  function busOdTo() { return busOdId(state.busOdTo) || 'busan'; }
+  function busOdName(id) { return (odT('bus').hubs || {})[id] || id; }
+  function busOdWhere(id) { return (odT('bus').where || {})[id] || ''; }
+  function busOdPair(a, b) { return (D.busOd && D.busOd.pairs && D.busOd.pairs[a + '|' + b]) || null; }
+  function busOdVia(a, b) {
+    var best = null;
+    BUS_OD_ORDER.forEach(function (h) {
+      if (h === a || h === b) return;
+      var p1 = busOdPair(a, h), p2 = busOdPair(h, b);
+      if (!p1 || !p2 || p1.mir || p2.mir) return;
+      var t = p1.dur + p2.dur;
+      if (!best || t < best.t) best = { hub: h, t: t, p1: p1, p2: p2, fare: p1.lo + p2.lo };
+    });
+    return best;
+  }
+  function busOdViaHtml(tx, a, b) {
+    var via = busOdVia(a, b);
+    if (!via) return '<p class="od-miss-b">' + esc(tx.viaNone || '') + '</p>';
+    return '<div class="od-via" id="busOdVia" data-hub="' + esc(via.hub) + '">' +
+      '<p class="od-via-t">' + esc(tx.viaTitle) + ' · ' + esc(busOdName(via.hub)) + '</p>' +
+      '<p class="od-via-leg">' + esc(fmt(tx.viaLeg, { a: busOdName(a), hub: busOdName(via.hub), b: busOdName(b), m1: durStr(via.p1.dur), m2: durStr(via.p2.dur) })) + '</p>' +
+      '<p class="od-via-sum">' + esc(fmt(tx.viaWait, { m: durStr(via.t + 30) })) + ' · ' + esc(fmt(tx.viaFare, { fare: odNumStr(via.fare) })) + '</p>' +
+      '<p class="od-via-note">' + esc(tx.viaNote) + '</p>' +
+      '<div class="od-via-btns">' +
+        '<button type="button" class="od-chip" data-act="bus-od-preset" data-bfrom="' + esc(a) + '" data-bto="' + esc(via.hub) + '">' + esc(busOdName(a)) + ' → ' + esc(busOdName(via.hub)) + '</button>' +
+        '<button type="button" class="od-chip" data-act="bus-od-preset" data-bfrom="' + esc(via.hub) + '" data-bto="' + esc(b) + '">' + esc(busOdName(via.hub)) + ' → ' + esc(busOdName(b)) + '</button>' +
+      '</div></div>';
+  }
+  function busOdBookLinks(tx) {
+    var items = [
+      [D.links.kobus, tx.bookKobus],
+      ['https://txbus.t-money.co.kr/main.do', tx.bookTmoney],
+      ['https://www.bustago.or.kr/newweb/kr/index.do', tx.bookBustago]
+    ];
+    return items.map(function (b) {
+      return '<a class="sub-link" href="' + esc(b[0]) + '" target="_blank" rel="noopener noreferrer">' + esc(b[1]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+    }).join('');
+  }
+  function busOdResultHtml(a, b) {
+    var tx = odT('bus');
+    var route = esc(busOdName(a)) + ' <span aria-hidden="true">→</span> ' + esc(busOdName(b));
+    var head = '<div class="od-res-head"><span class="od-badge">🚌</span><b class="od-route">' + route + '</b></div>';
+    if (a === b) {
+      return '<div class="od-res od-same" id="busOdBox" data-direct="0" data-same="1" data-from="' + esc(a) + '" data-to="' + esc(b) + '">' + head +
+        '<p class="od-miss-b">' + esc(tx.same) + '</p></div>';
+    }
+    var rec = busOdPair(a, b);
+    if (!rec) {
+      var bvia0 = busOdVia(a, b);
+      return '<div class="od-res od-miss" id="busOdBox" data-direct="0" data-via="' + esc(bvia0 ? bvia0.hub : '') + '" data-from="' + esc(a) + '" data-to="' + esc(b) + '">' + head +
+        '<p class="od-miss-t">' + esc(tx.noTitle) + '</p>' +
+        (bvia0 ? '<p class="od-miss-b">' + esc(fmt(tx.noBody, { hub: busOdName(bvia0.hub) })) + '</p>' : '') +
+        busOdViaHtml(tx, a, b) +
+        '<h4 class="od-h">' + esc(tx.bookTitle) + '</h4><div class="od-links">' + busOdBookLinks(tx) + '</div></div>';
+    }
+    var gap = odGap(rec.a, rec.b, rec.d);
+    var stats = cxStats([
+      [durStr(rec.dur), tx.durLbl, 'b', '⏱'],
+      [odWon(rec.lo), tx.fareLbl, 'g', '💰', rec.hi > rec.lo ? '~ ' + odWon(rec.hi) : ''],
+      [rec.a, tx.firstLbl, 'a', '🌅'],
+      [rec.b, tx.lastLbl, 'a', '🌙', rec.ln ? tx.nextDay : '']
+    ]);
+    var frows;
+    if (rec.gr && rec.gr.length) {
+      var grades = (c().rail.bus && c().rail.bus.grades) || {};
+      frows = '<div class="od-fares od-grades">' + rec.gr.map(function (g) {
+        var gname = g[0] === 'nightStd' ? tx.nightStd : (grades[g[0]] || g[0]);
+        return '<div class="od-frow" data-grade="' + esc(g[0]) + '"><span class="od-fk">' + esc(gname) + '</span><span class="od-fv">' + odWon(g[1]) + (g[2] ? ' <em class="od-gn">×' + esc(g[2]) + '</em>' : '') + '</span></div>';
+      }).join('') + '</div>';
+    } else {
+      frows = '<div class="od-fares"><div class="od-frow"><span class="od-fk">' + esc(tx.fareLbl) + '</span><span class="od-fv">' + esc(fmt(tx.rangeFmt, { lo: odNumStr(rec.lo), hi: odNumStr(rec.hi) })) + '</span></div></div>' +
+        '<p class="od-note">' + esc(tx.rangeNote) + '</p>';
+    }
+    var subline = '<p class="od-subline">' + esc(fmt(tx.dailyFmt, { n: rec.d, g: gap })) + '</p>';
+    var where = '<h4 class="od-h">' + esc(tx.whereLbl) + '</h4><div class="od-where">' +
+      '<div class="od-wrow"><span class="od-wk">' + esc(busOdName(a)) + '</span><span class="od-wv">' + esc(busOdWhere(a)) + '</span></div>' +
+      '<div class="od-wrow"><span class="od-wk">' + esc(busOdName(b)) + '</span><span class="od-wv">' + esc(busOdWhere(b)) + '</span></div></div>';
+    var extra = (rec.t1 ? '<p class="od-note od-t1note">' + esc(tx.t1Note) + '</p>' : '') + (rec.mir ? '<p class="od-note od-mirnote">' + esc(tx.mirrorNote) + '</p>' : '');
+    return '<div class="od-res" id="busOdBox" data-from="' + esc(a) + '" data-to="' + esc(b) + '" data-direct="1" data-mir="' + (rec.mir ? 1 : 0) + '" data-t1="' + (rec.t1 ? 1 : 0) + '" data-dur="' + rec.dur + '" data-lo="' + rec.lo + '" data-hi="' + rec.hi + '" data-daily="' + rec.d + '" data-first="' + esc(rec.a) + '" data-last="' + esc(rec.b) + '">' +
+      head + stats + subline + frows + where + extra +
+      '<h4 class="od-h">' + esc(tx.bookTitle) + '</h4><div class="od-links">' + busOdBookLinks(tx) + '</div>' +
+      '<p class="od-note">' + esc(tx.note) + '</p></div>';
+  }
+
+  /* ---------- picker shared ---------- */
+  function odSelOpts(ids, sel, nameFn) {
+    return ids.map(function (id) {
+      return '<option value="' + esc(id) + '"' + (id === sel ? ' selected' : '') + '>' + esc(nameFn(id)) + '</option>';
+    }).join('');
+  }
+  function odRouteBoxHtml(kind) {
+    var ra = kind === 'rail';
+    var tx = odT(kind);
+    var fromId = ra ? railOdFrom() : busOdFrom(), toId = ra ? railOdTo() : busOdTo();
+    var ids = ra ? RAIL_OD_SELECT : BUS_OD_ORDER;
+    var nameFn = ra ? railStnName : busOdName;
+    var pre = ra ? 'railOd' : 'busOd';
+    return '<div class="od-routebox" id="' + pre + 'Route" data-from="' + esc(fromId) + '" data-to="' + esc(toId) + '">' +
+      '<label class="od-end od-end-from"><span class="od-end-k"><i class="sub-dot-a" aria-hidden="true"></i>' + esc(tx.from) + '</span>' +
+        '<select id="' + pre + 'From" class="od-sel" aria-label="' + esc(tx.from) + '">' + odSelOpts(ids, fromId, nameFn) + '</select></label>' +
+      '<button type="button" class="od-swap" id="' + pre + 'Swap" data-act="' + (ra ? 'rail-od-swap' : 'bus-od-swap') + '" aria-label="' + esc(tx.swap) + '" title="' + esc(tx.swap) + '"><span class="od-swap-i" aria-hidden="true">⇄</span><span class="od-swap-t">' + esc(tx.swapTxt) + '</span></button>' +
+      '<label class="od-end od-end-to"><span class="od-end-k"><i class="sub-dot-b" aria-hidden="true"></i>' + esc(tx.to) + '</span>' +
+        '<select id="' + pre + 'To" class="od-sel" aria-label="' + esc(tx.to) + '">' + odSelOpts(ids, toId, nameFn) + '</select></label>' +
+      '</div>';
+  }
+  function odPresetsHtml(kind) {
+    var ra = kind === 'rail';
+    var tx = odT(kind);
+    var list = ra ? RAIL_OD_PRESETS : BUS_OD_PRESETS;
+    var fromId = ra ? railOdFrom() : busOdFrom(), toId = ra ? railOdTo() : busOdTo();
+    var nameFn = ra ? railStnName : busOdName;
+    var pre = ra ? 'r' : 'b';
+    return '<div class="od-presets" role="group" aria-label="' + esc(tx.presets) + '"><span class="od-presets-lbl">' + esc(tx.presets) + '</span>' +
+      list.map(function (p) {
+        var on = p[0] === fromId && p[1] === toId;
+        return '<button type="button" class="od-chip od-preset' + (on ? ' on' : '') + '" data-act="' + (ra ? 'rail-od-preset' : 'bus-od-preset') + '" data-' + pre + 'from="' + esc(p[0]) + '" data-' + pre + 'to="' + esc(p[1]) + '" aria-pressed="' + on + '">' + esc(nameFn(p[0])) + ' <span aria-hidden="true">→</span> ' + esc(nameFn(p[1])) + '</button>';
+      }).join('') + '</div>';
+  }
+  function railOdHtml() {
+    var tx = odT('rail');
+    return '<div class="card od-card" id="railOd">' +
+      '<div class="od-head"><div class="od-titles"><h3 class="od-title">' + esc(tx.title) + '</h3><p class="od-sub">' + esc(tx.sub) + '</p></div></div>' +
+      odRouteBoxHtml('rail') + odPresetsHtml('rail') +
+      '<div class="od-result" id="railOdResult" aria-live="polite">' + railOdResultHtml(railOdFrom(), railOdTo()) + '</div>' +
+      '</div>';
+  }
+  function busOdHtml() {
+    var tx = odT('bus');
+    return '<div class="card od-card" id="busOd">' +
+      '<div class="od-head"><div class="od-titles"><h3 class="od-title">' + esc(tx.title) + '</h3><p class="od-sub">' + esc(tx.sub) + '</p></div></div>' +
+      odRouteBoxHtml('bus') + odPresetsHtml('bus') +
+      '<div class="od-result" id="busOdResult" aria-live="polite">' + busOdResultHtml(busOdFrom(), busOdTo()) + '</div>' +
+      '</div>';
+  }
+  function odEnsureVisible(id) {
+    setTimeout(function () {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      if (r.top < 8 || r.top > vh * 0.6) {
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* ignore */ }
+      }
+    }, 40);
+  }
+  function odOnChange(kind, side, val) {
+    var ra = kind === 'rail';
+    var f = ra ? railOdFrom() : busOdFrom(), t = ra ? railOdTo() : busOdTo();
+    if (side === 'from') { if (val === t) t = f; f = val; } else { if (val === f) f = t; t = val; }
+    if (ra) { state.railOdFrom = f; state.railOdTo = t; } else { state.busOdFrom = f; state.busOdTo = t; }
+    render();
+    odEnsureVisible(ra ? 'railOd' : 'busOd');
+  }
+  function bindOd() {
+    [['railOdFrom', 'rail', 'from'], ['railOdTo', 'rail', 'to'], ['busOdFrom', 'bus', 'from'], ['busOdTo', 'bus', 'to']].forEach(function (x) {
+      var el = document.getElementById(x[0]);
+      if (!el) return;
+      el.addEventListener('change', function () { odOnChange(x[1], x[2], el.value); });
+    });
+  }
+  /* ── /🚄🚌 OD-SWAP ── */
 
   syncTabFromHash();
   applyView();

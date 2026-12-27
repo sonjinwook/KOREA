@@ -1954,3 +1954,83 @@ html[data-layout="pc"] .taxi-card{padding:20px}
   .taxi-end{padding:7px 8px}
   .taxi-swap{min-width:46px; padding:4px 4px}
 }
+
+/* ==========================================================================
+   🚄🚌 지하철·KTX·고속버스 출발↔도착 선택 + ⇄ 방향 전환 (2026-12-27)
+   ========================================================================== */
+.sub-planner-top{margin:2px 0 12px; padding:12px 10px; border:1.5px solid color-mix(in srgb, var(--key) 35%, var(--fill-2)); border-radius:16px; background:color-mix(in srgb, var(--key) 5%, var(--card))}
+.sub-planner-top .sub-sel{padding:0 24px 0 9px; font-size:13.5px}
+.sub-planner-top .sub-plan-row{gap:6px}
+.sub-steps-box{margin-top:14px; padding-top:14px; border-top:1px solid var(--fill-2); min-width:0}
+.sub-swap{flex:none; min-width:50px; min-height:46px; padding:4px 6px; border-radius:12px; border:1.5px solid var(--key); background:var(--key); color:var(--on-key); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer; transition:transform .12s ease-out}
+.sub-swap-i{font-size:18px; font-weight:900; line-height:1}
+.sub-swap-t{font-size:10px; font-weight:800; line-height:1.1; white-space:nowrap; letter-spacing:0}
+.od-card{padding:14px}
+.od-head{display:flex; align-items:flex-start; gap:8px; margin-bottom:10px}
+.od-ico{flex:none; font-size:20px; line-height:1.2}
+.od-titles{min-width:0}
+.od-title{margin:0; font-size:15.5px; font-weight:900; line-height:1.3; color:var(--text); overflow-wrap:anywhere}
+.od-sub{margin:3px 0 0; font-size:12px; line-height:1.45; color:var(--quiet); font-weight:600}
+.od-routebox{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:6px; align-items:stretch}
+.od-end{display:flex; flex-direction:column; gap:2px; min-width:0; padding:7px 8px 6px; border-radius:14px; border:1.5px solid var(--fill-2); background:var(--card); text-align:left}
+.od-end-k{display:flex; align-items:center; gap:5px; font-size:11px; font-weight:800; color:var(--quiet); line-height:1.2}
+.od-sel{width:100%; min-width:0; height:32px; padding:0 22px 0 0; border:0; background-color:transparent; color:var(--text); font-size:14px; font-weight:800; font-family:inherit; appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2355647E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 2px center; background-size:11px; text-overflow:ellipsis; cursor:pointer; outline:none}
+.od-sel:focus-visible{outline:2px solid var(--key); outline-offset:2px; border-radius:6px}
+.od-swap{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:56px; padding:4px 6px; border-radius:14px; border:1.5px solid var(--key); background:var(--key); color:var(--on-key); font-family:inherit; font-weight:800; cursor:pointer; transition:transform .12s ease-out}
+.od-swap:active{transform:scale(.95)}
+.od-swap-i{font-size:19px; font-weight:900; line-height:1}
+.od-swap-t{font-size:10px; font-weight:800; line-height:1.1; white-space:nowrap; letter-spacing:0}
+.od-presets{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center}
+.od-presets-lbl{flex:none; font-size:11.5px; font-weight:800; color:var(--quiet); margin-right:2px}
+.od-chip{min-height:36px; padding:5px 11px; border-radius:999px; background:var(--fill); border:1.5px solid transparent; color:var(--text); font-size:12.5px; font-weight:700; line-height:1.25; text-align:left; font-family:inherit; cursor:pointer}
+.od-chip.on{border-color:var(--key); background:color-mix(in srgb, var(--key) 12%, var(--card)); color:var(--key); font-weight:800}
+.od-chip:active{transform:scale(.97)}
+.od-result{margin-top:12px}
+.od-res{padding-top:12px; border-top:1.5px solid var(--fill-2); min-width:0}
+.od-res-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin-bottom:8px}
+.od-badge{flex:none; display:inline-block; padding:2px 8px; border-radius:999px; background:color-mix(in srgb, var(--key) 13%, var(--card)); color:var(--key); font-size:11px; font-weight:800; white-space:nowrap}
+.od-route{font-size:15px; font-weight:900; line-height:1.3; color:var(--text); overflow-wrap:anywhere}
+.od-subline{margin:8px 0 0; font-size:12px; font-weight:700; color:var(--quiet); line-height:1.45}
+.od-h{margin:14px 0 6px; font-size:12.5px; font-weight:900; color:var(--text); line-height:1.3}
+.od-fares{display:flex; flex-direction:column; margin-top:6px}
+.od-frow{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:7px 2px; border-bottom:1px solid var(--fill); font-size:13px; line-height:1.4}
+.od-frow:last-child{border-bottom:0}
+.od-fk{flex:1 1 auto; min-width:0; color:var(--quiet); font-weight:700; overflow-wrap:anywhere}
+.od-fv{flex:none; color:var(--text); font-weight:800; text-align:right}
+.od-gn{font-style:normal; font-size:11px; font-weight:700; color:var(--quiet); margin-left:2px}
+.od-slots{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.od-slot{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:6px 2px; border-bottom:1px solid var(--fill); font-size:12px; line-height:1.4}
+.od-slot:last-child{border-bottom:0}
+.od-slot-k{flex:none; color:var(--quiet); font-weight:700; white-space:nowrap}
+.od-slot-v{flex:1 1 auto; min-width:0; text-align:right; color:var(--text); font-weight:700; overflow-wrap:anywhere}
+.od-where{display:flex; flex-direction:column; gap:5px}
+.od-wrow{display:flex; gap:8px; align-items:baseline; font-size:12px; line-height:1.45}
+.od-wk{flex:none; color:var(--quiet); font-weight:800; white-space:nowrap; max-width:45%}
+.od-wv{flex:1 1 auto; min-width:0; color:var(--text); font-weight:600; overflow-wrap:anywhere}
+.od-links{display:flex; flex-wrap:wrap; gap:6px}
+.od-note{margin:9px 0 0; font-size:11px; line-height:1.5; color:var(--quiet); font-weight:600}
+.od-miss-t{margin:0 0 4px; font-size:14px; font-weight:900; color:var(--text); line-height:1.35}
+.od-miss-b{margin:4px 0 0; font-size:12.5px; font-weight:600; color:var(--text); line-height:1.5}
+.od-via{padding:10px 12px; border-radius:14px; background:var(--fill); margin-top:6px}
+.od-via-t{margin:0; font-size:13px; font-weight:900; color:var(--text)}
+.od-via-leg{margin:4px 0 0; font-size:12.5px; font-weight:700; color:var(--text); line-height:1.45}
+.od-via-sum{margin:3px 0 0; font-size:12px; font-weight:700; color:var(--quiet)}
+.od-via-note{margin:5px 0 0; font-size:11px; color:var(--quiet); font-weight:600; line-height:1.45}
+.od-via-btns{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.od-air-lead{margin:0 0 8px; font-size:12.5px; font-weight:600; color:var(--text); line-height:1.5}
+.od-air-opt{display:flex; flex-direction:column; gap:1px; padding:8px 10px; border-radius:12px; background:var(--fill); margin-bottom:6px}
+.od-air-opt b{font-size:13px; font-weight:800; color:var(--text)}
+.od-air-opt span{font-size:11.5px; font-weight:600; color:var(--quiet); line-height:1.45; overflow-wrap:anywhere}
+.od-air-leg{display:flex; flex-direction:column; gap:2px; padding:9px 11px; border-radius:12px; border:1.5px solid var(--fill-2); margin-bottom:6px}
+.od-air-leg b{font-size:13px; font-weight:900; color:var(--text); overflow-wrap:anywhere}
+.od-air-legline{font-size:12px; font-weight:700; color:var(--quiet); line-height:1.45; overflow-wrap:anywhere}
+.od-air-total{font-size:12.5px; font-weight:800; color:var(--key); line-height:1.45; overflow-wrap:anywhere}
+.od-air-leg .od-chip{align-self:flex-start; margin-top:4px}
+.od-t1note,.od-mirnote{padding:6px 9px; border-radius:10px; background:var(--fill); color:var(--text)}
+@media (max-width:350px){
+  .od-routebox{gap:4px}
+  .od-end{padding:6px 6px}
+  .od-swap{min-width:48px; padding:4px 4px}
+  .od-sel{font-size:13px}
+}
+html[data-layout="pc"] .od-card{padding:20px}
