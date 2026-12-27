@@ -32,7 +32,7 @@
   var SISTERS = D.sisters || [];
   var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', tab: 'kag.tab', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot', seoularea: 'kag.seoularea', ktoregion: 'kag.ktoregion', ktocat: 'kag.ktocat', onsreg: 'kag.onsreg' };
   var TAB_OF_ID = {
-    'sec-videos': 'arrival', 'sec-checklist': 'arrival', 'sec-maps': 'arrival',
+    'sec-videos': 'arrival', 'sec-checklist': 'arrival', 'sec-maps': 'arrival', 'sec-taxi': 'arrival',
     'sec-seoul': 'seoul', 'sec-hubs': 'seoul', 'sec-kto': 'seoul', 'sec-onsen': 'seoul', 'sec-stays': 'seoul',
     'sec-twalk': 'transit', 'sec-rail': 'transit', 'sec-bus': 'transit', 'sec-ferry': 'transit',
     'sec-subway': 'metro', 'sec-transit': 'metro', 'sec-essentials': 'metro',
@@ -149,6 +149,10 @@
     onsenRegion: safeSession(SESSION.onsreg, ONSEN_REGIONS) || 'all',
     sel: null,
     openMore: {},
+    taxiAir: null,
+    taxiDest: null,
+    taxiKm: null,
+    taxiNight: false,
     carDir: 'next',
     langOpen: false,
     flowTarget: {},
@@ -641,7 +645,7 @@
     var nw = tx.newWin || '';
     return '<nav class="series-nav" id="seriesNav" aria-label="' + esc(sx.aria || tx.kicker || 'K-Trip series') + '">' +
       '<div class="series-head"><span class="series-kicker">' + esc(sx.kicker || tx.kicker || '') + '</span>' +
-      (nw ? '<span class="series-tip">↗ ' + esc(nw) + '</span>' : '') + '</div>' +
+      (nw ? '<span class="series-tip">↗ ' + esc(nw) + '</span>' : '') + installTopBtnHtml() + '</div>' +
       '<div class="series-chips" role="list">' +
         list.map(function (it) {
           return '<a class="series-chip" role="listitem" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
@@ -727,6 +731,7 @@
     if (code === 'cju') setKtoRegion('jeju', true);
     else if (state.ktoRegion === 'jeju') setKtoRegion('seoul', true);
     state.sel = null; state.cat = 'all'; ssSet(SESSION.cat, 'all');
+    state.taxiAir = null;
     if (code === 'cju' && !(c().jeju.spots.items[state.spot])) state.spot = JEJU_ORDER[0];
     render();
     window.scrollTo(0, y);
@@ -2077,6 +2082,7 @@
     add('section', tx.ferry.title, tx.ferry.sub, 'ferry ship jeju ulleungdo dokdo busan mokpo', { airport: 'icn', scroll: '#sec-ferry' });
     add('section', tx.transit.title, tx.transit.sub, 'T-money climate card wowpass transit card', { airport: 'icn', scroll: '#sec-transit' });
     add('section', tx.cards.title, tx.cards.sub, 'essentials esim klook', { airport: 'icn', scroll: '#sec-essentials' });
+    add('section', taxiTx().title, taxiTx().sub, 'taxi cab metered fare overcharge airport taxi stand 택시 택시비 タクシー 出租车 такси', { airport: 'icn', scroll: '#sec-taxi' });
     HUB_ORDER.forEach(function (hid) {
       var h = tx.hubs.items[hid];
       if (!h) return;
@@ -2276,6 +2282,7 @@
     if (go.busSlot) { state.busSlot = go.busSlot; ssSet(SESSION.busslot, go.busSlot); }
     if (go.busQuery !== undefined) state.busQuery = go.busQuery;
     if (go.twalk) { state.twalk = { key: go.twalk, origin: 'in', dest: null, step: 0 }; }
+    if (go.taxiDest) { state.taxiDest = go.taxiDest; state.taxiAir = go.taxiAir || null; state.taxiKm = null; }
     if (go.flowKey) {
       /* close the modal, switch to the map's tab and walk to the facility */
       state.flowPaused = false;
@@ -2649,7 +2656,7 @@
   }
 
   function paneIcn(tab) {
-    if (tab === 'arrival') return renderAirportFlow() + renderVideos() + renderChecklist() + renderMapSection() + renderAirportPhotos('icn');
+    if (tab === 'arrival') return renderAirportFlow() + renderTaxi() + renderVideos() + renderChecklist() + renderMapSection() + renderAirportPhotos('icn');
     if (tab === 'seoul') return seoulPaneBody();
     if (tab === 'transit') return renderTransitWalk() + renderRail() + renderBus() + renderFerry();
     if (tab === 'metro') return renderSubway() + renderTransit() + renderEssentials();
@@ -2709,7 +2716,7 @@
 
   function renderOtherBody(key) {
     var tx = c()[key];
-    var out = (key === 'gmp' ? renderAirportFlow() : '') + renderAirportPhotos(key);
+    var out = (key === 'gmp' ? renderAirportFlow() + renderTaxi() : '') + renderAirportPhotos(key);
     if (key === 'gmp') {
       out += tx.sections.map(function (s, si) {
         return '<section class="sec" id="gmpSec' + si + '"><div class="sec-head"><h2>' + esc(s.title) + '</h2></div>' +
@@ -2870,7 +2877,7 @@
 
   function paneCju(tab) {
     /* the Jeju airport arrival pane carries the Jeju places + day courses too, so choosing Jeju Airport never loses them */
-    if (tab === 'arrival') return renderWalk() + renderJejuSpots() + renderJejuCourses() + renderAirportPhotos('cju') + renderJejuTransport() + renderJejuExtras();
+    if (tab === 'arrival') return renderWalk() + renderTaxi() + renderJejuSpots() + renderJejuCourses() + renderAirportPhotos('cju') + renderJejuTransport() + renderJejuExtras();
     if (tab === 'seoul') return seoulPaneBody();
     if (tab === 'transit') return renderTransitWalk() + renderJejuAirportQuick() + renderFerry();
     if (tab === 'metro') return renderTransit() + renderEssentials();
@@ -2948,6 +2955,7 @@
         '<button type="button" class="btn share-btn key" data-act="share-copy">' + esc(sh.copy || 'Copy link') + '</button>' +
         '<button type="button" class="btn share-btn ghost" data-act="share-native">' + esc(sh.native || 'Share') + '</button>' +
         '<button type="button" class="btn share-btn ghost" data-act="share-qr">' + esc(sh.qr || 'QR code') + '</button>' +
+        '<button type="button" class="btn share-btn ghost" data-act="install-open">📱 ' + esc(installTx().btn) + '</button>' +
       '</div>' +
       renderFootSisters() +
       '<details class="foot-src"><summary>' + esc(tx.sourcesTitle) + '</summary><ul>' +
@@ -3876,7 +3884,7 @@
 
   function paneNewAirport(code, tab) {
     var tx = c()[code], note = tx.note || {};
-    if (tab === 'arrival') return renderWalk() + renderAirportSections(code);
+    if (tab === 'arrival') return renderWalk() + renderTaxi() + renderAirportSections(code);
     if (tab === 'seoul') {
       return renderSeoulAreaSwitch() + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') +
         renderKto() + renderOnsen() + renderStays() + renderHubNav() + renderHubs();
@@ -5103,7 +5111,7 @@
     }
   }
 
-  var CLICK_SEL = '[data-tab],[data-seoularea],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-carprev],[data-carnext],[data-ktoregion],[data-ktocat],[data-onsreg],[data-flowact],[data-flowstep],[data-flowspot],[data-walkair],[data-walkorigin],[data-walkdest],[data-walknav],[data-walkstep],[data-twalkplace],[data-twalkorigin],[data-twalkdest],[data-twalknav],[data-twalkstep],[data-more]';
+  var CLICK_SEL = '[data-tab],[data-seoularea],[data-lang],[data-view],[data-airport],[data-terminal],[data-cat],[data-chk],[data-loc],[data-scroll],[data-act],[data-card],[data-cta],[data-vlang],[data-video],[data-seek],[data-hub],[data-spot],[data-sr],[data-rail-line],[data-rail-dir],[data-bus-region],[data-bus-slot],[data-cardot],[data-carprev],[data-carnext],[data-ktoregion],[data-ktocat],[data-onsreg],[data-flowact],[data-flowstep],[data-flowspot],[data-walkair],[data-walkorigin],[data-walkdest],[data-walknav],[data-walkstep],[data-twalkplace],[data-twalkorigin],[data-twalkdest],[data-twalknav],[data-twalkstep],[data-more],[data-taxair],[data-taxdest],[data-taxnight],[data-taxkm]';
 
   document.addEventListener('input', function (e) {
     var t = e.target;
@@ -5271,6 +5279,7 @@
     if (d.terminal) {
       if (d.terminal !== state.terminal) {
         state.terminal = d.terminal; ssSet(SESSION.terminal, d.terminal);
+        state.taxiAir = null;
         state.sel = null; render();
       }
       return;
@@ -5328,6 +5337,30 @@
     if (d.act === 'modal-close') { if (subfs) closeSubwayModal(); else closeModal(); return; }
     if (d.act === 'search-open') { openSearchModal(); return; }
     if (d.act === 'lang-toggle') { setLangMenu(!state.langOpen); return; }
+    if (d.act === 'install-open') { openInstallModal(); return; }
+    if (d.act === 'install-prompt') { installRunPrompt(); return; }
+    if (d.act === 'taxi-km-go') {
+      var kmIn = document.getElementById('taxiKmInput');
+      if (kmIn) taxiPickKm(kmIn.value);
+      return;
+    }
+    if (d.taxair) {
+      if (TAXI_AIRPORTS[d.taxair] && state.taxiAir !== d.taxair) {
+        state.taxiAir = d.taxair;
+        render();
+      }
+      return;
+    }
+    if (d.taxdest) {
+      if (state.taxiDest !== d.taxdest) taxiPickDest(d.taxdest);
+      return;
+    }
+    if (d.taxnight !== undefined) {
+      var taxNight = d.taxnight === '1';
+      if (taxNight !== !!state.taxiNight) { state.taxiNight = taxNight; render(); }
+      return;
+    }
+    if (d.taxkm !== undefined) { taxiPickKm(d.taxkm); return; }
     if (d.act === 'search-close') { closeModal(); return; }
     if (d.act === 'bus-clear') {
       state.busRegion = 'all'; ssSet(SESSION.busregion, 'all');
@@ -5655,6 +5688,422 @@
   });
   document.addEventListener('pointercancel', function () { if (carDrag) hcDragReset(); carDrag = null; });
   window.addEventListener('scroll', function () { carLastScroll = Date.now(); }, { passive: true });
+
+  /* ================================================================
+     📱 앱처럼 설치하기 (PWA install guide) + 🚕 공항 택시 승강장·바가지 방지 요금 계산기
+     (2026-12-27) — all text in 10 languages lives here (not in data.js).
+     ================================================================ */
+
+  /* ---------- 📱 install as an app: series-head pill + guide modal + beforeinstallprompt ---------- */
+  var INSTALL_TEXT = {"ko": {"btn": "앱 설치", "aria": "앱처럼 설치하기 안내 열기", "title": "📱 앱처럼 설치하기", "sub": "홈 화면에 추가하면 앱처럼 전체 화면으로 열리고, 인터넷이 없어도 열려요.", "cta": "📲 지금 바로 앱 설치하기", "installed": "✅ 이미 앱처럼 실행 중이에요", "installedSub": "홈 화면의 K트립 가이드 아이콘으로 열면 앱처럼 전체 화면으로 보여요.", "androidTitle": "🤖 안드로이드 · Chrome", "androidInApp": "지금은 인앱 브라우저예요. 오른쪽 위 ⋮ → 'Chrome에서 열기'를 먼저 눌러 주세요.", "androidSteps": ["인앱 브라우저라면 오른쪽 위 ⋮ → 'Chrome에서 열기'로 이동", "Chrome 오른쪽 위 점 3개(⋮) 메뉴를 탭", "'홈 화면에 추가' 또는 '앱 설치'를 선택", "'설치'를 탭하면 홈 화면에 앱 아이콘이 생겨요"], "menuAdd": "홈 화면에 추가", "menuInstall": "앱 설치", "iphoneTitle": "🍎 아이폰 · Safari", "iphoneInApp": "지금은 인앱 브라우저예요. 공유 → 'Safari에서 열기'를 먼저 눌러 주세요.", "iphoneSteps": ["인앱 브라우저라면 공유 → 'Safari에서 열기'로 이동", "Safari 하단의 공유 버튼(□↑)을 탭", "'홈 화면에 추가'를 선택", "오른쪽 위 '추가'를 탭하면 홈 화면에 앱 아이콘이 생겨요"], "menuAddBtn": "추가", "close": "닫기", "note": "앱스토어는 필요 없어요. 지금 보는 K트립 가이드가 홈 화면에 아이콘으로 추가돼요."}, "en": {"btn": "Install", "aria": "Open the add-to-home-screen guide", "title": "📱 Install like an app", "sub": "Add it to your home screen to open full-screen like an app — and it still works offline.", "cta": "📲 Install now", "installed": "✅ Already running like an app", "installedSub": "Open the K-Trip Guide icon on your home screen and it opens full-screen like an app.", "androidTitle": "🤖 Android · Chrome", "androidInApp": "You're in an in-app browser. Tap ⋮ (top right) → 'Open in Chrome' first.", "androidSteps": ["In an in-app browser: ⋮ top right → 'Open in Chrome'", "Tap the three-dot menu (⋮) at the top right of Chrome", "Choose 'Add to Home screen' or 'Install app'", "Tap 'Install' — the app icon appears on your home screen"], "menuAdd": "Add to Home screen", "menuInstall": "Install app", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "You're in an in-app browser. Share → 'Open in Safari' first.", "iphoneSteps": ["In an in-app browser: Share → 'Open in Safari'", "Tap the Share button (□↑) at the bottom of Safari", "Choose 'Add to Home Screen'", "Tap 'Add' at the top right — the app icon appears on your home screen"], "menuAddBtn": "Add", "close": "Close", "note": "No app store needed. The K-Trip Guide you're reading is added as an icon on your home screen."}, "ja": {"btn": "アプリ", "aria": "アプリのようにインストールする方法を開く", "title": "📱 アプリのようにインストール", "sub": "ホーム画面に追加すると、アプリのように全画面で開けて、オフラインでも使えます。", "cta": "📲 今すぐアプリとしてインストール", "installed": "✅ すでにアプリとして実行中です", "installedSub": "ホーム画面のKトリップガイドのアイコンから開くと、アプリのように全画面で表示されます。", "androidTitle": "🤖 Android · Chrome", "androidInApp": "今はアプリ内ブラウザです。右上の ⋮ →「Chromeで開く」を先にタップしてください。", "androidSteps": ["アプリ内ブラウザなら右上の ⋮ →「Chromeで開く」へ移動", "Chromeの右上の3点メニュー（⋮）をタップ", "「ホーム画面に追加」または「アプリをインストール」を選択", "「インストール」をタップすると、ホーム画面にアプリアイコンができます"], "menuAdd": "ホーム画面に追加", "menuInstall": "アプリをインストール", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "今はアプリ内ブラウザです。共有 →「Safariで開く」を先にタップしてください。", "iphoneSteps": ["アプリ内ブラウザなら共有 →「Safariで開く」へ移動", "Safari下部の共有ボタン（□↑）をタップ", "「ホーム画面に追加」を選択", "右上の「追加」をタップすると、ホーム画面にアプリアイコンができます"], "menuAddBtn": "追加", "close": "閉じる", "note": "App Storeは不要です。今見ているKトリップガイドがホーム画面にアイコンとして追加されます。"}, "zh": {"btn": "安装", "aria": "打开“像应用一样安装”说明", "title": "📱 像应用一样安装", "sub": "添加到主屏幕后，可像应用一样全屏打开，离线也能使用。", "cta": "📲 立即安装应用", "installed": "✅ 已经在以应用方式运行", "installedSub": "从主屏幕上的 K-Trip Guide 图标打开，即可像应用一样全屏显示。", "androidTitle": "🤖 安卓 · Chrome", "androidInApp": "当前在应用内浏览器。请先点右上角 ⋮ →“在 Chrome 中打开”。", "androidSteps": ["如在应用内浏览器：右上角 ⋮ →“在 Chrome 中打开”", "点 Chrome 右上角的三个点（⋮）菜单", "选择“添加到主屏幕”或“安装应用”", "点“安装”，主屏幕上就会生成应用图标"], "menuAdd": "添加到主屏幕", "menuInstall": "安装应用", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "当前在应用内浏览器。请先点 分享 →“在 Safari 中打开”。", "iphoneSteps": ["如在应用内浏览器：分享 →“在 Safari 中打开”", "点 Safari 底部的分享按钮（□↑）", "选择“添加到主屏幕”", "点右上角“添加”，主屏幕上就会生成应用图标"], "menuAddBtn": "添加", "close": "关闭", "note": "不需要应用商店。正在看的 K-Trip Guide 会以图标形式添加到主屏幕。"}, "fr": {"btn": "Installer", "aria": "Ouvrir le guide d'installation comme une appli", "title": "📱 Installer comme une appli", "sub": "Ajoutez-le à l'écran d'accueil pour l'ouvrir en plein écran comme une appli — et il fonctionne aussi hors ligne.", "cta": "📲 Installer maintenant", "installed": "✅ Déjà ouvert comme une appli", "installedSub": "Ouvrez l'icône K-Trip Guide sur l'écran d'accueil : elle s'affiche en plein écran comme une appli.", "androidTitle": "🤖 Android · Chrome", "androidInApp": "Vous êtes dans un navigateur intégré. Touchez ⋮ en haut à droite → « Ouvrir dans Chrome ».", "androidSteps": ["Navigateur intégré : ⋮ en haut à droite → « Ouvrir dans Chrome »", "Touchez le menu à trois points (⋮) en haut à droite de Chrome", "Choisissez « Ajouter à l'écran d'accueil » ou « Installer l'application »", "Touchez « Installer » : l'icône apparaît sur l'écran d'accueil"], "menuAdd": "Ajouter à l'écran d'accueil", "menuInstall": "Installer l'application", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "Vous êtes dans un navigateur intégré. Partage → « Ouvrir dans Safari » d'abord.", "iphoneSteps": ["Navigateur intégré : Partage → « Ouvrir dans Safari »", "Touchez le bouton Partager (□↑) en bas de Safari", "Choisissez « Sur l'écran d'accueil »", "Touchez « Ajouter » en haut à droite : l'icône apparaît sur l'écran d'accueil"], "menuAddBtn": "Ajouter", "close": "Fermer", "note": "Aucun magasin d'applications nécessaire. Le K-Trip Guide que vous lisez s'ajoute en icône sur votre écran d'accueil."}, "th": {"btn": "ติดตั้ง", "aria": "เปิดวิธีติดตั้งเหมือนแอป", "title": "📱 ติดตั้งเหมือนแอป", "sub": "เพิ่มลงหน้าจอหลักเพื่อเปิดเต็มจอเหมือนแอป และใช้งานแบบออฟไลน์ได้", "cta": "📲 ติดตั้งเป็นแอปเลย", "installed": "✅ เปิดใช้งานเหมือนแอปอยู่แล้ว", "installedSub": "เปิดจากไอคอน K-Trip Guide บนหน้าจอหลัก จะแสดงเต็มจอเหมือนแอป", "androidTitle": "🤖 Android · Chrome", "androidInApp": "ตอนนี้อยู่ในเบราว์เซอร์ในแอป แตะ ⋮ มุมขวาบน → 'เปิดใน Chrome' ก่อน", "androidSteps": ["ถ้าเป็นเบราว์เซอร์ในแอป: ⋮ มุมขวาบน → 'เปิดใน Chrome'", "แตะเมนูจุดสามจุด (⋮) มุมขวาบนของ Chrome", "เลือก 'เพิ่มไปยังหน้าจอหลัก' หรือ 'ติดตั้งแอป'", "แตะ 'ติดตั้ง' ไอคอนแอปจะปรากฏบนหน้าจอหลัก"], "menuAdd": "เพิ่มไปยังหน้าจอหลัก", "menuInstall": "ติดตั้งแอป", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "ตอนนี้อยู่ในเบราว์เซอร์ในแอป แตะ แชร์ → 'เปิดใน Safari' ก่อน", "iphoneSteps": ["ถ้าเป็นเบราว์เซอร์ในแอป: แชร์ → 'เปิดใน Safari'", "แตะปุ่มแชร์ (□↑) ด้านล่างของ Safari", "เลือก 'เพิ่มไปยังหน้าจอโฮม'", "แตะ 'เพิ่ม' มุมขวาบน ไอคอนแอปจะปรากฏบนหน้าจอหลัก"], "menuAddBtn": "เพิ่ม", "close": "ปิด", "note": "ไม่ต้องใช้ App Store คู่มือ K-Trip Guide ที่กำลังดูจะถูกเพิ่มเป็นไอคอนบนหน้าจอหลัก"}, "vi": {"btn": "Cài đặt", "aria": "Mở hướng dẫn cài như ứng dụng", "title": "📱 Cài đặt như ứng dụng", "sub": "Thêm vào màn hình chính để mở toàn màn hình như ứng dụng — và vẫn dùng được khi không có mạng.", "cta": "📲 Cài ngay", "installed": "✅ Đang chạy như ứng dụng", "installedSub": "Mở biểu tượng K-Trip Guide trên màn hình chính để xem toàn màn hình như ứng dụng.", "androidTitle": "🤖 Android · Chrome", "androidInApp": "Bạn đang ở trình duyệt trong ứng dụng. Nhấn ⋮ góc trên bên phải → 'Mở trong Chrome' trước.", "androidSteps": ["Nếu là trình duyệt trong ứng dụng: ⋮ góc trên bên phải → 'Mở trong Chrome'", "Nhấn menu ba chấm (⋮) góc trên bên phải của Chrome", "Chọn 'Thêm vào màn hình chính' hoặc 'Cài đặt ứng dụng'", "Nhấn 'Cài đặt' — biểu tượng ứng dụng sẽ xuất hiện trên màn hình chính"], "menuAdd": "Thêm vào màn hình chính", "menuInstall": "Cài đặt ứng dụng", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "Bạn đang ở trình duyệt trong ứng dụng. Chia sẻ → 'Mở trong Safari' trước.", "iphoneSteps": ["Nếu là trình duyệt trong ứng dụng: Chia sẻ → 'Mở trong Safari'", "Nhấn nút Chia sẻ (□↑) ở cuối Safari", "Chọn 'Thêm vào MH chính'", "Nhấn 'Thêm' ở góc trên bên phải — biểu tượng ứng dụng sẽ xuất hiện"], "menuAddBtn": "Thêm", "close": "Đóng", "note": "Không cần cửa hàng ứng dụng. K-Trip Guide bạn đang xem sẽ được thêm thành biểu tượng trên màn hình chính."}, "de": {"btn": "App", "aria": "Anleitung zum Installieren als App öffnen", "title": "📱 Wie eine App installieren", "sub": "Zum Home-Bildschirm hinzufügen: öffnet sich wie eine App im Vollbild – und funktioniert auch offline.", "cta": "📲 Jetzt installieren", "installed": "✅ Läuft bereits wie eine App", "installedSub": "Öffne das K-Trip-Guide-Symbol auf dem Home-Bildschirm – es startet wie eine App im Vollbild.", "androidTitle": "🤖 Android · Chrome", "androidInApp": "Du bist im In-App-Browser. Tippe oben rechts auf ⋮ → „In Chrome öffnen“.", "androidSteps": ["Im In-App-Browser: oben rechts ⋮ → „In Chrome öffnen“", "Tippe in Chrome oben rechts auf das Drei-Punkte-Menü (⋮)", "Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“", "Tippe auf „Installieren“ – das App-Symbol erscheint auf dem Home-Bildschirm"], "menuAdd": "Zum Startbildschirm hinzufügen", "menuInstall": "App installieren", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "Du bist im In-App-Browser. Teilen → „In Safari öffnen“ antippen.", "iphoneSteps": ["Im In-App-Browser: Teilen → „In Safari öffnen“", "Tippe unten in Safari auf Teilen (□↑)", "Wähle „Zum Home-Bildschirm“", "Tippe oben rechts auf „Hinzufügen“ – das App-Symbol erscheint auf dem Home-Bildschirm"], "menuAddBtn": "Hinzufügen", "close": "Schließen", "note": "Kein App Store nötig. Der K-Trip Guide, den du gerade liest, wird als Symbol auf dem Home-Bildschirm abgelegt."}, "it": {"btn": "Installa", "aria": "Apri la guida per installare come app", "title": "📱 Installa come un'app", "sub": "Aggiungilo alla schermata Home per aprirlo a tutto schermo come un'app — e funziona anche offline.", "cta": "📲 Installa ora", "installed": "✅ Già in esecuzione come app", "installedSub": "Apri l'icona di K-Trip Guide nella schermata Home: si apre a tutto schermo come un'app.", "androidTitle": "🤖 Android · Chrome", "androidInApp": "Sei in un browser integrato. Tocca ⋮ in alto a destra → «Apri in Chrome» prima.", "androidSteps": ["Se sei in un browser integrato: ⋮ in alto a destra → «Apri in Chrome»", "Tocca il menu con i tre puntini (⋮) in alto a destra di Chrome", "Scegli «Aggiungi alla schermata Home» o «Installa app»", "Tocca «Installa»: l'icona dell'app compare nella schermata Home"], "menuAdd": "Aggiungi alla schermata Home", "menuInstall": "Installa app", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "Sei in un browser integrato. Condividi → «Apri in Safari» prima.", "iphoneSteps": ["Se sei in un browser integrato: Condividi → «Apri in Safari»", "Tocca il pulsante Condividi (□↑) in basso in Safari", "Scegli «Aggiungi a Home»", "Tocca «Aggiungi» in alto a destra: l'icona compare nella schermata Home"], "menuAddBtn": "Aggiungi", "close": "Chiudi", "note": "Non serve alcun app store. La guida K-Trip Guide che stai leggendo viene aggiunta come icona nella schermata Home."}, "ru": {"btn": "Установка", "aria": "Открыть инструкцию по установке как приложение", "title": "📱 Установить как приложение", "sub": "Добавьте на главный экран — откроется на весь экран, как приложение, и будет работать без интернета.", "cta": "📲 Установить сейчас", "installed": "✅ Уже работает как приложение", "installedSub": "Откройте значок K-Trip Guide на главном экране — он откроется на весь экран, как приложение.", "androidTitle": "🤖 Android · Chrome", "androidInApp": "Вы во встроенном браузере. Нажмите ⋮ в правом верхнем углу → «Открыть в Chrome».", "androidSteps": ["Если это встроенный браузер: ⋮ вверху справа → «Открыть в Chrome»", "Нажмите меню с тремя точками (⋮) вверху справа в Chrome", "Выберите «Добавить на главный экран» или «Установить приложение»", "Нажмите «Установить» — значок приложения появится на главном экране"], "menuAdd": "Добавить на главный экран", "menuInstall": "Установить приложение", "iphoneTitle": "🍎 iPhone · Safari", "iphoneInApp": "Вы во встроенном браузере. «Поделиться» → «Открыть в Safari».", "iphoneSteps": ["Если это встроенный браузер: «Поделиться» → «Открыть в Safari»", "Нажмите кнопку «Поделиться» (□↑) внизу Safari", "Выберите «На экран «Домой»»", "Нажмите «Добавить» вверху справа — значок появится на главном экране"], "menuAddBtn": "Добавить", "close": "Закрыть", "note": "Магазин приложений не нужен. K-Trip Guide, который вы читаете, добавится значком на главный экран."}};
+  var installPromptEvt = null;
+  var installDone = false;
+
+  function installTx() { return INSTALL_TEXT[state.lang] || INSTALL_TEXT.en; }
+  function installIsStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.navigator && window.navigator.standalone === true) return true;
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+  function installIsIOS() {
+    var ua = String((window.navigator && navigator.userAgent) || '');
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    try { if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return true; } catch (e) { /* ignore */ }
+    return false;
+  }
+  function installIsInApp() {
+    var ua = String((window.navigator && navigator.userAgent) || '');
+    return /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|DaumApps|Threads|Twitter|TikTok|musical_ly|Snapchat|Pinterest/i.test(ua);
+  }
+  function installPanelState() {
+    var panel = modal && modal.querySelector ? modal.querySelector('.modal-panel.inst-card') : null;
+    if (!panel) return;
+    var done = installDone || installIsStandalone();
+    panel.classList.toggle('is-installed', done);
+    panel.classList.toggle('has-prompt', !!installPromptEvt && !done);
+  }
+  function installSteps(arr) {
+    return '<ol class="inst-steps">' + arr.map(function (s, i) {
+      return '<li><span class="inst-n" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function installHost() {
+    try {
+      var m = String(SITE_URL || '').match(/^https?:\/\/([^\/?#]+)/);
+      if (m) return m[1] + '/KOREA';
+      if (location && location.hostname) return location.hostname;
+    } catch (e) { /* ignore */ }
+    return 'sonjinwook.github.io/KOREA';
+  }
+  function installTopBtnHtml() {
+    var T = installTx();
+    return '<button type="button" class="install-top" id="installBtn" data-act="install-open" aria-label="' + esc(T.aria) + '" title="' + esc(T.aria) + '">' +
+      '<span class="install-top-ico" aria-hidden="true">📱</span><span class="install-top-txt">' + esc(T.btn) + '</span></button>';
+  }
+  function installModalHtml() {
+    var T = installTx(), inApp = installIsInApp();
+    var andSec = '<section class="inst-sec inst-sec-and" aria-labelledby="instAndH">' +
+        '<h3 class="inst-sec-h" id="instAndH">' + esc(T.androidTitle) + '</h3>' +
+        '<div class="inst-illus" aria-hidden="true">' +
+          '<div class="inst-bar"><span class="inst-lock">🔒</span><span class="inst-url">' + esc(installHost()) + '</span><span class="inst-dots">⋮</span></div>' +
+          '<div class="inst-menu"><span class="inst-mi on">➕ <b>' + esc(T.menuAdd) + '</b></span><span class="inst-mi">⬇️ <b>' + esc(T.menuInstall) + '</b></span></div>' +
+        '</div>' +
+        (inApp ? '<p class="inst-inapp">⚠️ ' + esc(T.androidInApp) + '</p>' : '') +
+        installSteps(T.androidSteps) + '</section>';
+    var iosSec = '<section class="inst-sec inst-sec-ios" aria-labelledby="instIosH">' +
+        '<h3 class="inst-sec-h" id="instIosH">' + esc(T.iphoneTitle) + '</h3>' +
+        '<div class="inst-illus" aria-hidden="true">' +
+          '<div class="inst-iosbar"><span class="inst-iico">‹</span><span class="inst-iico">›</span><span class="inst-ispace"></span><span class="inst-share">□↑</span></div>' +
+          '<div class="inst-menu"><span class="inst-mi on">➕ <b>' + esc(T.menuAdd) + '</b></span><span class="inst-mi">✓ <b>' + esc(T.menuAddBtn) + '</b></span></div>' +
+        '</div>' +
+        (inApp ? '<p class="inst-inapp">⚠️ ' + esc(T.iphoneInApp) + '</p>' : '') +
+        installSteps(T.iphoneSteps) + '</section>';
+    var guide = installIsIOS() ? (iosSec + andSec) : (andSec + iosSec);
+    return '<div class="inst-head"><h3 class="inst-title" id="instTitle">' + esc(T.title) + '</h3>' +
+        '<button type="button" class="inst-x" data-act="modal-close" aria-label="' + esc(T.close) + '" title="' + esc(T.close) + '">✕</button></div>' +
+      '<p class="inst-sub">' + esc(T.sub) + '</p>' +
+      '<div class="inst-done" role="status"><b>' + esc(T.installed) + '</b><small>' + esc(T.installedSub) + '</small></div>' +
+      '<button type="button" class="inst-cta" id="instCta" data-act="install-prompt">' + esc(T.cta) + '</button>' +
+      '<div class="inst-guide">' + guide + '</div>' +
+      '<p class="inst-note">' + esc(T.note) + '</p>' +
+      '<div class="inst-actions"><button type="button" class="inst-btn-ghost" data-act="modal-close">' + esc(T.close) + '</button></div>';
+  }
+  function openInstallModal() {
+    openModal(installModalHtml());
+    var panel = modal.querySelector('.modal-panel');
+    if (panel) {
+      panel.classList.add('inst-card');
+      panel.setAttribute('aria-label', installTx().title);
+      installPanelState();
+    }
+  }
+  function installRunPrompt() {
+    var ev = installPromptEvt;
+    if (!ev || !ev.prompt) return;
+    var cta = document.getElementById('instCta');
+    if (cta) cta.disabled = true;
+    function settle(res) {
+      installPromptEvt = null;
+      if (res && res.outcome === 'accepted') installDone = true;
+      if (cta) cta.disabled = false;
+      installPanelState();
+    }
+    try {
+      ev.prompt();
+      var ch = ev.userChoice;
+      if (ch && ch.then) ch.then(settle, function () { settle(null); });
+      else settle(null);
+    } catch (e) { settle(null); }
+  }
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    try { if (ev && ev.preventDefault) ev.preventDefault(); } catch (e) { /* ignore */ }
+    installPromptEvt = ev;
+    installPanelState();
+  });
+  window.addEventListener('appinstalled', function () {
+    installPromptEvt = null;
+    installDone = true;
+    installPanelState();
+  });
+
+  /* ---------- 🚕 airport taxi stands & fare calculator ---------- */
+  var TAXI_TEXT = {"ko": {"kicker": "🚕 공항 택시", "title": "공항 택시 승강장 · 바가지 방지 요금 계산기", "sub": "공항별 공식 택시 승강장과 목적지까지 정상 예상 요금을 미리 확인해 바가지 요금을 막으세요.", "warn": "터미널 안 호객꾼을 절대 따라가지 마세요! 반드시 공식 택시 승강장에서 미터기 택시를 이용하세요.", "airLabel": "공항 · 터미널 선택", "air": {"icnt1": "인천 T1", "icnt2": "인천 T2", "gmp": "김포", "cju": "제주"}, "standTitle": "공식 택시 승강장", "standNote": "1층 입국장 밖 · 출처: 인천국제공항공사·한국공항공사 공식 안내 (2026-12 확인)", "fareB": "기본 {n}원", "destTitle": "목적지 검색", "destPh": "목적지 이름 (예: 명동, 강남, 제주시청)", "destHint": "검색하거나 아래 목적지를 고르면 정상 예상 요금이 나와요.", "noHit": "일치하는 목적지가 없어요. 거리(km)로 직접 계산해 보세요.", "allDests": "전체 목적지 보기 ({n}곳)", "kmTitle": "거리로 직접 계산", "kmPh": "km", "kmBtn": "이 거리로 계산", "kmNote": "프리셋에 없는 곳은 거리(km)로 계산하세요. 통행료 제외 · 기본 지역 요율", "kmChip": "직접 거리", "kmSuggest": "직접 거리 {n} km로 계산", "nightLabel": "심야 할증", "dayBtn": "☀️ 주간", "nightBtn": "🌙 심야", "nightOn": "심야 할증 {p}% 적용", "nightNote": "심야할증 구간 — 서울·인천: 23:00~02:00 40%, 22~23시·02~04시 20% · 경기: 23:00~04:00 30% · 제주: 23:00~04:00 20%", "estTag": "[추정]", "resTitle": "정상 예상 총액", "meter": "미터기 요금", "toll": "통행료 (별도)", "total": "총액", "base": "기본요금", "extra": "거리요금", "nightFee": "심야 할증 (+{p}%)", "outFee": "시계외 할증 (+{p}%)", "meterSum": "미터기 합계", "time": "예상 소요시간", "dist": "예상 거리", "aboutMin": "약 {n}분", "aboutKm": "약 {n} km", "tollBridge": "통행료: {name} {n}원 (승객 실비 · 편도)", "tollNone": "통행료 없음", "tollNote": "실제 경로에 따라 영종대교(3,200원)·인천대교(2,000원) 통행료가 달라질 수 있어요.", "over": "이 금액보다 훨씬 많이 부르면 바가지예요. 120 또는 1330에 신고하세요.", "rateNote": "적용 요율: {city} 중형택시 {base}원/{baseKm}km · {per}원/{perM}m · 시간 {timePer}원/{timeS}초", "longNote": "20km 이상 장거리 운임(126m당 120원) 적용", "outNote": "공항 공동사업구역 밖 — 시계외 할증 {p}% 반영", "freeNote": "실제 요금은 미터기와 교통 상황에 따라 달라질 수 있어요. 이 계산을 정상 요금 기준선으로 쓰세요.", "checkTitle": "바가지 방지 3단계 체크", "checks": ["승차 전: 공식 승강장에서 타세요. 호객·정액제(흥정)는 거부하고 미터기 택시만 이용", "출발할 때: 미터기(요금계)가 켜지는지 확인", "하차할 때: 차량번호가 적힌 영수증을 꼭 받으세요"], "reportTitle": "부당요금 · 불편 신고", "reportSub": "바가지 요금을 요구하면 그 자리에서 지불하지 말고 아래 번호로 신고하세요.", "report120": "다산콜센터 · 외국어 통역 지원 (서울 택시 민원)", "report1330": "한국관광공사 24시간 관광통역안내 · 관광 불편 신고", "report112": "경찰 · 불법 호객·협박 신고", "appsTitle": "공식 호출 앱 추천", "appsText": "Kakao T · Uber · TABA(서울 외국인 전용 택시 앱) — 앱에 표시된 예상 요금도 기준으로 삼아 보세요.", "close": "닫기", "airLong": {"icnt1": "인천공항 T1", "icnt2": "인천공항 T2", "gmp": "김포공항", "cju": "제주공항"}, "cityName": {"seoul": "서울", "incheon": "인천", "gyeonggi": "경기", "jeju": "제주"}, "gyStd": "경기 표준형", "gyGa": "경기 가형", "gyNa": "경기 나형", "tollYj": "영종대교", "tollIc": "인천대교", "L": {"general": "일반택시 (서울·경기·인천)", "deluxe": "모범택시", "jumbo": "대형택시 (9인승)", "intl": "인터내셔널·스마트택시 (외국어 서비스)", "reserve": "예약택시", "seoul": "일반택시 · 서울 방면", "incheon": "일반택시 · 인천 방면", "gyeonggi": "일반택시 · 경기 방면 (부천·광명·김포·고양)", "outside": "일반택시 · 그 밖의 지역 (시계외)", "deluxe2": "모범·대형택시 (9인승)", "intl2": "인터내셔널·스마트택시", "gmpdom": "국내선 — 1층 6·8번 게이트 → 횡단보도 건너", "gmpintl": "국제선 — 1층 3번 게이트 옆", "gmpres": "예약택시·카카오T·우버 — 국내선 1층 4~6번 출입문 건너편 · 국제선 2층 1번 게이트 왼쪽 20m", "cjugen": "1층 3번 게이트 → 횡단보도 건너 택시 승강장", "cjuline": "제주시 방면 / 서귀포·성산 방면 줄이 나뉘어 있으면 현장 안내 표지에 따르세요"}}, "en": {"kicker": "🚕 Airport taxi", "title": "Airport taxi stands & overcharge-prevention fare calculator", "sub": "Check the official taxi stand at each airport and the normal estimated fare to your destination before you ride — so you don't get overcharged.", "warn": "Never follow touts inside the terminal! Use the official taxi stand and a metered taxi only.", "airLabel": "Choose airport · terminal", "air": {"icnt1": "Incheon T1", "icnt2": "Incheon T2", "gmp": "Gimpo", "cju": "Jeju"}, "standTitle": "Official taxi stand", "standNote": "Outside the 1F arrivals hall · Source: Incheon Airport & Korea Airports Corp. official guides (checked Dec 2026)", "fareB": "Base {n} won", "destTitle": "Find your destination", "destPh": "Destination (e.g. Myeongdong, Gangnam, Jeju City Hall)", "destHint": "Search or pick a destination below to see the normal estimated fare.", "noHit": "No matching destination. Try calculating by distance (km).", "allDests": "All destinations ({n})", "kmTitle": "Calculate by distance", "kmPh": "km", "kmBtn": "Calculate this distance", "kmNote": "For places not listed, enter the distance in km. Tolls excluded · local standard rate", "kmChip": "Custom distance", "kmSuggest": "Calculate for a custom {n} km", "nightLabel": "Late-night surcharge", "dayBtn": "☀️ Daytime", "nightBtn": "🌙 Late night", "nightOn": "Late-night surcharge {p}% applied", "nightNote": "Late-night windows — Seoul·Incheon: 23:00–02:00 40%, 22–23 & 02–04 20% · Gyeonggi: 23:00–04:00 30% · Jeju: 23:00–04:00 20%", "estTag": "[estimate]", "resTitle": "Normal estimated total", "meter": "Meter fare", "toll": "Toll (separate)", "total": "Total", "base": "Base fare", "extra": "Distance fare", "nightFee": "Late-night surcharge (+{p}%)", "outFee": "Out-of-zone surcharge (+{p}%)", "meterSum": "Meter total", "time": "Estimated time", "dist": "Estimated distance", "aboutMin": "≈ {n} min", "aboutKm": "≈ {n} km", "tollBridge": "Toll: {name} {n} won (passenger pays · one way)", "tollNone": "No toll", "tollNote": "The actual toll can differ by route: Yeongjong Bridge 3,200 won · Incheon Bridge 2,000 won.", "over": "If you're quoted far more than this, it's an overcharge. Report it to 120 or 1330.", "rateNote": "Rate: {city} standard taxi {base} won/{baseKm} km · {per} won/{perM} m · time {timePer} won/{timeS} s", "longNote": "20 km+ long-distance rate applied (120 won per 126 m)", "outNote": "Outside the airport joint zone — {p}% out-of-zone surcharge added", "freeNote": "Actual fares depend on the meter, traffic and route. Use this as your normal-fare baseline.", "checkTitle": "3-step overcharge-prevention check", "checks": ["Before riding: use the official stand. Ignore touts and fixed-price offers — take a metered taxi only", "On departure: make sure the meter is running", "On arrival: always get a receipt showing the vehicle number"], "reportTitle": "Report overcharging or complaints", "reportSub": "Don't pay an excessive quote on the spot — report it to the numbers below.", "report120": "Dasan Call Center · foreign-language support (Seoul taxi complaints)", "report1330": "Korea Tourism Organization 24h tourist hotline · tourism complaints", "report112": "Police · illegal solicitation or threats", "appsTitle": "Recommended official ride-hailing apps", "appsText": "Kakao T · Uber · TABA (Seoul's taxi app for foreign visitors) — the app's estimate is a good reference too.", "close": "Close", "airLong": {"icnt1": "Incheon Airport T1", "icnt2": "Incheon Airport T2", "gmp": "Gimpo Airport", "cju": "Jeju Airport"}, "cityName": {"seoul": "Seoul", "incheon": "Incheon", "gyeonggi": "Gyeonggi", "jeju": "Jeju"}, "gyStd": "Gyeonggi standard", "gyGa": "Gyeonggi type A", "gyNa": "Gyeonggi type B", "tollYj": "Yeongjong Bridge", "tollIc": "Incheon Bridge", "L": {"general": "Standard taxi (Seoul · Gyeonggi · Incheon)", "deluxe": "Deluxe taxi", "jumbo": "Jumbo taxi (9 seats)", "intl": "International · Smart taxi (foreign-language service)", "reserve": "Reserved taxi", "seoul": "Standard taxi · to Seoul", "incheon": "Standard taxi · to Incheon", "gyeonggi": "Standard taxi · to Gyeonggi (Bucheon·Gwangmyeong·Gimpo·Goyang)", "outside": "Standard taxi · other regions (out of zone)", "deluxe2": "Deluxe · Jumbo taxi (9 seats)", "intl2": "International · Smart taxi", "gmpdom": "Domestic — 1F Gates 6·8 → across the crosswalk", "gmpintl": "International — 1F next to Gate 3", "gmpres": "Reserved taxi · Kakao T·Uber — Domestic: 1F opposite exits 4–6 · International: 2F Gate 1, 20 m left", "cjugen": "1F Gate 3 → across the crosswalk to the taxi stand", "cjuline": "If separate queues for Jeju City vs Seogwipo·Seongsan are running, follow the on-site signs"}}, "ja": {"kicker": "🚕 空港タクシー", "title": "空港タクシー乗り場・ぼったくり防止 運賃計算機", "sub": "空港ごとの公式タクシー乗り場と目的地までの適正予想運賃を事前に確認して、ぼったくりを防ぎましょう。", "warn": "ターミナル内の客引きには絶対についていかないでください！必ず公式タクシー乗り場でメータータクシーに乗りましょう。", "airLabel": "空港・ターミナルを選択", "air": {"icnt1": "仁川 T1", "icnt2": "仁川 T2", "gmp": "金浦", "cju": "済州"}, "standTitle": "公式タクシー乗り場", "standNote": "1階到着ロビー外 · 出典: 仁川国際空港公社・韓国空港公社 公式案内（2026年12月確認）", "fareB": "初乗り {n}ウォン", "destTitle": "目的地を検索", "destPh": "目的地名（例：明洞、江南、済州市庁）", "destHint": "検索するか下の目的地を選ぶと、適正予想運賃が表示されます。", "noHit": "一致する目的地がありません。距離(km)で直接計算してみてください。", "allDests": "すべての目的地を見る（{n}か所）", "kmTitle": "距離で直接計算", "kmPh": "km", "kmBtn": "この距離で計算", "kmNote": "リストにない場所は距離(km)で計算。通行料別・基本地域料金", "kmChip": "距離を入力", "kmSuggest": "直接距離 {n} km で計算", "nightLabel": "深夜割増", "dayBtn": "☀️ 昼間", "nightBtn": "🌙 深夜", "nightOn": "深夜割増 {p}% 適用", "nightNote": "深夜割増の時間帯 — ソウル・仁川: 23:00〜02:00 40%、22〜23時・02〜04時 20% · 京畿: 23:00〜04:00 30% · 済州: 23:00〜04:00 20%", "estTag": "[推定]", "resTitle": "適正予想合計", "meter": "メーター運賃", "toll": "通行料（別途）", "total": "合計", "base": "基本運賃", "extra": "距離運賃", "nightFee": "深夜割増（+{p}%）", "outFee": "区域外割増（+{p}%）", "meterSum": "メーター合計", "time": "予想所要時間", "dist": "予想距離", "aboutMin": "約 {n} 分", "aboutKm": "約 {n} km", "tollBridge": "通行料: {name} {n}ウォン（実費・片道）", "tollNone": "通行料なし", "tollNote": "経路により永宗大橋（3,200ウォン）・仁川大橋（2,000ウォン）の通行料が変わることがあります。", "over": "これよりずっと高い金額を言われたらぼったくりです。120 または 1330 に通報しましょう。", "rateNote": "適用運賃: {city} 中型タクシー {base}ウォン/{baseKm}km · {per}ウォン/{perM}m · 時間 {timePer}ウォン/{timeS}秒", "longNote": "20km以上の長距離運賃（126mあたり120ウォン）適用", "outNote": "空港共同事業区域外 — 区域外割増 {p}% を反映", "freeNote": "実際の運賃はメーター・交通状況・経路で変わります。適正運賃の目安として使ってください。", "checkTitle": "ぼったくり防止 3ステップ", "checks": ["乗車前: 公式乗り場で乗る。客引き・定額の交渉は断り、メータータクシーのみ", "出発時: メーターが作動しているか確認", "降車時: 車両番号入りの領収書を必ずもらう"], "reportTitle": "不当運賃・トラブルの通報", "reportSub": "不当な料金を請求されたら、その場で払わず下の番号へ通報しましょう。", "report120": "ダサンコールセンター · 外国語通訳対応（ソウルタクシー苦情）", "report1330": "韓国観光公社 24時間観光通訳案内 · 観光トラブル通報", "report112": "警察 · 違法な客引き・脅迫の通報", "appsTitle": "公式配車アプリのおすすめ", "appsText": "Kakao T · Uber · TABA（ソウルの外国人向けタクシーアプリ）— アプリの予想運賃も目安になります。", "close": "閉じる", "airLong": {"icnt1": "仁川空港 T1", "icnt2": "仁川空港 T2", "gmp": "金浦空港", "cju": "済州空港"}, "cityName": {"seoul": "ソウル", "incheon": "仁川", "gyeonggi": "京畿", "jeju": "済州"}, "gyStd": "京畿（標準型）", "gyGa": "京畿（A型）", "gyNa": "京畿（B型）", "tollYj": "永宗大橋", "tollIc": "仁川大橋", "L": {"general": "一般タクシー（ソウル・京畿・仁川）", "deluxe": "模範タクシー", "jumbo": "大型タクシー（9人乗り）", "intl": "インターナショナル・スマートタクシー（外国語対応）", "reserve": "予約タクシー", "seoul": "一般タクシー・ソウル方面", "incheon": "一般タクシー・仁川方面", "gyeonggi": "一般タクシー・京畿方面（富川・光明・金浦・高陽）", "outside": "一般タクシー・その他の地域（区域外）", "deluxe2": "模範・大型タクシー（9人乗り）", "intl2": "インターナショナル・スマートタクシー", "gmpdom": "国内線 — 1階 6・8番ゲート → 横断歩道を渡って", "gmpintl": "国際線 — 1階 3番ゲート横", "gmpres": "予約タクシー・Kakao T・Uber — 国内線 1階 4〜6番出入口の向かい · 国際線 2階 1番ゲート左20m", "cjugen": "1階 3番ゲート → 横断歩道を渡ってタクシー乗り場", "cjuline": "済州市方面／西帰浦・城山方面で列が分かれている場合は、現場の案内表示に従ってください"}}, "zh": {"kicker": "🚕 机场出租车", "title": "机场出租车乘车点 · 防宰客车费计算器", "sub": "提前查看各机场官方出租车乘车点和到目的地的正常预估价，防止被宰。", "warn": "绝对不要跟随航站楼内的拉客人员！请务必在官方出租车乘车点乘坐打表出租车。", "airLabel": "选择机场 · 航站楼", "air": {"icnt1": "仁川 T1", "icnt2": "仁川 T2", "gmp": "金浦", "cju": "济州"}, "standTitle": "官方出租车乘车点", "standNote": "1层到达厅外 · 来源：仁川国际机场公社·韩国机场公社官方指南（2026年12月确认）", "fareB": "起步价 {n} 韩元", "destTitle": "搜索目的地", "destPh": "目的地（例：明洞、江南、济州市厅）", "destHint": "搜索或选择下方目的地，即可看到正常预估价。", "noHit": "没有匹配的目的地。可用距离(km)直接计算。", "allDests": "查看全部目的地（{n}处）", "kmTitle": "按距离直接计算", "kmPh": "km", "kmBtn": "按此距离计算", "kmNote": "列表中没有的地点请用距离(km)计算。不含通行费 · 默认地区费率", "kmChip": "输入距离", "kmSuggest": "按直接距离 {n} km 计算", "nightLabel": "夜间加价", "dayBtn": "☀️ 白天", "nightBtn": "🌙 夜间", "nightOn": "夜间加价 {p}% 适用", "nightNote": "夜间加价时段 — 首尔·仁川: 23:00–02:00 40%，22–23时·02–04时 20% · 京畿: 23:00–04:00 30% · 济州: 23:00–04:00 20%", "estTag": "[预估]", "resTitle": "正常预估总额", "meter": "计价器车费", "toll": "通行费（另计）", "total": "总额", "base": "起步价", "extra": "里程费", "nightFee": "夜间加价（+{p}%）", "outFee": "跨区加价（+{p}%）", "meterSum": "计价器合计", "time": "预计用时", "dist": "预计距离", "aboutMin": "约 {n} 分钟", "aboutKm": "约 {n} km", "tollBridge": "通行费：{name} {n} 韩元（乘客实付 · 单程）", "tollNone": "无通行费", "tollNote": "实际通行费会因路线不同：永宗大桥 3,200韩元 · 仁川大桥 2,000韩元。", "over": "如果报价远高于此，就是宰客。请拨打 120 或 1330 举报。", "rateNote": "适用费率：{city} 中型出租车 {base}韩元/{baseKm}km · 每{perM}m {per}韩元 · 时间每{timeS}秒 {timePer}韩元", "longNote": "20km以上适用长途运价（每126m 120韩元）", "outNote": "位于机场共同运营区域外 — 已计入跨区加价 {p}%", "freeNote": "实际车费会因计价器、路况和路线而不同，请以本计算作为正常车费的基准。", "checkTitle": "防宰客三步检查", "checks": ["上车前：在官方乘车点上车，拒绝拉客和一口价，只坐打表出租车", "出发时：确认计价器已启动", "下车时：务必索取写有车牌号的发票"], "reportTitle": "不合理车费 · 投诉举报", "reportSub": "如被索要高价，不要当场支付，请拨打以下号码举报。", "report120": "茶山呼叫中心 · 提供外语翻译（首尔出租车投诉）", "report1330": "韩国观光公社 24小时旅游翻译咨询 · 旅游投诉", "report112": "警察 · 违法拉客·威胁举报", "appsTitle": "推荐官方叫车软件", "appsText": "Kakao T · Uber · TABA（首尔外国人专用出租车软件）— 软件上的预估价也可以作为参考。", "close": "关闭", "airLong": {"icnt1": "仁川机场 T1", "icnt2": "仁川机场 T2", "gmp": "金浦机场", "cju": "济州机场"}, "cityName": {"seoul": "首尔", "incheon": "仁川", "gyeonggi": "京畿", "jeju": "济州"}, "gyStd": "京畿（标准型）", "gyGa": "京畿（A型）", "gyNa": "京畿（B型）", "tollYj": "永宗大桥", "tollIc": "仁川大桥", "L": {"general": "普通出租车（首尔·京畿·仁川）", "deluxe": "模范出租车", "jumbo": "大型出租车（9座）", "intl": "国际·智能出租车（外语服务）", "reserve": "预约出租车", "seoul": "普通出租车 · 首尔方向", "incheon": "普通出租车 · 仁川方向", "gyeonggi": "普通出租车 · 京畿方向（富川·光明·金浦·高阳）", "outside": "普通出租车 · 其他地区（跨区）", "deluxe2": "模范·大型出租车（9座）", "intl2": "国际·智能出租车", "gmpdom": "国内线 — 1层6·8号门 → 过斑马线", "gmpintl": "国际线 — 1层3号门旁", "gmpres": "预约出租车·Kakao T·Uber — 国内线1层4~6号门对面 · 国际线2层1号门左侧20m", "cjugen": "1层3号门 → 过斑马线即出租车乘车点", "cjuline": "如济州市方向与西归浦·城山方向分队列，请按现场指示牌排队"}}, "fr": {"kicker": "🚕 Taxi aéroport", "title": "Stands de taxi à l'aéroport · calculateur anti-arnaque", "sub": "Vérifiez le stand officiel de chaque aéroport et le prix normal estimé jusqu'à votre destination avant de monter — pour éviter les arnaques.", "warn": "Ne suivez jamais les rabatteurs dans le terminal ! Prenez uniquement un taxi au compteur au stand officiel.", "airLabel": "Choisir aéroport · terminal", "air": {"icnt1": "Incheon T1", "icnt2": "Incheon T2", "gmp": "Gimpo", "cju": "Jeju"}, "standTitle": "Stand de taxi officiel", "standNote": "À l'extérieur du hall d'arrivée (1er étage) · Source : guides officiels d'Incheon Airport et Korea Airports Corp. (vérifié déc. 2026)", "fareB": "Prise en charge {n} KRW", "destTitle": "Chercher une destination", "destPh": "Destination (ex. Myeongdong, Gangnam, mairie de Jeju)", "destHint": "Cherchez ou choisissez une destination ci-dessous pour voir le prix normal estimé.", "noHit": "Aucune destination trouvée. Essayez le calcul par distance (km).", "allDests": "Toutes les destinations ({n})", "kmTitle": "Calculer par distance", "kmPh": "km", "kmBtn": "Calculer cette distance", "kmNote": "Pour un lieu non listé, saisissez la distance en km. Péages exclus · tarif local standard", "kmChip": "Distance personnalisée", "kmSuggest": "Calculer pour une distance de {n} km", "nightLabel": "Majoration de nuit", "dayBtn": "☀️ Jour", "nightBtn": "🌙 Nuit", "nightOn": "Majoration de nuit {p}% appliquée", "nightNote": "Créneaux de nuit — Séoul·Incheon : 23h–02h 40 %, 22–23h et 02–04h 20 % · Gyeonggi : 23h–04h 30 % · Jeju : 23h–04h 20 %", "estTag": "[estimation]", "resTitle": "Total normal estimé", "meter": "Tarif compteur", "toll": "Péage (en plus)", "total": "Total", "base": "Prise en charge", "extra": "Tarif distance", "nightFee": "Majoration de nuit (+{p}%)", "outFee": "Majoration hors zone (+{p}%)", "meterSum": "Total compteur", "time": "Durée estimée", "dist": "Distance estimée", "aboutMin": "≈ {n} min", "aboutKm": "≈ {n} km", "tollBridge": "Péage : {name} {n} KRW (à la charge du passager · aller simple)", "tollNone": "Pas de péage", "tollNote": "Le péage réel varie selon l'itinéraire : pont Yeongjong 3 200 KRW · pont d'Incheon 2 000 KRW.", "over": "Si on vous demande beaucoup plus, c'est une arnaque. Signalez-le au 120 ou au 1330.", "rateNote": "Tarif : taxi standard {city} {base} KRW/{baseKm} km · {per} KRW/{perM} m · temps {timePer} KRW/{timeS} s", "longNote": "Tarif longue distance 20 km+ appliqué (120 KRW/126 m)", "outNote": "Hors zone commune de l'aéroport — majoration hors zone {p}% ajoutée", "freeNote": "Le prix réel varie selon le compteur, la circulation et l'itinéraire. Utilisez ceci comme référence du prix normal.", "checkTitle": "Contrôle anti-arnaque en 3 étapes", "checks": ["Avant de monter : au stand officiel. Refusez les rabatteurs et les forfaits — taxi au compteur seulement", "Au départ : vérifiez que le compteur est enclenché", "À l'arrivée : demandez toujours un reçu avec le numéro du véhicule"], "reportTitle": "Signaler un prix abusif ou un problème", "reportSub": "Ne payez pas un prix excessif sur place — signalez-le aux numéros ci-dessous.", "report120": "Dasan Call Center · assistance en langues étrangères (plaintes taxi Séoul)", "report1330": "Office du tourisme de Corée, hotline 24 h · traduction et plaintes touristiques", "report112": "Police · sollicitation illégale ou menaces", "appsTitle": "Applications officielles recommandées", "appsText": "Kakao T · Uber · TABA (l'appli taxi de Séoul pour les visiteurs étrangers) — l'estimation de l'appli est aussi une bonne référence.", "close": "Fermer", "airLong": {"icnt1": "Aéroport d'Incheon T1", "icnt2": "Aéroport d'Incheon T2", "gmp": "Aéroport de Gimpo", "cju": "Aéroport de Jeju"}, "cityName": {"seoul": "Séoul", "incheon": "Incheon", "gyeonggi": "Gyeonggi", "jeju": "Jeju"}, "gyStd": "Gyeonggi standard", "gyGa": "Gyeonggi type A", "gyNa": "Gyeonggi type B", "tollYj": "pont Yeongjong", "tollIc": "pont d'Incheon", "L": {"general": "Taxi standard (Séoul · Gyeonggi · Incheon)", "deluxe": "Taxi deluxe", "jumbo": "Grand taxi (9 places)", "intl": "Taxi international · smart (service en langues étrangères)", "reserve": "Taxi réservé", "seoul": "Taxi standard · vers Séoul", "incheon": "Taxi standard · vers Incheon", "gyeonggi": "Taxi standard · vers Gyeonggi (Bucheon·Gwangmyeong·Gimpo·Goyang)", "outside": "Taxi standard · autres régions (hors zone)", "deluxe2": "Taxi deluxe · grand (9 places)", "intl2": "Taxi international · smart", "gmpdom": "National — 1er étage, portes 6·8 → après le passage piéton", "gmpintl": "International — 1er étage, à côté de la porte 3", "gmpres": "Taxi réservé · Kakao T·Uber — National : 1er étage face aux portes 4–6 · International : 2e étage porte 1, 20 m à gauche", "cjugen": "1er étage porte 3 → après le passage piéton, stand de taxis", "cjuline": "Si des files séparées existent (centre de Jeju / Seogwipo·Seongsan), suivez la signalétique sur place"}}, "th": {"kicker": "🚕 แท็กซี่สนามบิน", "title": "จุดขึ้นแท็กซี่สนามบิน · เครื่องคิดเลขราคาเที่ยวป้องกันโดนโก่ง", "sub": "ตรวจสอบจุดขึ้นแท็กซี่ทางการของแต่ละสนามบินและราคาปกติถึงปลายทางล่วงหน้า เพื่อป้องกันการโก่งราคา", "warn": "ห้ามตามคนชักชวนในอาคารผู้โดยสารเด็ดขาด! ใช้จุดขึ้นแท็กซี่ทางการและแท็กซี่มิเตอร์เท่านั้น", "airLabel": "เลือกสนามบิน · อาคาร", "air": {"icnt1": "อินชอน T1", "icnt2": "อินชอน T2", "gmp": "กิมโป", "cju": "เชจู"}, "standTitle": "จุดขึ้นแท็กซี่ทางการ", "standNote": "ด้านนอกชั้น 1 ห้องผู้โดยสารขาเข้า · แหล่งที่มา: การท่าอากาศยานอินชอน·การท่าอากาศยานเกาหลี (ตรวจ ธ.ค. 2026)", "fareB": "เริ่มต้น {n} วอน", "destTitle": "ค้นหาปลายทาง", "destPh": "ชื่อปลายทาง (เช่น เมียงดง, คังนัม, ศาลากลางเชจู)", "destHint": "ค้นหาหรือเลือกปลายทางด้านล่างเพื่อดูราคาปกติโดยประมาณ", "noHit": "ไม่พบปลายทางที่ตรงกัน ลองคำนวณตามระยะทาง (km)", "allDests": "ดูปลายทางทั้งหมด ({n} แห่ง)", "kmTitle": "คำนวณตามระยะทาง", "kmPh": "km", "kmBtn": "คำนวณระยะนี้", "kmNote": "สำหรับที่ไม่อยู่ในรายการ ใส่ระยะทาง (km) · ไม่รวมค่าทาง · อัตราพื้นฐานท้องถิ่น", "kmChip": "ระยะทางเอง", "kmSuggest": "คำนวณระยะทาง {n} km", "nightLabel": "ค่าธรรมเนียมกลางคืน", "dayBtn": "☀️ กลางวัน", "nightBtn": "🌙 กลางคืน", "nightOn": "คิดค่าธรรมเนียมกลางคืน {p}%", "nightNote": "ช่วงกลางคืน — โซล·อินชอน: 23:00–02:00 40%, 22–23 & 02–04 น. 20% · คยองกี: 23:00–04:00 30% · เชจู: 23:00–04:00 20%", "estTag": "[ประมาณการ]", "resTitle": "ราคารวมปกติโดยประมาณ", "meter": "ค่าแท็กซี่มิเตอร์", "toll": "ค่าทาง (แยก)", "total": "รวม", "base": "ค่าเริ่มต้น", "extra": "ค่าตามระยะทาง", "nightFee": "ค่าธรรมเนียมกลางคืน (+{p}%)", "outFee": "ค่าธรรมเนียมนอกเขต (+{p}%)", "meterSum": "รวมมิเตอร์", "time": "เวลาที่ใช้โดยประมาณ", "dist": "ระยะทางโดยประมาณ", "aboutMin": "ประมาณ {n} นาที", "aboutKm": "ประมาณ {n} km", "tollBridge": "ค่าทาง: {name} {n} วอน (ผู้โดยสารจ่ายจริง · เที่ยวเดียว)", "tollNone": "ไม่มีค่าทาง", "tollNote": "ค่าทางจริงขึ้นอยู่กับเส้นทาง: สะพานยองจง 3,200 วอน · สะพานอินชอน 2,000 วอน", "over": "ถ้าเรียกมากกว่านี้มากถือว่าโก่งราคา แจ้ง 120 หรือ 1330", "rateNote": "อัตรา: แท็กซี่ขนาดกลาง {city} {base} วอน/{baseKm} km · {per} วอน/{perM} ม. · เวลา {timePer} วอน/{timeS} วิ", "longNote": "คิดค่าโดยสารระยะไกล 20km+ (120 วอน/126 ม.)", "outNote": "อยู่นอกเขตกิจการร่วมของสนามบิน — บวกค่าธรรมเนียมนอกเขต {p}%", "freeNote": "ราคาจริงขึ้นอยู่กับมิเตอร์ การจราจร และเส้นทาง ใช้ตัวเลขนี้เป็นเกณฑ์ราคาปกติ", "checkTitle": "เช็ก 3 ขั้นตอนกันโดนโก่ง", "checks": ["ก่อนขึ้น: ขึ้นที่จุดทางการ ปฏิเสธคนชักชวนและราคาเหมา ใช้แท็กซี่มิเตอร์เท่านั้น", "ตอนออกตัว: ตรวจว่ามิเตอร์เริ่มทำงาน", "ตอนลงรถ: รับใบเสร็จที่มีเลขทะเบียนรถเสมอ"], "reportTitle": "ร้องเรียนค่าโดยสารไม่เป็นธรรม", "reportSub": "ถ้าถูกเรียกเงินสูงเกิน อย่าจ่ายตรงนั้น ให้แจ้งเบอร์ด้านล่าง", "report120": "ดาซันคอลเซ็นเตอร์ · มีล่ามภาษาต่างประเทศ (ร้องเรียนแท็กซี่โซล)", "report1330": "องค์การการท่องเที่ยวเกาหลี สายด่วน 24 ชม. · ล่ามและร้องเรียนด้านการท่องเที่ยว", "report112": "ตำรวจ · คนชักชวนผิดกฎหมาย/ข่มขู่", "appsTitle": "แอปเรียกรถทางการที่แนะนำ", "appsText": "Kakao T · Uber · TABA (แอปแท็กซี่สำหรับชาวต่างชาติในโซล) — ราคาประมาณในแอปใช้เป็นเกณฑ์ได้เช่นกัน", "close": "ปิด", "airLong": {"icnt1": "สนามบินอินชอน T1", "icnt2": "สนามบินอินชอน T2", "gmp": "สนามบินกิมโป", "cju": "สนามบินเชจู"}, "cityName": {"seoul": "โซล", "incheon": "อินชอน", "gyeonggi": "คยองกี", "jeju": "เชจู"}, "gyStd": "คยองกี มาตรฐาน", "gyGa": "คยองกี แบบ A", "gyNa": "คยองกี แบบ B", "tollYj": "สะพานยองจง", "tollIc": "สะพานอินชอน", "L": {"general": "แท็กซี่ทั่วไป (โซล·คยองกี·อินชอน)", "deluxe": "แท็กซี่โมบอม (ระดับดี)", "jumbo": "แท็กซี่ขนาดใหญ่ (9 ที่นั่ง)", "intl": "แท็กซี่อินเตอร์เนชันแนล·สมาร์ท (บริการภาษาต่างประเทศ)", "reserve": "แท็กซี่สำรอง", "seoul": "แท็กซี่ทั่วไป · ฝั่งโซล", "incheon": "แท็กซี่ทั่วไป · ฝั่งอินชอน", "gyeonggi": "แท็กซี่ทั่วไป · ฝั่งคยองกี (บูชอน·ควังมยอง·กิมโป·โคยาง)", "outside": "แท็กซี่ทั่วไป · ต่างเขต (นอกเขต)", "deluxe2": "แท็กซี่โมบอม·ขนาดใหญ่ (9 ที่นั่ง)", "intl2": "แท็กซี่อินเตอร์เนชันแนล·สมาร์ท", "gmpdom": "ในประเทศ — ชั้น 1 ประตู 6·8 → ข้ามทางม้าลาย", "gmpintl": "ระหว่างประเทศ — ชั้น 1 ข้างประตู 3", "gmpres": "แท็กซี่สำรอง·Kakao T·Uber — ในประเทศ ชั้น 1 ตรงข้ามประตู 4–6 · ระหว่างประเทศ ชั้น 2 ประตู 1 ซ้าย 20 ม.", "cjugen": "ชั้น 1 ประตู 3 → ข้ามทางม้าลายถึงจุดขึ้นแท็กซี่", "cjuline": "หากมีการแยกคิว ฝั่งตัวเมืองเชจู / ซอกวีโพ·ซองซาน ให้ทำตามป้ายในสถานที่"}}, "vi": {"kicker": "🚕 Taxi sân bay", "title": "Điểm đón taxi sân bay · Máy tính cước chống chặt chém", "sub": "Xem trước điểm đón taxi chính thức của từng sân bay và mức giá bình thường tới điểm đến để tránh bị chặt chém.", "warn": "Tuyệt đối không đi theo người mời chào trong nhà ga! Hãy dùng điểm đón taxi chính thức và taxi có đồng hồ.", "airLabel": "Chọn sân bay · nhà ga", "air": {"icnt1": "Incheon T1", "icnt2": "Incheon T2", "gmp": "Gimpo", "cju": "Jeju"}, "standTitle": "Điểm đón taxi chính thức", "standNote": "Ngoài sảnh đến tầng 1 · Nguồn: hướng dẫn chính thức của Incheon Airport & Korea Airports Corp. (kiểm tra 12/2026)", "fareB": "Giá mở cửa {n} won", "destTitle": "Tìm điểm đến", "destPh": "Tên điểm đến (vd: Myeongdong, Gangnam, Tòa thị chính Jeju)", "destHint": "Tìm hoặc chọn điểm đến bên dưới để xem mức giá ước tính bình thường.", "noHit": "Không tìm thấy điểm đến. Hãy thử tính theo khoảng cách (km).", "allDests": "Xem tất cả điểm đến ({n} nơi)", "kmTitle": "Tính theo khoảng cách", "kmPh": "km", "kmBtn": "Tính khoảng cách này", "kmNote": "Địa điểm không có trong danh sách: nhập khoảng cách (km). Chưa gồm phí đường · giá chuẩn địa phương", "kmChip": "Khoảng cách tự nhập", "kmSuggest": "Tính cho khoảng cách {n} km", "nightLabel": "Phụ phí ban đêm", "dayBtn": "☀️ Ban ngày", "nightBtn": "🌙 Ban đêm", "nightOn": "Áp dụng phụ phí ban đêm {p}%", "nightNote": "Khung giờ đêm — Seoul·Incheon: 23:00–02:00 40%, 22–23 & 02–04 20% · Gyeonggi: 23:00–04:00 30% · Jeju: 23:00–04:00 20%", "estTag": "[ước tính]", "resTitle": "Tổng giá bình thường ước tính", "meter": "Tiền đồng hồ", "toll": "Phí đường (riêng)", "total": "Tổng cộng", "base": "Giá mở cửa", "extra": "Phí theo km", "nightFee": "Phụ phí ban đêm (+{p}%)", "outFee": "Phụ phí ngoài khu vực (+{p}%)", "meterSum": "Tổng đồng hồ", "time": "Thời gian ước tính", "dist": "Khoảng cách ước tính", "aboutMin": "≈ {n} phút", "aboutKm": "≈ {n} km", "tollBridge": "Phí đường: {name} {n} won (khách trả · một chiều)", "tollNone": "Không có phí đường", "tollNote": "Phí đường thực tế thay đổi theo lộ trình: cầu Yeongjong 3.200 won · cầu Incheon 2.000 won.", "over": "Nếu bị đòi cao hơn nhiều, đó là chặt chém. Hãy báo 120 hoặc 1330.", "rateNote": "Biểu giá: taxi trung {city} {base} won/{baseKm} km · {per} won/{perM} m · thời gian {timePer} won/{timeS} giây", "longNote": "Áp dụng giá đường dài từ 20 km (120 won/126 m)", "outNote": "Ngoài khu vực chung của sân bay — cộng phụ phí ngoài khu vực {p}%", "freeNote": "Cước thực tế tùy đồng hồ, giao thông và lộ trình. Hãy dùng mức này làm mốc giá bình thường.", "checkTitle": "3 bước kiểm tra chống chặt chém", "checks": ["Trước khi lên: dùng điểm đón chính thức. Từ chối người mời chào và giá thỏa thuận — chỉ đi taxi có đồng hồ", "Khi xuất phát: kiểm tra đồng hồ đã bật", "Khi xuống xe: luôn lấy hóa đơn có biển số xe"], "reportTitle": "Báo cáo cước vô lý · khiếu nại", "reportSub": "Nếu bị đòi phí quá cao, đừng trả ngay — hãy báo cho các số dưới đây.", "report120": "Tổng đài Dasan · hỗ trợ phiên dịch tiếng nước ngoài (khiếu nại taxi Seoul)", "report1330": "Tổng cục Du lịch Hàn Quốc · hotline 24h phiên dịch & khiếu nại du lịch", "report112": "Cảnh sát · mời chào trái phép hoặc đe dọa", "appsTitle": "Ứng dụng gọi xe chính thức nên dùng", "appsText": "Kakao T · Uber · TABA (ứng dụng taxi cho khách nước ngoài tại Seoul) — giá ước tính trên ứng dụng cũng là mốc tham khảo tốt.", "close": "Đóng", "airLong": {"icnt1": "Sân bay Incheon T1", "icnt2": "Sân bay Incheon T2", "gmp": "Sân bay Gimpo", "cju": "Sân bay Jeju"}, "cityName": {"seoul": "Seoul", "incheon": "Incheon", "gyeonggi": "Gyeonggi", "jeju": "Jeju"}, "gyStd": "Gyeonggi chuẩn", "gyGa": "Gyeonggi loại A", "gyNa": "Gyeonggi loại B", "tollYj": "cầu Yeongjong", "tollIc": "cầu Incheon", "L": {"general": "Taxi thường (Seoul · Gyeonggi · Incheon)", "deluxe": "Taxi cao cấp (mobeom)", "jumbo": "Taxi cỡ lớn (9 chỗ)", "intl": "Taxi quốc tế · thông minh (phục vụ ngoại ngữ)", "reserve": "Taxi đặt trước", "seoul": "Taxi thường · hướng Seoul", "incheon": "Taxi thường · hướng Incheon", "gyeonggi": "Taxi thường · hướng Gyeonggi (Bucheon·Gwangmyeong·Gimpo·Goyang)", "outside": "Taxi thường · khu vực khác (ngoài khu)", "deluxe2": "Taxi cao cấp · cỡ lớn (9 chỗ)", "intl2": "Taxi quốc tế · thông minh", "gmpdom": "Nội địa — Tầng 1 cổng 6·8 → qua vạch sang đường", "gmpintl": "Quốc tế — Tầng 1 cạnh cổng 3", "gmpres": "Taxi đặt trước · Kakao T·Uber — Nội địa: Tầng 1 đối diện cửa 4–6 · Quốc tế: Tầng 2 cổng 1, bên trái 20 m", "cjugen": "Tầng 1 cổng 3 → qua vạch sang đường là điểm đón taxi", "cjuline": "Nếu có hàng riêng cho hướng trung tâm Jeju / Seogwipo·Seongsan, hãy làm theo biển chỉ dẫn tại chỗ"}}, "de": {"kicker": "🚕 Flughafen-Taxi", "title": "Taxistände am Flughafen · Preisrechner gegen Abzocke", "sub": "Prüfe vor der Fahrt den offiziellen Taxistand je Flughafen und den normalen geschätzten Preis zu deinem Ziel — so wirst du nicht abgezockt.", "warn": "Folge niemals Schleppern im Terminal! Nutze nur den offiziellen Taxistand und ein Taxi mit Taxameter.", "airLabel": "Flughafen · Terminal wählen", "air": {"icnt1": "Incheon T1", "icnt2": "Incheon T2", "gmp": "Gimpo", "cju": "Jeju"}, "standTitle": "Offizieller Taxistand", "standNote": "Außerhalb der Ankunftshalle (1. OG) · Quelle: offizielle Hinweise von Incheon Airport & Korea Airports Corp. (geprüft Dez. 2026)", "fareB": "Grundpreis {n} Won", "destTitle": "Ziel suchen", "destPh": "Zielort (z. B. Myeongdong, Gangnam, Rathaus Jeju)", "destHint": "Suche oder wähle unten ein Ziel – dann erscheint der normale geschätzte Preis.", "noHit": "Kein Ziel gefunden. Versuche die Berechnung nach Entfernung (km).", "allDests": "Alle Ziele anzeigen ({n})", "kmTitle": "Nach Entfernung berechnen", "kmPh": "km", "kmBtn": "Diese Entfernung berechnen", "kmNote": "Für Orte nicht in der Liste: Entfernung in km eingeben. Ohne Maut · lokaler Grundtarif", "kmChip": "Eigene Entfernung", "kmSuggest": "Für {n} km berechnen", "nightLabel": "Nachtzuschlag", "dayBtn": "☀️ Tagsüber", "nightBtn": "🌙 Nachts", "nightOn": "Nachtzuschlag {p} % berechnet", "nightNote": "Nachtzeiten — Seoul·Incheon: 23:00–02:00 40 %, 22–23 & 02–04 Uhr 20 % · Gyeonggi: 23:00–04:00 30 % · Jeju: 23:00–04:00 20 %", "estTag": "[Schätzung]", "resTitle": "Normaler geschätzter Gesamtpreis", "meter": "Taxameter-Fahrpreis", "toll": "Maut (extra)", "total": "Gesamt", "base": "Grundpreis", "extra": "Streckenpreis", "nightFee": "Nachtzuschlag (+{p} %)", "outFee": "Zuschlag außerhalb des Gebiets (+{p} %)", "meterSum": "Taxameter-Summe", "time": "Geschätzte Dauer", "dist": "Geschätzte Entfernung", "aboutMin": "ca. {n} Min.", "aboutKm": "ca. {n} km", "tollBridge": "Maut: {name} {n} Won (zahlt der Fahrgast · einfache Fahrt)", "tollNone": "Keine Maut", "tollNote": "Die tatsächliche Maut hängt von der Route ab: Yeongjong-Brücke 3.200 Won · Incheon-Brücke 2.000 Won.", "over": "Wird deutlich mehr verlangt, ist es Abzocke. Melde es unter 120 oder 1330.", "rateNote": "Tarif: {city} Standardtaxi {base} Won/{baseKm} km · {per} Won/{perM} m · Zeit {timePer} Won/{timeS} s", "longNote": "Langstreckentarif ab 20 km (120 Won/126 m) angewendet", "outNote": "Außerhalb des gemeinsamen Flughafengebiets — {p} % Gebietszuschlag berechnet", "freeNote": "Der echte Preis hängt von Taxameter, Verkehr und Route ab. Nutze dies als Orientierung für den Normalpreis.", "checkTitle": "3-Schritte-Check gegen Abzocke", "checks": ["Vor der Fahrt: nur am offiziellen Stand einsteigen. Schlepper und Festpreise ablehnen – nur Taxi mit Taxameter", "Bei der Abfahrt: prüfen, ob der Taxameter läuft", "Bei der Ankunft: immer eine Quittung mit Fahrzeugnummer verlangen"], "reportTitle": "Überhöhte Preise melden & Beschwerden", "reportSub": "Zahle einen überhöhten Preis nicht sofort – melde ihn unter den untenstehenden Nummern.", "report120": "Dasan Call Center · Fremdsprachenhilfe (Taxi-Beschwerden Seoul)", "report1330": "Korea Tourism Organization, 24-h-Hotline · Dolmetsch & Tourismusbeschwerden", "report112": "Polizei · illegales Anwerben oder Drohungen", "appsTitle": "Empfohlene offizielle Apps", "appsText": "Kakao T · Uber · TABA (Seouls Taxi-App für ausländische Gäste) – auch die Schätzung der App ist eine gute Orientierung.", "close": "Schließen", "airLong": {"icnt1": "Flughafen Incheon T1", "icnt2": "Flughafen Incheon T2", "gmp": "Flughafen Gimpo", "cju": "Flughafen Jeju"}, "cityName": {"seoul": "Seoul", "incheon": "Incheon", "gyeonggi": "Gyeonggi", "jeju": "Jeju"}, "gyStd": "Gyeonggi Standard", "gyGa": "Gyeonggi Typ A", "gyNa": "Gyeonggi Typ B", "tollYj": "Yeongjong-Brücke", "tollIc": "Incheon-Brücke", "L": {"general": "Normales Taxi (Seoul · Gyeonggi · Incheon)", "deluxe": "Deluxe-Taxi", "jumbo": "Großraumtaxi (9 Sitze)", "intl": "Internationales · Smart-Taxi (Fremdsprachenservice)", "reserve": "Vorbestelltes Taxi", "seoul": "Normales Taxi · Richtung Seoul", "incheon": "Normales Taxi · Richtung Incheon", "gyeonggi": "Normales Taxi · Richtung Gyeonggi (Bucheon·Gwangmyeong·Gimpo·Goyang)", "outside": "Normales Taxi · andere Regionen (außerhalb)", "deluxe2": "Deluxe- · Großraumtaxi (9 Sitze)", "intl2": "Internationales · Smart-Taxi", "gmpdom": "Inland — 1. OG, Ausgänge 6·8 → über den Zebrastreifen", "gmpintl": "International — 1. OG neben Ausgang 3", "gmpres": "Vorbestelltes Taxi · Kakao T·Uber — Inland: 1. OG gegenüber Ausgängen 4–6 · International: 2. OG Ausgang 1, 20 m links", "cjugen": "1. OG Ausgang 3 → über den Zebrastreifen zum Taxistand", "cjuline": "Falls es getrennte Reihen gibt (Stadt Jeju / Seogwipo·Seongsan), folge den Schildern vor Ort"}}, "it": {"kicker": "🚕 Taxi aeroporto", "title": "Postazioni taxi in aeroporto · Calcolatore tariffe anti-truffa", "sub": "Controlla in anticipo la postazione ufficiale di ogni aeroporto e il prezzo normale stimato fino alla destinazione, per evitare fregature.", "warn": "Non seguire mai gli adescatori dentro il terminal! Usa solo la postazione ufficiale e un taxi con tassametro.", "airLabel": "Scegli aeroporto · terminal", "air": {"icnt1": "Incheon T1", "icnt2": "Incheon T2", "gmp": "Gimpo", "cju": "Jeju"}, "standTitle": "Postazione taxi ufficiale", "standNote": "Fuori dalla sala arrivi al 1° piano · Fonte: guide ufficiali di Incheon Airport e Korea Airports Corp. (verificato dic. 2026)", "fareB": "Corsa iniziale {n} won", "destTitle": "Cerca destinazione", "destPh": "Destinazione (es. Myeongdong, Gangnam, municipio di Jeju)", "destHint": "Cerca o scegli una destinazione qui sotto per vedere il prezzo normale stimato.", "noHit": "Nessuna destinazione trovata. Prova il calcolo per distanza (km).", "allDests": "Tutte le destinazioni ({n})", "kmTitle": "Calcola per distanza", "kmPh": "km", "kmBtn": "Calcola questa distanza", "kmNote": "Per luoghi non in elenco inserisci la distanza in km. Pedaggi esclusi · tariffa locale standard", "kmChip": "Distanza personale", "kmSuggest": "Calcola per {n} km", "nightLabel": "Maggiorazione notturna", "dayBtn": "☀️ Diurno", "nightBtn": "🌙 Notturno", "nightOn": "Maggiorazione notturna {p}% applicata", "nightNote": "Fasce notturne — Seul·Incheon: 23:00–02:00 40%, 22–23 e 02–04 20% · Gyeonggi: 23:00–04:00 30% · Jeju: 23:00–04:00 20%", "estTag": "[stima]", "resTitle": "Totale normale stimato", "meter": "Tariffa tassametro", "toll": "Pedaggio (a parte)", "total": "Totale", "base": "Corsa iniziale", "extra": "Tariffa distanza", "nightFee": "Maggiorazione notturna (+{p}%)", "outFee": "Maggiorazione fuori zona (+{p}%)", "meterSum": "Totale tassametro", "time": "Tempo stimato", "dist": "Distanza stimata", "aboutMin": "≈ {n} min", "aboutKm": "≈ {n} km", "tollBridge": "Pedaggio: {name} {n} won (a carico del passeggero · andata)", "tollNone": "Nessun pedaggio", "tollNote": "Il pedaggio reale varia in base al percorso: ponte Yeongjong 3.200 won · ponte di Incheon 2.000 won.", "over": "Se ti chiedono molto di più, è una truffa. Segnalalo al 120 o al 1330.", "rateNote": "Tariffa: taxi standard {city} {base} won/{baseKm} km · {per} won/{perM} m · tempo {timePer} won/{timeS} s", "longNote": "Applicata tariffa lunga percorrenza 20 km+ (120 won/126 m)", "outNote": "Fuori dalla zona comune dell'aeroporto — aggiunta maggiorazione fuori zona {p}%", "freeNote": "Il prezzo reale varia con tassametro, traffico e percorso. Usa questo come riferimento del prezzo normale.", "checkTitle": "Controllo anti-truffa in 3 passi", "checks": ["Prima di salire: usa la postazione ufficiale. Rifiuta adescatori e prezzi fissi — solo taxi con tassametro", "Alla partenza: verifica che il tassametro sia acceso", "All'arrivo: chiedi sempre la ricevuta con il numero del veicolo"], "reportTitle": "Segnala prezzi ingiusti o problemi", "reportSub": "Se ti chiedono un prezzo eccessivo non pagare sul posto: segnalalo ai numeri qui sotto.", "report120": "Dasan Call Center · supporto in lingue straniere (reclami taxi Seul)", "report1330": "Korea Tourism Organization, hotline 24h · interpretariato e segnalazioni turistiche", "report112": "Polizia · adescamento illegale o minacce", "appsTitle": "App ufficiali consigliate", "appsText": "Kakao T · Uber · TABA (l'app taxi di Seul per visitatori stranieri) — anche la stima dell'app è un buon riferimento.", "close": "Chiudi", "airLong": {"icnt1": "Aeroporto di Incheon T1", "icnt2": "Aeroporto di Incheon T2", "gmp": "Aeroporto di Gimpo", "cju": "Aeroporto di Jeju"}, "cityName": {"seoul": "Seul", "incheon": "Incheon", "gyeonggi": "Gyeonggi", "jeju": "Jeju"}, "gyStd": "Gyeonggi standard", "gyGa": "Gyeonggi tipo A", "gyNa": "Gyeonggi tipo B", "tollYj": "ponte Yeongjong", "tollIc": "ponte di Incheon", "L": {"general": "Taxi standard (Seul · Gyeonggi · Incheon)", "deluxe": "Taxi deluxe", "jumbo": "Taxi grande (9 posti)", "intl": "Taxi internazionale · smart (servizio in lingue straniere)", "reserve": "Taxi prenotato", "seoul": "Taxi standard · direzione Seul", "incheon": "Taxi standard · direzione Incheon", "gyeonggi": "Taxi standard · direzione Gyeonggi (Bucheon·Gwangmyeong·Gimpo·Goyang)", "outside": "Taxi standard · altre regioni (fuori zona)", "deluxe2": "Taxi deluxe · grande (9 posti)", "intl2": "Taxi internazionale · smart", "gmpdom": "Nazionale — 1° piano, uscite 6·8 → attraversato il passaggio pedonale", "gmpintl": "Internazionale — 1° piano accanto all'uscita 3", "gmpres": "Taxi prenotato · Kakao T·Uber — Nazionale: 1° piano di fronte alle uscite 4–6 · Internazionale: 2° piano uscita 1, 20 m a sinistra", "cjugen": "1° piano uscita 3 → attraversato il passaggio pedonale si trova la postazione taxi", "cjuline": "Se ci sono code separate (centro di Jeju / Seogwipo·Seongsan), segui la segnaletica in loco"}}, "ru": {"kicker": "🚕 Такси в аэропорту", "title": "Стоянки такси в аэропортах · Калькулятор честной цены", "sub": "Заранее проверьте официальную стоянку такси в аэропорту и нормальную примерную цену до пункта назначения — чтобы не переплатить.", "warn": "Никогда не идите за зазывалами в терминале! Пользуйтесь только официальной стоянкой такси и машиной со счётчиком.", "airLabel": "Выберите аэропорт · терминал", "air": {"icnt1": "Инчхон T1", "icnt2": "Инчхон T2", "gmp": "Кимпхо", "cju": "Чеджу"}, "standTitle": "Официальная стоянка такси", "standNote": "Снаружи зала прилёта, 1-й этаж · Источник: официальные данные Incheon Airport и Korea Airports Corp. (проверено декабрь 2026)", "fareB": "Посадка {n} вон", "destTitle": "Поиск пункта назначения", "destPh": "Название места (напр. Мёндон, Каннам, мэрия Чеджу)", "destHint": "Найдите или выберите пункт назначения ниже — появится нормальная примерная цена.", "noHit": "Ничего не найдено. Попробуйте расчёт по расстоянию (км).", "allDests": "Все направления ({n})", "kmTitle": "Расчёт по расстоянию", "kmPh": "км", "kmBtn": "Рассчитать это расстояние", "kmNote": "Для мест не из списка введите расстояние в км. Без платных дорог · базовый местный тариф", "kmChip": "Своё расстояние", "kmSuggest": "Расчёт на расстояние {n} км", "nightLabel": "Ночная надбавка", "dayBtn": "☀️ Днём", "nightBtn": "🌙 Ночью", "nightOn": "Ночная надбавка {p}% применена", "nightNote": "Ночные интервалы — Сеул·Инчхон: 23:00–02:00 40%, 22–23 и 02–04 ч 20% · Кёнги: 23:00–04:00 30% · Чеджу: 23:00–04:00 20%", "estTag": "[оценка]", "resTitle": "Обычная примерная сумма", "meter": "По счётчику", "toll": "Платная дорога (отдельно)", "total": "Итого", "base": "Посадка", "extra": "Оплата за расстояние", "nightFee": "Ночная надбавка (+{p}%)", "outFee": "Надбавка за пределами зоны (+{p}%)", "meterSum": "Итого по счётчику", "time": "Примерное время", "dist": "Примерное расстояние", "aboutMin": "≈ {n} мин", "aboutKm": "≈ {n} км", "tollBridge": "Платно: {name} {n} вон (платит пассажир · в одну сторону)", "tollNone": "Без платных дорог", "tollNote": "Фактическая плата зависит от маршрута: мост Ёнчжон 3 200 вон · мост Инчхон 2 000 вон.", "over": "Если просят намного больше — это обман. Сообщите по 120 или 1330.", "rateNote": "Тариф: обычное такси {city} {base} вон/{baseKm} км · {per} вон/{perM} м · время {timePer} вон/{timeS} с", "longNote": "Применён тариф дальних поездок 20 км+ (120 вон/126 м)", "outNote": "Вне общей зоны аэропорта — добавлена надбавка {p}%", "freeNote": "Реальная цена зависит от счётчика, трафика и маршрута. Используйте это как ориентир нормальной цены.", "checkTitle": "Проверка в 3 шага против обмана", "checks": ["До посадки: только официальная стоянка. Откажитесь от зазывал и фиксированной цены — только такси со счётчиком", "При отправлении: убедитесь, что счётчик включён", "По прибытии: обязательно возьмите чек с номером машины"], "reportTitle": "Жалоба на завышенную цену", "reportSub": "Не платите завышенную цену на месте — сообщите по номерам ниже.", "report120": "Dasan Call Center · помощь на иностранных языках (жалобы на такси Сеула)", "report1330": "Организация туризма Кореи, круглосуточная линия · перевод и жалобы", "report112": "Полиция · незаконное зазывание или угрозы", "appsTitle": "Официальные приложения такси", "appsText": "Kakao T · Uber · TABA (такси-приложение Сеула для иностранцев) — оценка в приложении тоже хороший ориентир.", "close": "Закрыть", "airLong": {"icnt1": "Аэропорт Инчхон T1", "icnt2": "Аэропорт Инчхон T2", "gmp": "Аэропорт Кимпхо", "cju": "Аэропорт Чеджу"}, "cityName": {"seoul": "Сеул", "incheon": "Инчхон", "gyeonggi": "Кёнги", "jeju": "Чеджу"}, "gyStd": "Кёнги стандарт", "gyGa": "Кёнги тип A", "gyNa": "Кёнги тип B", "tollYj": "мост Ёнчжон", "tollIc": "мост Инчхон", "L": {"general": "Обычное такси (Сеул · Кёнги · Инчхон)", "deluxe": "Такси делюкс (мобом)", "jumbo": "Большое такси (9 мест)", "intl": "Международное · смарт-такси (обслуживание на иностранных языках)", "reserve": "Такси по предзаказу", "seoul": "Обычное такси · в сторону Сеула", "incheon": "Обычное такси · в сторону Инчхона", "gyeonggi": "Обычное такси · в сторону Кёнги (Пучхон·Кванмён·Кимпхо·Коян)", "outside": "Обычное такси · другие регионы (вне зоны)", "deluxe2": "Такси делюкс · большое (9 мест)", "intl2": "Международное · смарт-такси", "gmpdom": "Внутренние — 1-й этаж, выходы 6·8 → через пешеходный переход", "gmpintl": "Международные — 1-й этаж рядом с выходом 3", "gmpres": "Такси по предзаказу · Kakao T·Uber — Внутренние: 1-й этаж напротив выходов 4–6 · Международные: 2-й этаж выход 1, 20 м налево", "cjugen": "1-й этаж, выход 3 → через пешеходный переход к стоянке такси", "cjuline": "Если очередь разделена (центр Чеджу / Согвипхо·Сонсан), следуйте указателям на месте"}}};
+  var TAXI_DESTS = [{"id": "myeongdong", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5636, "lon": 126.985, "n": {"ko": "명동", "en": "Myeongdong", "ja": "明洞", "zh": "明洞", "fr": "Myeongdong", "th": "เมียงดง", "vi": "Myeongdong", "de": "Myeongdong", "it": "Myeongdong", "ru": "Мёндон"}}, {"id": "seoulstation", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5547, "lon": 126.9707, "n": {"ko": "서울역", "en": "Seoul Station", "ja": "ソウル駅", "zh": "首尔站", "fr": "Gare de Séoul", "th": "สถานีโซล", "vi": "Ga Seoul", "de": "Bahnhof Seoul", "it": "Stazione di Seoul", "ru": "Сеул (вокзал)"}}, {"id": "hongdae", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5573, "lon": 126.9237, "n": {"ko": "홍대입구", "en": "Hongdae", "ja": "弘大入口", "zh": "弘大入口", "fr": "Hongdae", "th": "ฮงแด", "vi": "Hongdae", "de": "Hongdae", "it": "Hongdae", "ru": "Хондэ"}}, {"id": "gangnam", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.4979, "lon": 127.0276, "n": {"ko": "강남역", "en": "Gangnam Station", "ja": "江南駅", "zh": "江南站", "fr": "Station Gangnam", "th": "สถานีคังนัม", "vi": "Ga Gangnam", "de": "Bahnhof Gangnam", "it": "Stazione Gangnam", "ru": "Каннам (станция)"}}, {"id": "jamsil", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5133, "lon": 127.1001, "n": {"ko": "잠실 (롯데월드)", "en": "Jamsil (Lotte World)", "ja": "蚕室（ロッテワールド）", "zh": "蚕室（乐天世界）", "fr": "Jamsil (Lotte World)", "th": "ชัมซิล (ล็อตเต้เวิลด์)", "vi": "Jamsil (Lotte World)", "de": "Jamsil (Lotte World)", "it": "Jamsil (Lotte World)", "ru": "Чамсиль (Лотте Ворлд)"}}, {"id": "itaewon", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5345, "lon": 126.9946, "n": {"ko": "이태원", "en": "Itaewon", "ja": "梨泰院", "zh": "梨泰院", "fr": "Itaewon", "th": "อีแทวอน", "vi": "Itaewon", "de": "Itaewon", "it": "Itaewon", "ru": "Итэвон"}}, {"id": "dongdaemun", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5665, "lon": 127.0092, "n": {"ko": "동대문 (DDP)", "en": "Dongdaemun (DDP)", "ja": "東大門（DDP）", "zh": "东大门（DDP）", "fr": "Dongdaemun (DDP)", "th": "ทงแดมุน (DDP)", "vi": "Dongdaemun (DDP)", "de": "Dongdaemun (DDP)", "it": "Dongdaemun (DDP)", "ru": "Тондэмун (DDP)"}}, {"id": "songdo", "grp": "metro", "region": "incheon", "joint": true, "toll": 2000, "lat": 37.3894, "lon": 126.6432, "n": {"ko": "인천 송도", "en": "Songdo, Incheon", "ja": "仁川 松島", "zh": "仁川 松岛", "fr": "Songdo (Incheon)", "th": "ซงโด (อินชอน)", "vi": "Songdo (Incheon)", "de": "Songdo (Incheon)", "it": "Songdo (Incheon)", "ru": "Сондо (Инчхон)"}}, {"id": "gimpoair", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5586, "lon": 126.7944, "n": {"ko": "김포공항", "en": "Gimpo Airport", "ja": "金浦空港", "zh": "金浦机场", "fr": "Aéroport de Gimpo", "th": "สนามบินกิมโป", "vi": "Sân bay Gimpo", "de": "Flughafen Gimpo", "it": "Aeroporto di Gimpo", "ru": "Аэропорт Кимпхо"}}, {"id": "coex", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5115, "lon": 127.059, "n": {"ko": "코엑스 (삼성역)", "en": "COEX (Samseong)", "ja": "COEX（三成駅）", "zh": "COEX（三成站）", "fr": "COEX (Samseong)", "th": "COEX (ซัมซอง)", "vi": "COEX (Samseong)", "de": "COEX (Samseong)", "it": "COEX (Samseong)", "ru": "COEX (Самсон)"}}, {"id": "gwanghwamun", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.572, "lon": 126.9769, "n": {"ko": "광화문", "en": "Gwanghwamun", "ja": "光化門", "zh": "光化门", "fr": "Gwanghwamun", "th": "ควังฮวามุน", "vi": "Gwanghwamun", "de": "Gwanghwamun", "it": "Gwanghwamun", "ru": "Кванхвамун"}}, {"id": "yongsan", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5326, "lon": 126.9906, "n": {"ko": "용산역", "en": "Yongsan Station", "ja": "龍山駅", "zh": "龙山站", "fr": "Gare de Yongsan", "th": "สถานียงซาน", "vi": "Ga Yongsan", "de": "Bahnhof Yongsan", "it": "Stazione Yongsan", "ru": "Ёнсан (вокзал)"}}, {"id": "yeouido", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.5219, "lon": 126.9244, "n": {"ko": "여의도", "en": "Yeouido", "ja": "汝矣島", "zh": "汝矣岛", "fr": "Yeouido", "th": "ยออีโด", "vi": "Yeouido", "de": "Yeouido", "it": "Yeouido", "ru": "Ёыйдо"}}, {"id": "suseo", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.4874, "lon": 127.101, "n": {"ko": "수서역 (SRT)", "en": "Suseo Station (SRT)", "ja": "水西駅（SRT）", "zh": "水西站（SRT）", "fr": "Gare de Suseo (SRT)", "th": "สถานีซูซอ (SRT)", "vi": "Ga Suseo (SRT)", "de": "Bahnhof Suseo (SRT)", "it": "Stazione Suseo (SRT)", "ru": "Сусо (вокзал SRT)"}}, {"id": "nowon", "grp": "metro", "region": "seoul", "joint": true, "toll": 3200, "lat": 37.6542, "lon": 127.0568, "n": {"ko": "노원역", "en": "Nowon Station", "ja": "蘆原駅", "zh": "芦原站", "fr": "Station Nowon", "th": "สถานีโนวอน", "vi": "Ga Nowon", "de": "Bahnhof Nowon", "it": "Stazione Nowon", "ru": "Новон (станция)"}}, {"id": "incheoncity", "grp": "metro", "region": "incheon", "joint": true, "toll": 2000, "lat": 37.4563, "lon": 126.7052, "n": {"ko": "인천시청 (구월동)", "en": "Incheon City Hall (Guwol-dong)", "ja": "仁川市庁（クウォル洞）", "zh": "仁川市厅（九月洞）", "fr": "Mairie d'Incheon (Guwol-dong)", "th": "ศาลากลางอินชอน (คูวอลดง)", "vi": "Tòa thị chính Incheon (Guwol-dong)", "de": "Rathaus Incheon (Guwol-dong)", "it": "Municipio di Incheon (Guwol-dong)", "ru": "Мэрия Инчхона (Куоль-дон)"}}, {"id": "ilsan", "grp": "metro", "region": "gyeonggi", "joint": true, "toll": 3200, "lat": 37.676, "lon": 126.771, "n": {"ko": "일산 (고양)", "en": "Ilsan (Goyang)", "ja": "一山（高陽）", "zh": "一山（高阳）", "fr": "Ilsan (Goyang)", "th": "อิลซาน (โคยาง)", "vi": "Ilsan (Goyang)", "de": "Ilsan (Goyang)", "it": "Ilsan (Goyang)", "ru": "Ильсан (Коян)"}, "gtype": "std"}, {"id": "bucheon", "grp": "metro", "region": "gyeonggi", "joint": true, "toll": 3200, "lat": 37.5035, "lon": 126.766, "n": {"ko": "부천", "en": "Bucheon", "ja": "富川", "zh": "富川", "fr": "Bucheon", "th": "บูชอน", "vi": "Bucheon", "de": "Bucheon", "it": "Bucheon", "ru": "Пучхон"}, "gtype": "std"}, {"id": "uijeongbu", "grp": "metro", "region": "gyeonggi", "joint": false, "toll": 3200, "lat": 37.7381, "lon": 127.0337, "n": {"ko": "의정부", "en": "Uijeongbu", "ja": "議政府", "zh": "议政府", "fr": "Uijeongbu", "th": "อึยจองบู", "vi": "Uijeongbu", "de": "Uijeongbu", "it": "Uijeongbu", "ru": "Ыйджонбу"}, "gtype": "std"}, {"id": "yangju", "grp": "metro", "region": "gyeonggi", "joint": false, "toll": 3200, "lat": 37.8028, "lon": 127.1054, "n": {"ko": "양주 (옥정)", "en": "Yangju (Okjeong)", "ja": "楊州（玉井）", "zh": "杨州（玉井）", "fr": "Yangju (Okjeong)", "th": "ยังจู (อกจอง)", "vi": "Yangju (Okjeong)", "de": "Yangju (Okjeong)", "it": "Yangju (Okjeong)", "ru": "Янъджу (Окчон)"}, "gtype": "ga"}, {"id": "suwon", "grp": "metro", "region": "gyeonggi", "joint": false, "toll": 3200, "lat": 37.2636, "lon": 127.0286, "n": {"ko": "수원 (수원역)", "en": "Suwon (Suwon Station)", "ja": "水原（水原駅）", "zh": "水原（水原站）", "fr": "Suwon (gare de Suwon)", "th": "ซูวอน (สถานีซูวอน)", "vi": "Suwon (Ga Suwon)", "de": "Suwon (Bahnhof Suwon)", "it": "Suwon (Stazione di Suwon)", "ru": "Сувон (вокзал)"}, "gtype": "std"}, {"id": "pangyo", "grp": "metro", "region": "gyeonggi", "joint": false, "toll": 3200, "lat": 37.3948, "lon": 127.1112, "n": {"ko": "판교역", "en": "Pangyo Station", "ja": "板橋駅", "zh": "板桥站", "fr": "Station Pangyo", "th": "สถานีพันเกียว", "vi": "Ga Pangyo", "de": "Bahnhof Pangyo", "it": "Stazione Pangyo", "ru": "Пханкё (станция)"}, "gtype": "std"}, {"id": "everland", "grp": "metro", "region": "gyeonggi", "joint": false, "toll": 3200, "lat": 37.3205, "lon": 127.1035, "n": {"ko": "에버랜드 (용인)", "en": "Everland (Yongin)", "ja": "エバーランド（龍仁）", "zh": "爱宝乐园（龙仁）", "fr": "Everland (Yongin)", "th": "เอเวอร์แลนด์ (ยงอิน)", "vi": "Everland (Yongin)", "de": "Everland (Yongin)", "it": "Everland (Yongin)", "ru": "Эверленд (Йонъин)"}, "gtype": "ga"}, {"id": "jejucity", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.4996, "lon": 126.5312, "n": {"ko": "제주시청 (제주 시내)", "en": "Jeju City Hall (downtown)", "ja": "済州市庁（済州市街）", "zh": "济州市厅（济州市区）", "fr": "Mairie de Jeju (centre-ville)", "th": "ศาลากลางเชจู (ตัวเมือง)", "vi": "Tòa thị chính Jeju (trung tâm)", "de": "Rathaus Jeju (Innenstadt)", "it": "Municipio di Jeju (centro)", "ru": "Мэрия Чеджу (центр)"}}, {"id": "dongmun", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.5115, "lon": 126.527, "n": {"ko": "동문시장", "en": "Dongmun Market", "ja": "東門市場", "zh": "东门市场", "fr": "Marché Dongmun", "th": "ตลาดทงมุน", "vi": "Chợ Dongmun", "de": "Dongmun-Markt", "it": "Mercato Dongmun", "ru": "Рынок Тондмун"}}, {"id": "yeondong", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.4885, "lon": 126.485, "n": {"ko": "연동·노형", "en": "Yeondong · Nohyeong", "ja": "蓮洞・老衡", "zh": "莲洞·老衡", "fr": "Yeondong · Nohyeong", "th": "ยอนดง · โนฮย็อง", "vi": "Yeondong · Nohyeong", "de": "Yeondong · Nohyeong", "it": "Yeondong · Nohyeong", "ru": "Йондон · Нохён"}}, {"id": "aewol", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.4637, "lon": 126.3099, "n": {"ko": "애월 (애월읍)", "en": "Aewol", "ja": "涯月", "zh": "涯月", "fr": "Aewol", "th": "แอวอล", "vi": "Aewol", "de": "Aewol", "it": "Aewol", "ru": "Эволь"}}, {"id": "jungmun", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.2505, "lon": 126.412, "n": {"ko": "중문관광단지", "en": "Jungmun Resort", "ja": "中文観光団地", "zh": "中文旅游区", "fr": "Complexe touristique de Jungmun", "th": "ย่านรีสอร์ตชุงมุน", "vi": "Khu du lịch Jungmun", "de": "Jungmun-Resort", "it": "Complesso turistico di Jungmun", "ru": "Курорт Чунмун"}}, {"id": "seogwipo", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.2522, "lon": 126.5623, "n": {"ko": "서귀포 (올레시장)", "en": "Seogwipo (Olle Market)", "ja": "西帰浦（オルレ市場）", "zh": "西归浦（偶来市场）", "fr": "Seogwipo (marché Olle)", "th": "ซอกวีโพ (ตลาดอลเล)", "vi": "Seogwipo (chợ Olle)", "de": "Seogwipo (Olle-Markt)", "it": "Seogwipo (mercato Olle)", "ru": "Согвипхо (рынок Олле)"}}, {"id": "seongsan", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.4586, "lon": 126.9428, "n": {"ko": "성산일출봉", "en": "Seongsan Ilchulbong", "ja": "城山日出峰", "zh": "城山日出峰", "fr": "Seongsan Ilchulbong", "th": "ซองซานอิลชุลบง", "vi": "Seongsan Ilchulbong", "de": "Seongsan Ilchulbong", "it": "Seongsan Ilchulbong", "ru": "Сонсан Ильчульбон"}}, {"id": "hamdeok", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.543, "lon": 126.669, "n": {"ko": "함덕해변", "en": "Hamdeok Beach", "ja": "咸徳海水浴場", "zh": "咸德海滩", "fr": "Plage de Hamdeok", "th": "หาดฮัมด็อก", "vi": "Bãi biển Hamdeok", "de": "Hamdeok-Strand", "it": "Spiaggia di Hamdeok", "ru": "Пляж Хамдок"}}, {"id": "hyeopjae", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.3942, "lon": 126.2394, "n": {"ko": "협재해변 (한림)", "en": "Hyeopjae Beach", "ja": "挟才海水浴場", "zh": "挟才海滩", "fr": "Plage de Hyeopjae", "th": "หาดฮยอบแจ", "vi": "Bãi biển Hyeopjae", "de": "Hyeopjae-Strand", "it": "Spiaggia di Hyeopjae", "ru": "Пляж Хёпче"}}, {"id": "hallasan", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.3941, "lon": 126.6187, "n": {"ko": "한라산 (성판악)", "en": "Hallasan (Seongpanak)", "ja": "漢拏山（城板岳）", "zh": "汉拿山（城板岳）", "fr": "Hallasan (Seongpanak)", "th": "ฮัลลาซาน (ซองพันอัก)", "vi": "Hallasan (Seongpanak)", "de": "Hallasan (Seongpanak)", "it": "Hallasan (Seongpanak)", "ru": "Халласан (Сонпханак)"}}, {"id": "pyoseon", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.3256, "lon": 126.8348, "n": {"ko": "표선 (표선해변)", "en": "Pyoseon Beach", "ja": "表善海水浴場", "zh": "表善海滩", "fr": "Plage de Pyoseon", "th": "หาดพโยซอน", "vi": "Bãi biển Pyoseon", "de": "Pyoseon-Strand", "it": "Spiaggia di Pyoseon", "ru": "Пляж Пхёсон"}}, {"id": "woljeong", "grp": "jeju", "region": "jeju", "joint": true, "toll": 0, "lat": 33.5568, "lon": 126.7945, "n": {"ko": "월정리 (김녕)", "en": "Woljeongri", "ja": "月汀里", "zh": "月汀里", "fr": "Woljeongri", "th": "วอลจองรี", "vi": "Woljeongri", "de": "Woljeongri", "it": "Woljeongri", "ru": "Вольчжонри"}}];
+  var TAXI_STANDS = {"icnt1": [["general", "5C · 6C · 6D", 4800], ["deluxe", "7C", 7000], ["jumbo", "8C", 7000], ["intl", "4C", 0], ["reserve", "1C · 14C", 0]], "icnt2": [["seoul", "7C", 4800], ["incheon", "5D", 4800], ["gyeonggi", "6D", 4800], ["outside", "5C", 4800], ["deluxe2", "7D", 7000], ["intl2", "3C", 0], ["reserve", "1C · 10C", 0]], "gmp": [["gmpdom", "", 0], ["gmpintl", "", 0], ["gmpres", "", 0]], "cju": [["cjugen", "", 0], ["cjuline", "", 0]]};
+  var TAXI_AIR_ORDER = ['icnt1', 'icnt2', 'gmp', 'cju'];
+  var TAXI_AIRPORTS = {
+    icnt1: { lat: 37.4602, lon: 126.4407, grp: 'metro', factor: 1.27, addKm: 0, timeExtra: 9, timeRate: 0.9, city: 'seoul' },
+    icnt2: { lat: 37.4722, lon: 126.4330, grp: 'metro', factor: 1.27, addKm: 4, timeExtra: 9, timeRate: 0.9, city: 'seoul' },
+    gmp:   { lat: 37.5586, lon: 126.7944, grp: 'metro', factor: 1.27, addKm: 0, timeExtra: 8, timeRate: 0.95, city: 'seoul' },
+    cju:   { lat: 33.5104, lon: 126.4914, grp: 'jeju',  factor: 1.28, addKm: 0, timeExtra: 8, timeRate: 1.3,  city: 'jeju' }
+  };
+  /* mid-size taxi meter rates (official: Seoul 2023-02, Incheon 2023-07, Gyeonggi 2023-07, Jeju 2024-07) */
+  var TAXI_RATES = {
+    seoul:        { base: 4800, baseKm: 1.6, per: 100, perM: 131, timePer: 100, timeS: 30, nightPct: 40, outPct: 20, cityKey: 'seoul' },
+    incheon:      { base: 4800, baseKm: 1.6, per: 100, perM: 135, timePer: 100, timeS: 33, nightPct: 40, outPct: 30, cityKey: 'incheon' },
+    gyeonggi_std: { base: 4800, baseKm: 1.6, per: 100, perM: 131, timePer: 100, timeS: 30, nightPct: 30, outPct: 20, cityKey: 'gyStd' },
+    gyeonggi_ga:  { base: 4800, baseKm: 1.8, per: 100, perM: 104, timePer: 100, timeS: 25, nightPct: 30, outPct: 20, cityKey: 'gyGa' },
+    gyeonggi_na:  { base: 4800, baseKm: 2.0, per: 100, perM: 83,  timePer: 100, timeS: 20, nightPct: 30, outPct: 20, cityKey: 'gyNa' },
+    jeju:         { base: 4300, baseKm: 2.0, per: 100, perM: 126, timePer: 100, timeS: 31, nightPct: 20, outPct: 0,  cityKey: 'jeju', longKm: 20, longPerM: 126, longPer: 120 }
+  };
+
+  function taxiTx() { return TAXI_TEXT[state.lang] || TAXI_TEXT.en; }
+  function taxiNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function taxiWon(n) { return '₩' + taxiNum(n); }
+  function taxiAirKey() {
+    if (state.taxiAir && TAXI_AIRPORTS[state.taxiAir]) return state.taxiAir;
+    if (state.airport === 'icn') return state.terminal === 't2' ? 'icnt2' : 'icnt1';
+    if (state.airport === 'gmp') return 'gmp';
+    if (state.airport === 'cju') return 'cju';
+    return 'icnt1';
+  }
+  function taxiDestList(airKey) {
+    var g = TAXI_AIRPORTS[airKey].grp;
+    return TAXI_DESTS.filter(function (d) { return d.grp === g && !(airKey === 'gmp' && d.id === 'gimpoair'); });
+  }
+  function taxiDestName(d) { return (d && d.n && (d.n[state.lang] || d.n.en)) || ''; }
+  function taxiCurrentDest(airKey) {
+    var list = taxiDestList(airKey);
+    for (var i = 0; i < list.length; i++) if (list[i].id === state.taxiDest) return list[i];
+    return list[0];
+  }
+  function taxiHav(lat1, lon1, lat2, lon2) {
+    var R = 6371.0088, rad = Math.PI / 180;
+    var dLa = (lat2 - lat1) * rad, dLo = (lon2 - lon1) * rad;
+    var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  /* shape: straight-line km × road factor (+ T2 extra km) → city meter fare + surcharges + toll */
+  function taxiFare(airKey, dest, night, customKm) {
+    var A = TAXI_AIRPORTS[airKey], T = taxiTx();
+    var custom = !!(customKm && customKm > 0);
+    var dist, region, gtype = '', joint = true, toll = 0;
+    if (custom) {
+      dist = Math.min(200, Math.max(1, customKm));
+      region = A.city;
+      gtype = 'std';
+      toll = 0;
+    } else {
+      dist = Math.max(1, taxiHav(A.lat, A.lon, dest.lat, dest.lon) * A.factor + A.addKm);
+      region = dest.region;
+      gtype = dest.gtype || 'std';
+      joint = !!dest.joint;
+      toll = (airKey === 'gmp' || airKey === 'cju') ? 0 : (dest.toll || 0);
+    }
+    var rk = region === 'gyeonggi' ? ('gyeonggi_' + gtype) : region;
+    var R = TAXI_RATES[rk] || TAXI_RATES.seoul;
+    var extraM = Math.max(0, (dist - R.baseKm) * 1000);
+    var distFare;
+    if (R.longKm) {
+      var shortM = Math.min(extraM, (R.longKm - R.baseKm) * 1000);
+      var longM = extraM - shortM;
+      distFare = Math.floor(shortM / R.perM) * R.per + Math.floor(longM / R.longPerM) * R.longPer;
+    } else {
+      distFare = Math.floor(extraM / R.perM) * R.per;
+    }
+    var meter0 = R.base + distFare;
+    var outOn = !joint && R.outPct > 0;
+    var nightPct = night ? R.nightPct : 0;
+    var outPct = outOn ? R.outPct : 0;
+    var nightAmt = Math.round(meter0 * nightPct / 100);
+    var outAmt = Math.round(meter0 * outPct / 100);
+    var meter = Math.round((meter0 + nightAmt + outAmt) / 10) * 10;
+    var low = Math.round((meter + toll) / 100) * 100;
+    var high = Math.round((meter * 1.2 + toll) / 100) * 100;
+    if (high < low) high = low;
+    var mins = Math.max(5, Math.round(A.timeExtra + dist * A.timeRate));
+    var tollName = '';
+    if (toll > 0) tollName = toll >= 3200 ? T.tollYj : T.tollIc;
+    return { custom: custom, dist: dist, rk: rk, R: R, region: region, gtype: gtype, meter0: meter0, distFare: distFare,
+      nightPct: nightPct, nightAmt: nightAmt, outPct: outPct, outAmt: outAmt, meter: meter, toll: toll, tollName: tollName,
+      low: low, high: high, mins: mins, longOn: !!(R.longKm && dist > R.longKm) };
+  }
+  function taxiCityLabel(F, T) {
+    if (F.region === 'gyeonggi') return F.gtype === 'ga' ? T.gyGa : (F.gtype === 'na' ? T.gyNa : T.gyStd);
+    return (T.cityName || {})[F.region] || F.region;
+  }
+  function taxiResultHtml(airKey) {
+    var T = taxiTx(), isCustom = state.taxiDest === 'custom' && state.taxiKm > 0;
+    var dest = isCustom ? null : taxiCurrentDest(airKey);
+    var F = taxiFare(airKey, dest, !!state.taxiNight, isCustom ? state.taxiKm : 0);
+    var destName = isCustom ? ('📍 ' + state.taxiKm + ' km') : taxiDestName(dest);
+    var fromName = (T.airLong || {})[airKey] || '';
+    function row(lbl, val, cls) {
+      return '<div class="taxi-krow' + (cls ? ' ' + cls : '') + '"><span class="taxi-k">' + esc(lbl) + '</span><span class="taxi-v">' + esc(val) + '</span></div>';
+    }
+    var rows = row(T.base, taxiWon(F.R.base)) + row(T.extra, '+' + taxiWon(F.distFare));
+    if (F.nightPct) rows += row(fmt(T.nightFee, { p: F.nightPct }), '+' + taxiWon(F.nightAmt), 'is-add');
+    if (F.outPct) rows += row(fmt(T.outFee, { p: F.outPct }), '+' + taxiWon(F.outAmt), 'is-add');
+    rows += row(T.meterSum, taxiWon(F.meter), 'is-sum');
+    rows += row(T.toll + (F.tollName ? ' · ' + F.tollName : ''), F.toll ? taxiWon(F.toll) : T.tollNone, 'is-sum');
+    rows += row(T.time, fmt(T.aboutMin, { n: F.mins }));
+    rows += row(T.dist, fmt(T.aboutKm, { n: Math.round(F.dist) }));
+    var notes = [];
+    if (F.nightPct) notes.push(fmt(T.nightOn, { p: F.nightPct }));
+    if (F.longOn) notes.push(T.longNote);
+    if (F.outPct) notes.push(fmt(T.outNote, { p: F.outPct }));
+    var city = taxiCityLabel(F, T);
+    var baseKm = String(F.R.baseKm).replace(/\.0$/, '');
+    var rate = fmt(T.rateNote, { city: city, base: taxiNum(F.R.base), baseKm: baseKm, per: F.R.per, perM: F.R.perM, timePer: F.R.timePer, timeS: F.R.timeS });
+    return '<div class="taxi-res-head"><span class="taxi-route">' + esc(fromName + ' → ' + destName) + '</span><span class="taxi-est">' + esc(T.estTag) + '</span></div>' +
+      '<div class="taxi-total">' +
+        '<span class="taxi-total-lbl">' + esc(T.resTitle) + '</span>' +
+        '<strong class="taxi-total-v" id="taxiTotal">' + taxiWon(F.low) + ' – ' + taxiWon(F.high) + '</strong>' +
+        '<span class="taxi-total-sub">' + esc(T.meter) + ' ' + taxiWon(F.meter) + (F.toll ? ' + ' + taxiWon(F.toll) : '') + '</span>' +
+      '</div>' +
+      '<div class="taxi-kv">' + rows + '</div>' +
+      (notes.length ? '<ul class="taxi-notes">' + notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="taxi-over"><span aria-hidden="true">⚠️</span> ' + esc(T.over) + '</p>' +
+      '<p class="taxi-rate">' + esc(rate) + '</p>' +
+      '<p class="taxi-fine">' + esc(T.tollNote) + ' ' + esc(T.freeNote) + '</p>';
+  }
+  function taxiStandRows(airKey, T) {
+    var rows = TAXI_STANDS[airKey] || [], L = T.L || {};
+    return rows.map(function (r) {
+      var label = L[r[0]] || r[0];
+      var gate = r[1] || '';
+      var base = r[2] ? fmt(T.fareB, { n: taxiNum(r[2]) }) : '';
+      return '<li class="taxi-st-row' + (gate ? '' : ' wide') + '">' +
+        (gate ? '<span class="taxi-st-g">' + esc(gate) + '</span>' : '') +
+        '<span class="taxi-st-m"><span class="taxi-st-l">' + esc(label) + '</span>' +
+        (base ? '<span class="taxi-st-b">' + esc(base) + '</span>' : '') + '</span></li>';
+    }).join('');
+  }
+  function renderTaxi() {
+    var T = taxiTx(), airKey = taxiAirKey();
+    var airBtns = TAXI_AIR_ORDER.map(function (k) {
+      var on = k === airKey;
+      return '<button type="button" class="taxi-air-btn' + (on ? ' is-on' : '') + '" data-taxair="' + k + '" aria-pressed="' + on + '">' + esc(T.air[k]) + '</button>';
+    }).join('');
+    var list = taxiDestList(airKey);
+    function chip(d) {
+      var on = state.taxiDest === d.id;
+      return '<button type="button" class="taxi-dest' + (on ? ' is-on' : '') + '" data-taxdest="' + d.id + '" aria-pressed="' + on + '" aria-label="' + esc(taxiDestName(d)) + '">' + esc(taxiDestName(d)) + '</button>';
+    }
+    var top = list.slice(0, 10).map(chip).join('');
+    var rest = list.slice(10).map(chip).join('');
+    var kmChips = [5, 10, 20, 30, 40, 50].map(function (k) {
+      var on = state.taxiDest === 'custom' && state.taxiKm === k;
+      return '<button type="button" class="taxi-km-chip' + (on ? ' is-on' : '') + '" data-taxkm="' + k + '">' + k + ' km</button>';
+    }).join('');
+    var nightOn = !!state.taxiNight;
+    var checks = (T.checks || []).map(function (s, i) {
+      return '<li><span class="taxi-chk-n" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
+    }).join('');
+    var rep = [['120', T.report120], ['1330', T.report1330], ['112', T.report112]].map(function (x) {
+      return '<li class="taxi-rep-row"><a class="taxi-rep-tel" href="tel:' + x[0] + '">' + x[0] + '</a><span class="taxi-rep-t">' + esc(x[1]) + '</span></li>';
+    }).join('');
+    return '<section class="sec taxi" id="sec-taxi" aria-labelledby="taxiTitle">' +
+      '<div class="sec-head"><h2 id="taxiTitle">' + esc(T.title) + '</h2><p>' + esc(T.sub) + '</p></div>' +
+      '<div class="banner taxi-warn" role="note"><span class="bmark" aria-hidden="true">!</span><span>' + esc(T.warn) + '</span></div>' +
+      '<div class="card taxi-card">' +
+        '<h3 class="taxi-h3">🛬 ' + esc(T.airLabel) + '</h3>' +
+        '<div class="taxi-airs" role="group" aria-label="' + esc(T.airLabel) + '">' + airBtns + '</div>' +
+        '<h3 class="taxi-h3">📍 ' + esc(T.standTitle) + '</h3>' +
+        '<ul class="taxi-stands" id="taxiStands">' + taxiStandRows(airKey, T) + '</ul>' +
+        '<p class="taxi-fine">' + esc(T.standNote) + '</p>' +
+      '</div>' +
+      '<div class="card taxi-card">' +
+        '<h3 class="taxi-h3">🔎 ' + esc(T.destTitle) + '</h3>' +
+        '<p class="taxi-fine">' + esc(T.destHint) + '</p>' +
+        '<div class="taxi-search"><input type="search" id="taxiSearch" class="taxi-search-in" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="' + esc(T.destPh) + '" aria-label="' + esc(T.destTitle) + '"></div>' +
+        '<div class="taxi-suggest" id="taxiSuggest" role="group" aria-live="polite" hidden></div>' +
+        '<div class="taxi-dests" id="taxiDests" role="group" aria-label="' + esc(T.destTitle) + '">' + top + '</div>' +
+        (rest ? '<details class="taxi-all"><summary>' + esc(fmt(T.allDests, { n: list.length })) + '</summary><div class="taxi-dests">' + rest + '</div></details>' : '') +
+        '<div class="taxi-km-row">' +
+          '<label class="taxi-km-lbl" for="taxiKmInput">📏 ' + esc(T.kmTitle) + '</label>' +
+          '<div class="taxi-km-box"><input type="text" inputmode="decimal" id="taxiKmInput" class="taxi-km-in" autocomplete="off" placeholder="' + esc(T.kmPh) + '" aria-label="' + esc(T.kmTitle) + '"><button type="button" class="taxi-km-btn" data-act="taxi-km-go">' + esc(T.kmBtn) + '</button></div>' +
+          '<div class="taxi-km-chips" role="group" aria-label="' + esc(T.kmChip) + '">' + kmChips + '</div>' +
+          '<p class="taxi-fine">' + esc(T.kmNote) + '</p>' +
+        '</div>' +
+        '<div class="taxi-night">' +
+          '<span class="taxi-night-lbl">🌙 ' + esc(T.nightLabel) + '</span>' +
+          '<div class="taxi-night-seg" role="group" aria-label="' + esc(T.nightLabel) + '">' +
+            '<button type="button" class="taxi-night-btn' + (!nightOn ? ' is-on' : '') + '" data-taxnight="0" aria-pressed="' + (!nightOn) + '">' + esc(T.dayBtn) + '</button>' +
+            '<button type="button" class="taxi-night-btn' + (nightOn ? ' is-on' : '') + '" data-taxnight="1" aria-pressed="' + nightOn + '">' + esc(T.nightBtn) + '</button>' +
+          '</div>' +
+          '<p class="taxi-fine">' + esc(T.nightNote) + '</p>' +
+        '</div>' +
+        '<div class="taxi-result" id="taxiResult" aria-live="polite">' + taxiResultHtml(airKey) + '</div>' +
+      '</div>' +
+      '<div class="card taxi-card taxi-check">' +
+        '<h3 class="taxi-h3">✅ ' + esc(T.checkTitle) + '</h3>' +
+        '<ol class="taxi-checks">' + checks + '</ol>' +
+      '</div>' +
+      '<div class="card taxi-card taxi-report">' +
+        '<h3 class="taxi-h3">📞 ' + esc(T.reportTitle) + '</h3>' +
+        '<p class="taxi-fine">' + esc(T.reportSub) + '</p>' +
+        '<ul class="taxi-reps">' + rep + '</ul>' +
+        '<h3 class="taxi-h3">📱 ' + esc(T.appsTitle) + '</h3>' +
+        '<p class="taxi-apps">' + esc(T.appsText) + '</p>' +
+      '</div>' +
+      '</section>';
+  }
+  function taxiMatch(q) {
+    var list = taxiDestList(taxiAirKey());
+    q = String(q || '').trim().toLowerCase();
+    if (!q) return [];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i], hit = d.id.toLowerCase().indexOf(q) >= 0;
+      if (!hit) {
+        for (var j = 0; j < ORDER.length; j++) {
+          var nm = String(d.n[ORDER[j]] || '').toLowerCase();
+          if (nm && nm.indexOf(q) >= 0) { hit = true; break; }
+        }
+      }
+      if (hit) out.push(d);
+    }
+    return out;
+  }
+  function taxiKmFromQuery(q) {
+    var m = String(q || '').trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:km|킬로|キロ|公里|км)?$/i);
+    if (!m) return 0;
+    var n = parseFloat(m[1].replace(',', '.'));
+    return (isFinite(n) && n >= 1 && n <= 200) ? n : 0;
+  }
+  function taxiSuggestHtml(q) {
+    var T = taxiTx(), out = '';
+    var km = taxiKmFromQuery(q);
+    if (km) out += '<button type="button" class="taxi-sug taxi-sug-km" data-taxkm="' + km + '">📏 ' + esc(fmt(T.kmSuggest, { n: km })) + '</button>';
+    var hits = taxiMatch(q);
+    hits.slice(0, 8).forEach(function (d) {
+      out += '<button type="button" class="taxi-sug" data-taxdest="' + d.id + '">📍 ' + esc(taxiDestName(d)) + '</button>';
+    });
+    if (!out) out = '<p class="taxi-nohit">' + esc(T.noHit) + '</p>';
+    return out;
+  }
+  function taxiScrollResult() {
+    setTimeout(function () {
+      var el = document.getElementById('taxiResult');
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      if (r.top < 56 || r.bottom > vh) {
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* ignore */ }
+      }
+    }, 40);
+  }
+  function taxiPickDest(id) {
+    if (!id) return;
+    state.taxiDest = id; state.taxiKm = null;
+    render();
+    taxiScrollResult();
+  }
+  function taxiPickKm(km) {
+    km = parseFloat(String(km).replace(',', '.'));
+    if (!isFinite(km) || km < 1 || km > 200) return;
+    state.taxiDest = 'custom'; state.taxiKm = km;
+    render();
+    taxiScrollResult();
+  }
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || t.id !== 'taxiSearch') return;
+    var box = document.getElementById('taxiSuggest');
+    if (!box) return;
+    var q = String(t.value || '').trim();
+    box.innerHTML = q ? taxiSuggestHtml(q) : '';
+    box.hidden = !q;
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t || e.key !== 'Enter') return;
+    if (t.id === 'taxiSearch') {
+      var q = String(t.value || '').trim();
+      if (!q) return;
+      e.preventDefault();
+      var hits = taxiMatch(q), km = taxiKmFromQuery(q);
+      if (hits.length) taxiPickDest(hits[0].id);
+      else if (km) taxiPickKm(km);
+    } else if (t.id === 'taxiKmInput') {
+      var kmv = parseFloat(String(t.value || '').replace(',', '.'));
+      if (isFinite(kmv) && kmv >= 1 && kmv <= 200) { e.preventDefault(); taxiPickKm(kmv); }
+    }
+  });
+  /* ── /🚕 taxi ── */
 
   syncTabFromHash();
   applyView();

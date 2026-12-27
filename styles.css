@@ -1794,3 +1794,137 @@ html[data-layout="pc"] .sub-mapwrap .sub-svg{max-width:640px}
   .sub-swap{order:2; margin:0 auto}
   .sub-chip{font-size:12px}
 }
+
+/* ==========================================================================
+   📱 앱처럼 설치하기 + 🚕 공항 택시 승강장·바가지 방지 요금 계산기 (2026-12-27)
+   ========================================================================== */
+/* series-head gains the 📱 install pill on its right — kicker left, tip pushed right */
+.series-head{align-items:center; flex-wrap:wrap; row-gap:2px}
+.series-tip{margin-left:auto}
+.install-top{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:3px; min-height:22px; padding:0 9px; border-radius:999px; border:1.5px solid var(--key); background:var(--key); color:var(--on-key); font-family:inherit; font-size:11px; font-weight:800; line-height:1; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .12s ease-out, filter .15s}
+.install-top:hover{filter:brightness(1.05)}
+.install-top:active{transform:scale(.95)}
+.install-top:focus-visible{outline:2px solid var(--key); outline-offset:2px}
+.install-top-ico{font-size:12px; line-height:1}
+html[data-layout="pc"] .install-top{min-height:32px; padding:0 14px; font-size:12.5px; gap:5px}
+
+/* install guide modal (shown inside #modal → .modal-panel.inst-card) */
+.modal-panel.inst-card{width:min(460px, 100%)}
+.inst-card .inst-head{display:flex; align-items:center; gap:10px; margin-bottom:2px}
+.inst-card .inst-title{flex:1; min-width:0; margin:0; font-size:18px; font-weight:800; line-height:1.3; color:var(--text)}
+.inst-card .inst-x{flex:none; width:44px; height:44px; border-radius:999px; border:0; background:var(--fill); color:var(--text); font-size:16px; font-weight:800; cursor:pointer; display:grid; place-items:center; padding:0}
+.inst-card .inst-sub{margin:0 0 10px; font-size:12.5px; font-weight:600; color:var(--quiet); line-height:1.5}
+.inst-card .inst-done{display:none; margin:0 0 10px; padding:12px 14px; border-radius:14px; background:var(--fill); border:1.5px solid var(--key); font-size:14px; font-weight:800; line-height:1.45; color:var(--text)}
+.inst-card .inst-done small{display:block; margin-top:3px; font-size:12.5px; font-weight:600; color:var(--quiet); line-height:1.4}
+.inst-card.is-installed .inst-done{display:block}
+.inst-card.is-installed .inst-guide, .inst-card.is-installed .inst-cta{display:none}
+.inst-card .inst-cta{display:none; align-items:center; justify-content:center; gap:6px; width:100%; min-height:52px; margin:0 0 10px; padding:8px 14px; border-radius:14px; border:0; background:var(--key); color:var(--on-key); font-family:inherit; font-size:15.5px; font-weight:800; line-height:1.3; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.inst-card.has-prompt .inst-cta{display:flex}
+.inst-card .inst-cta:active{transform:scale(.98)}
+.inst-card .inst-cta:disabled{opacity:.7}
+.inst-card .inst-guide{display:flex; flex-direction:column; gap:10px}
+.inst-card .inst-sec{border:1.5px solid var(--fill-2); border-radius:16px; padding:12px; background:var(--fill); display:flex; flex-direction:column; gap:10px}
+.inst-card .inst-sec-h{margin:0; font-size:14.5px; font-weight:800; line-height:1.3; color:var(--text)}
+.inst-card .inst-illus{display:flex; flex-direction:column; gap:6px; padding:10px; border-radius:12px; background:var(--card); border:1px solid var(--fill-2)}
+.inst-card .inst-bar{display:flex; align-items:center; gap:6px; padding:4px 4px 4px 12px; min-height:42px; border-radius:999px; border:1.5px solid var(--fill-2); background:var(--fill)}
+.inst-card .inst-lock{flex:none; font-size:12px; line-height:1}
+.inst-card .inst-url{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; color:var(--quiet)}
+.inst-card .inst-dots, .inst-card .inst-share{flex:none; display:inline-grid; place-items:center; min-width:34px; height:34px; padding:0 6px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:18px; font-weight:900; line-height:1; box-shadow:0 0 0 4px var(--fill)}
+.inst-card .inst-share{font-size:15px; font-weight:800}
+.inst-card .inst-menu{display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end}
+.inst-card .inst-mi{display:inline-flex; align-items:center; gap:4px; padding:6px 9px; border-radius:10px; border:1px solid var(--fill-2); background:var(--card); font-size:11.5px; line-height:1.25; color:var(--quiet)}
+.inst-card .inst-mi b{font-weight:700}
+.inst-card .inst-mi.on{border-color:var(--key); color:var(--text); box-shadow:0 0 0 2px var(--fill)}
+.inst-card .inst-iosbar{display:flex; align-items:center; gap:10px; min-height:44px; padding:4px 8px; border-radius:14px; border:1.5px solid var(--fill-2); background:var(--fill); color:var(--quiet); font-size:18px; font-weight:700}
+.inst-card .inst-iico{flex:none; line-height:1; padding:0 2px}
+.inst-card .inst-ispace{flex:1 1 auto}
+.inst-card .inst-steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+.inst-card .inst-steps li{display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; color:var(--text)}
+.inst-card .inst-n{flex:none; display:grid; place-items:center; width:22px; height:22px; margin-top:1px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:12px; font-weight:800; line-height:1}
+.inst-card .inst-inapp{margin:0; padding:8px 10px; border-radius:10px; background:var(--card); border:1px dashed var(--key); font-size:12.5px; font-weight:700; color:var(--text); line-height:1.45}
+.inst-card .inst-note{margin:10px 0 0; font-size:11.5px; line-height:1.5; color:var(--quiet)}
+.inst-card .inst-actions{display:flex; justify-content:flex-end; margin-top:10px}
+.inst-card .inst-btn-ghost{min-height:44px; padding:0 18px; border-radius:14px; border:1.5px solid var(--fill-2); background:var(--card); color:var(--text); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer}
+
+/* 🚕 airport taxi stand + fare calculator */
+.taxi .taxi-warn{font-weight:700}
+.taxi-card{margin-top:10px}
+.taxi-h3{margin:0 0 8px; font-size:14.5px; font-weight:800; line-height:1.35; color:var(--text)}
+.taxi-card .taxi-h3:not(:first-child){margin-top:14px}
+.taxi-fine{margin:8px 0 0; font-size:11.5px; line-height:1.5; color:var(--quiet)}
+.taxi-airs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin-bottom:4px}
+.taxi-air-btn{min-height:44px; min-width:0; padding:6px 4px; border-radius:12px; border:1.5px solid var(--fill-2); background:var(--card); color:var(--text); font-family:inherit; font-size:12px; font-weight:800; line-height:1.2; text-align:center; cursor:pointer; overflow-wrap:anywhere; transition:transform .12s ease-out}
+.taxi-air-btn.is-on{background:var(--key); color:var(--on-key); border-color:transparent}
+.taxi-air-btn:active{transform:scale(.97)}
+.taxi-stands{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.taxi-st-row{display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border-radius:12px; background:var(--fill); font-size:12.5px; line-height:1.4}
+.taxi-st-g{flex:none; min-width:84px; padding:3px 7px; border-radius:8px; background:var(--key); color:var(--on-key); font-size:12px; font-weight:800; text-align:center; white-space:nowrap}
+.taxi-st-m{flex:1 1 auto; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px}
+.taxi-st-l{font-weight:700; color:var(--text); overflow-wrap:anywhere}
+.taxi-st-b{flex:none; font-size:11.5px; font-weight:800; color:var(--key); white-space:nowrap}
+.taxi-st-row.wide{padding:9px 11px}
+.taxi-search{margin-top:8px}
+.taxi-search-in{width:100%; min-height:46px; padding:8px 14px; border-radius:14px; border:1.5px solid var(--fill-2); background:var(--card); color:var(--text); font-family:inherit; font-size:14.5px; font-weight:600; outline:none}
+.taxi-search-in:focus{border-color:var(--key); box-shadow:0 0 0 3px var(--fill)}
+.taxi-suggest{display:flex; flex-direction:column; gap:5px; margin-top:6px}
+.taxi-suggest[hidden]{display:none}
+.taxi-sug{display:flex; align-items:center; gap:6px; min-height:44px; padding:7px 11px; border-radius:12px; border:1.5px solid var(--fill-2); background:var(--fill); color:var(--text); font-family:inherit; font-size:13px; font-weight:700; text-align:left; cursor:pointer}
+.taxi-sug:active{transform:scale(.98)}
+.taxi-sug-km{border-color:var(--key); color:var(--key)}
+.taxi-nohit{margin:2px 0 0; font-size:12.5px; color:var(--quiet); font-weight:600}
+.taxi-dests{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.taxi-dest{min-height:38px; max-width:100%; padding:6px 11px; border-radius:999px; border:1.5px solid var(--fill-2); background:var(--card); color:var(--text); font-family:inherit; font-size:12.5px; font-weight:700; line-height:1.25; cursor:pointer; overflow-wrap:anywhere; text-align:left}
+.taxi-dest.is-on{background:var(--key); color:var(--on-key); border-color:transparent}
+.taxi-dest:active{transform:scale(.96)}
+.taxi-all{margin-top:8px}
+.taxi-all summary{min-height:36px; display:flex; align-items:center; font-size:12.5px; font-weight:800; color:var(--key); cursor:pointer}
+.taxi-km-row{margin-top:12px; padding-top:12px; border-top:1px dashed var(--fill-2)}
+.taxi-km-lbl{display:block; font-size:12.5px; font-weight:800; color:var(--quiet)}
+.taxi-km-box{display:flex; gap:6px; margin-top:6px}
+.taxi-km-in{flex:1 1 auto; min-width:0; min-height:44px; padding:6px 12px; border-radius:12px; border:1.5px solid var(--fill-2); background:var(--card); color:var(--text); font-family:inherit; font-size:14px; font-weight:700; outline:none}
+.taxi-km-in:focus{border-color:var(--key)}
+.taxi-km-btn{flex:none; min-height:44px; padding:0 12px; border-radius:12px; background:var(--t2); color:var(--on-t2); font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer; white-space:normal; line-height:1.2}
+.taxi-km-btn:active{transform:scale(.97)}
+.taxi-km-chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px}
+.taxi-km-chip{min-height:36px; padding:5px 10px; border-radius:999px; border:1.5px solid var(--fill-2); background:var(--card); color:var(--text); font-family:inherit; font-size:12px; font-weight:800; cursor:pointer}
+.taxi-km-chip.is-on{background:var(--key); color:var(--on-key); border-color:transparent}
+.taxi-night{margin-top:12px; padding-top:12px; border-top:1px dashed var(--fill-2)}
+.taxi-night-lbl{display:block; font-size:12.5px; font-weight:800; color:var(--quiet)}
+.taxi-night-seg{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; margin-top:6px}
+.taxi-night-btn{min-height:44px; padding:6px 8px; border-radius:12px; border:1.5px solid var(--fill-2); background:var(--card); color:var(--text); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer}
+.taxi-night-btn.is-on{background:var(--key); color:var(--on-key); border-color:transparent}
+.taxi-result{margin-top:12px; padding-top:12px; border-top:1.5px solid var(--fill-2)}
+.taxi-res-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.taxi-route{flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:800; color:var(--quiet); line-height:1.35; overflow-wrap:anywhere}
+.taxi-est{flex:none; font-size:11px; font-weight:800; color:var(--key); border:1px solid var(--key); border-radius:999px; padding:2px 7px; line-height:1.2}
+.taxi-total{display:flex; flex-direction:column; gap:2px; margin-top:8px; padding:12px 14px; border-radius:16px; background:var(--fill); border:1.5px solid var(--key)}
+.taxi-total-lbl{font-size:12px; font-weight:800; color:var(--quiet)}
+.taxi-total-v{font-size:22px; font-weight:900; letter-spacing:-.02em; color:var(--text); line-height:1.2; overflow-wrap:anywhere}
+.taxi-total-sub{font-size:11.5px; font-weight:700; color:var(--quiet)}
+.taxi-kv{display:flex; flex-direction:column; margin-top:8px}
+.taxi-krow{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:7px 2px; border-bottom:1px solid var(--fill); font-size:12.5px; line-height:1.4}
+.taxi-krow:last-child{border-bottom:0}
+.taxi-k{flex:1 1 auto; min-width:0; color:var(--quiet); font-weight:600; overflow-wrap:anywhere}
+.taxi-v{flex:none; color:var(--text); font-weight:800; white-space:nowrap}
+.taxi-krow.is-add .taxi-v{color:var(--amber)}
+.taxi-krow.is-sum .taxi-k{color:var(--text); font-weight:800}
+.taxi-krow.is-sum .taxi-v{color:var(--key)}
+.taxi-notes{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:3px}
+.taxi-notes li{font-size:11.5px; font-weight:700; color:var(--quiet); line-height:1.45}
+.taxi-notes li::before{content:"· "; color:var(--key)}
+.taxi-over{margin:10px 0 0; padding:9px 11px; border-radius:12px; background:var(--card); background:color-mix(in srgb, var(--red) 12%, var(--card)); font-size:12.5px; font-weight:800; line-height:1.45; color:var(--text)}
+.taxi-rate{margin:8px 0 0; font-size:11.5px; font-weight:600; color:var(--quiet); line-height:1.5; overflow-wrap:anywhere}
+.taxi-checks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.taxi-checks li{display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:1.5; font-weight:600; overflow-wrap:anywhere}
+.taxi-chk-n{flex:none; display:grid; place-items:center; width:22px; height:22px; margin-top:1px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:12px; font-weight:800; line-height:1}
+.taxi-reps{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:6px}
+.taxi-rep-row{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:12px; background:var(--fill)}
+.taxi-rep-tel{flex:none; min-width:62px; min-height:40px; display:inline-flex; align-items:center; justify-content:center; padding:4px 10px; border-radius:10px; background:var(--key); color:var(--on-key); font-size:15px; font-weight:900; text-decoration:none; letter-spacing:.01em}
+.taxi-rep-t{flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:700; line-height:1.4; color:var(--text); overflow-wrap:anywhere}
+.taxi-apps{margin:0; font-size:12.5px; line-height:1.55; color:var(--text); font-weight:600}
+html[data-layout="pc"] .taxi-card{padding:20px}
+@media (max-width: 350px){
+  .taxi-airs{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .taxi-st-row{flex-wrap:wrap}
+  .taxi-st-g{min-width:0}
+}
