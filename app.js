@@ -209,7 +209,42 @@
     if (!slot || !url || url === '#' || url.indexOf('klook.com') < 0) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'aff_sid=' + encodeURIComponent(slot + '_' + state.lang);
   }
+  /* Trip.com official partner (approved 2026-12-28): Alliance ID (AID) 11866681 · SID 339241309.
+     Link format verified in the Trip.com affiliate dashboard:
+       https://www.trip.com/hotels/list?city=<id>&display=<name>&optionId=<id>&optionType=City&optionName=<name>&Allianceid=11866681&SID=339241309&trip_sub1=<slot>_<lang>&trip_sub3=D22809572 */
+  var TRIP_STAY_CITY = {
+    twoheaven: { id: 253, name: 'Busan' },
+    ritz: { id: 35793, name: 'Sokcho-si' }
+  };
+  var TRIP_PAGES = {
+    tripHotels: { url: 'https://www.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul', sub3: 'D22809572' },
+    tripFlights: { url: 'https://www.trip.com/flights', sub3: 'D22809572' },
+    tripTrains: { url: 'https://www.trip.com/trains', sub3: 'D22809572' }
+  };
+  function tripTag(url, slot, sub3) {
+    if (!url || url === '#') return url;
+    var a = D.tripAff || {};
+    var sep = url.indexOf('?') >= 0 ? '&' : '?';
+    var q = 'Allianceid=' + encodeURIComponent(a.allianceid || '') + '&SID=' + encodeURIComponent(a.sid || '');
+    if (slot) q += '&trip_sub1=' + encodeURIComponent(slot + '_' + state.lang);
+    var s3 = sub3 || a.sub3 || 'D22809572';
+    if (s3) q += '&trip_sub3=' + encodeURIComponent(s3);
+    return url + sep + q;
+  }
+  function tripCityUrl(city, slot) {
+    if (!city) return tripTag(TRIP_PAGES.tripHotels.url, slot, TRIP_PAGES.tripHotels.sub3);
+    var base = 'https://www.trip.com/hotels/list?city=' + encodeURIComponent(city.id) +
+      '&display=' + encodeURIComponent(city.name) + '&optionId=' + encodeURIComponent(city.id) +
+      '&optionType=City&optionName=' + encodeURIComponent(city.name);
+    return tripTag(base, slot, 'D22809572');
+  }
+  function tripPageUrl(key, slot) {
+    var p = TRIP_PAGES[key];
+    if (!p) return '#';
+    return tripTag(p.url, slot, p.sub3);
+  }
   function affUrl(key, slot) {
+    if (TRIP_PAGES[key]) return tripPageUrl(key, slot);
     var a = (D.affiliate && D.affiliate[key]) || null;
     if (!a) return '#';
     return affTag(a[state.lang] || a.ko || a.en || '#', slot);
@@ -1821,7 +1856,8 @@
       ['url', D.links.korail, tx.bookingLinks.korail, ''],
       ['url', D.links.korailpass, tx.bookingLinks.pass, ''],
       ['aff', klook, tx.bookingLinks.klook, 'korailpass'],
-      ['aff', affTag(D.links.klookrail, 'transit_rail'), tx.bookingLinks.klookRail, 'klookrail']
+      ['aff', affTag(D.links.klookrail, 'transit_rail'), tx.bookingLinks.klookRail, 'klookrail'],
+      ['aff', tripPageUrl('tripTrains', 'transit_rail'), tx.bookingLinks.trip, 'tripTrains']
     ].map(function (b) {
       return '<a class="sub-link" href="' + esc(b[1]) + '" target="_blank" rel="' + (b[0] === 'aff' ? 'sponsored ' : '') + 'noopener noreferrer"' + (b[0] === 'aff' ? affAttrs(b[3], 'transit_rail') : '') + '>' +
         esc(b[2]) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
@@ -2593,6 +2629,7 @@
         cxStats([[cxShort(it.rooms, 20), lb.rooms, 'v', '🛏️'], [cxShort(it.hours, 20), lb.checkin, 'b', '🕐'], [cxShort(it.parking, 14), lb.parking, 't', '🅿️'], [String(meta.tel || ''), lb.tel, 'g', '📞']]) +
         cxTipBubble('stay', idx) +
         '<a class="btn key stay-map" href="' + esc(stayMapUrl(meta.mapq)) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.map) + '</a>' +
+        ((TRIP_STAY_CITY[id] && lb.trip) ? '<a class="btn ghost stay-trip" href="' + esc(tripCityUrl(TRIP_STAY_CITY[id], 'stay_' + id)) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs('tripHotels', 'stay_' + id) + '>🛏️ ' + esc(fmt(lb.trip, { region: (tx.regions && tx.regions[meta.region]) || meta.region })) + '</a>' : '') +
         cxMore('cm-stay-' + id, detail) +
       '</div></article>';
   }
@@ -2603,7 +2640,8 @@
     return '<section class="sec stay-sec" id="sec-stays">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       '<div class="stay-grid" id="stayGrid">' + cards + '</div>' +
-      '<p class="route-note">' + esc(tx.sourceNote) + '</p></section>';
+      '<p class="route-note">' + esc(tx.sourceNote) + '</p>' +
+      '<p class="fine">' + esc((c().cards && c().cards.disclosure) || '') + '</p></section>';
   }
 
   function renderSeoul() {
@@ -2654,12 +2692,13 @@
     return '<section class="sec" id="sec-essentials">' +
       '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
       '<div class="ess-grid">' + tx.items.map(function (it, i) {
+        var aslot = TRIP_PAGES[it.key] ? 'ess_' + it.key : 'metro_ess';
         return '<article class="ess">' +
           '<div class="ess-top"><span class="ess-tag">' + esc(it.tag) + '</span>' +
           '<span class="ess-badge">' + esc(tx.badge) + '</span></div>' +
           '<h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
           cxTipBubble('ess', i) +
-          '<a class="btn key" href="' + esc(affUrl(it.key, 'metro_ess')) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs(it.key, 'metro_ess') + '>' + esc(it.cta) + '</a></article>';
+          '<a class="btn key" href="' + esc(affUrl(it.key, aslot)) + '" target="_blank" rel="sponsored noopener noreferrer"' + affAttrs(it.key, aslot) + '>' + esc(it.cta) + '</a></article>';
       }).join('') + '</div>' +
       '<p class="fine">' + esc(tx.disclosure) + '</p>' +
       '</section>';
