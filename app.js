@@ -2143,6 +2143,16 @@
         add('stay', sit.name, sit.area, shay, { scroll: '#sec-stays', flash: '#stay-' + sid, stay: sid });
       });
     }
+    if (D.submarine && tx.submarine && tx.submarine.items) {
+      D.submarine.order.forEach(function (sid) {
+        var sit = tx.submarine.items[sid], smeta = D.submarine.items[sid];
+        if (!sit || !smeta) return;
+        var uhay = [sit.name, sit.area, sit.lead, sit.course, sit.hours, sit.fee, sit.tip, smeta.mapq, sid,
+          'submarine submersible 잠수함 潜水艦 潜水艇 sous-marin tàu ngầm เรือดำน้ำ U-Boot sottomarino подводная лодка',
+          allNames(function (x) { return (x.submarine && x.submarine.items && x.submarine.items[sid]) ? x.submarine.items[sid].name + ' ' + x.submarine.items[sid].area : ''; })].join(' ');
+        add('submarine', sit.name, sit.area, uhay, { airport: 'cju', submarine: sid, scroll: '#sec-jeju-submarine', flash: '#jejuSub-' + sid });
+      });
+    }
     tx.jeju.transport.areas.forEach(function (a, i) {
       add('jeju', a.dest, a.time, [a.dest, a.mode, a.time, a.where, a.fare].join(' '), { airport: 'cju', scroll: '#sec-jeju-transport', flash: '#jarea' + i });
     });
@@ -2257,7 +2267,7 @@
       else if (state.ktoRegion === 'jeju') setKtoRegion('seoul', true);
       state.sel = null; if (go.airport !== 'icn') { state.cat = 'all'; ssSet(SESSION.cat, 'all'); }
     }
-    if (go.spot || go.scroll === '#sec-jeju-spots' || go.scroll === '#sec-jeju-course') { setKtoRegion('jeju', true); }
+    if (go.spot || go.submarine || go.scroll === '#sec-jeju-spots' || go.scroll === '#sec-jeju-course' || go.scroll === '#sec-jeju-submarine') { setKtoRegion('jeju', true); }
     else if (go.kto || go.scroll === '#sec-kto') {
       /* show the searched card: open its own region and clear the theme filter */
       var ktoHit = (go.kto && D.kto && D.kto.items) ? D.kto.items[go.kto] : null;
@@ -2288,7 +2298,7 @@
       state.flowPaused = false;
     }
     var tgTab = tabForTarget(go.scroll);
-    if (go.airport === 'cju' && go.spot) tgTab = 'seoul';
+    if (go.airport === 'cju' && (go.spot || go.submarine)) tgTab = 'seoul';
     if (go.scroll === '#top') tgTab = 'arrival';
     if (tgTab && tgTab !== state.tab) { state.tab = tgTab; ssSet(SESSION.tab, tgTab); }
     render();
@@ -2692,7 +2702,7 @@
   function seoulPaneBody() {
     var sw = renderSeoulAreaSwitch();
     /* 제주 view carries the ⭐외국인 인기 명소 section too, filtered to 제주 by the linked switch */
-    if (state.seoulArea === 'jeju') return sw + renderKto() + renderJejuSpots() + renderJejuCourses();
+    if (state.seoulArea === 'jeju') return sw + renderKto() + renderJejuSpots() + renderJejuSubmarine() + renderJejuCourses();
     if (state.airport === 'gmp') {
       var note = (c().gmp || {}).note || {};
       return sw + (note.seoul ? '<p class="card gmp-lead" id="gmpNote">' + esc(note.seoul) + '</p>' : '') + renderKto() + renderOnsen() + renderStays() + renderHubNav() + renderHubs();
@@ -2857,6 +2867,54 @@
       '</section>';
   }
 
+  /* ---------- 🤿 제주 잠수함 코스 4곳 (2026-12-28) ---------- */
+  function jejuSubKlook(meta) {
+    if (!meta || !meta.klook) return '';
+    var LOC = { ko: 'ko', en: 'en-US', ja: 'ja', zh: 'zh-CN', fr: 'fr', th: 'en-US', vi: 'vi', de: 'de', it: 'en-US', ru: 'ru' };
+    var loc = LOC[state.lang] || 'en-US';
+    return 'https://www.klook.com/' + loc + '/activity/' + encodeURIComponent(meta.klook.id) + '-' + meta.klook.slug + '/?aid=149129';
+  }
+  function renderJejuSubmarine() {
+    var S = D.submarine, tx = c().submarine;
+    if (!S || !tx || !tx.items) return '';
+    var lb = tx.labels;
+    var cards = S.order.map(function (id, i) {
+      var it = tx.items[id], m = S.items[id];
+      if (!it || !m) return '';
+      var typeTxt = m.type === 'semi' ? lb.semi : lb.full;
+      var rating = fmt(lb.rating, { score: Number(m.score).toFixed(2), count: String(m.reviews).replace(/\B(?=(\d{3})+(?!\d))/g, ',') });
+      var mapUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(m.mapq || it.name);
+      var placeUrl = 'https://m.place.naver.com/place/' + m.naverId + '/home';
+      var klookUrl = jejuSubKlook(m);
+      var googleUrl = 'https://www.google.com/maps/search/?api=1&query=' + m.glat + ',' + m.glng;
+      var links = '<a class="sub-link" href="' + esc(placeUrl) + '" target="_blank" rel="noopener noreferrer">📍 ' + esc(lb.naverPlace) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>' +
+        (m.guide ? '<a class="sub-link" href="' + esc(m.guide) + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(lb.guide) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>' : '') +
+        (klookUrl ? '<a class="sub-link" href="' + esc(affTag(klookUrl, 'jeju_sub_' + id)) + '" target="_blank" rel="sponsored noopener noreferrer" data-aff-slot="jeju_sub_' + esc(id) + '">🎫 ' + esc(lb.klook) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>' : '') +
+        '<a class="sub-link" href="' + esc(googleUrl) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + esc(lb.google) + '<span class="hub-link-ar" aria-hidden="true">↗</span></a>';
+      var rows = '';
+      [['course', it.course], ['span', it.span], ['hours', it.hours], ['fee', it.fee], ['tip', it.tip]].forEach(function (r) {
+        if (r[1]) rows += '<div><dt>' + esc(lb[r[0]]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+      });
+      rows += '<div><dt>' + esc(lb.tel) + '</dt><dd><a class="onsen-tel" href="tel:' + esc(String(m.tel).replace(/[^0-9+]/g, '')) + '">' + esc(m.tel) + '</a></dd></div>';
+      rows += '<div><dt>' + esc(lb.addr) + '</dt><dd>' + esc(it.addr) + '</dd></div>';
+      var detail = '<dl class="onsen-facts jsub-facts">' + rows + '</dl><div class="sub-links">' + links + '</div>';
+      return '<article class="card onsen-card jsub-card cx" id="jejuSub-' + esc(id) + '" data-sub="' + esc(m.type) + '">' +
+        '<div class="onsen-body">' +
+          '<div class="onsen-top"><span class="onsen-region">' + (m.type === 'semi' ? '🤿 ' : '🛥️ ') + esc(typeTxt) + '</span><span class="onsen-verify">' + esc(rating) + '</span></div>' +
+          '<h3 class="onsen-name">' + esc(it.name) + '</h3>' +
+          '<p class="onsen-area">' + esc(it.area) + '</p>' +
+          '<p class="onsen-why">' + esc(it.lead) + '</p>' +
+          cxStats([[it.span, lb.span, 'b', '⏱'], [cxShort(it.hours, 22), lb.hours, 'v', '🕒'], [cxShort(it.fee, 22), lb.fee, 'g', '🎫']]) +
+          '<a class="btn key onsen-map" href="' + esc(mapUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(fmt(lb.mapAria, { name: it.name })) + '">🗺️ ' + esc(lb.naverMap) + '</a>' +
+          cxMore('cm-jsub-' + id, detail) +
+        '</div></article>';
+    }).join('');
+    return '<section class="sec jsub-sec" id="sec-jeju-submarine">' +
+      '<div class="sec-head"><h2>' + esc(tx.title) + '</h2><p>' + esc(tx.sub) + '</p></div>' +
+      '<div class="onsen-grid jsub-grid" id="jsubGrid">' + cards + '</div>' +
+      '<p class="route-note">' + esc(tx.note) + '</p></section>';
+  }
+
   function renderJejuCourses() {
     var tx = c().jeju.courses;
     return '<section class="sec" id="sec-jeju-course">' +
@@ -2885,7 +2943,7 @@
 
   function paneCju(tab) {
     /* the Jeju airport arrival pane carries the Jeju places + day courses too, so choosing Jeju Airport never loses them */
-    if (tab === 'arrival') return renderWalk() + renderTaxi() + renderAirportSections('cju') + renderJejuSpots() + renderJejuCourses() + renderAirportPhotos('cju') + renderJejuTransport() + renderJejuExtras();
+    if (tab === 'arrival') return renderWalk() + renderTaxi() + renderAirportSections('cju') + renderJejuSpots() + renderJejuSubmarine() + renderJejuCourses() + renderAirportPhotos('cju') + renderJejuTransport() + renderJejuExtras();
     if (tab === 'seoul') return seoulPaneBody();
     if (tab === 'transit') return renderTransitWalk() + renderJejuAirportQuick() + renderFerry();
     if (tab === 'metro') return renderTransit() + renderEssentials();
@@ -4000,7 +4058,7 @@
     if (id.indexOf('flowfig-') === 0) return 'transit';
     if (id.indexOf('sec-jeju') === 0) return 'seoul';
     if (id.indexOf('ferry-') === 0 || id.indexOf('station-') === 0 || id.indexOf('busCard-') === 0 || id.indexOf('railStop-') === 0) return 'transit';
-    if (id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0) return 'seoul';
+    if (id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0 || id.indexOf('jejuSub') === 0) return 'seoul';
     if (id.indexOf('hubCard') === 0) return 'seoul';
     if (id.indexOf('kto-') === 0) return 'seoul';
     if (id.indexOf('onsen-') === 0) return 'seoul';
@@ -5649,7 +5707,7 @@
   function syncTabFromHash() {
     var id = (location.hash || '').replace(/^#/, '');
     var changed = false;
-    if (id.indexOf('sec-jeju-spots') === 0 || id.indexOf('sec-jeju-course') === 0 || id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0) {
+    if (id.indexOf('sec-jeju-spots') === 0 || id.indexOf('sec-jeju-course') === 0 || id.indexOf('sec-jeju-submarine') === 0 || id.indexOf('jspot') === 0 || id.indexOf('jejuCourse') === 0 || id.indexOf('jejuSub') === 0) {
       if (state.ktoRegion !== 'jeju') { setKtoRegion('jeju', true); changed = true; }
     }
     var tab = tabForId(id);
