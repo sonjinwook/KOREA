@@ -208,15 +208,29 @@ html[data-layout="pc"] .car-name{font-size:20px}
 
 /* ---------- hero ---------- */
 .hero{
-  position:relative; margin-top:14px; border-radius:26px; overflow:hidden;
+  position:relative; margin-top:8px; border-radius:22px; overflow:hidden;
   background:linear-gradient(140deg, #081A40 0%, #0F3480 55%, #1B4FD7 118%);
-  color:#fff; padding:28px 22px 22px;
-  display:grid; gap:10px;
+  color:#fff; padding:16px 18px 16px;
+  display:grid; gap:8px;
 }
-.hero-kicker{font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#9FC2FF}
-.hero h1{font-size:clamp(28px, 7.6vw, 42px); line-height:1.08; letter-spacing:-.025em; font-weight:800; margin-top:6px}
+.hero-kicker{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#9FC2FF}
+.hero h1{font-size:clamp(22px, 6.3vw, 42px); line-height:1.12; letter-spacing:-.025em; font-weight:800; margin-top:2px}
 .hero h1 span{display:block}
 .hero h1 .h1b{color:#A9C9FF}
+/* compact hero: big numbers as chips, full explanation folded behind ℹ️ */
+.hero-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.hero-chip{display:inline-flex; align-items:center; min-height:28px; padding:0 10px; border-radius:999px; background:rgba(255,255,255,.14); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1.2; white-space:nowrap}
+.hero-fold{margin-top:8px}
+.hero-fold>summary,.sec-fold>summary{display:inline-flex; align-items:center; gap:4px; min-height:30px; padding:0 10px; border-radius:999px; font-size:11.5px; font-weight:700; cursor:pointer; list-style:none; -webkit-user-select:none; user-select:none}
+.hero-fold>summary::-webkit-details-marker,.sec-fold>summary::-webkit-details-marker{display:none}
+.hero-fold>summary{background:rgba(255,255,255,.12); color:rgba(255,255,255,.92)}
+.hero-fold>summary::after,.sec-fold>summary::after{content:"▾"; font-size:9px; line-height:1; opacity:.85}
+.hero-fold[open]>summary::after,.sec-fold[open]>summary::after{transform:rotate(180deg)}
+.hero-fold-b{margin-top:8px; display:grid; gap:8px}
+.hero-fold-lead{font-size:13px; line-height:1.5; color:rgba(255,255,255,.85); max-width:48ch}
+.hero-fold-stats{display:grid; gap:5px}
+.hero-fold-stats li{display:flex; align-items:baseline; gap:8px; min-width:0; font-size:12px; line-height:1.4; color:rgba(255,255,255,.82)}
+.hero-fold-stats b{flex:none; font-size:13px; font-weight:800; color:#fff}
 .hero-lead{font-size:14.5px; line-height:1.55; color:rgba(255,255,255,.82); margin-top:10px; max-width:48ch}
 .hero-cta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
 .hero-btn{min-height:48px; padding:0 18px; border-radius:14px; font-size:14.5px; font-weight:800}
@@ -244,10 +258,15 @@ html[data-layout="pc"] .car-name{font-size:20px}
 .jump-item:active{transform:scale(.96)}
 
 /* ---------- sections ---------- */
-.sec{margin-top:34px; scroll-margin-top:72px}
-.sec-head{margin-bottom:12px}
-.sec-head h2{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+.sec{margin-top:28px; scroll-margin-top:72px}
+.sec-head{margin-bottom:10px}
+.sec-head h2{font-size:21px; font-weight:800; letter-spacing:-.02em; line-height:1.2}
 .sec-head p{font-size:14px; color:var(--quiet); margin-top:6px; line-height:1.5}
+.sec-fold{margin-top:8px}
+.sec-fold>summary{background:var(--fill); color:var(--quiet); min-height:32px}
+.sec-fold>p{margin-top:8px; font-size:13px; line-height:1.5; color:var(--quiet)}
+.sec-fold-note{margin-top:2px}
+.sec-fold-card{margin-top:12px; padding:12px 14px; border-radius:16px; background:var(--card); box-shadow:var(--shadow)}
 .card{background:var(--card); border-radius:20px; padding:16px; box-shadow:var(--shadow)}
 
 /* ---------- terminal switch ---------- */
@@ -591,7 +610,7 @@ body.modal-open{overflow:hidden}
 /* ---------- Seoul districts (hubs) ---------- */
 .hubnav{margin-top:8px}
 /* 🏙️ Seoul ↔ 🍊 Jeju switch at the top of the 서울·제주 tab */
-.area-seg{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin:14px 0 4px}
+.area-seg{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin:10px 0 4px}
 .area-btn{display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 14px; border-radius:16px; background:var(--card); color:var(--text); font-size:15.5px; font-weight:800; letter-spacing:-.01em; box-shadow:var(--shadow); transition:transform .12s ease-out, background .15s ease-out}
 .area-btn .area-emoji{font-size:19px; line-height:1}
 .area-btn.on{background:var(--key); color:var(--on-key); box-shadow:none}
@@ -795,10 +814,12 @@ html[data-layout="pc"] .head-in{max-width:1180px; padding:8px 28px}
 html[data-layout="pc"] .viewbar-in{max-width:1180px; padding:8px 28px 0; flex-wrap:nowrap}
 html[data-layout="pc"] .viewbar-lbl{font-size:12.5px}
 html[data-layout="pc"] .tabs-lbl{font-size:13px}
-html[data-layout="pc"] .hero{grid-template-columns:1.15fr .85fr; align-items:center; padding:32px 34px 28px; gap:22px; margin-top:18px; border-radius:30px}
+html[data-layout="pc"] .hero{grid-template-columns:1.15fr .85fr; align-items:center; padding:26px 32px 24px; gap:22px; margin-top:14px; border-radius:28px}
 html[data-layout="pc"] .hero.solo{grid-template-columns:1fr}
 html[data-layout="pc"] .hero.solo .hero-lead{max-width:62ch}
-html[data-layout="pc"] .hero h1{font-size:48px}
+html[data-layout="pc"] .hero h1{font-size:40px}
+html[data-layout="pc"] .hero-chip{min-height:32px; padding:0 12px; font-size:14px}
+html[data-layout="pc"] .hero-fold-lead{font-size:14px}
 html[data-layout="pc"] .hero-lead{font-size:15.5px; max-width:52ch}
 html[data-layout="pc"] .hero-map{margin:0 -16px 0 0}
 html[data-layout="pc"] .hero-stats{gap:10px; margin-top:20px}
@@ -806,8 +827,8 @@ html[data-layout="pc"] .stat{padding:12px 14px}
 html[data-layout="pc"] .stat-big{font-size:21px}
 html[data-layout="pc"] .jump{margin:16px -28px 0; padding:2px 28px 4px; flex-wrap:wrap; overflow:visible}
 html[data-layout="pc"] .sec{margin-top:46px}
-html[data-layout="pc"] .sec-head{margin-bottom:16px}
-html[data-layout="pc"] .sec-head h2{font-size:30px}
+html[data-layout="pc"] .sec-head{margin-bottom:14px}
+html[data-layout="pc"] .sec-head h2{font-size:26px}
 html[data-layout="pc"] .sec-head p{font-size:15px}
 html[data-layout="pc"] .hubnav .chips{flex-wrap:wrap; overflow:visible}
 
@@ -1067,13 +1088,13 @@ html[data-layout="pc"] .station-card{margin-top:12px}
 .series-kicker{font-size:11px; font-weight:800; color:var(--key); letter-spacing:.01em; line-height:1.05}
 .series-tip{font-size:11px; font-weight:600; color:var(--tip); line-height:1.05; white-space:nowrap}
 /* 2026-12-24: all 6 sister chips wrap into two compact rows — no sideways scroll, none hidden off screen */
-.series-chips{display:flex; flex-wrap:wrap; gap:3px 4px; overflow:visible; margin:2px 0 0; padding:0}
-.series-chip{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; min-height:32px; min-width:0; padding:0 6px; border-radius:999px; background:var(--card); border:1.5px solid var(--line); color:var(--text); box-shadow:var(--shadow); text-decoration:none; font-size:11.5px; font-weight:800; white-space:nowrap; transition:transform .12s ease-out, background .15s ease-out}
+.series-chips{display:flex; flex-wrap:wrap; gap:2px 2px; overflow:visible; margin:2px 0 0; padding:0}
+.series-chip{flex:0 0 auto; display:inline-flex; align-items:center; gap:2px; min-height:30px; min-width:0; padding:0 4px; border-radius:999px; background:var(--card); border:1.5px solid var(--line); color:var(--text); box-shadow:var(--shadow); text-decoration:none; font-size:10.5px; font-weight:800; white-space:nowrap; transition:transform .12s ease-out, background .15s ease-out}
 .series-chip:active{transform:scale(.97)}
 .series-chip:hover{background:var(--fill)}
-.series-emoji{font-size:13px; line-height:1}
-.series-name{font-size:11.5px; font-weight:800; line-height:1.25; letter-spacing:-.03em}
-.series-ar{font-size:10px; font-weight:800; color:var(--key); line-height:1}
+.series-emoji{font-size:11.5px; line-height:1}
+.series-name{font-size:10.5px; font-weight:800; line-height:1.25; letter-spacing:-.045em}
+.series-ar{font-size:8.5px; font-weight:800; color:var(--key); line-height:1}
 
 #sec-sister .sister-grid{display:grid; gap:10px}
 .sister-card{display:flex; flex-direction:column; gap:8px; min-width:0; background:var(--card); border-radius:20px; padding:16px; box-shadow:var(--shadow); color:inherit; text-decoration:none; transition:transform .12s ease-out}
@@ -1129,7 +1150,7 @@ html[data-layout="pc"][data-fit="1"] .totop svg{width:calc(22px / var(--fit-zoom
 .maintab.wide .mt-text{flex-direction:row; align-items:baseline; gap:8px}
 .maintab.wide .mt-label{flex:none}
 .maintab.wide .mt-sub{flex:1 1 auto; min-width:0}
-.pane > .sec:first-child, .pane > .airport-photos:first-child{margin-top:22px}
+.pane > .sec:first-child, .pane > .airport-photos:first-child{margin-top:16px}
 .gmp-lead{margin-top:16px; padding:12px 14px; border-radius:16px; font-size:13.5px; line-height:1.55; color:var(--text)}
 .pane > .hubnav:first-child{margin-top:18px}
 .empty-pane{display:flex; flex-direction:column; gap:8px; align-items:flex-start; padding:20px 18px}
@@ -1255,17 +1276,17 @@ html[data-layout="pc"] .st-flow .flowsteps{grid-template-columns:repeat(2, minma
 .hero-car{margin-top:4px; min-width:0}
 .hc-view{overflow:hidden; touch-action:pan-y; cursor:grab; -webkit-user-select:none; user-select:none}
 .hc-view:active{cursor:grabbing}
-.hc-track{display:flex; transition:transform .3s ease-out; will-change:transform}
-.hc-slide{flex:0 0 100%; min-width:0; display:flex}
+.hc-track{display:flex; align-items:flex-start; transition:transform .3s ease-out; will-change:transform}
+.hc-slide{flex:0 0 100%; min-width:0; display:flex; align-items:flex-start}
 .hc-slide .hero{margin-top:0; width:100%}
-.hc-bar{display:flex; flex-direction:column; align-items:stretch; gap:6px; margin-top:8px; padding:0 2px; min-width:0}
-.hc-ctl{display:flex; align-items:center; justify-content:center; gap:12px}
-.hc-arrow{flex:none; width:44px; height:44px; border-radius:14px; background:var(--card); color:var(--text); border:1.5px solid var(--line); box-shadow:none; font-size:24px; font-weight:800; line-height:1; display:grid; place-items:center; transition:transform .12s ease-out}
+.hc-bar{display:flex; align-items:center; gap:6px; margin-top:8px; padding:0 2px; min-width:0}
+.hc-ctl{display:none}
+.hc-arrow{flex:none; width:36px; height:36px; border-radius:12px; background:var(--card); color:var(--text); border:1.5px solid var(--line); box-shadow:none; font-size:20px; font-weight:800; line-height:1; display:grid; place-items:center; transition:transform .12s ease-out}
 .hc-arrow:active{transform:scale(.94)}
 .hc-count{flex:none; min-width:56px; text-align:center; font-size:14px; font-weight:800; color:var(--text); white-space:nowrap; font-variant-numeric:tabular-nums}
-.hc-dots{display:flex; justify-content:flex-start; gap:6px; min-width:0; overflow-x:auto; padding:2px 2px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.hc-dots{flex:1 1 auto; min-width:0; display:flex; justify-content:flex-start; gap:5px; overflow-x:auto; padding:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
 .hc-dots::-webkit-scrollbar{display:none}
-.hc-dot{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; min-width:44px; padding:0 12px; border-radius:999px; background:var(--card); border:1.5px solid var(--line); box-shadow:none; color:var(--text); font-size:12.5px; font-weight:800; white-space:nowrap; transition:background .15s ease-out, color .15s ease-out, border-color .15s ease-out, transform .12s ease-out}
+.hc-dot{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:36px; min-width:36px; padding:0 10px; border-radius:999px; background:var(--card); border:1.5px solid var(--line); box-shadow:none; color:var(--text); font-size:12px; font-weight:800; white-space:nowrap; transition:background .15s ease-out, color .15s ease-out, border-color .15s ease-out, transform .12s ease-out}
 .hc-dot:active{transform:scale(.95)}
 .hc-dot-pin{width:8px; height:8px; border-radius:999px; background:var(--fill-2); display:block; transition:background .2s ease-out, transform .2s ease-out}
 .hc-dot.is-on{background:var(--key); border-color:var(--key); color:var(--on-key)}
@@ -1273,16 +1294,17 @@ html[data-layout="pc"] .st-flow .flowsteps{grid-template-columns:repeat(2, minma
 @media (prefers-reduced-motion: reduce){ .hc-track{transition:none} }
 @media (max-width: 350px){ .hc-dot{padding:0 9px; gap:3px; font-size:11.5px} .hc-count{font-size:13px} }
 html[data-layout="pc"] .hero-car{margin-top:10px}
-html[data-layout="pc"] .hc-bar{gap:8px}
-html[data-layout="pc"] .hc-dots{flex-wrap:wrap; overflow:visible}
+html[data-layout="pc"] .hc-bar{gap:8px; justify-content:center}
+html[data-layout="pc"] .hc-arrow{width:40px; height:40px; border-radius:14px}
+html[data-layout="pc"] .hc-dots{flex:0 1 auto; flex-wrap:wrap; overflow:visible; padding:2px 6px}
 html[data-layout="pc"] .hc-dot{padding:0 14px; font-size:13px}
 
 /* ---------- ⭐ KTO popular attractions ---------- */
-.kto-filter{display:grid; gap:8px; margin:4px 0 14px}
+.kto-filter{display:grid; gap:6px; margin:2px 0 12px}
 .kto-filter-row{display:flex; flex-direction:column; gap:2px; min-width:0}
 .kto-filter-lbl{font-size:11.5px; font-weight:800; color:var(--quiet); letter-spacing:.01em; margin:0 2px}
-.kto-filter .chips{flex-wrap:wrap; overflow:visible; padding:2px 0 4px; gap:6px}
-.kto-filter .chip{background:var(--card); box-shadow:var(--shadow); font-weight:700; min-height:40px}
+.kto-filter .chips{flex-wrap:wrap; overflow:visible; padding:1px 0 3px; gap:5px}
+.kto-filter .chip{background:var(--card); box-shadow:var(--shadow); font-weight:700; min-height:36px; padding:0 10px; font-size:12.5px; gap:4px}
 .kto-filter .chip[aria-pressed="true"]{background:var(--key); color:var(--on-key); box-shadow:none}
 .kto-legend{font-size:12px; color:var(--quiet); line-height:1.45; margin:2px 2px 0}
 .kto-grid{display:grid; gap:12px; min-width:0}

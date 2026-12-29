@@ -682,7 +682,7 @@
     var nw = tx.newWin || '';
     return '<nav class="series-nav" id="seriesNav" aria-label="' + esc(sx.aria || tx.kicker || 'K-Trip series') + '">' +
       '<div class="series-head"><span class="series-kicker">' + esc(sx.kicker || tx.kicker || '') + '</span>' +
-      (nw ? '<span class="series-tip">↗ ' + esc(nw) + '</span>' : '') + installTopBtnHtml() + '</div>' +
+      installTopBtnHtml() + '</div>' +
       '<div class="series-chips" role="list">' +
         list.map(function (it) {
           return '<a class="series-chip" role="listitem" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
@@ -750,12 +750,10 @@
         '<div class="hc-track" style="transform:translateX(-' + (idx * 100) + '%)">' + slides + '</div>' +
       '</div>' +
       '<div class="hc-bar">' +
-        '<div class="hc-ctl">' +
-          '<button type="button" class="hc-arrow" data-carprev aria-label="' + esc(tx.carPrev || 'Previous') + '">‹</button>' +
-          '<span class="hc-count" aria-live="polite">' + (idx + 1) + ' / ' + AIRPORTS.length + '</span>' +
-          '<button type="button" class="hc-arrow" data-carnext aria-label="' + esc(tx.carNext || 'Next') + '">›</button>' +
-        '</div>' +
+        '<button type="button" class="hc-arrow" data-carprev aria-label="' + esc(tx.carPrev || 'Previous') + '">‹</button>' +
         '<div class="hc-dots" role="group" aria-label="' + esc(tx.airportLabel) + '">' + dots + '</div>' +
+        '<button type="button" class="hc-arrow" data-carnext aria-label="' + esc(tx.carNext || 'Next') + '">›</button>' +
+        '<span class="hc-count sr-only" aria-live="polite">' + (idx + 1) + ' / ' + AIRPORTS.length + '</span>' +
       '</div></section>';
   }
 
@@ -811,6 +809,51 @@
     return '<div class="airport-photos">' + photoGallery(ph, caps, 'two-up') + '</div>';
   }
 
+  /* ---------- compact info fold (10 languages) — long explanations sit behind a small ℹ️ toggle ---------- */
+  var INFO_LABEL = { ko: '안내', en: 'Info', ja: '案内', zh: '说明', 'zh-tw': '說明', fr: 'Infos', th: 'ข้อมูล', vi: 'Thông tin', de: 'Infos', it: 'Info', ru: 'Справка' };
+  function infoLabel() { return INFO_LABEL[state.lang] || INFO_LABEL.en; }
+  /* quick facts row inside the hero (big numbers only) — the full labels live in the ℹ️ fold */
+  function heroChipsHtml(stats) {
+    if (!stats || !stats.length) return '';
+    return '<div class="hero-chips">' + stats.map(function (s) {
+      return '<span class="hero-chip" title="' + esc(s.label) + '">' + esc(s.big) + '</span>';
+    }).join('') + '</div>';
+  }
+  function heroFoldHtml(lead, stats, extra) {
+    var body = '';
+    if (lead) body += '<p class="hero-fold-lead">' + esc(lead) + '</p>';
+    if (stats && stats.length) body += '<ul class="hero-fold-stats">' + stats.map(function (s) {
+      return '<li><b>' + esc(s.big) + '</b><span>' + esc(s.label) + '</span></li>';
+    }).join('') + '</ul>';
+    if (extra) body += extra;
+    if (!body) return '';
+    return '<details class="hero-fold"><summary><span aria-hidden="true">ℹ️</span> ' + esc(infoLabel()) + '</summary><div class="hero-fold-b">' + body + '</div></details>';
+  }
+  /* any section lead that runs past one line is folded into a one-tap ℹ️ 안내 toggle (measured after layout, so it works in all 10 languages) */
+  function foldLongLeads(root) {
+    if (!root || !root.querySelectorAll) return;
+    var list = root.querySelectorAll('.sec-head > p, .sub-note, .gmp-lead');
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (p.classList.contains('flow-kicker')) continue;
+      var cs = window.getComputedStyle(p);
+      var lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.5);
+      var h = p.getBoundingClientRect().height;
+      if (!h || h <= lh * 1.6) continue;
+      var isCard = p.classList.contains('gmp-lead');
+      var d = document.createElement('details');
+      d.className = 'sec-fold' + (p.classList.contains('sub-note') ? ' sec-fold-note' : '') + (isCard ? ' sec-fold-card' : '');
+      if (isCard && p.id) d.id = p.id;
+      var s = document.createElement('summary');
+      s.innerHTML = '<span aria-hidden="true">ℹ️</span> ' + esc(infoLabel());
+      d.appendChild(s);
+      p.parentNode.insertBefore(d, p);
+      p.parentNode.removeChild(p);
+      if (isCard) p.removeAttribute('class');
+      d.appendChild(p);
+    }
+  }
+
   /* ---------- Incheon sections ---------- */
   function renderHero() {
     var h = c().hero;
@@ -818,10 +861,7 @@
       '<div class="hero-text">' +
         '<p class="hero-kicker">' + esc(h.kicker) + '</p>' +
         '<h1><span>' + esc(h.h1a) + '</span><span class="h1b">' + esc(h.h1b) + '</span></h1>' +
-        '<p class="hero-lead">' + esc(h.lead) + '</p>' +
-        '<div class="hero-stats">' + h.stats.map(function (s) {
-          return '<div class="stat"><div class="stat-big">' + esc(s.big) + '</div><div class="stat-lbl">' + esc(s.label) + '</div></div>';
-        }).join('') + '</div>' +
+        heroChipsHtml(h.stats) + heroFoldHtml(h.lead, h.stats) +
       '</div>' +
       '<div class="hero-map" aria-hidden="true">' + mapSVG(state.terminal, true) + '</div>' +
       '</section>';
@@ -2751,15 +2791,11 @@
 
   function renderOtherHero(key) {
     var tx = c()[key];
-    var stats = (tx.stats && tx.stats.length) ? '<div class="hero-stats">' + tx.stats.map(function (s) {
-      return '<div class="stat"><div class="stat-big">' + esc(s.big) + '</div><div class="stat-lbl">' + esc(s.label) + '</div></div>';
-    }).join('') + '</div>' : '';
     return '<section class="hero solo">' +
       '<div class="hero-text">' +
         '<p class="hero-kicker">' + esc(tx.kicker) + '</p>' +
         '<h1><span>' + esc(tx.h1) + '</span><span class="h1b">' + esc(tx.h1b) + '</span></h1>' +
-        '<p class="hero-lead">' + esc(tx.lead) + '</p>' + stats +
-        (tx.soon ? '<p class="soon-pill">' + esc(tx.soon) + '</p>' : '') +
+        heroChipsHtml(tx.stats) + heroFoldHtml(tx.lead, tx.stats, tx.soon ? '<p class="soon-pill">' + esc(tx.soon) + '</p>' : '') +
       '</div></section>';
   }
 
@@ -2823,10 +2859,7 @@
       '<div class="hero-text">' +
         '<p class="hero-kicker">' + esc(h.kicker) + '</p>' +
         '<h1><span>' + esc(h.h1a) + '</span><span class="h1b">' + esc(h.h1b) + '</span></h1>' +
-        '<p class="hero-lead">' + esc(h.lead) + '</p>' +
-        '<div class="hero-stats">' + h.stats.map(function (s) {
-          return '<div class="stat"><div class="stat-big">' + esc(s.big) + '</div><div class="stat-lbl">' + esc(s.label) + '</div></div>';
-        }).join('') + '</div>' +
+        heroChipsHtml(h.stats) + heroFoldHtml(h.lead, h.stats) +
       '</div>' +
       '<div class="hero-map jeju-art" aria-hidden="true">' + jejuArt() + '</div>' +
       '</section>';
@@ -4110,6 +4143,16 @@
     return tabForId(String(sel).slice(1));
   }
 
+  /* the carousel is a flex row of slides — size the visible window to the active airport card only,
+     so a short card (Gimpo) leaves no empty space under a tall neighbour (Incheon) */
+  function syncHeroHeight() {
+    var view = document.querySelector('#heroCar .hc-view');
+    if (!view) return;
+    var on = view.querySelector('.hc-slide.is-on');
+    if (!on) return;
+    view.style.height = Math.ceil(on.getBoundingClientRect().height) + 'px';
+  }
+
   function renderMain() {
     var app = document.getElementById('app');
     var keep = state.skipCapture ? null : capturePlayer();
@@ -4122,6 +4165,8 @@
     if (tab === 'arrival') head = renderHeroCar();
     var html = renderSeriesNav() + renderMainTabs() + head + renderPane(tab);
     app.innerHTML = html;
+    foldLongLeads(app);
+    syncHeroHeight();
     bindPlayer();
     initMapNav();
     subBindPlanner();
@@ -6712,8 +6757,8 @@
 
   syncTabFromHash();
   applyView();
-  window.addEventListener('resize', function () { applyView(); if (flowCam) flowCamRelayout(); if (mapNavApi) mapNavApi.reapply(); });
-  window.addEventListener('orientationchange', function () { setTimeout(applyView, 50); });
+  window.addEventListener('resize', function () { applyView(); if (flowCam) flowCamRelayout(); if (mapNavApi) mapNavApi.reapply(); syncHeroHeight(); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { applyView(); syncHeroHeight(); }, 50); });
   render();
   if (location.hash && location.hash.length > 1) {
     setTimeout(gotoHash, 60);
