@@ -2103,7 +2103,7 @@ html[data-layout="pc"] .fest-grid{grid-template-columns:repeat(2, minmax(0, 1fr)
 .fest-top{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
 .fest-region{font-size:11.5px; font-weight:800; color:var(--key); background:var(--fill); border-radius:999px; padding:4px 10px; line-height:1.2}
 .fest-state{font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; line-height:1.2; background:var(--fill); color:var(--quiet)}
-.fest-state.on{background:var(--green); color:#fff}
+.fest-state.on{background:var(--green); color:var(--on-key)}
 .fest-state.soon{background:var(--key); color:var(--on-key)}
 .fest-state.end{background:var(--fill); color:var(--quiet)}
 .fest-name{font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1.28; margin-top:8px; overflow-wrap:anywhere}
