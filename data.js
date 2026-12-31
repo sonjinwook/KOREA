@@ -19,25 +19,25 @@ window.KAG = {"langs":[{"code":"en","label":"English","htmlLang":"en","short":"E
 /* ===== KTO-16-end ===== */
 
 /* ═══════════════════════════════════════════════════════════════════════
-   FX_RATES · FX_UPDATED_AT — 💱 환율계산기 데이터 (2026-12-31 매매기준율)
+   FX_RATES · FX_UPDATED_AT — 💱 환율계산기 데이터 (2027-01-01 매매기준율)
    · 매일 아침 7시 예약 작업("💱 매일 아침 7시 환율 업데이트")은
      FX-RATES-START ~ FX-RATES-END 사이의 날짜와 숫자만 바꾸면 됩니다.
    · krw = unit개 화폐의 원화 환산액(매매기준율, 원)
-     예) JPY: {krw: 822.95, unit: 100} → 100엔 = 822.95원
-         VND: {krw: 5.15,   unit: 100} → 100동 = 5.15원
-         USD: {krw: 1336.3, unit: 1}   → 1달러 = 1,336.30원
-   · 출처: KB국민은행 고시 매매기준율 (2026-12-31 07:07 기준)
+     예) JPY: {krw: 816.66, unit: 100} → 100엔 = 816.66원
+         VND: {krw: 5.11,   unit: 100} → 100동 = 5.11원
+         USD: {krw: 1331.0, unit: 1}   → 1달러 = 1,331.00원
+   · 출처: KB국민은행 고시 매매기준율 (2027-01-01 07:12 기준)
    ═══════════════════════════════════════════════════════════════════════ */
 /* FX-RATES-START */
-var FX_UPDATED_AT = "2026-12-31 07:07 기준";
+var FX_UPDATED_AT = "2027-01-01 07:12 기준";
 var FX_RATES = {
-  USD: { krw: 1336.3,  unit: 1 },
-  JPY: { krw: 822.95,  unit: 100 },
-  CNY: { krw: 200.62,  unit: 1 },
-  TWD: { krw: 40.4,    unit: 1 },
-  EUR: { krw: 1416.88, unit: 1 },
-  THB: { krw: 39.35,   unit: 1 },
-  VND: { krw: 5.15,    unit: 100 }
+  USD: { krw: 1331.0,  unit: 1 },
+  JPY: { krw: 816.66,  unit: 100 },
+  CNY: { krw: 199.58,  unit: 1 },
+  TWD: { krw: 40.21,   unit: 1 },
+  EUR: { krw: 1403.54, unit: 1 },
+  THB: { krw: 39.08,   unit: 1 },
+  VND: { krw: 5.11,    unit: 100 }
 };
 /* FX-RATES-END */
 
