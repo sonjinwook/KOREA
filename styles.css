@@ -2167,3 +2167,53 @@ html[data-layout="pc"] .thub-grid{grid-template-columns:repeat(2, minmax(0,1fr))
   .thub-h{font-size:20px}
   .help-call-v{font-size:22px}
 }
+
+
+/* ── 📍 내 위치 주변 (GEO 2026-12-31) ─────────────────────────────── */
+.geo-bar{display:flex; align-items:stretch; gap:8px; width:100%; min-width:0; margin:0 0 10px}
+.geo-btn{flex:1 1 auto; min-width:0; min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border:0; border-radius:16px; background:var(--key); color:var(--on-key); font:inherit; font-size:1.02rem; font-weight:800; letter-spacing:-.01em; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent; white-space:nowrap}
+.geo-btn:hover{filter:brightness(1.05)}
+.geo-btn:active{transform:scale(.98)}
+.geo-link{flex:0 0 auto; min-height:48px; display:inline-flex; align-items:center; gap:4px; padding:10px 12px; border-radius:16px; border:1px solid var(--fill-2); background:var(--card); color:var(--text); font-size:.86rem; font-weight:800; text-decoration:none; white-space:nowrap; -webkit-tap-highlight-color:transparent}
+.geo-link:active{transform:scale(.98)}
+body.geo-lock{overflow:hidden}
+.geo-modal{position:fixed; inset:0; z-index:120; display:flex; align-items:flex-end; justify-content:center}
+.geo-modal[hidden]{display:none}
+.geo-back{position:absolute; inset:0; background:rgba(8,12,24,.55)}
+.geo-card{position:relative; width:100%; max-width:560px; max-height:86vh; display:flex; flex-direction:column; overflow:hidden; background:var(--card); color:var(--text); border-radius:22px 22px 0 0; box-shadow:0 -12px 44px rgba(0,0,0,.3); padding-bottom:env(safe-area-inset-bottom)}
+@media (min-width:640px){ .geo-modal{align-items:center; padding:16px} .geo-card{border-radius:22px; max-height:82vh} }
+.geo-head{display:flex; align-items:center; gap:8px; padding:14px 14px 6px 16px; flex:none}
+.geo-title{margin:0; flex:1 1 auto; min-width:0; font-size:1.14rem; font-weight:900; letter-spacing:-.01em}
+.geo-close{flex:none; min-width:44px; min-height:44px; border-radius:999px; border:1px solid var(--fill-2); background:var(--card); color:var(--text); font:inherit; font-size:1.05rem; font-weight:800; cursor:pointer}
+.geo-body{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px 16px 18px}
+.geo-loading{display:flex; align-items:center; gap:10px; padding:22px 2px; font-size:.96rem; font-weight:700; color:var(--quiet)}
+.geo-spin{width:22px; height:22px; flex:none; border-radius:50%; border:3px solid var(--fill-2); border-top-color:var(--key); animation:geospin .8s linear infinite}
+@keyframes geospin{to{transform:rotate(360deg)}}
+.geo-loc{margin:0 0 8px; font-size:.86rem; font-weight:700; color:var(--quiet)}
+.geo-primary{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px; margin:0 0 6px; padding:10px 12px; border-radius:16px; background:#03C75A; color:#04210F; font-size:.96rem; font-weight:900; line-height:1.3; text-align:center; text-decoration:none; box-shadow:0 6px 16px rgba(3,199,90,.25); word-break:keep-all}
+.geo-primary.g{background:#1A73E8; color:#fff; box-shadow:0 6px 16px rgba(26,115,232,.25)}
+.geo-primary:active{transform:scale(.98)}
+.geo-alt{display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; margin:0 0 6px; padding:6px 10px; font-size:.84rem; font-weight:700; color:var(--quiet); text-align:center; text-decoration:underline; text-underline-offset:3px; word-break:keep-all}
+.geo-note{margin:2px 0 10px; font-size:.72rem; line-height:1.45; color:var(--quiet)}
+.geo-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.geo-item{display:flex; align-items:stretch; gap:6px; min-width:0}
+.geo-open{flex:1 1 auto; min-width:0; min-height:56px; display:flex; align-items:center; gap:10px; padding:8px 10px 8px 12px; text-align:left; border-radius:14px; border:1px solid var(--fill-2); background:var(--card); color:var(--text); font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.geo-open:active{transform:scale(.99)}
+.geo-rank{flex:none; width:26px; height:26px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:.76rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center}
+.geo-txt{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.geo-name{font-size:.96rem; font-weight:800; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.geo-sub{font-size:.74rem; color:var(--quiet); line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.geo-dist{flex:none; font-size:.78rem; font-weight:800; color:var(--key); background:var(--fill); padding:4px 8px; border-radius:999px; white-space:nowrap}
+.geo-go{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:2px; min-width:58px; min-height:56px; padding:0 8px; border-radius:14px; border:1px solid var(--fill-2); background:var(--card); color:var(--text); font-size:.76rem; font-weight:800; text-decoration:none; white-space:nowrap; -webkit-tap-highlight-color:transparent}
+.geo-go:active{transform:scale(.97)}
+.geo-more{margin:10px 0 0; font-size:.76rem; color:var(--quiet); text-align:center}
+.geo-empty{margin:10px 0; font-size:.9rem; color:var(--quiet)}
+.geo-err{padding:2px 0 10px}
+.geo-err-b{margin:0 0 12px; font-size:.92rem; line-height:1.55; color:var(--text)}
+.geo-actions{display:flex; gap:8px; margin:0 0 4px}
+.geo-retry{flex:1 1 auto; min-height:48px; border-radius:14px; border:0; background:var(--key); color:var(--on-key); font:inherit; font-weight:800; font-size:.95rem; cursor:pointer}
+.geo-close2{flex:1 1 auto; min-height:48px; border-radius:14px; border:1px solid var(--fill-2); background:var(--card); color:var(--text); font:inherit; font-weight:800; font-size:.95rem; cursor:pointer}
+/* 카드 거리 배지 */
+.geo-badge{display:inline-flex; align-items:center; gap:4px; margin:0 6px 0 0; padding:2px 8px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:12px; font-weight:800; line-height:1.5; white-space:nowrap; vertical-align:middle}
+.geo-flash{outline:4px solid var(--key); outline-offset:3px}
+@media (max-width:380px){ .geo-link{font-size:.8rem; padding:10px 10px} .geo-btn{font-size:.96rem} }

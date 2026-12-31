@@ -4262,7 +4262,7 @@
        On every other tab the pane must sit right under #maintabs (no airport screen left on top). */
     var head = '';
     if (tab === 'arrival') head = renderHeroCar();
-    var html = renderSeriesNav() + renderMainTabs() + head + renderPane(tab);
+    var html = renderGeoBar() + renderSeriesNav() + renderMainTabs() + head + renderPane(tab);
     app.innerHTML = html;
     foldLongLeads(app);
     syncHeroHeight();
@@ -4275,6 +4275,8 @@
   function render() {
     renderHeader();
     renderMain();
+    geoApplyText();
+    geoMarkCards();
     document.getElementById('foot').innerHTML = renderFooter();
     if (state.focusSel) {
       var el = document.querySelector(state.focusSel);
@@ -6939,6 +6941,322 @@
       if (e.target && e.target.id === 'festFold') state.festOpen = !!e.target.open;
     }, true);
   })();
+
+  /* ══ 📍 내 위치 주변 (GEO-START 2026-12-31) ═════════════════════════════════ */
+  var GEO_TEXT = {"ko":{"btn":"내 위치 주변","btnAria":"내 위치 주변 — 가까운 곳을 거리순으로 보기","quick":"네이버 지도","quickAria":"네이버 지도에서 내 주변 찾기","title":"📍 내 위치 주변","loading":"현재 위치를 찾는 중…","count":"가까운 순 {n}곳","more":"가까운 순 상위 {n}곳만 보여요 (전체 {total}곳)","naverBtn":"네이버 지도에서 내 주변 '{q}' 찾기","googleBtn":"Google Maps에서 내 주변 '{q}' 찾기","go":"길찾기","me":"내 위치","errDenied":"위치 권한이 꺼져 있어 현재 위치를 알 수 없어요. 검색 버튼(🔍)에서 지역이나 이름으로 찾아보세요.","errFailed":"현재 위치를 가져오지 못했어요. 다시 시도하거나 검색 버튼(🔍)에서 찾아보세요.","errNoGeo":"이 기기에서는 위치 기능을 사용할 수 없어요. 검색 버튼(🔍)에서 찾아보세요.","retry":"다시 시도","close":"닫기","note":"위치 정보는 이 기기에서 거리 계산에만 쓰이고 저장되지 않아요.","distAria":"내 위치에서부터 거리","m":"약 {d} m","km":"약 {d} km","empty":"좌표가 있는 장소가 없어요.","kw":"관광 명소","types":{"airport":"공항","hub":"서울 거점·명소","jeju":"제주 명소","kto":"외국인 인기 명소","onsen":"온천","stay":"숙소","fest":"축제·행사","submarine":"제주 잠수함"}},"en":{"btn":"Nearby","btnAria":"Nearby — places closest to you, sorted by distance","quick":"Naver Map","quickAria":"Open Naver Map around me","title":"📍 Nearby","loading":"Finding your location…","count":"{n} places, nearest first","more":"Showing the nearest {n} of {total}","naverBtn":"Search '{q}' nearby on Naver Map","googleBtn":"Search '{q}' nearby on Google Maps","go":"Directions","me":"My location","errDenied":"Location permission is off, so your position is unavailable. Tap the search button (🔍) to find places by area or name.","errFailed":"Couldn't get your location. Try again or tap the search button (🔍).","errNoGeo":"Location isn't available on this device. Use the search button (🔍).","retry":"Try again","close":"Close","note":"Your location is used only on this device to calculate distances and is not saved.","distAria":"Distance from you","m":"{d} m","km":"{d} km","empty":"No places with coordinates.","kw":"attractions","types":{"airport":"Airport","hub":"Seoul area & sight","jeju":"Jeju spot","kto":"Popular attraction","onsen":"Hot spring","stay":"Stay","fest":"Festival","submarine":"Jeju submarine"}},"ja":{"btn":"現在地の周辺","btnAria":"現在地の周辺 — 近い順に表示","quick":"NAVERマップ","quickAria":"NAVERマップで現在地の周辺を開く","title":"📍 現在地の周辺","loading":"現在地を確認中…","count":"近い順 {n}か所","more":"近い順に上位{n}か所のみ表示（全{total}か所）","naverBtn":"NAVERマップで近くの「{q}」を探す","googleBtn":"Googleマップで近くの「{q}」を探す","go":"経路","me":"現在地","errDenied":"位置情報の許可がないため現在地を取得できません。検索ボタン（🔍）から地域名や名前で探してください。","errFailed":"現在地を取得できませんでした。再試行するか、検索ボタン（🔍）から探してください。","errNoGeo":"この端末では位置情報を利用できません。検索ボタン（🔍）から探してください。","retry":"再試行","close":"閉じる","note":"位置情報はこの端末での距離計算にのみ使われ、保存されません。","distAria":"現在地からの距離","m":"約 {d} m","km":"約 {d} km","empty":"座標のある場所がありません。","kw":"観光スポット","types":{"airport":"空港","hub":"ソウル拠点・名所","jeju":"済州の名所","kto":"外国人に人気の名所","onsen":"温泉","stay":"宿泊","fest":"祭り・イベント","submarine":"済州潜水艦"}},"zh":{"btn":"附近","btnAria":"附近 — 按距离显示离你最近的地点","quick":"Naver地图","quickAria":"在Naver地图打开我附近","title":"📍 附近","loading":"正在获取当前位置…","count":"按距离由近到远 {n}处","more":"只显示最近的{n}处（共{total}处）","naverBtn":"在Naver地图搜索我附近的“{q}”","googleBtn":"在Google地图搜索我附近的“{q}”","go":"路线","me":"当前位置","errDenied":"未开启位置权限，无法获取当前位置。请点搜索按钮（🔍）按地区或名称查找。","errFailed":"无法获取当前位置。请重试或点搜索按钮（🔍）。","errNoGeo":"此设备无法使用定位功能。请使用搜索按钮（🔍）。","retry":"重试","close":"关闭","note":"位置信息仅在本机用于计算距离，不会保存。","distAria":"距我的距离","m":"约 {d} m","km":"约 {d} km","empty":"暂无带坐标的地点。","kw":"景点","types":{"airport":"机场","hub":"首尔据点·名胜","jeju":"济州景点","kto":"外国人热门名胜","onsen":"温泉","stay":"住宿","fest":"庆典·活动","submarine":"济州潜水艇"}},"fr":{"btn":"À proximité","btnAria":"À proximité — les lieux les plus proches, par distance","quick":"Naver Map","quickAria":"Ouvrir Naver Map autour de moi","title":"📍 À proximité","loading":"Recherche de votre position…","count":"{n} lieux, du plus proche au plus loin","more":"Les {n} lieux les plus proches sur {total}","naverBtn":"Chercher « {q} » à proximité sur Naver Map","googleBtn":"Chercher « {q} » à proximité sur Google Maps","go":"Itinéraire","me":"Ma position","errDenied":"L'autorisation de localisation est désactivée. Utilisez le bouton de recherche (🔍) par région ou par nom.","errFailed":"Impossible d'obtenir votre position. Réessayez ou utilisez le bouton de recherche (🔍).","errNoGeo":"La localisation n'est pas disponible sur cet appareil. Utilisez le bouton de recherche (🔍).","retry":"Réessayer","close":"Fermer","note":"Votre position sert uniquement à calculer les distances sur cet appareil et n'est pas enregistrée.","distAria":"Distance depuis votre position","m":"≈ {d} m","km":"≈ {d} km","empty":"Aucun lieu avec coordonnées.","kw":"à visiter","types":{"airport":"Aéroport","hub":"Quartier · site de Séoul","jeju":"Site de Jeju","kto":"Attraction populaire","onsen":"Source thermale","stay":"Hébergement","fest":"Festival","submarine":"Sous-marin de Jeju"}},"th":{"btn":"ใกล้ฉัน","btnAria":"ใกล้ฉัน — สถานที่ใกล้คุณ เรียงตามระยะทาง","quick":"Naver Map","quickAria":"เปิด Naver Map รอบตัวฉัน","title":"📍 ใกล้ฉัน","loading":"กำลังค้นหาตำแหน่งของคุณ…","count":"เรียงตามระยะใกล้สุด {n} แห่ง","more":"แสดง {n} แห่งที่ใกล้ที่สุดจากทั้งหมด {total} แห่ง","naverBtn":"ค้นหา '{q}' ใกล้ฉันบน Naver Map","googleBtn":"ค้นหา '{q}' ใกล้ฉันบน Google Maps","go":"เส้นทาง","me":"ตำแหน่งของฉัน","errDenied":"ปิดสิทธิ์ตำแหน่งอยู่ จึงไม่ทราบตำแหน่งของคุณ — ลองค้นหาด้วยชื่อพื้นที่หรือชื่อสถานที่ผ่านปุ่มค้นหา (🔍)","errFailed":"ไม่สามารถหาตำแหน่งของคุณได้ ลองอีกครั้งหรือใช้ปุ่มค้นหา (🔍)","errNoGeo":"อุปกรณ์นี้ใช้ตำแหน่งไม่ได้ — ใช้ปุ่มค้นหา (🔍) แทน","retry":"ลองอีกครั้ง","close":"ปิด","note":"ตำแหน่งใช้เพียงคำนวณระยะทางในอุปกรณ์นี้ และไม่ถูกบันทึก","distAria":"ระยะทางจากคุณ","m":"≈ {d} ม.","km":"≈ {d} กม.","empty":"ไม่มีสถานที่ที่มีพิกัด","kw":"ที่เที่ยว","types":{"airport":"สนามบิน","hub":"ย่านและที่เที่ยวโซล","jeju":"ที่เที่ยวเชจู","kto":"ที่เที่ยวยอดนิยม","onsen":"บ่อน้ำร้อน","stay":"ที่พัก","fest":"เทศกาล","submarine":"เรือดำน้ำเชจู"}},"vi":{"btn":"Gần tôi","btnAria":"Gần tôi — địa điểm gần bạn, sắp theo khoảng cách","quick":"Naver Map","quickAria":"Mở Naver Map quanh tôi","title":"📍 Gần tôi","loading":"Đang tìm vị trí của bạn…","count":"{n} địa điểm gần nhất","more":"Hiển thị {n} địa điểm gần nhất trong tổng số {total}","naverBtn":"Tìm '{q}' gần tôi trên Naver Map","googleBtn":"Tìm '{q}' gần tôi trên Google Maps","go":"Chỉ đường","me":"Vị trí của tôi","errDenied":"Quyền vị trí đang tắt nên không xác định được vị trí của bạn. Hãy tìm theo khu vực hoặc tên bằng nút tìm kiếm (🔍).","errFailed":"Không lấy được vị trí của bạn. Hãy thử lại hoặc dùng nút tìm kiếm (🔍).","errNoGeo":"Thiết bị này không dùng được vị trí. Hãy dùng nút tìm kiếm (🔍).","retry":"Thử lại","close":"Đóng","note":"Vị trí chỉ dùng trong thiết bị này để tính khoảng cách và không được lưu.","distAria":"Khoảng cách từ bạn","m":"≈ {d} m","km":"≈ {d} km","empty":"Không có địa điểm có tọa độ.","kw":"điểm tham quan","types":{"airport":"Sân bay","hub":"Khu vực · điểm đến Seoul","jeju":"Điểm đến Jeju","kto":"Điểm tham quan nổi tiếng","onsen":"Suối nước nóng","stay":"Lưu trú","fest":"Lễ hội","submarine":"Tàu ngầm Jeju"}},"de":{"btn":"In der Nähe","btnAria":"In der Nähe — Orte nach Entfernung sortiert","quick":"Naver Map","quickAria":"Naver Map rund um meinen Standort öffnen","title":"📍 In der Nähe","loading":"Standort wird gesucht…","count":"{n} Orte, nächste zuerst","more":"Die nächsten {n} von {total} Orten","naverBtn":"'{q}' in meiner Nähe auf Naver Map suchen","googleBtn":"'{q}' in meiner Nähe auf Google Maps suchen","go":"Route","me":"Mein Standort","errDenied":"Der Standortzugriff ist aus, daher ist Ihr Standort unbekannt. Nutzen Sie die Suche (🔍) nach Region oder Name.","errFailed":"Ihr Standort konnte nicht ermittelt werden. Erneut versuchen oder die Suche (🔍) nutzen.","errNoGeo":"Die Ortung ist auf diesem Gerät nicht verfügbar. Nutzen Sie die Suche (🔍).","retry":"Erneut versuchen","close":"Schließen","note":"Ihr Standort wird nur auf diesem Gerät zur Abstandsberechnung genutzt und nicht gespeichert.","distAria":"Entfernung von Ihnen","m":"≈ {d} m","km":"≈ {d} km","empty":"Keine Orte mit Koordinaten.","kw":"Sehenswürdigkeiten","types":{"airport":"Flughafen","hub":"Seoul-Viertel · Sehenswürdigkeit","jeju":"Jeju-Ziel","kto":"Beliebte Attraktion","onsen":"Thermalbad","stay":"Unterkunft","fest":"Festival","submarine":"Jeju-U-Boot"}},"it":{"btn":"Nelle vicinanze","btnAria":"Nelle vicinanze — luoghi più vicini, per distanza","quick":"Naver Map","quickAria":"Apri Naver Map intorno a me","title":"📍 Nelle vicinanze","loading":"Ricerca della posizione…","count":"{n} luoghi, dal più vicino","more":"I {n} luoghi più vicini su {total}","naverBtn":"Cerca '{q}' vicino a me su Naver Map","googleBtn":"Cerca '{q}' vicino a me su Google Maps","go":"Indicazioni","me":"La mia posizione","errDenied":"Il permesso posizione è disattivato, quindi la posizione non è disponibile. Cerca per zona o nome con il pulsante di ricerca (🔍).","errFailed":"Impossibile ottenere la posizione. Riprova o usa il pulsante di ricerca (🔍).","errNoGeo":"La geolocalizzazione non è disponibile su questo dispositivo. Usa il pulsante di ricerca (🔍).","retry":"Riprova","close":"Chiudi","note":"La posizione serve solo su questo dispositivo per calcolare le distanze e non viene salvata.","distAria":"Distanza da te","m":"≈ {d} m","km":"≈ {d} km","empty":"Nessun luogo con coordinate.","kw":"attrazioni","types":{"airport":"Aeroporto","hub":"Zona · attrazione di Seul","jeju":"Meta di Jeju","kto":"Attrazione popolare","onsen":"Terme","stay":"Alloggio","fest":"Festival","submarine":"Sottomarino di Jeju"}},"ru":{"btn":"Рядом","btnAria":"Рядом — места ближе всего к вам, по расстоянию","quick":"Naver Map","quickAria":"Открыть Naver Map вокруг меня","title":"📍 Рядом","loading":"Определяем ваше местоположение…","count":"{n} мест, ближайшие сначала","more":"Показаны {n} ближайших из {total}","naverBtn":"Найти «{q}» рядом со мной на Naver Map","googleBtn":"Найти «{q}» рядом со мной на Google Maps","go":"Маршрут","me":"Моё местоположение","errDenied":"Доступ к геолокации отключён, поэтому местоположение неизвестно. Ищите по региону или названию через кнопку поиска (🔍).","errFailed":"Не удалось определить местоположение. Попробуйте снова или используйте поиск (🔍).","errNoGeo":"Геолокация недоступна на этом устройстве. Используйте поиск (🔍).","retry":"Повторить","close":"Закрыть","note":"Местоположение используется только на этом устройстве для расчёта расстояний и не сохраняется.","distAria":"Расстояние от вас","m":"≈ {d} м","km":"≈ {d} км","empty":"Нет мест с координатами.","kw":"достопримечательности","types":{"airport":"Аэропорт","hub":"Район · место Сеула","jeju":"Место на Чеджу","kto":"Популярная достопримечательность","onsen":"Горячий источник","stay":"Проживание","fest":"Фестиваль","submarine":"Подлодка Чеджу"}}};
+  var GEO_COORD = {"icn1":[37.458666,126.441968],"icn2":[37.468888,126.433359],"gmp":[37.565538,126.801328],"cju":[33.507077,126.493431],"pus":[35.172869,128.947178],"cjj":[36.721968,127.495884],"yny":[38.058812,128.662958],"myeongdong":[37.560989,126.986187],"itaewon":[37.534542,126.994596],"jongno":[37.570436,126.992148],"seoul":[37.555946,126.972317],"suseo":[37.487468,127.101325],"gyeongbokgung":[37.579617,126.977041],"b63":[37.519833,126.940072],"seoulsky":[37.512529,127.102305],"lotteworld":[37.511116,127.098167],"namsan":[37.551169,126.988227],"hangang":[37.526711,126.934711],"seongsan":[33.458056,126.9425],"udo":[33.506449,126.952985],"hallasan":[33.361667,126.529167],"saryeoni":[33.427302,126.661659],"hyeopjae":[33.394295,126.239881],"jungmun":[33.245197,126.411186],"dongmun":[33.511513,126.526256],"seopjikoji":[33.42421,126.931111],"changdeokgung":[37.579431,126.991043],"deoksugung":[37.565886,126.974902],"museum":[37.523851,126.98047],"gwangjang":[37.570039,126.999604],"ddp":[37.566526,127.009224],"hongdae":[37.554502,126.922654],"nami":[37.791712,127.525521],"everland":[37.29391,127.202566],"bulguksa":[35.78988,129.331891],"gyeongju":[35.838128,129.210821],"haeundae":[35.158698,129.160384],"gamcheon":[35.097394,129.010592],"suwon":[37.281882,127.014394],"jeonju":[35.817538,127.152042],"incheon":[37.475589,126.617885],"jeongbang":[33.244857,126.571579],"herbisland":[37.965385,127.131668],"artvalley":[37.929117,127.234882],"seoul-lantern":[37.569074,126.977592],"seoul-light":[37.572389,126.976912],"seoul-bell":[37.56976,126.98366],"pocheon":[38.073479,127.412042],"gapyeong":[37.743968,127.352486],"hwacheon":[38.108729,127.711594],"pyeongchang":[37.633122,128.55699],"hongcheon":[37.688259,127.887062],"taebaek":[37.098904,128.916322],"jecheon":[37.135835,128.208398],"cheongyang":[36.409897,126.913869],"hampyeong":[35.055588,126.522331],"yeosu":[34.593801,127.80298],"yeongyang":[36.651075,129.118873],"icn":[37.458666,126.441968]};
+  var GEO_PRIMARY = 'naver';
+  var GEO_MAX = 20;
+  var geoPos = null, geoBusy = false, geoErrType = '', geoCacheKey = '', geoCacheMap = null;
+
+  function geoTx() { return GEO_TEXT[state.lang] || GEO_TEXT.en || GEO_TEXT.ko; }
+  function geoEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function geoFmt(s, v) { return String(s == null ? '' : s).replace(/\{(\w+)\}/g, function (m, k) { return (v && v[k] != null) ? v[k] : m; }); }
+  function geoHav(lat1, lng1, lat2, lng2) {
+    var R = 6371.0088, D2R = Math.PI / 180;
+    var dLat = (lat2 - lat1) * D2R, dLng = (lng2 - lng1) * D2R;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * D2R) * Math.cos(lat2 * D2R) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  function geoDistText(km) {
+    var tx = geoTx();
+    if (km < 1) return geoFmt(tx.m, { d: String(Math.max(10, Math.round(km * 100) * 10)) });
+    if (km < 10) return geoFmt(tx.km, { d: (Math.round(km * 10) / 10).toFixed(1) });
+    return geoFmt(tx.km, { d: String(Math.round(km)) });
+  }
+  /* Naver 지도 웹은 중심좌표 c= 를 EPSG:3857(Web Mercator) 미터 좌표로 받는다 */
+  function geoSqX(lng) { return lng * 20037508.34 / 180; }
+  function geoSqY(lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)) * 6378137; }
+  function geoNaverUrl(q) {
+    var u = 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+    if (geoPos) u += '?c=' + geoSqX(geoPos.lng).toFixed(2) + ',' + geoSqY(geoPos.lat).toFixed(2) + ',14,0,0,0,dh';
+    return u;
+  }
+  function geoGoogleUrl(q) {
+    if (geoPos) return 'https://www.google.com/maps/search/' + encodeURIComponent(q) + '/@' + geoPos.lat.toFixed(6) + ',' + geoPos.lng.toFixed(6) + ',14z';
+    return 'https://www.google.com/maps/search/' + encodeURIComponent(q);
+  }
+  function geoNaverDir(s) {
+    var st = geoPos ? (geoPos.lng.toFixed(5) + ',' + geoPos.lat.toFixed(5) + ',' + encodeURIComponent(geoTx().me) + ',,') : '-';
+    var dst = s.lng + ',' + s.lat + ',' + encodeURIComponent(s.naverName || s.name) + ',' + (s.naverId || '') + ',';
+    return 'https://map.naver.com/p/directions/' + st + '/' + dst + '/-/car';
+  }
+  function geoGoogleDir(s) {
+    var o = geoPos ? 'origin=' + geoPos.lat.toFixed(6) + ',' + geoPos.lng.toFixed(6) + '&' : '';
+    return 'https://www.google.com/maps/dir/?api=1&' + o + 'destination=' + s.lat + ',' + s.lng + '&travelmode=transit';
+  }
+  function geoSpots() {
+    var tx = c(), TY = geoTx().types, out = [], i, id, it, v;
+    var ap = ['icn', 'gmp', 'cju', 'pus', 'cjj', 'yny'];
+    for (i = 0; i < ap.length; i++) {
+      id = ap[i]; it = (tx.tabs || {})[id]; v = GEO_COORD[id];
+      if (!it || !v) continue;
+      out.push({ id: 'ap-' + id, name: it.full, sub: TY.airport, lat: v[0], lng: v[1], go: { airport: id, scroll: '#top' }, dom: null });
+    }
+    var H = D.hubs.order || [];
+    for (i = 0; i < H.length; i++) {
+      id = H[i]; it = tx.hubs && tx.hubs.items && tx.hubs.items[id]; v = GEO_COORD[id];
+      if (!it || !v) continue;
+      out.push({ id: 'hub-' + id, name: it.name, sub: TY.hub, lat: v[0], lng: v[1],
+        go: { airport: 'icn', hub: id, scroll: '#sec-hubs', flash: '#hubCard' },
+        dom: (function (hid) { return function () { return state.hub === hid ? '#hubCard .hub-head' : null; }; })(id) });
+    }
+    var J = D.jeju.order || [];
+    for (i = 0; i < J.length; i++) {
+      id = J[i]; it = tx.jeju.spots.items[id]; v = GEO_COORD[id];
+      if (!it || !v) continue;
+      out.push({ id: 'jeju-' + id, name: it.name, sub: TY.jeju, lat: v[0], lng: v[1],
+        go: { airport: 'cju', spot: id, scroll: '#sec-jeju-spots', flash: '#jspotDetail' },
+        dom: (function (sid) { return function () { return state.spot === sid ? '#jspotDetail .hub-head' : null; }; })(id) });
+    }
+    var K = (D.kto && D.kto.order) || [];
+    for (i = 0; i < K.length; i++) {
+      id = K[i]; it = tx.kto.spots[id]; v = GEO_COORD[id];
+      if (!it || !v) continue;
+      out.push({ id: 'kto-' + id, name: it.name, sub: TY.kto + ' · ' + it.area, lat: v[0], lng: v[1],
+        go: { scroll: '#sec-kto', flash: '#kto-' + id, kto: id }, dom: '#kto-' + id + ' .kto-top' });
+    }
+    var O = (D.onsen && D.onsen.order) || [];
+    for (i = 0; i < O.length; i++) {
+      id = O[i]; it = tx.onsen.spots[id]; v = D.onsen.items[id];
+      if (!it || !v || v.glat == null) continue;
+      out.push({ id: 'onsen-' + id, name: it.name, sub: TY.onsen + ' · ' + it.area, lat: v.glat, lng: v.glng,
+        go: { scroll: '#sec-onsen', flash: '#onsen-' + id, onsen: id }, dom: '#onsen-' + id + ' .onsen-top' });
+    }
+    var S = (D.stays && D.stays.order) || [];
+    for (i = 0; i < S.length; i++) {
+      id = S[i]; it = tx.stays.spots[id]; v = D.stays.items[id];
+      if (!it || !v || v.glat == null) continue;
+      out.push({ id: 'stay-' + id, name: it.name, sub: TY.stay + ' · ' + it.area, lat: v.glat, lng: v.glng,
+        go: { scroll: '#sec-stays', flash: '#stay-' + id, stay: id }, dom: '#stay-' + id + ' .stay-top' });
+    }
+    var F = (D.fest && D.fest.order) || [];
+    for (i = 0; i < F.length; i++) {
+      id = F[i]; it = tx.fest && tx.fest.items && tx.fest.items[id]; v = GEO_COORD[id];
+      if (!it || !v) continue;
+      out.push({ id: 'fest-' + id, name: it.n, sub: TY.fest + ' · ' + it.p, lat: v[0], lng: v[1],
+        go: { scroll: '#sec-fest', flash: '#fest-' + id, fest: id }, dom: '#fest-' + id + ' .fest-top' });
+    }
+    var U = (D.submarine && D.submarine.order) || [];
+    for (i = 0; i < U.length; i++) {
+      id = U[i]; it = tx.submarine && tx.submarine.items && tx.submarine.items[id]; v = D.submarine.items[id];
+      if (!it || !v || v.glat == null) continue;
+      out.push({ id: 'sub-' + id, name: it.name, sub: TY.submarine + ' · ' + it.area, lat: v.glat, lng: v.glng,
+        go: { airport: 'cju', submarine: id, scroll: '#sec-jeju-submarine', flash: '#jejuSub-' + id }, dom: '#jejuSub-' + id + ' .onsen-top' });
+    }
+    return out;
+  }
+  function geoKeyword() {
+    return geoTx().kw;
+  }
+  function geoDistMap() {
+    var key = (geoPos ? geoPos.lat.toFixed(5) + ',' + geoPos.lng.toFixed(5) : '') + '|' + state.lang;
+    if (geoCacheKey === key && geoCacheMap) return geoCacheMap;
+    var map = {};
+    if (geoPos) {
+      var arr = geoSpots();
+      for (var i = 0; i < arr.length; i++) {
+        var s = arr[i];
+        if (s.lat == null || s.lng == null) continue;
+        map[s.id] = geoHav(geoPos.lat, geoPos.lng, s.lat, s.lng);
+      }
+    }
+    geoCacheKey = key; geoCacheMap = map;
+    return map;
+  }
+  function geoBadgeText(id) {
+    if (!geoPos) return '';
+    var m = geoDistMap();
+    if (m[id] == null) return '';
+    return '📍 ' + geoDistText(m[id]);
+  }
+  function geoBadgeHtml(id) {
+    var t = geoBadgeText(id);
+    if (!t) return '';
+    return '<span class="geo-media-badge" title="' + geoEsc(geoTx().distAria) + '">' + geoEsc(t) + '</span>';
+  }
+  function geoListItems() {
+    var map = geoDistMap(), arr = geoSpots(), out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var s = arr[i];
+      if (s.lat == null || s.lng == null || map[s.id] == null) continue;
+      out.push({ s: s, km: map[s.id] });
+    }
+    out.sort(function (a, b) { return a.km - b.km; });
+    return out;
+  }
+  function geoMapLinksHtml(kw) {
+    var tx = geoTx();
+    var nv = geoNaverUrl(kw), gg = geoGoogleUrl(kw), a, b;
+    if (GEO_PRIMARY === 'google') {
+      a = '<a class="geo-primary g" data-geo-map="google" href="' + geoEsc(gg) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🗺️</span> ' + geoEsc(geoFmt(tx.googleBtn, { q: kw })) + '</a>';
+      b = '<a class="geo-alt" data-geo-map="naver" href="' + geoEsc(nv) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🟢</span> ' + geoEsc(geoFmt(tx.naverBtn, { q: kw })) + '</a>';
+    } else {
+      a = '<a class="geo-primary" data-geo-map="naver" href="' + geoEsc(nv) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🧭</span> ' + geoEsc(geoFmt(tx.naverBtn, { q: kw })) + '</a>';
+      b = '<a class="geo-alt" data-geo-map="google" href="' + geoEsc(gg) + '" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🗺️</span> ' + geoEsc(geoFmt(tx.googleBtn, { q: kw })) + '</a>';
+    }
+    return a + b;
+  }
+  function geoRowGo(s) {
+    var tx = geoTx();
+    var href = GEO_PRIMARY === 'google' ? geoGoogleDir(s) : geoNaverDir(s);
+    return '<a class="geo-go" href="' + geoEsc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + geoEsc(tx.go + ' — ' + s.name) + '">' + geoEsc(tx.go) + ' <span aria-hidden="true">↗</span></a>';
+  }
+  function geoRender() {
+    var m = document.getElementById('geoModal'), card = document.getElementById('geoCard');
+    if (!m || !card) return;
+    var tx = geoTx(), kw = geoKeyword();
+    card.setAttribute('aria-label', tx.title);
+    var html = '<div class="geo-head"><h3 class="geo-title">' + geoEsc(tx.title) + '</h3>' +
+      '<button type="button" class="geo-close" data-geo="close" aria-label="' + geoEsc(tx.close) + '">✕</button></div>' +
+      '<div class="geo-body">';
+    if (geoBusy) {
+      html += '<div class="geo-loading" role="status"><span class="geo-spin" aria-hidden="true"></span><span>' + geoEsc(tx.loading) + '</span></div>';
+    } else if (!geoPos) {
+      html += '<div class="geo-err"><p class="geo-err-b">' + geoEsc(geoErrType === 'denied' ? tx.errDenied : (geoErrType === 'nogeo' ? tx.errNoGeo : tx.errFailed)) + '</p>' +
+        '<div class="geo-actions"><button type="button" class="geo-retry" data-geo="retry">' + geoEsc(tx.retry) + '</button>' +
+        '<button type="button" class="geo-close2" data-geo="close">' + geoEsc(tx.close) + '</button></div></div>' +
+        geoMapLinksHtml(kw);
+    } else {
+      var list = geoListItems();
+      html += '<p class="geo-loc">' + geoEsc(geoFmt(tx.count, { n: list.length })) + '</p>' + geoMapLinksHtml(kw);
+      html += '<p class="geo-note">' + geoEsc(tx.note) + '</p>';
+      if (!list.length) html += '<p class="geo-empty">' + geoEsc(tx.empty) + '</p>';
+      else {
+        html += '<ol class="geo-list">';
+        var n = Math.min(list.length, GEO_MAX);
+        for (var i = 0; i < n; i++) {
+          var s = list[i].s;
+          html += '<li class="geo-item">' +
+            '<button type="button" class="geo-open" data-geo="open" data-geo-id="' + geoEsc(s.id) + '">' +
+              '<span class="geo-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+              '<span class="geo-txt"><span class="geo-name">' + geoEsc(s.name) + '</span>' +
+              (s.sub ? '<span class="geo-sub">' + geoEsc(s.sub) + '</span>' : '') + '</span>' +
+              '<span class="geo-dist">' + geoEsc(geoDistText(list[i].km)) + '</span>' +
+            '</button>' + geoRowGo(s) + '</li>';
+        }
+        html += '</ol>';
+        if (list.length > GEO_MAX) html += '<p class="geo-more">' + geoEsc(geoFmt(tx.more, { n: GEO_MAX, total: list.length })) + '</p>';
+      }
+    }
+    html += '</div>';
+    card.innerHTML = html;
+  }
+  function geoSyncQuick() {
+    var a = document.getElementById('geoQuick'), at = document.getElementById('geoQuickTxt'), ai = document.getElementById('geoQuickIco');
+    if (!a) return;
+    var tx = geoTx(), kw = geoKeyword();
+    if (GEO_PRIMARY === 'google') { a.href = geoGoogleUrl(kw); a.setAttribute('aria-label', geoFmt(tx.googleBtn, { q: kw })); if (at) at.textContent = tx.quick; if (ai) ai.textContent = '🗺️'; }
+    else { a.href = geoNaverUrl(kw); a.setAttribute('aria-label', geoFmt(tx.naverBtn, { q: kw })); if (at) at.textContent = tx.quick; if (ai) ai.textContent = '🧭'; }
+  }
+  function geoApplyText() {
+    var tx = geoTx();
+    var t = document.getElementById('geoBtnTxt'); if (t) t.textContent = tx.btn;
+    var b = document.getElementById('geoBtn'); if (b) b.setAttribute('aria-label', tx.btnAria);
+    var bar = document.getElementById('geoBar'); if (bar) bar.setAttribute('aria-label', tx.title);
+    geoSyncQuick();
+    var m = document.getElementById('geoModal');
+    if (m && !m.hidden) geoRender();
+  }
+  function geoClose() {
+    var m = document.getElementById('geoModal');
+    if (m) m.hidden = true;
+    document.body.classList.remove('geo-lock');
+  }
+  function geoOpen() {
+    var m = document.getElementById('geoModal');
+    if (!m) return;
+    m.hidden = false;
+    document.body.classList.add('geo-lock');
+    if (!geoPos && !geoBusy) geoLocate(); else geoRender();
+  }
+  function geoLocate() {
+    if (geoBusy) return;
+    if (!navigator.geolocation) { geoErrType = 'nogeo'; geoRender(); return; }
+    geoErrType = '';
+    geoBusy = true;
+    geoRender();
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        geoBusy = false;
+        geoPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0 };
+        geoRender();
+        geoSyncQuick();
+                geoMarkCards();
+      }, function (err) {
+        geoBusy = false;
+        geoErrType = (err && err.code === 1) ? 'denied' : 'failed';
+        geoRender();
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    } catch (e) { geoBusy = false; geoErrType = 'failed'; geoRender(); }
+  }
+  function geoScrollToEl(el) {
+    if (!el) return;
+    try { el.classList.remove('geo-flash'); void el.offsetWidth; el.classList.add('geo-flash'); } catch (e) {}
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 66;
+    if (y < 0) y = 0;
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, y); }
+    setTimeout(function () { try { el.classList.remove('geo-flash'); } catch (e3) {} }, 2800);
+  }
+  function geoJump(id) {
+    var arr = geoSpots(), it = null;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { it = arr[i]; break; }
+    if (!it || !it.go) return;
+    geoClose();
+    applySearchResult({ go: it.go });
+  }
+
+  function renderGeoBar() {
+    var tx = geoTx(), kw = geoKeyword();
+    var isG = GEO_PRIMARY === 'google';
+    var qh = isG ? geoGoogleUrl(kw) : geoNaverUrl(kw);
+    var qt = isG ? geoFmt(tx.googleBtn, { q: kw }) : geoFmt(tx.naverBtn, { q: kw });
+    return '<section class="geo-bar" id="geoBar" aria-label="' + geoEsc(tx.title) + '">' +
+      '<button type="button" class="geo-btn" id="geoBtn" aria-haspopup="dialog" aria-controls="geoModal" aria-label="' + geoEsc(tx.btnAria) + '">' +
+        '<span aria-hidden="true">📍</span><span id="geoBtnTxt">' + geoEsc(tx.btn) + '</span></button>' +
+      '<a class="geo-link" id="geoQuick" href="' + geoEsc(qh) + '" target="_blank" rel="noopener noreferrer" aria-label="' + geoEsc(qt) + '">' +
+        '<span id="geoQuickIco" aria-hidden="true">' + (isG ? '🗺️' : '🧭') + '</span><span id="geoQuickTxt">' + geoEsc(tx.quick) + '</span></a>' +
+      '</section>';
+  }
+  function geoMarkCards() {
+    if (!geoPos) return;
+    var map = geoDistMap(), arr = geoSpots();
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (map[it.id] == null) continue;
+      var sel = typeof it.dom === 'function' ? it.dom() : it.dom;
+      if (!sel) continue;
+      var host = null;
+      try { host = document.querySelector(sel); } catch (e) { host = null; }
+      if (!host) continue;
+      var card = host.closest ? (host.closest('.card') || host) : host;
+      if (card.querySelector && card.querySelector('.geo-badge')) continue;
+      var b = document.createElement('span');
+      b.className = 'geo-badge';
+      b.textContent = '📍 ' + geoDistText(map[it.id]);
+      host.insertBefore(b, host.firstChild);
+    }
+  }
+  function geoInit() {
+    document.addEventListener('click', function (ev) {
+      var el = ev.target;
+      if (el && el.closest && el.closest('#geoBtn')) { geoOpen(); return; }
+      var c = (el && el.closest) ? el.closest('#geoModal [data-geo]') : null;
+      if (!c) return;
+      var act = c.getAttribute('data-geo');
+      if (act === 'close') geoClose();
+      else if (act === 'retry') geoLocate();
+      else if (act === 'open') geoJump(c.getAttribute('data-geo-id'));
+    });
+    document.addEventListener('keydown', function (ev) {
+      var m = document.getElementById('geoModal');
+      if ((ev.key === 'Escape' || ev.key === 'Esc') && m && !m.hidden) geoClose();
+    });
+    geoApplyText();
+  }
+  geoInit();
+  /* ══ 📍 내 위치 주변 끝 (GEO-END) ════════════════════════════════════════ */
+
   syncTabFromHash();
   applyView();
   window.addEventListener('resize', function () { applyView(); if (flowCam) flowCamRelayout(); if (mapNavApi) mapNavApi.reapply(); syncHeroHeight(); });
