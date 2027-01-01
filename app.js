@@ -42,7 +42,7 @@
   var SITE_URL = 'https://sonjinwook.github.io/KOREA/';
   var QR_SRC = 'assets/ktrip-qr.svg';
   var SISTERS = D.sisters || [];
-   var SISTER_FALLBACK = {shopping:{emoji:'🛍️',no:'08',name:'K-쇼핑 가이드',short:'K-쇼핑',desc:'올리브영·다이소·면세점·쇼핑몰·텍스리펀드',cta:'열기'},convenience:{emoji:'🧳',no:'09',name:'K-편의 가이드',short:'K-편의',desc:'짐 보관·화장실·환전·와이파이',cta:'열기'},drive:{emoji:'🅿️',no:'10',name:'K-드라이브 가이드',short:'K-드라이브',desc:'공영주차장·전기차 급속충전·휴게소',cta:'열기'},cafe:{emoji:'☕',no:'11',name:'K-카페 가이드',short:'K-카페',desc:'뷰 카페·대형 베이커리·디저트·애견동반',cta:'열기'}};
+   var SISTER_FALLBACK = {shopping:{emoji:'🛍️',no:'08',name:'K-쇼핑 가이드',short:'K-쇼핑',desc:'올리브영·다이소·면세점·쇼핑몰·텍스리펀드',cta:'열기'},convenience:{emoji:'🧳',no:'09',name:'K-편의 가이드',short:'K-편의',desc:'짐 보관·화장실·환전·와이파이',cta:'열기'},drive:{emoji:'🅿️',no:'10',name:'K-드라이브 가이드',short:'K-드라이브',desc:'공영주차장·전기차 급속충전·휴게소',cta:'열기'},cafe:{emoji:'☕',no:'11',name:'K-카페 가이드',short:'K-카페',desc:'뷰 카페·대형 베이커리·디저트·애견동반',cta:'열기'},embassy:{emoji:'🏛️',no:'12',name:'K-대사관',short:'K-대사관',desc:'주한 대사관·총영사관·여권 분실·긴급 연락처',cta:'열기'}};
   var SESSION = { lang: 'kag.lang', airport: 'kag.airport', terminal: 'kag.terminal', cat: 'kag.cat', vlang: 'kag.vlang', hub: 'kag.hub', tab: 'kag.tab', view: 'kag.view', spot: 'kag.spot', railline: 'kag.railline', raildir: 'kag.raildir', busregion: 'kag.busregion', busslot: 'kag.busslot', seoularea: 'kag.seoularea', ktoregion: 'kag.ktoregion', ktocat: 'kag.ktocat', onsreg: 'kag.onsreg', festreg: 'kag.festreg' };
   var TAB_OF_ID = {
     'sec-videos': 'arrival', 'sec-checklist': 'arrival', 'sec-maps': 'arrival', 'sec-taxi': 'arrival',
