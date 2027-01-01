@@ -7369,4 +7369,231 @@ try { if (document.head) g2Style(); else document.addEventListener('DOMContentLo
       setTimeout(gotoHash, 50);
     });
   }
+
+  /* ══ 🧭 N3K (2027-01-01) — 본체 '내 위치 주변' 3km 결과만 · 0건 시 지도 검색 · 전국 결과 보기 토글 ══ */
+/* ══ 🧭 N3K core (2027-01-01) — 내 위치 3km 지도 줌인 · 검색은 3km 이내만 · 전국 보기 토글 ══ */
+var N3K = { r: 3, zMin: 13.05, zMax: 14.2, showAll: false };
+var N3K_TEXT = {
+  ko: { allBtn: "🗺️ 전국 지도 보기", nearBtn: "📍 내 위치 3km", miss: "📍 반경 3km (차로 5~10분) 안에 '{q}' 결과가 없어요.", naverNow: "🧭 내 위치에서 네이버 지도 '{q}' 바로 검색", googleNow: "🗺️ 내 위치에서 Google Maps '{q}' 바로 검색", showAll: "전국 결과 보기 ({n}곳)", nearOnly: "📍 내 주변 3km 결과만 보기", nearStrip: "📍 내 위치 3km 이내 '{q}' 결과 {n}곳", seeAllNear: "전국 {m}곳 보기", allStrip: "전국 '{q}' 결과 {n}곳 표시 중", mapNearT: "📍 내 위치 반경 3km 지도", mapAllT: "🗺️ 지도 · 결과 위치" },
+  en: { allBtn: "🗺️ Nationwide map", nearBtn: "📍 My 3 km area", miss: "📍 No results for '{q}' within 3 km (about 5–10 min by car).", naverNow: "🧭 Search Naver Map for '{q}' right here", googleNow: "🗺️ Search Google Maps for '{q}' right here", showAll: "Show nationwide results ({n})", nearOnly: "📍 Show only results near me (3 km)", nearStrip: "📍 Results for '{q}' within 3 km of me: {n}", seeAllNear: "See all {m} nationwide", allStrip: "Showing nationwide results for '{q}': {n}", mapNearT: "📍 Map · 3 km around me", mapAllT: "🗺️ Map · result locations" },
+  ja: { allBtn: "🗺️ 全国地図を見る", nearBtn: "📍 現在地3km", miss: "📍 半径3km（車で約5〜10分）以内に「{q}」の結果がありません。", naverNow: "🧭 現在地でNAVERマップ「{q}」をすぐ検索", googleNow: "🗺️ 現在地でGoogleマップ「{q}」をすぐ検索", showAll: "全国の結果を見る（{n}件）", nearOnly: "📍 現在地周辺3kmのみ表示", nearStrip: "📍 現在地3km以内の「{q}」の結果 {n}件", seeAllNear: "全国 {m}件を見る", allStrip: "全国の「{q}」結果 {n}件を表示中", mapNearT: "📍 現在地から半径3kmの地図", mapAllT: "🗺️ 地図・結果の位置" },
+  zh: { allBtn: "🗺️ 查看全国地图", nearBtn: "📍 我的3公里范围", miss: "📍 半径3公里（车程约5~10分钟）内没有'{q}'的结果。", naverNow: "🧭 立即在我当前位置搜索Naver地图“{q}”", googleNow: "🗺️ 立即在我当前位置搜索Google地图“{q}”", showAll: "查看全国结果（{n}处）", nearOnly: "📍 只看我附近3公里结果", nearStrip: "📍 我当前位置3公里内“{q}”的结果 {n}处", seeAllNear: "查看全国 {m}处", allStrip: "正在显示全国“{q}”结果 {n}处", mapNearT: "📍 我附近3公里地图", mapAllT: "🗺️ 地图 · 结果位置" },
+  fr: { allBtn: "🗺️ Carte nationale", nearBtn: "📍 Mes 3 km", miss: "📍 Aucun résultat pour « {q} » dans un rayon de 3 km (env. 5–10 min en voiture).", naverNow: "🧭 Chercher « {q} » sur Naver Map depuis ma position", googleNow: "🗺️ Chercher « {q} » sur Google Maps depuis ma position", showAll: "Voir les résultats nationaux ({n})", nearOnly: "📍 Voir seulement près de moi (3 km)", nearStrip: "📍 Résultats pour « {q} » dans 3 km : {n}", seeAllNear: "Voir les {m} au niveau national", allStrip: "Résultats nationaux pour « {q} » : {n}", mapNearT: "📍 Carte · 3 km autour de moi", mapAllT: "🗺️ Carte · positions des résultats" },
+  th: { allBtn: "🗺️ ดูแผนที่ทั่วประเทศ", nearBtn: "📍 รัศมี 3 กม. ของฉัน", miss: "📍 ไม่มีผลลัพธ์ '{q}' ในรัศมี 3 กม. (รถราว 5–10 นาที)", naverNow: "🧭 ค้นหา '{q}' ใน Naver Map จากตำแหน่งของฉันทันที", googleNow: "🗺️ ค้นหา '{q}' ใน Google Maps จากตำแหน่งของฉันทันที", showAll: "ดูผลลัพธ์ทั่วประเทศ ({n})", nearOnly: "📍 ดูเฉพาะผลลัพธ์ใกล้ฉัน 3 กม.", nearStrip: "📍 ผลลัพธ์ '{q}' ในรัศมี 3 กม. {n} แห่ง", seeAllNear: "ดูทั่วประเทศ {m} แห่ง", allStrip: "กำลังแสดงผล '{q}' ทั่วประเทศ {n} แห่ง", mapNearT: "📍 แผนที่รอบตัวฉัน 3 กม.", mapAllT: "🗺️ แผนที่ · ตำแหน่งผลลัพธ์" },
+  vi: { allBtn: "🗺️ Xem bản đồ toàn quốc", nearBtn: "📍 Khu vực 3 km của tôi", miss: "📍 Không có kết quả '{q}' trong bán kính 3 km (khoảng 5–10 phút đi xe).", naverNow: "🧭 Tìm '{q}' trên Naver Map ngay tại vị trí của tôi", googleNow: "🗺️ Tìm '{q}' trên Google Maps ngay tại vị trí của tôi", showAll: "Xem kết quả toàn quốc ({n})", nearOnly: "📍 Chỉ xem kết quả gần tôi (3 km)", nearStrip: "📍 Kết quả '{q}' trong 3 km: {n}", seeAllNear: "Xem toàn quốc {m} nơi", allStrip: "Đang hiển thị kết quả toàn quốc cho '{q}': {n}", mapNearT: "📍 Bản đồ bán kính 3 km quanh tôi", mapAllT: "🗺️ Bản đồ · vị trí kết quả" },
+  de: { allBtn: "🗺️ Karte ganz Korea", nearBtn: "📍 Mein 3-km-Umkreis", miss: "📍 Keine Ergebnisse für „{q}“ im Umkreis von 3 km (ca. 5–10 Min. mit dem Auto).", naverNow: "🧭 „{q}“ jetzt auf Naver Map an meinem Standort suchen", googleNow: "🗺️ „{q}“ jetzt auf Google Maps an meinem Standort suchen", showAll: "Landesweite Ergebnisse anzeigen ({n})", nearOnly: "📍 Nur Ergebnisse im 3-km-Umkreis", nearStrip: "📍 Ergebnisse für „{q}“ im 3-km-Umkreis: {n}", seeAllNear: "Alle {m} landesweit ansehen", allStrip: "Landesweite Ergebnisse für „{q}“: {n}", mapNearT: "📍 Karte · 3 km um mich", mapAllT: "🗺️ Karte · Ergebnisorte" },
+  it: { allBtn: "🗺️ Mappa nazionale", nearBtn: "📍 Il mio raggio di 3 km", miss: "📍 Nessun risultato per «{q}» entro 3 km (circa 5–10 min in auto).", naverNow: "🧭 Cerca «{q}» su Naver Map dalla mia posizione", googleNow: "🗺️ Cerca «{q}» su Google Maps dalla mia posizione", showAll: "Mostra risultati nazionali ({n})", nearOnly: "📍 Mostra solo i risultati vicino a me (3 km)", nearStrip: "📍 Risultati per «{q}» entro 3 km: {n}", seeAllNear: "Vedi tutti i {m} nel Paese", allStrip: "Risultati nazionali per «{q}»: {n}", mapNearT: "📍 Mappa · 3 km intorno a me", mapAllT: "🗺️ Mappa · posizioni dei risultati" },
+  ru: { allBtn: "🗺️ Вся карта Кореи", nearBtn: "📍 Радиус 3 км", miss: "📍 В радиусе 3 км (около 5–10 минут на машине) нет результатов по запросу «{q}».", naverNow: "🧭 Найти «{q}» на Naver Map от моего местоположения", googleNow: "🗺️ Найти «{q}» на Google Maps от моего местоположения", showAll: "Показать результаты по всей стране ({n})", nearOnly: "📍 Показать только в радиусе 3 км", nearStrip: "📍 Результаты «{q}» в радиусе 3 км: {n}", seeAllNear: "Все {m} по стране", allStrip: "Показаны результаты «{q}» по стране: {n}", mapNearT: "📍 Карта · 3 км вокруг меня", mapAllT: "🗺️ Карта · расположение результатов" }
+};
+function n3kTx() { var l = (typeof state !== 'undefined' && state && state.lang) || 'ko'; return N3K_TEXT[l] || N3K_TEXT.en || N3K_TEXT.ko; }
+function n3kFmt(s, v) { return String(s == null ? '' : s).replace(/\{(\w+)\}/g, function (m, k) { return (v && v[k] != null) ? v[k] : m; }); }
+function n3kEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function n3kStyle() {
+  try {
+    if (document.getElementById('n3kStyle')) return;
+    var st = document.createElement('style'); st.id = 'n3kStyle';
+    st.textContent = '.n3k-toggle{position:absolute;top:8px;left:8px;z-index:7;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.96);color:#0B3B44;border:1.5px solid #0B6E7F;border-radius:999px;padding:6px 11px;font-weight:800;font-size:12.5px;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}.n3k-toggle[aria-pressed="true"]{background:#0B6E7F;color:#fff}.n3k-toggle[hidden]{display:none}.n3k-miss{background:#FFF4E5;border:1.5px solid #F0A63A;border-radius:16px;padding:14px;margin:0 0 12px;text-align:center}.n3k-miss-t{font-weight:800;font-size:15px;color:#5B3300;line-height:1.45;margin:0 0 6px}.n3k-miss .g2-mapnow{margin:8px 0 4px}.n3k-all{display:block;width:100%;background:#EEF4FF;color:#1D4ED8;border:1.5px solid #BFDBFE;border-radius:12px;padding:12px 14px;font-weight:800;font-size:14px;margin:8px 0 0;cursor:pointer;font-family:inherit}.n3k-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#E8F6F8;border:1px solid #B6E0E6;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-weight:700;font-size:13px;color:#0B4E57}.n3k-strip button{background:#fff;border:1.5px solid #0B6E7F;color:#0B6E7F;border-radius:999px;padding:5px 10px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}.n3k-ring{fill:rgba(26,115,232,.06);stroke:#1A73E8;stroke-width:1.6;stroke-dasharray:6 5;opacity:.8;pointer-events:none}.n3k-me-halo{fill:#1A73E8;opacity:.18}.n3k-me-ring{fill:rgba(26,115,232,.22);stroke:#1A73E8;stroke-width:2}.n3k-me-dot{fill:#1A73E8;stroke:#fff;stroke-width:2.6}.n3k-me-text{fill:#1A73E8 !important}.n3k-mapcard{margin:0 0 14px}.n3k-maphead{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.n3k-maptitle{font-size:15px;font-weight:900}.n3k-mapwrap{position:relative;width:100%;height:clamp(300px,46vh,420px);border-radius:14px;overflow:hidden;background:#E9F2F4;border:1px solid #CFE0E4;touch-action:none;cursor:grab}.n3k-tiles{position:absolute;inset:0;overflow:hidden;pointer-events:none}.n3k-tile{position:absolute;display:block;border:0;max-width:none;user-select:none;-webkit-user-drag:none}.n3k-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.n3k-labels{position:absolute;inset:0;pointer-events:none}.n3k-pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.95);border:1.5px solid #0B6E7F;border-radius:999px;padding:2px 7px 2px 4px;font-size:11px;font-weight:800;color:#0B3B44;pointer-events:auto;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.18)}.n3k-pin-d{width:8px;height:8px;border-radius:50%;background:#0B6E7F;display:inline-block}.n3k-attr{position:absolute;right:6px;bottom:5px;font-size:9px;font-weight:700;color:#33505A;background:rgba(255,255,255,.86);border-radius:6px;padding:1px 6px;text-decoration:none;z-index:6}body.n3k-geo .map-empty{display:none !important}body.n3k-geo .base-dot{fill:#1A73E8 !important;stroke:#fff !important}body.n3k-geo .base-halo{fill:#1A73E8 !important}body.n3k-geo .base-ring{stroke:#1A73E8 !important}body.n3k-geo .base-text{fill:#1A73E8 !important}body.n3k-search #g2NearBanner{display:none !important}body.n3k-miss-on .empty-note{display:none !important}.n3k-near-badge{display:inline-flex;align-items:center;gap:3px;background:#E8F1FF;color:#1D4ED8;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+}
+try { if (document.head) n3kStyle(); else document.addEventListener('DOMContentLoaded', n3kStyle); } catch (e) {}
+
+var N3K_TOK = null;
+function n3kTokens() {
+  if (N3K_TOK) return N3K_TOK;
+  var s = {};
+  try {
+    var arr = n3kPlaces() || [];
+    for (var i = 0; i < arr.length; i++) {
+      var names = n3kAreaNames(arr[i]) || [];
+      for (var j = 0; j < names.length; j++) {
+        var parts = String(names[j] || '').toLowerCase().split(/[\s·,\/|()\[\]–\-]+/);
+        for (var k = 0; k < parts.length; k++) { var w = parts[k]; if (w.length >= 2) s[w] = 1; }
+      }
+    }
+  } catch (e) {}
+  N3K_TOK = Object.keys(s);
+  return N3K_TOK;
+}
+/* 지역명이 검색어에 들어 있으면(부산·제주·명동·강릉·Tokyo …) 그 지역 결과를 그대로 보여 준다 */
+function n3kRegionQ(q) {
+  var s = String(q == null ? '' : q).trim().toLowerCase().replace(/\s+/g, ' ');
+  if (s.length < 2) return false;
+  var toks = n3kTokens();
+  for (var i = 0; i < toks.length; i++) { var w = toks[i]; if (w === s || w.indexOf(s) === 0) return true; }
+  return false;
+}
+function n3kHasQ() { return !!String((typeof state !== 'undefined' && state && state.q) || '').trim(); }
+function n3kQText() {
+  try { var el = document.getElementById('searchInput') || document.getElementById('qInput'); if (el && el.value && el.value.trim()) return el.value.trim(); } catch (e) {}
+  return String((typeof state !== 'undefined' && state && state.q) || '').trim();
+}
+function n3kRegionPick() { return !!(typeof state !== 'undefined' && state && state.region && state.region !== 'all'); }
+function n3kMapAll() { return N3K.showAll || n3kRegionQ(state.q) || n3kRegionPick(); }
+function n3kNearOn() { return !!geoPos && !n3kRegionQ(state.q) && !n3kRegionPick(); }
+function n3kNearMode() { return n3kNearOn() && !N3K.showAll; }
+/* 목록 필터: 내 위치가 잡혀 있고 검색어가 있으면 3km 이내만 (지역명 검색·전국 보기는 예외) */
+function n3kView(list) {
+  if (!n3kNearMode() || !n3kHasQ()) return list;
+  var out = [];
+  for (var i = 0; i < list.length; i++) { if (n3kDist(list[i]) <= N3K.r) out.push(list[i]); }
+  return out;
+}
+function n3kMissInfo(baseAll) {
+  if (!n3kNearMode() || !n3kHasQ()) return null;
+  var near = 0;
+  for (var i = 0; i < baseAll.length; i++) { if (n3kDist(baseAll[i]) <= N3K.r) near++; }
+  if (near > 0) return null;
+  return { q: n3kQText(), total: baseAll.length };
+}
+function n3kZoomFor(lat, W, H) {
+  var m = Math.min(W, H);
+  var z = Math.log(156543.03392 * Math.cos(lat * Math.PI / 180) * m / (2 * N3K.r * 1000)) / Math.LN2;
+  return Math.max(N3K.zMin, Math.min(N3K.zMax, z));
+}
+function n3kCenterMe(W, H) {
+  var z = n3kZoomFor(geoPos.lat, W, H);
+  state.mv = { lat: geoPos.lat, lng: geoPos.lng, z: z, custom: false };
+  state.fitZ = z;
+  return z;
+}
+function n3kRingPx(lat, z) { return (N3K.r * 1000) / (156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, z)); }
+function n3kMissHtml(info, url, isGoogle) {
+  if (!info || !info.total) return '';
+  var tx = n3kTx();
+  return '<div class="n3k-miss" role="status"><p class="n3k-miss-t">' + n3kEsc(n3kFmt(tx.miss, { q: info.q })) + '</p>' +
+    '<a class="g2-mapnow' + (isGoogle ? ' g' : '') + ' n3k-go" data-n3k="map" href="' + n3kEsc(url) + '" target="_blank" rel="noopener noreferrer">' + n3kEsc(n3kFmt(isGoogle ? tx.googleNow : tx.naverNow, { q: info.q })) + '</a>' +
+    '<button type="button" class="n3k-all" data-n3k="all">' + n3kEsc(n3kFmt(tx.showAll, { n: info.total })) + '</button></div>';
+}
+function n3kStripHtml(baseAll, list) {
+  if (!geoPos || !n3kHasQ() || n3kRegionQ(state.q)) return '';
+  var tx = n3kTx(), q = n3kQText();
+  var m = baseAll.length, n = list.length;
+  if (N3K.showAll) {
+    return '<div class="n3k-strip"><span>' + n3kEsc(n3kFmt(tx.allStrip, { q: q, n: n })) + '</span><button type="button" data-n3k="near">' + n3kEsc(tx.nearOnly) + '</button></div>';
+  }
+  if (!n) return '';
+  if (m <= n) return '<div class="n3k-strip"><span>' + n3kEsc(n3kFmt(tx.nearStrip, { q: q, n: n })) + '</span></div>';
+  return '<div class="n3k-strip"><span>' + n3kEsc(n3kFmt(tx.nearStrip, { q: q, n: n })) + '</span><button type="button" data-n3k="all">' + n3kEsc(n3kFmt(tx.seeAllNear, { m: m })) + '</button></div>';
+}
+function n3kSetShowAll(v) {
+  N3K.showAll = !!v;
+  try { state.mv.custom = false; } catch (e) {}
+  if (typeof n3kAfterToggle === 'function') n3kAfterToggle();
+}
+function n3kToggle() {
+  if (n3kRegionQ(state.q)) { if (typeof n3kClearQ === 'function') { n3kClearQ(); return; } }
+  n3kSetShowAll(!N3K.showAll);
+}
+function n3kToggleSync() {
+  try {
+    var host = document.getElementById(typeof N3K_HOST !== 'undefined' ? N3K_HOST : 'mapWrap');
+    var btn = document.getElementById('n3kToggle');
+    if (!host) return;
+    if (!geoPos) { if (btn) btn.hidden = true; return; }
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.id = 'n3kToggle'; btn.className = 'n3k-toggle';
+      btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); n3kToggle(); });
+      host.appendChild(btn);
+    }
+    var tx = n3kTx(), all = N3K.showAll || n3kRegionQ(state.q);
+    var lab = all ? tx.nearBtn : tx.allBtn;
+    if (btn.textContent !== lab) btn.textContent = lab;
+    btn.setAttribute('aria-pressed', all ? 'true' : 'false');
+    btn.setAttribute('aria-label', lab);
+    btn.hidden = false;
+  } catch (e) {}
+}
+function n3kChipHtml() { return geoPos ? '<span class="n3k-near-badge">📍 3km</span>' : ''; }
+try { window.__N3K = { get: function () { return { lat: geoPos ? geoPos.lat : null, lng: geoPos ? geoPos.lng : null, approx: typeof geoApprox !== 'undefined' ? geoApprox : false, mv: state.mv, fitZ: state.fitZ, showAll: N3K.showAll, q: state.q, regionQ: n3kRegionQ(state.q), nearMode: n3kNearMode() }; }, toggle: n3kToggle, setShowAll: n3kSetShowAll }; } catch (e) {}
+
+  var N3K_HOST = 'does-not-exist';
+  function n3kPlaces() { return geoSpots(); }
+  function n3kAreaNames(s) { return [s.sub || '']; }
+  function n3kDist(s) { return geoHav(geoPos.lat, geoPos.lng, s.lat, s.lng); }
+  function n3kRegionPick() { return false; }
+  function n3kAfterToggle() { geoRender(); }
+
+  geoRender = function () {
+    var m = document.getElementById('geoModal'), card = document.getElementById('geoCard');
+    if (!m || !card) return;
+    var tx = geoTx(), kw = geoKeyword(), t2 = g2Tx(), ntx = n3kTx();
+    card.setAttribute('aria-label', tx.title);
+    var html = '<div class="geo-head"><h3 class="geo-title">' + geoEsc(tx.title) + '</h3>' +
+      '<button type="button" class="geo-close" data-geo="close" aria-label="' + geoEsc(tx.close) + '">✕</button></div>' +
+      '<div class="geo-body">';
+    function mapNowBtn() {
+      var isG = GEO_PRIMARY === 'google';
+      return '<a class="g2-mapnow' + (isG ? ' g' : '') + '" data-geo-map="' + (isG ? 'google' : 'naver') + '" href="' + geoEsc(isG ? geoGoogleUrl(kw) : geoNaverUrl(kw)) + '" target="_blank" rel="noopener noreferrer">' + geoEsc(isG ? t2.mapNowG : t2.mapNowN) + '</a>';
+    }
+    if (geoBusy) {
+      html += '<div class="geo-loading" role="status"><span class="geo-spin" aria-hidden="true"></span><span>' + geoEsc(geoIpRun ? t2.ipBusy : tx.loading) + '</span></div>';
+    } else if (!geoPos) {
+      var msg = geoErrType === 'denied' ? t2.errDenied : (geoErrType === 'nogeo' ? t2.errNoGeo : t2.errFailed);
+      html += '<div class="geo-err"><p class="geo-err-b">' + geoEsc(msg) + '</p>' +
+        '<div class="geo-actions"><button type="button" class="geo-retry" data-geo="retry">' + geoEsc(t2.retry) + '</button>' +
+        '<button type="button" class="geo-ipbtn" data-geo="ip">' + geoEsc(t2.ipBtn) + '</button>' +
+        '<button type="button" class="geo-close2" data-geo="close">' + geoEsc(t2.close) + '</button></div></div>' +
+        mapNowBtn() + geoMapLinksHtml(kw);
+    } else {
+      var list = geoListItems(), near = [], far = [];
+      for (var k = 0; k < list.length; k++) (list[k].km <= G2_R ? near : far).push(list[k]);
+      var nearest = list.length ? list[0] : null;
+      var showAll = !!N3K.showAll;
+      if (geoApprox) html += '<p class="geo-loc"><span class="g2-approx">' + geoEsc(t2.approxBadge) + '</span> ' + geoEsc(t2.approxNote) + '</p>';
+      if (!showAll && !near.length) {
+        html += '<div class="g2-banner" role="status"><b>' + geoEsc(geoFmt(ntx.miss, { q: kw })) + '</b>' + (nearest ? '<span class="g2-banner-sub">' + geoEsc(geoFmt(t2.nearest, { name: nearest.s.name, km: geoDistText(nearest.km) })) + '</span>' : '') + '</div>' +
+          '<a class="g2-mapnow" data-geo-map="naver" href="' + geoEsc(geoNaverUrl(kw)) + '" target="_blank" rel="noopener noreferrer">' + geoEsc(geoFmt(ntx.naverNow, { q: kw })) + '</a>' +
+          (list.length ? '<button type="button" class="n3k-all" data-n3k="all">' + geoEsc(geoFmt(ntx.showAll, { n: list.length })) + '</button>' : '');
+      } else if (!showAll) {
+        html += '<div class="n3k-strip"><span>' + geoEsc(geoFmt(ntx.nearStrip, { q: kw, n: near.length })) + '</span>' + (far.length ? '<button type="button" data-n3k="all">' + geoEsc(geoFmt(ntx.showAll, { n: list.length })) + '</button>' : '') + '</div>';
+        html += geoMapLinksHtml(kw);
+      } else {
+        html += '<div class="n3k-strip"><span>🗺️ ' + geoEsc(geoFmt(tx.count, { n: list.length })) + '</span><button type="button" data-n3k="near">' + geoEsc(ntx.nearOnly) + '</button></div>' + geoMapLinksHtml(kw);
+      }
+      html += '<p class="geo-note">' + geoEsc(t2.geoNote) + ' · ' + geoEsc(t2.etaNote) + '</p>';
+      if (!list.length) html += '<p class="geo-empty">' + geoEsc(tx.empty) + '</p>';
+      else {
+        var maxN = Math.min(list.length, GEO_MAX), rank = 0, out = '';
+        function rowHtml(it, rk) {
+          var s = it.s;
+          return '<li class="geo-item">' +
+            '<button type="button" class="geo-open" data-geo="open" data-geo-id="' + geoEsc(s.id) + '">' +
+              '<span class="geo-rank" aria-hidden="true">' + rk + '</span>' +
+              '<span class="geo-txt"><span class="geo-name">' + geoEsc(s.name) + '</span>' +
+              (s.sub ? '<span class="geo-sub">' + geoEsc(s.sub) + '</span>' : '') + '</span>' +
+              '<span class="geo-dist">' + geoEsc(geoDistText(it.km)) + ' · ' + geoEsc(g2Eta(it.km)) + '</span>' +
+            '</button>' + geoRowGo(s) + '</li>';
+        }
+        if (!showAll) {
+          if (near.length) {
+            out += '<div class="g2-sec">' + geoEsc(t2.nearH) + ' · ' + near.length + '</div><ol class="geo-list">';
+            for (var i = 0; i < near.length && rank < maxN; i++) { rank++; out += rowHtml(near[i], rank); }
+            out += '</ol>';
+          }
+        } else {
+          if (near.length) {
+            out += '<div class="g2-sec">' + geoEsc(t2.nearH) + ' · ' + near.length + '</div><ol class="geo-list">';
+            for (var i2 = 0; i2 < near.length && rank < maxN; i2++) { rank++; out += rowHtml(near[i2], rank); }
+            out += '</ol>';
+          }
+          if (far.length && rank < maxN) {
+            out += '<div class="g2-sep">' + geoEsc(near.length ? t2.outside : (nearest ? geoFmt(t2.outsideN, { name: nearest.s.name, km: geoDistText(nearest.km) }) : t2.outside)) + '</div><ol class="geo-list">';
+            for (var j = 0; j < far.length && rank < maxN; j++) { rank++; out += rowHtml(far[j], rank); }
+            out += '</ol>';
+          }
+        }
+        html += out;
+        if (list.length > GEO_MAX && showAll) html += '<p class="geo-more">' + geoEsc(geoFmt(tx.more, { n: GEO_MAX, total: list.length })) + '</p>';
+      }
+    }
+    html += '</div>';
+    card.innerHTML = html;
+  };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-n3k]') : null; if (!b) return;
+    var a = b.getAttribute('data-n3k'); if (a === 'all') n3kSetShowAll(true); else if (a === 'near') n3kSetShowAll(false);
+  });
+  var __n3kApplyMain = geoApplyPos;
+  geoApplyPos = function (p) { N3K.showAll = false; return __n3kApplyMain.apply(this, arguments); };
 })();
