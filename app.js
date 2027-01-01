@@ -6949,7 +6949,82 @@
   var GEO_COORD = {"icn1":[37.458666,126.441968],"icn2":[37.468888,126.433359],"gmp":[37.565538,126.801328],"cju":[33.507077,126.493431],"pus":[35.172869,128.947178],"cjj":[36.721968,127.495884],"yny":[38.058812,128.662958],"myeongdong":[37.560989,126.986187],"itaewon":[37.534542,126.994596],"jongno":[37.570436,126.992148],"seoul":[37.555946,126.972317],"suseo":[37.487468,127.101325],"gyeongbokgung":[37.579617,126.977041],"b63":[37.519833,126.940072],"seoulsky":[37.512529,127.102305],"lotteworld":[37.511116,127.098167],"namsan":[37.551169,126.988227],"hangang":[37.526711,126.934711],"seongsan":[33.458056,126.9425],"udo":[33.506449,126.952985],"hallasan":[33.361667,126.529167],"saryeoni":[33.427302,126.661659],"hyeopjae":[33.394295,126.239881],"jungmun":[33.245197,126.411186],"dongmun":[33.511513,126.526256],"seopjikoji":[33.42421,126.931111],"changdeokgung":[37.579431,126.991043],"deoksugung":[37.565886,126.974902],"museum":[37.523851,126.98047],"gwangjang":[37.570039,126.999604],"ddp":[37.566526,127.009224],"hongdae":[37.554502,126.922654],"nami":[37.791712,127.525521],"everland":[37.29391,127.202566],"bulguksa":[35.78988,129.331891],"gyeongju":[35.838128,129.210821],"haeundae":[35.158698,129.160384],"gamcheon":[35.097394,129.010592],"suwon":[37.281882,127.014394],"jeonju":[35.817538,127.152042],"incheon":[37.475589,126.617885],"jeongbang":[33.244857,126.571579],"herbisland":[37.965385,127.131668],"artvalley":[37.929117,127.234882],"seoul-lantern":[37.569074,126.977592],"seoul-light":[37.572389,126.976912],"seoul-bell":[37.56976,126.98366],"pocheon":[38.073479,127.412042],"gapyeong":[37.743968,127.352486],"hwacheon":[38.108729,127.711594],"pyeongchang":[37.633122,128.55699],"hongcheon":[37.688259,127.887062],"taebaek":[37.098904,128.916322],"jecheon":[37.135835,128.208398],"cheongyang":[36.409897,126.913869],"hampyeong":[35.055588,126.522331],"yeosu":[34.593801,127.80298],"yeongyang":[36.651075,129.118873],"icn":[37.458666,126.441968]};
   var GEO_PRIMARY = 'naver';
   var GEO_MAX = 20;
-  var geoPos = null, geoBusy = false, geoErrType = '', geoCacheKey = '', geoCacheMap = null;
+  var geoPos = null, geoBusy = false, geoErrType = '', geoCacheKey = '', geoCacheMap = null, geoApprox = false, geoIpRun = false;
+/* ══ 🌍 GEO2 core (2027-01-01) — 고신뢰 GPS → Wi-Fi/기지국 폴백 → IP 대략 위치 → 3km(차로 5~10분) 반경 ══ */
+var GEO2_TEXT = {
+  ko: { nearH: "📍 내 주변 (3km 이내 · 차로 5~10분)", none3: "📍 반경 3km (차로 5~10분) 안에 등록된 곳이 없어요.", nearest: "가장 가까운 등록지: {name} ({km})", mapNowN: "🧭 지금 내 위치 주변 네이버 지도에서 바로 찾기", mapNowG: "🗺️ 지금 내 위치 주변 Google Maps에서 바로 찾기", outside: "3km 밖 · 다른 지역 (거리순)", outsideN: "3km 밖 · 다른 지역 (가장 가까운 등록지: {name} {km})", approxBadge: "🌐 대략 위치(IP)", approxNote: "IP 기반 대략 위치(도시 수준)로 찾았어요. 위치 권한을 허용하면 더 정확해져요 (Chrome 주소창 왼쪽 아이콘 → 위치 허용, 앱은 설정 → 권한).", approxToast: "🌐 IP 기반 대략 위치로 거리를 계산했어요.", ipBtn: "🌐 IP로 대략 위치 찾기", ipBusy: "IP로 대략 위치를 찾는 중…", errDenied: "위치 권한이 꺼져 있어요. Chrome 주소창 왼쪽 아이콘 → 위치 허용, 앱은 설정 → 앱 → 권한 → 위치에서 허용해 주세요.", errFailed: "위치를 찾지 못했어요. Wi-Fi·기지국 위치로도 실패했어요. 실내·지하라면 창가로 이동하거나 기기 위치(GPS)가 켜져 있는지 확인해 주세요.", errNoGeo: "이 화면(인앱 브라우저)에서는 위치 기능을 쓸 수 없어요. Chrome 등 브라우저로 열거나 아래 지도 버튼을 눌러 주세요.", retry: "다시 시도", close: "닫기", etaWalk: "도보 약 {n}분", etaCar: "차로 약 {n}분", geoNote: "위치 정보는 이 기기에서 거리 계산에만 쓰이고 서버로 보내지 않아요. 최근 위치는 30분 동안만 이 기기에 임시 저장돼요.", etaNote: "이동시간은 직선거리 기준 어림치예요.", quickAria: "내 주변 빠른 검색" },
+  en: { nearH: "📍 Near me (within 3 km · 5–10 min by car)", none3: "📍 No listed place within 3 km (about 5–10 min by car).", nearest: "Nearest listed place: {name} ({km})", mapNowN: "🧭 Find places around me now on Naver Map", mapNowG: "🗺️ Find places around me now on Google Maps", outside: "Beyond 3 km · other areas (by distance)", outsideN: "Beyond 3 km · other areas (nearest: {name} {km})", approxBadge: "🌐 Approx. location (IP)", approxNote: "Found an approximate (city-level) location by IP. Allow location permission for better accuracy (Chrome: icon left of the address bar → Allow location; app: Settings → Permissions).", approxToast: "🌐 Distances calculated from an approximate IP location.", ipBtn: "🌐 Find approx. location by IP", ipBusy: "Finding approximate location by IP…", errDenied: "Location permission is off. Allow it in Chrome (icon left of the address bar → Location) or in the app (Settings → Apps → Permissions → Location).", errFailed: "Couldn't get your location, even with Wi-Fi/cell positioning. Indoors or underground, move near a window or check that device location (GPS) is on.", errNoGeo: "This in-app browser can't use location. Open it in Chrome or tap the map button below.", retry: "Try again", close: "Close", etaWalk: "about {n} min walk", etaCar: "about {n} min drive", geoNote: "Your location is used only on this device to calculate distances and is never sent to a server. The last location is cached on this device for 30 minutes.", etaNote: "Travel time is a rough estimate from straight-line distance.", quickAria: "Quick search around me" },
+  ja: { nearH: "📍 現在地周辺（3km以内・車で5〜10分）", none3: "📍 半径3km（車で約5〜10分）以内に登録された場所がありません。", nearest: "最も近い登録地：{name}（{km}）", mapNowN: "🧭 今すぐ現在地周辺をNAVERマップで探す", mapNowG: "🗺️ 今すぐ現在地周辺をGoogleマップで探す", outside: "3km圏外・他の地域（近い順）", outsideN: "3km圏外・他の地域（最も近い登録地：{name} {km}）", approxBadge: "🌐 おおよその位置（IP）", approxNote: "IPによるおおよその位置（都市レベル）で検索しました。位置情報を許可するとより正確になります（Chrome：アドレスバー左のアイコン→位置情報を許可、アプリ：設定→権限）。", approxToast: "🌐 IPのおおよその位置で距離を計算しました。", ipBtn: "🌐 IPでおおよその位置を探す", ipBusy: "IPでおおよその位置を検索中…", errDenied: "位置情報の許可がオフです。Chromeはアドレスバー左のアイコン→位置情報を許可、アプリは設定→アプリ→権限→位置情報で許可してください。", errFailed: "現在地を取得できませんでした。Wi-Fi・基地局の位置でも失敗しました。屋内・地下では窓際に移動するか、端末の位置情報（GPS）がオンか確認してください。", errNoGeo: "このアプリ内ブラウザでは位置情報を使えません。Chromeなどで開くか、下の地図ボタンを押してください。", retry: "再試行", close: "閉じる", etaWalk: "徒歩約{n}分", etaCar: "車で約{n}分", geoNote: "位置情報はこの端末での距離計算にのみ使われ、サーバーには送信されません。直近の位置は30分間だけこの端末に一時保存されます。", etaNote: "移動時間は直線距離からの目安です。", quickAria: "現在地周辺のクイック検索" },
+  zh: { nearH: "📍 我附近（3公里内 · 车程约5~10分钟）", none3: "📍 半径3公里（车程约5~10分钟）内没有登记的地点。", nearest: "最近的登记地点：{name}（{km}）", mapNowN: "🧭 立即在Naver地图上查找我附近", mapNowG: "🗺️ 立即在Google地图上查找我附近", outside: "3公里外 · 其他地区（按距离）", outsideN: "3公里外 · 其他地区（最近：{name} {km}）", approxBadge: "🌐 大致位置（IP）", approxNote: "已按IP大致位置（城市级）找到。允许位置权限会更准确（Chrome：地址栏左侧图标→允许位置；应用：设置→权限）。", approxToast: "🌐 已按IP大致位置计算距离。", ipBtn: "🌐 用IP查找大致位置", ipBusy: "正在用IP查找大致位置…", errDenied: "位置权限已关闭。请在Chrome地址栏左侧图标→位置中允许，或在应用设置→应用→权限→位置中允许。", errFailed: "无法获取位置，Wi-Fi/基站定位也失败了。在室内或地下请靠近窗户，或检查设备位置（GPS）是否开启。", errNoGeo: "此应用内浏览器无法使用定位。请用Chrome等浏览器打开，或点下方地图按钮。", retry: "重试", close: "关闭", etaWalk: "步行约{n}分钟", etaCar: "车程约{n}分钟", geoNote: "位置信息仅在本机用于计算距离，不会发送到服务器。最近位置仅在本机临时保存30分钟。", etaNote: "移动时间为按直线距离的估算值。", quickAria: "我附近快速搜索" },
+  fr: { nearH: "📍 À proximité (≤ 3 km · 5–10 min en voiture)", none3: "📍 Aucun lieu enregistré dans un rayon de 3 km (env. 5–10 min en voiture).", nearest: "Lieu enregistré le plus proche : {name} ({km})", mapNowN: "🧭 Trouver maintenant autour de moi sur Naver Map", mapNowG: "🗺️ Trouver maintenant autour de moi sur Google Maps", outside: "Au-delà de 3 km · autres zones (par distance)", outsideN: "Au-delà de 3 km · autres zones (le plus proche : {name} {km})", approxBadge: "🌐 Position approximative (IP)", approxNote: "Position approximative (niveau ville) trouvée par IP. Autorisez la localisation pour plus de précision (Chrome : icône à gauche de la barre d'adresse → Localisation ; application : Réglages → Autorisations).", approxToast: "🌐 Distances calculées depuis une position IP approximative.", ipBtn: "🌐 Trouver la position approximative par IP", ipBusy: "Recherche de la position approximative par IP…", errDenied: "L'autorisation de localisation est désactivée. Autorisez-la dans Chrome (icône à gauche de la barre d'adresse → Localisation) ou dans l'application (Réglages → Applications → Autorisations → Localisation).", errFailed: "Impossible d'obtenir votre position, même par Wi-Fi/antenne. En intérieur ou sous terre, rapprochez-vous d'une fenêtre ou vérifiez que la localisation (GPS) est activée.", errNoGeo: "Ce navigateur intégré ne peut pas utiliser la localisation. Ouvrez-le dans Chrome ou touchez le bouton carte ci-dessous.", retry: "Réessayer", close: "Fermer", etaWalk: "≈ {n} min à pied", etaCar: "≈ {n} min en voiture", geoNote: "Votre position sert uniquement à calculer les distances sur cet appareil et n'est jamais envoyée à un serveur. La dernière position est conservée localement pendant 30 minutes.", etaNote: "Temps de trajet estimé à partir de la distance à vol d'oiseau.", quickAria: "Recherche rapide autour de moi" },
+  th: { nearH: "📍 ใกล้ฉัน (ในรัศมี 3 กม. · รถราว 5–10 นาที)", none3: "📍 ไม่มีสถานที่ที่บันทึกไว้ในรัศมี 3 กม. (รถราว 5–10 นาที)", nearest: "ที่ที่บันทึกไว้ใกล้ที่สุด: {name} ({km})", mapNowN: "🧭 ค้นหารอบตัวฉันตอนนี้บน Naver Map", mapNowG: "🗺️ ค้นหารอบตัวฉันตอนนี้บน Google Maps", outside: "เกิน 3 กม. · พื้นที่อื่น (เรียงตามระยะ)", outsideN: "เกิน 3 กม. · พื้นที่อื่น (ใกล้สุด: {name} {km})", approxBadge: "🌐 ตำแหน่งโดยประมาณ (IP)", approxNote: "พบตำแหน่งโดยประมาณ (ระดับเมือง) จาก IP อนุญาตสิทธิ์ตำแหน่งเพื่อความแม่นยำขึ้น (Chrome: ไอคอนซ้ายแถบที่อยู่ → อนุญาตตำแหน่ง; แอป: ตั้งค่า → สิทธิ์)", approxToast: "🌐 คำนวณระยะทางจากตำแหน่งโดยประมาณจาก IP", ipBtn: "🌐 หาตำแหน่งโดยประมาณด้วย IP", ipBusy: "กำลังหาตำแหน่งโดยประมาณด้วย IP…", errDenied: "ปิดสิทธิ์ตำแหน่งอยู่ เปิดได้ที่ Chrome (ไอคอนซ้ายแถบที่อยู่ → ตำแหน่ง) หรือในแอป (ตั้งค่า → แอป → สิทธิ์ → ตำแหน่ง)", errFailed: "หาตำแหน่งไม่พบ แม้ลองด้วย Wi-Fi/เสาสัญญาณแล้ว อยู่ในอาคารหรือใต้ดินลองขยับไปใกล้หน้าต่าง หรือตรวจว่าตำแหน่ง (GPS) ของอุปกรณ์เปิดอยู่", errNoGeo: "เบราว์เซอร์ในแอปนี้ใช้ตำแหน่งไม่ได้ เปิดด้วย Chrome หรือกดปุ่มแผนที่ด้านล่าง", retry: "ลองอีกครั้ง", close: "ปิด", etaWalk: "เดินราว {n} นาที", etaCar: "รถราว {n} นาที", geoNote: "ตำแหน่งใช้เพียงคำนวณระยะทางในอุปกรณ์นี้ ไม่ส่งไปยังเซิร์ฟเวอร์ และบันทึกตำแหน่งล่าสุดไว้ในอุปกรณ์ 30 นาที", etaNote: "เวลาเดินทางเป็นค่าประมาณจากระยะทางเส้นตรง", quickAria: "ค้นหารอบตัวฉันอย่างรวดเร็ว" },
+  vi: { nearH: "📍 Gần tôi (trong 3 km · xe khoảng 5–10 phút)", none3: "📍 Không có địa điểm nào được đăng ký trong bán kính 3 km (khoảng 5–10 phút đi xe).", nearest: "Nơi được đăng ký gần nhất: {name} ({km})", mapNowN: "🧭 Tìm ngay quanh vị trí của tôi trên Naver Map", mapNowG: "🗺️ Tìm ngay quanh vị trí của tôi trên Google Maps", outside: "Ngoài 3 km · khu vực khác (theo khoảng cách)", outsideN: "Ngoài 3 km · khu vực khác (gần nhất: {name} {km})", approxBadge: "🌐 Vị trí gần đúng (IP)", approxNote: "Đã tìm vị trí gần đúng (cấp thành phố) theo IP. Cho phép quyền vị trí để chính xác hơn (Chrome: biểu tượng bên trái thanh địa chỉ → Cho phép vị trí; ứng dụng: Cài đặt → Quyền).", approxToast: "🌐 Đã tính khoảng cách theo vị trí gần đúng từ IP.", ipBtn: "🌐 Tìm vị trí gần đúng bằng IP", ipBusy: "Đang tìm vị trí gần đúng bằng IP…", errDenied: "Quyền vị trí đang tắt. Hãy cho phép trong Chrome (biểu tượng bên trái thanh địa chỉ → Vị trí) hoặc trong ứng dụng (Cài đặt → Ứng dụng → Quyền → Vị trí).", errFailed: "Không lấy được vị trí, kể cả bằng Wi-Fi/trạm phát sóng. Trong nhà hoặc dưới hầm hãy lại gần cửa sổ hoặc kiểm tra vị trí (GPS) của thiết bị đã bật chưa.", errNoGeo: "Trình duyệt trong ứng dụng này không dùng được vị trí. Hãy mở bằng Chrome hoặc nhấn nút bản đồ bên dưới.", retry: "Thử lại", close: "Đóng", etaWalk: "đi bộ khoảng {n} phút", etaCar: "đi xe khoảng {n} phút", geoNote: "Vị trí chỉ dùng để tính khoảng cách trên thiết bị này và không gửi lên máy chủ. Vị trí gần nhất được lưu tạm trên thiết bị 30 phút.", etaNote: "Thời gian di chuyển là ước tính theo khoảng cách đường thẳng.", quickAria: "Tìm nhanh quanh tôi" },
+  de: { nearH: "📍 In der Nähe (≤ 3 km · 5–10 Min. mit dem Auto)", none3: "📍 Kein eingetragener Ort im Umkreis von 3 km (ca. 5–10 Min. mit dem Auto).", nearest: "Nächstgelegener eingetragener Ort: {name} ({km})", mapNowN: "🧭 Jetzt Umgebung auf Naver Map suchen", mapNowG: "🗺️ Jetzt Umgebung auf Google Maps suchen", outside: "Über 3 km · andere Gebiete (nach Entfernung)", outsideN: "Über 3 km · andere Gebiete (nächstgelegen: {name} {km})", approxBadge: "🌐 Ungefährer Standort (IP)", approxNote: "Ungefährer Standort (Stadtebene) per IP gefunden. Standortberechtigung erhöht die Genauigkeit (Chrome: Symbol links der Adressleiste → Standort; App: Einstellungen → Berechtigungen).", approxToast: "🌐 Entfernungen aus ungefährem IP-Standort berechnet.", ipBtn: "🌐 Ungefähren Standort per IP finden", ipBusy: "Ungefährer Standort per IP wird gesucht…", errDenied: "Der Standortzugriff ist aus. In Chrome (Symbol links der Adressleiste → Standort) oder in der App (Einstellungen → Apps → Berechtigungen → Standort) erlauben.", errFailed: "Standort konnte auch per WLAN/Mobilfunk nicht ermittelt werden. Drinnen oder im Untergeschoss ans Fenster gehen oder prüfen, ob der Gerätestandort (GPS) an ist.", errNoGeo: "Dieser In-App-Browser kann keinen Standort nutzen. In Chrome öffnen oder die Karten-Schaltfläche unten tippen.", retry: "Erneut versuchen", close: "Schließen", etaWalk: "ca. {n} Min. zu Fuß", etaCar: "ca. {n} Min. mit dem Auto", geoNote: "Ihr Standort wird nur auf diesem Gerät zur Abstandsberechnung genutzt und nie an einen Server gesendet. Die letzte Position wird 30 Minuten lang auf diesem Gerät zwischengespeichert.", etaNote: "Die Fahrzeit ist eine grobe Schätzung aus der Luftlinie.", quickAria: "Schnellsuche in meiner Nähe" },
+  it: { nearH: "📍 Vicino a me (entro 3 km · 5–10 min in auto)", none3: "📍 Nessun luogo registrato entro 3 km (circa 5–10 min in auto).", nearest: "Luogo registrato più vicino: {name} ({km})", mapNowN: "🧭 Cerca subito intorno a me su Naver Map", mapNowG: "🗺️ Cerca subito intorno a me su Google Maps", outside: "Oltre 3 km · altre zone (per distanza)", outsideN: "Oltre 3 km · altre zone (più vicino: {name} {km})", approxBadge: "🌐 Posizione approssimativa (IP)", approxNote: "Trovata una posizione approssimativa (livello città) tramite IP. Consenti la posizione per maggiore precisione (Chrome: icona a sinistra della barra degli indirizzi → Posizione; app: Impostazioni → Autorizzazioni).", approxToast: "🌐 Distanze calcolate da una posizione IP approssimativa.", ipBtn: "🌐 Trova la posizione approssimativa tramite IP", ipBusy: "Ricerca della posizione approssimativa tramite IP…", errDenied: "Il permesso di posizione è disattivato. Consentilo in Chrome (icona a sinistra della barra degli indirizzi → Posizione) o nell'app (Impostazioni → App → Autorizzazioni → Posizione).", errFailed: "Impossibile ottenere la posizione, anche con Wi-Fi/celle. Al chiuso o sottoterra avvicinati a una finestra o verifica che la posizione del dispositivo (GPS) sia attiva.", errNoGeo: "Questo browser in-app non può usare la posizione. Aprilo in Chrome o tocca il pulsante mappa qui sotto.", retry: "Riprova", close: "Chiudi", etaWalk: "≈ {n} min a piedi", etaCar: "≈ {n} min in auto", geoNote: "La posizione serve solo a calcolare le distanze su questo dispositivo e non viene inviata a un server. L'ultima posizione è memorizzata sul dispositivo per 30 minuti.", etaNote: "Il tempo di viaggio è una stima dalla distanza in linea d'aria.", quickAria: "Ricerca rapida intorno a me" },
+  ru: { nearH: "📍 Рядом (в пределах 3 км · 5–10 мин на машине)", none3: "📍 В радиусе 3 км (около 5–10 минут на машине) нет зарегистрированных мест.", nearest: "Ближайшее зарегистрированное место: {name} ({km})", mapNowN: "🧭 Найти сейчас поблизости на Naver Map", mapNowG: "🗺️ Найти сейчас поблизости на Google Maps", outside: "Дальше 3 км · другие районы (по расстоянию)", outsideN: "Дальше 3 км · другие районы (ближайшее: {name} {km})", approxBadge: "🌐 Примерное местоположение (IP)", approxNote: "Найдено примерное местоположение (на уровне города) по IP. Разрешите доступ к геолокации для точности (Chrome: значок слева от адресной строки → Геолокация; приложение: Настройки → Разрешения).", approxToast: "🌐 Расстояния рассчитаны по примерному IP-местоположению.", ipBtn: "🌐 Найти примерное местоположение по IP", ipBusy: "Поиск примерного местоположения по IP…", errDenied: "Доступ к геолокации отключён. Разрешите его в Chrome (значок слева от адресной строки → Геолокация) или в приложении (Настройки → Приложения → Разрешения → Геолокация).", errFailed: "Не удалось определить местоположение даже по Wi-Fi/вышкам. Внутри здания или под землёй подойдите к окну или проверьте, включена ли геолокация (GPS) устройства.", errNoGeo: "Этот встроенный браузер не может использовать геолокацию. Откройте в Chrome или нажмите кнопку карты ниже.", retry: "Повторить", close: "Закрыть", etaWalk: "около {n} мин пешком", etaCar: "около {n} мин на машине", geoNote: "Местоположение используется только на этом устройстве для расчёта расстояний и не отправляется на сервер. Последняя позиция хранится на устройстве 30 минут.", etaNote: "Время в пути — грубая оценка по расстоянию по прямой.", quickAria: "Быстрый поиск рядом" }
+};
+function g2Lang() { try { return (typeof state !== 'undefined' && state && state.lang) || 'ko'; } catch (e) { return 'ko'; } }
+function g2Tx() { return GEO2_TEXT[g2Lang()] || GEO2_TEXT.en || GEO2_TEXT.ko; }
+function g2Fmt(s, v) { return String(s == null ? '' : s).replace(/\{(\w+)\}/g, function (m, k) { return (v && v[k] != null) ? v[k] : m; }); }
+function g2Esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function g2SqX(lng) { return lng * 20037508.34 / 180; }
+function g2SqY(lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)) * 6378137; }
+function g2KmText(km) { if (!(km >= 0)) return ''; if (km < 1) return Math.max(10, Math.round(km * 100) * 10) + ' m'; if (km < 10) return (Math.round(km * 10) / 10).toFixed(1) + ' km'; return Math.round(km) + ' km'; }
+function g2Eta(km) {
+  var tx = g2Tx(); if (!(km >= 0)) return '';
+  if (km <= 0.5) return g2Fmt(tx.etaWalk, { n: Math.max(1, Math.round(km * 60 / 4)) });
+  var mph = km <= 5 ? 20 : 40, n = Math.max(1, Math.round(km * 60 / mph));
+  return g2Fmt(tx.etaCar, { n: n });
+}
+var G2_KEY = 'ktrip.lastGeo', G2_TTL = 30 * 60 * 1000, G2_R = 3;
+function g2CacheRead() {
+  try { var o = JSON.parse(window.localStorage.getItem(G2_KEY) || 'null'); if (o && o.lat != null && o.lng != null && typeof o.lat === 'number' && typeof o.lng === 'number' && (Date.now() - (o.t || 0)) >= 0 && (Date.now() - (o.t || 0)) < G2_TTL) return o; } catch (e) {}
+  return null;
+}
+function g2CacheWrite(p) { try { window.localStorage.setItem(G2_KEY, JSON.stringify({ lat: p.lat, lng: p.lng, acc: p.acc || 0, approx: !!p.approx, t: Date.now() })); } catch (e) {} }
+/* 1차 GPS(고신뢰, 캐시 2분) → 실패(권한거부 제외) 시 즉시 2차 Wi-Fi·기지국(캐시 5분) 자동 폴백 */
+function g2GeoGet(ok, fail) {
+  if (!navigator.geolocation) { fail('nogeo', 0); return; }
+  var done = false;
+  function good(pp) { if (done) return; done = true; var c = (pp && pp.coords) ? pp.coords : pp; if (!c || !isFinite(c.latitude) || !isFinite(c.longitude)) { done = false; fail('failed', 0); return; } ok({ lat: c.latitude, lng: c.longitude, acc: c.accuracy || 0, approx: false }); }
+  function second(prevCode) {
+    try {
+      navigator.geolocation.getCurrentPosition(good, function (err) {
+        if (done) return; done = true; var code = (err && err.code) || prevCode || 0; fail(code === 1 ? 'denied' : 'failed', code);
+      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    } catch (e) { if (!done) { done = true; fail('failed', 0); } }
+  }
+  try {
+    navigator.geolocation.getCurrentPosition(good, function (err) {
+      if (done) return; var code = (err && err.code) || 0;
+      if (code === 1) { done = true; fail('denied', 1); } else { second(code); }
+    }, { enableHighAccuracy: true, timeout: 7000, maximumAge: 120000 });
+  } catch (e) { second(0); }
+}
+/* 무료 IP 대략 위치 (get.geojs.io, CORS 허용·키 불필요). 실패 시 조용히 null */
+function g2IpGeo(cb) {
+  var fin = false, timer = null;
+  function end(v) { if (fin) return; fin = true; if (timer) clearTimeout(timer); try { cb(v); } catch (e) {} }
+  try {
+    if (!window.fetch) { end(null); return; }
+    timer = setTimeout(function () { end(null); }, 5000);
+    window.fetch('https://get.geojs.io/v1/ip/geo.json', { method: 'GET', mode: 'cors', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var lat = parseFloat(j && j.latitude), lng = parseFloat(j && j.longitude);
+      if (isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) end({ lat: lat, lng: lng, acc: 0, approx: true, city: j.city || '', region: j.region || '', country: j.country || '' });
+      else end(null);
+    }).catch(function () { end(null); });
+  } catch (e) { end(null); }
+}
+function g2Style() {
+  try {
+    if (document.getElementById('g2Style')) return;
+    var st = document.createElement('style'); st.id = 'g2Style';
+    st.textContent = '.g2-banner{background:#FFF4E5;border:1.5px solid #F0A63A;color:#5B3300;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.45;font-weight:700}.g2-banner b{display:block;font-size:15px}.g2-banner-sub{display:block;font-weight:600;font-size:12.5px;opacity:.92;margin-top:4px}.g2-mapnow{display:flex;align-items:center;justify-content:center;gap:6px;background:#03C75A;color:#fff !important;border-radius:14px;padding:14px 16px;font-weight:800;font-size:15px;text-decoration:none;margin:10px 0;box-shadow:0 4px 12px rgba(3,199,90,.25);text-align:center;line-height:1.3}.g2-mapnow.g{background:#1A73E8;box-shadow:0 4px 12px rgba(26,115,232,.25)}.g2-sec{display:flex;align-items:center;gap:6px;margin:12px 0 6px;font-weight:800;font-size:13.5px;color:#0B6E7F}.g2-sep{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-weight:700;font-size:12.5px;color:#6B7280;white-space:normal}.g2-sep:before,.g2-sep:after{content:"";flex:1;height:1px;background:#D1D5DB}.g2-sep-row td{padding:6px 4px !important;background:transparent !important}.g2-approx{display:inline-flex;align-items:center;gap:4px;background:#E8F1FF;color:#1D4ED8;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;vertical-align:middle;margin-right:4px}.g2-eta{font-weight:600;opacity:.85;white-space:nowrap}.g2-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.g2-quick a{display:flex;align-items:center;justify-content:center;gap:5px;background:#03C75A;color:#fff !important;border-radius:12px;padding:11px 8px;font-weight:700;font-size:13.5px;text-decoration:none;text-align:center;line-height:1.25}.geo-ipbtn{background:#EEF4FF !important;color:#1D4ED8 !important;border:1px solid #BFDBFE !important}.g2-near-banner{margin:0 0 6px}.g2-near-banner .g2-mapnow{margin:8px 0 4px}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+}
+try { if (document.head) g2Style(); else document.addEventListener('DOMContentLoaded', g2Style); } catch (e) {}
+
 
   function geoTx() { return GEO_TEXT[state.lang] || GEO_TEXT.en || GEO_TEXT.ko; }
   function geoEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
@@ -7070,7 +7145,7 @@
     if (!geoPos) return '';
     var m = geoDistMap();
     if (m[id] == null) return '';
-    return '📍 ' + geoDistText(m[id]);
+    return '📍 ' + geoDistText(m[id]) + ' · ' + g2Eta(m[id]);
   }
   function geoBadgeHtml(id) {
     var t = geoBadgeText(id);
@@ -7107,37 +7182,58 @@
   function geoRender() {
     var m = document.getElementById('geoModal'), card = document.getElementById('geoCard');
     if (!m || !card) return;
-    var tx = geoTx(), kw = geoKeyword();
+    var tx = geoTx(), kw = geoKeyword(), t2 = g2Tx();
     card.setAttribute('aria-label', tx.title);
     var html = '<div class="geo-head"><h3 class="geo-title">' + geoEsc(tx.title) + '</h3>' +
       '<button type="button" class="geo-close" data-geo="close" aria-label="' + geoEsc(tx.close) + '">✕</button></div>' +
       '<div class="geo-body">';
+    function mapNowBtn() {
+      var isG = GEO_PRIMARY === 'google';
+      return '<a class="g2-mapnow' + (isG ? ' g' : '') + '" data-geo-map="' + (isG ? 'google' : 'naver') + '" href="' + geoEsc(isG ? geoGoogleUrl(kw) : geoNaverUrl(kw)) + '" target="_blank" rel="noopener noreferrer">' + geoEsc(isG ? t2.mapNowG : t2.mapNowN) + '</a>';
+    }
     if (geoBusy) {
-      html += '<div class="geo-loading" role="status"><span class="geo-spin" aria-hidden="true"></span><span>' + geoEsc(tx.loading) + '</span></div>';
+      html += '<div class="geo-loading" role="status"><span class="geo-spin" aria-hidden="true"></span><span>' + geoEsc(geoIpRun ? t2.ipBusy : tx.loading) + '</span></div>';
     } else if (!geoPos) {
-      html += '<div class="geo-err"><p class="geo-err-b">' + geoEsc(geoErrType === 'denied' ? tx.errDenied : (geoErrType === 'nogeo' ? tx.errNoGeo : tx.errFailed)) + '</p>' +
-        '<div class="geo-actions"><button type="button" class="geo-retry" data-geo="retry">' + geoEsc(tx.retry) + '</button>' +
-        '<button type="button" class="geo-close2" data-geo="close">' + geoEsc(tx.close) + '</button></div></div>' +
-        geoMapLinksHtml(kw);
+      var msg = geoErrType === 'denied' ? t2.errDenied : (geoErrType === 'nogeo' ? t2.errNoGeo : t2.errFailed);
+      html += '<div class="geo-err"><p class="geo-err-b">' + geoEsc(msg) + '</p>' +
+        '<div class="geo-actions"><button type="button" class="geo-retry" data-geo="retry">' + geoEsc(t2.retry) + '</button>' +
+        '<button type="button" class="geo-ipbtn" data-geo="ip">' + geoEsc(t2.ipBtn) + '</button>' +
+        '<button type="button" class="geo-close2" data-geo="close">' + geoEsc(t2.close) + '</button></div></div>' +
+        mapNowBtn() + geoMapLinksHtml(kw);
     } else {
-      var list = geoListItems();
+      var list = geoListItems(), near = [], far = [];
+      for (var k = 0; k < list.length; k++) (list[k].km <= G2_R ? near : far).push(list[k]);
+      var nearest = list.length ? list[0] : null;
+      if (geoApprox) html += '<p class="geo-loc"><span class="g2-approx">' + geoEsc(t2.approxBadge) + '</span> ' + geoEsc(t2.approxNote) + '</p>';
+      if (!nearest || nearest.km > G2_R) {
+        html += '<div class="g2-banner" role="status"><b>' + geoEsc(t2.none3) + '</b>' + (nearest ? '<span class="g2-banner-sub">' + geoEsc(geoFmt(t2.nearest, { name: nearest.s.name, km: geoDistText(nearest.km) })) + '</span>' : '') + '</div>' + mapNowBtn();
+      }
       html += '<p class="geo-loc">' + geoEsc(geoFmt(tx.count, { n: list.length })) + '</p>' + geoMapLinksHtml(kw);
-      html += '<p class="geo-note">' + geoEsc(tx.note) + '</p>';
+      html += '<p class="geo-note">' + geoEsc(t2.geoNote) + ' · ' + geoEsc(t2.etaNote) + '</p>';
       if (!list.length) html += '<p class="geo-empty">' + geoEsc(tx.empty) + '</p>';
       else {
-        html += '<ol class="geo-list">';
-        var n = Math.min(list.length, GEO_MAX);
-        for (var i = 0; i < n; i++) {
-          var s = list[i].s;
-          html += '<li class="geo-item">' +
+        var maxN = Math.min(list.length, GEO_MAX), rank = 0, out = '';
+        function rowHtml(it, rk) {
+          var s = it.s;
+          return '<li class="geo-item">' +
             '<button type="button" class="geo-open" data-geo="open" data-geo-id="' + geoEsc(s.id) + '">' +
-              '<span class="geo-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+              '<span class="geo-rank" aria-hidden="true">' + rk + '</span>' +
               '<span class="geo-txt"><span class="geo-name">' + geoEsc(s.name) + '</span>' +
               (s.sub ? '<span class="geo-sub">' + geoEsc(s.sub) + '</span>' : '') + '</span>' +
-              '<span class="geo-dist">' + geoEsc(geoDistText(list[i].km)) + '</span>' +
+              '<span class="geo-dist">' + geoEsc(geoDistText(it.km)) + ' · ' + geoEsc(g2Eta(it.km)) + '</span>' +
             '</button>' + geoRowGo(s) + '</li>';
         }
-        html += '</ol>';
+        if (near.length) {
+          out += '<div class="g2-sec">' + geoEsc(t2.nearH) + ' · ' + near.length + '</div><ol class="geo-list">';
+          for (var i = 0; i < near.length && rank < maxN; i++) { rank++; out += rowHtml(near[i], rank); }
+          out += '</ol>';
+        }
+        if (far.length && rank < maxN) {
+          out += '<div class="g2-sep">' + geoEsc(near.length ? t2.outside : (nearest ? geoFmt(t2.outsideN, { name: nearest.s.name, km: geoDistText(nearest.km) }) : t2.outside)) + '</div><ol class="geo-list">';
+          for (var j = 0; j < far.length && rank < maxN; j++) { rank++; out += rowHtml(far[j], rank); }
+          out += '</ol>';
+        }
+        html += out;
         if (list.length > GEO_MAX) html += '<p class="geo-more">' + geoEsc(geoFmt(tx.more, { n: GEO_MAX, total: list.length })) + '</p>';
       }
     }
@@ -7172,25 +7268,24 @@
     document.body.classList.add('geo-lock');
     if (!geoPos && !geoBusy) geoLocate(); else geoRender();
   }
+  function geoApplyPos(p) {
+    geoBusy = false; geoIpRun = false;
+    geoPos = { lat: p.lat, lng: p.lng, acc: p.acc || 0 };
+    geoApprox = !!p.approx; geoErrType = '';
+    g2CacheWrite(p);
+    geoRender();
+    geoSyncQuick();
+    geoMarkCards();
+  }
+  function geoIpTry(prev) {
+    if (geoBusy) return;
+    geoBusy = true; geoIpRun = true; geoErrType = ''; geoRender();
+    g2IpGeo(function (r) { geoIpRun = false; if (r) geoApplyPos(r); else { geoBusy = false; geoErrType = prev || 'failed'; geoRender(); } });
+  }
   function geoLocate() {
     if (geoBusy) return;
-    if (!navigator.geolocation) { geoErrType = 'nogeo'; geoRender(); return; }
-    geoErrType = '';
-    geoBusy = true;
-    geoRender();
-    try {
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        geoBusy = false;
-        geoPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0 };
-        geoRender();
-        geoSyncQuick();
-                geoMarkCards();
-      }, function (err) {
-        geoBusy = false;
-        geoErrType = (err && err.code === 1) ? 'denied' : 'failed';
-        geoRender();
-      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
-    } catch (e) { geoBusy = false; geoErrType = 'failed'; geoRender(); }
+    geoErrType = ''; geoBusy = true; geoIpRun = false; geoRender();
+    g2GeoGet(function (p) { geoApplyPos(p); }, function (kind) { geoBusy = false; geoIpTry(kind); });
   }
   function geoScrollToEl(el) {
     if (!el) return;
@@ -7248,14 +7343,17 @@
       var act = c.getAttribute('data-geo');
       if (act === 'close') geoClose();
       else if (act === 'retry') geoLocate();
+      else if (act === 'ip') geoIpTry(geoErrType || 'failed');
       else if (act === 'open') geoJump(c.getAttribute('data-geo-id'));
     });
     document.addEventListener('keydown', function (ev) {
       var m = document.getElementById('geoModal');
       if ((ev.key === 'Escape' || ev.key === 'Esc') && m && !m.hidden) geoClose();
     });
+    try { var g2c = g2CacheRead(); if (g2c) { geoPos = { lat: g2c.lat, lng: g2c.lng, acc: g2c.acc || 0 }; geoApprox = !!g2c.approx; } } catch (e) {}
     geoApplyText();
   }
+
   geoInit();
   /* ══ 📍 내 위치 주변 끝 (GEO-END) ════════════════════════════════════════ */
 
