@@ -635,6 +635,8 @@
   function renderHeader() {
     var tx = c(), lm = langMeta();
     document.documentElement.lang = lm.htmlLang;
+    document.documentElement.setAttribute('translate', 'no');
+    document.documentElement.classList.add('notranslate');
     document.title = tx.meta.title;
     var bn = document.getElementById('brandName');
     if (bn) bn.textContent = tx.brandName || 'K-Trip Guide';
